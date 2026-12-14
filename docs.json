@@ -30,6 +30,10 @@
       {
         "label": "GitHub",
         "href": "https://github.com/terrific-ci/zwarm"
+      },
+      {
+        "label": "Support Zwarm",
+        "href": "https://www.paypal.com/paypalme/alfianlensun"
       }
     ],
     "primary": {
@@ -259,6 +263,10 @@
             {
               "label": "GitHub",
               "href": "https://github.com/terrific-ci/zwarm"
+            },
+            {
+              "label": "Dukung Zwarm",
+              "href": "https://www.paypal.com/paypalme/alfianlensun"
             }
           ],
           "primary": {
@@ -266,6 +274,22 @@
             "label": "Pasang",
             "href": "/id/install/install"
           }
+        },
+        "footer": {
+          "socials": {
+            "github": "https://github.com/terrific-ci/zwarm"
+          },
+          "links": [
+            {
+              "header": "Komunitas",
+              "items": [
+                {
+                  "label": "Dukung Zwarm",
+                  "href": "https://www.paypal.com/paypalme/alfianlensun"
+                }
+              ]
+            }
+          ]
         }
       }
     ]
@@ -273,6 +297,17 @@
   "footer": {
     "socials": {
       "github": "https://github.com/terrific-ci/zwarm"
-    }
+    },
+    "links": [
+      {
+        "header": "Community",
+        "items": [
+          {
+            "label": "Support Zwarm",
+            "href": "https://www.paypal.com/paypalme/alfianlensun"
+          }
+        ]
+      }
+    ]
   }
 }
