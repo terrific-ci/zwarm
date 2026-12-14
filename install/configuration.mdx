@@ -37,6 +37,54 @@ sudo docker run -d --name zwarm-agent --restart always --privileged --pid host \
   -e ZWARM_URL=http://10.0.0.1:8080 -e ZWARM_AGENT_TOKEN=<token> terrificci/zwarm:latest agent
 ```
 
+## Installer
+
+`install.sh` asks for what it needs. Set these to answer in advance, for example from a script:
+
+| Variable | Value |
+| --- | --- |
+| `ZWARM_LANG` | `en` or `id`. |
+| `ZWARM_DOCKER` | `skip` or `update`, when Docker is already installed. |
+| `ZWARM_ADVERTISE_IP` | The address your other servers reach this one at. |
+| `ZWARM_SWARM_NAME` | The name shown in Zwarm. Default: the name of the server. |
+| `ZWARM_PORT` | The port Zwarm opens. Default `8080`. |
+| `ZWARM_PROXY` | `dnz` for a domain through DNZ Proxy, or `none`. |
+| `ZWARM_CERT` | `letsencrypt` or `upload`. |
+| `ZWARM_CLOUDFLARE_TOKEN` | For `letsencrypt`. Needs **Zone Read** and **DNS Edit**. |
+| `ZWARM_AGREE` | `yes` if you agree to the [Let's Encrypt terms](https://letsencrypt.org/repository/). |
+| `ZWARM_EMAIL` | For `letsencrypt`, optional. |
+| `ZWARM_CERT_FILE`, `ZWARM_KEY_FILE` | For `upload`: PEM files on this server. |
+| `ZWARM_DOMAIN` | The full domain for Zwarm, such as `zwarm.example.com`. |
+| `ZWARM_PUBLIC_IP` | The address visitors reach this server at. |
+| `ZWARM_USERNAME`, `ZWARM_PASSWORD` | The first account. |
+| `ZWARM_IMAGE` | The image to run. Default `terrificci/zwarm:latest`. Use `terrificci/zwarm:1.0.0` for one version. |
+
+Put them in a file that only you can read:
+
+```bash zwarm.env
+ZWARM_PROXY=dnz
+ZWARM_CERT=letsencrypt
+ZWARM_CLOUDFLARE_TOKEN='<token>'
+ZWARM_AGREE=yes
+ZWARM_DOMAIN=zwarm.example.com
+ZWARM_USERNAME=admin
+ZWARM_PASSWORD='<password>'
+```
+
+Then load the file and run the installer. `sudo -E` passes the variables on:
+
+```bash
+set -a; . ./zwarm.env; set +a
+curl -fsSL https://raw.githubusercontent.com/terrific-ci/zwarm/main/install.sh | sudo -E sh
+```
+
+Delete the file afterwards. Anything you leave out is asked, or stops the installer when there is no terminal to
+ask in.
+
+<Note>
+  `ZWARM_DOCKER` means something else here than for the server and the agent.
+</Note>
+
 ## Files in the data folder
 
 | File | What it is |

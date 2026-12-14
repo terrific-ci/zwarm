@@ -37,6 +37,54 @@ sudo docker run -d --name zwarm-agent --restart always --privileged --pid host \
   -e ZWARM_URL=http://10.0.0.1:8080 -e ZWARM_AGENT_TOKEN=<token> terrificci/zwarm:latest agent
 ```
 
+## Pemasang
+
+`install.sh` menanyakan apa yang dibutuhkannya. Isi variable ini untuk menjawab lebih dulu, misalnya dari skrip:
+
+| Variable | Isi |
+| --- | --- |
+| `ZWARM_LANG` | `en` atau `id`. |
+| `ZWARM_DOCKER` | `skip` atau `update`, kalau Docker sudah terpasang. |
+| `ZWARM_ADVERTISE_IP` | Alamat server ini yang dihubungi server lain. |
+| `ZWARM_SWARM_NAME` | Nama yang tampil di Zwarm. Bawaannya nama server. |
+| `ZWARM_PORT` | Port yang dibuka Zwarm. Bawaannya `8080`. |
+| `ZWARM_PROXY` | `dnz` untuk domain lewat DNZ Proxy, atau `none`. |
+| `ZWARM_CERT` | `letsencrypt` atau `upload`. |
+| `ZWARM_CLOUDFLARE_TOKEN` | Untuk `letsencrypt`. Butuh **Zone Read** dan **DNS Edit**. |
+| `ZWARM_AGREE` | `yes` kalau kamu menyetujui [ketentuan Let's Encrypt](https://letsencrypt.org/repository/). |
+| `ZWARM_EMAIL` | Untuk `letsencrypt`, boleh kosong. |
+| `ZWARM_CERT_FILE`, `ZWARM_KEY_FILE` | Untuk `upload`: berkas PEM di server ini. |
+| `ZWARM_DOMAIN` | Domain lengkap untuk Zwarm, misalnya `zwarm.example.com`. |
+| `ZWARM_PUBLIC_IP` | Alamat server ini yang dituju pengunjung. |
+| `ZWARM_USERNAME`, `ZWARM_PASSWORD` | Akun pertama. |
+| `ZWARM_IMAGE` | Image yang dijalankan. Bawaannya `terrificci/zwarm:latest`. Isi `terrificci/zwarm:1.0.0` untuk satu versi tertentu. |
+
+Simpan di file yang hanya bisa dibaca olehmu:
+
+```bash zwarm.env
+ZWARM_PROXY=dnz
+ZWARM_CERT=letsencrypt
+ZWARM_CLOUDFLARE_TOKEN='<token>'
+ZWARM_AGREE=yes
+ZWARM_DOMAIN=zwarm.example.com
+ZWARM_USERNAME=admin
+ZWARM_PASSWORD='<password>'
+```
+
+Lalu muat filenya dan jalankan pemasang. `sudo -E` meneruskan variable-nya:
+
+```bash
+set -a; . ./zwarm.env; set +a
+curl -fsSL https://raw.githubusercontent.com/terrific-ci/zwarm/main/install.sh | sudo -E sh
+```
+
+Hapus filenya setelah selesai. Yang tidak diisi akan ditanyakan, atau menghentikan pemasang kalau tidak ada
+terminal untuk bertanya.
+
+<Note>
+  Arti `ZWARM_DOCKER` di sini berbeda dengan yang di server dan agen.
+</Note>
+
 ## Isi folder data
 
 | File | Isinya |

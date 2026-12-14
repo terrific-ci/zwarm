@@ -1,20 +1,95 @@
 ---
 title: "Install"
-description: "Add Zwarm to a Docker Swarm: one stack for the server, one container per server for the agent."
+description: "Install Zwarm with one command, or with a stack file on a swarm you already run."
 ---
 
 ## Before you start
 
-- A Docker Swarm, and access to one of its managers. No swarm yet? Run `sudo docker swarm init`.
-- 64-bit Linux, on amd64 or arm64.
-- Port 8080 free on your servers, or another port of your choice.
-- The ports Swarm uses between servers: `2377/tcp`, `7946/tcp`, `7946/udp` and `4789/udp`. Encrypted
-  networks also need the ESP protocol.
+- 64-bit Linux, on amd64 or arm64, with `sudo` and `curl`.
+- Port 8080 free, or another port of your choice. For a domain, ports 80 and 443 too.
+- More than one server? Open the ports Swarm uses between them: `2377/tcp`, `7946/tcp`, `7946/udp` and
+  `4789/udp`. Encrypted networks also need the ESP protocol.
+
+The installer is tested on Ubuntu 24.04 (arm64). Other distributions haven't been tested yet.
 
 One image, [`terrificci/zwarm`](https://hub.docker.com/r/terrificci/zwarm), holds both the server and
 the agent.
 
-## Install the Zwarm server
+## Install with one command
+
+On the server:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/terrific-ci/zwarm/main/install.sh | sudo sh
+```
+
+Already have a swarm? Run it on a manager. The swarm stays as it is.
+
+The installer goes through these steps:
+
+<Steps>
+  <Step title="Language">
+    English or Indonesian.
+  </Step>
+  <Step title="Docker">
+    Installed if it's missing. If it's already there, you choose to keep it or update it. An update can
+    restart running containers.
+  </Step>
+  <Step title="Swarm">
+    Started if it isn't on yet. If the server has more than one IP address, pick the one your other servers
+    can reach.
+  </Step>
+  <Step title="How you open Zwarm">
+    Your own domain with HTTPS through [DNZ Proxy](/access/proxy), or port 8080 only. You can connect a
+    domain later, under **Access**.
+  </Step>
+  <Step title="Your account">
+    The first account is the Owner. The password needs at least 12 characters. Zwarm starts after the
+    account is saved, so nobody else can claim it.
+  </Step>
+  <Step title="The link">
+    The installer starts Zwarm and the agent on this server, then shows the link to open.
+  </Step>
+</Steps>
+
+Sign in, and Zwarm asks for two more things: **Security**, for a verification code from your phone, and your
+**First service**. You can skip both.
+
+To install without questions, set the [installer variables](/install/configuration#installer).
+
+### Use a domain
+
+Choose where the HTTPS certificate comes from:
+
+| | Let's Encrypt | Your own certificate |
+| --- | --- | --- |
+| You need | Your domain on Cloudflare, and a [token](https://dash.cloudflare.com/profile/api-tokens) with the **Zone Read** and **DNS Edit** permissions | A certificate file with its full chain and a private key without a password, both PEM, on this server |
+| DNS record | Written for you | You point the domain to this server |
+| Renewal | Automatic | You upload a new one before it expires |
+
+Then pick the domain and a subdomain, such as `zwarm.example.com`, and check the IP address visitors reach
+this server at. With Let's Encrypt you also agree to its terms. The email address is optional.
+
+The certificate can take a few minutes. If the domain isn't ready when the installer ends, it says what is
+missing and gives you a link with port 8080 to use until then.
+
+<Note>
+  With your own certificate, other domains don't get automatic certificates yet. Open **Access → Proxy
+  settings**, agree to the Let's Encrypt terms and save to turn them on.
+</Note>
+
+### Run it again
+
+That's safe. Your data, your account, and the version you run stay as they are. The installer starts the agent
+if it stopped and checks your domain again.
+
+New versions come from the **Update Zwarm** button, not from the installer. See
+[Upgrade and back up](/install/upgrading).
+
+## Install with a stack file
+
+Use this if you'd rather deploy Zwarm yourself on a swarm that's already running. You add the agents
+afterwards.
 
 <Steps>
   <Step title="Get the stack file">
@@ -78,9 +153,21 @@ the agent.
     Open `http://<server IP>:8080` right away. The setup page is open to anyone until the first account
     exists, then it closes.
   </Step>
+  <Step title="Follow the setup">
+    Zwarm asks for five things:
+
+    1. **Account.** The first account is the Owner. Passwords need at least 12 characters.
+    2. **Security.** Add a verification code from your phone, or skip it for now.
+    3. **Servers.** Name the swarm and choose **Docker on this server**.
+    4. **Proxy.** Choose [DNZ Proxy](/access/proxy) or your own proxy. You can change this later.
+    5. **First service.** Pick a type, or choose **Skip for now**.
+  </Step>
 </Steps>
 
 ## Install the agent on each server
+
+The installer already did this on its own server. Do it for the other servers in the swarm, or for every server
+if you used the stack file.
 
 Without the agent, Zwarm can still install and change services. It can't show CPU, memory and disk use,
 run security checks, clean up disks or open a terminal.
@@ -103,7 +190,7 @@ The agent is a normal container, because a swarm service can't get the host acce
     curl -fsSL http://10.0.0.1:8080/api/join.sh | sudo sh -s -- http://10.0.0.1:8080 <token>
     ```
 
-    Create one command per server, including the server Zwarm runs on.
+    Create one command per server.
   </Step>
 </Steps>
 
@@ -116,10 +203,20 @@ Within about 10 seconds, the server's usage shows up on the **Servers** page.
 
 ## Protect the Zwarm page
 
-Port 8080 is plain HTTP. Before you use it over the internet, do one of these:
+Port 8080 is plain HTTP, and it stays open when you use a domain, because agents report to Zwarm through it.
 
-- Put a proxy with HTTPS in front of it, and send it to port 8080.
-- Limit port 8080 to your own IP addresses in [Security → Firewall](/security/firewall).
+<Warning>
+  Docker opens port 8080 even when `ufw` blocks it, and [Zwarm's firewall](/security/firewall) always leaves it
+  open. Limit it in your server provider's firewall.
+</Warning>
+
+| You open Zwarm through | Allow port 8080 from |
+| --- | --- |
+| A domain | Your own servers only |
+| Port 8080 | Your own servers and your own IP address |
+
+Before you use Zwarm over the internet, give it HTTPS: choose a domain in the installer, or put your own proxy
+in front and send it to port 8080.
 
 If you use your own proxy, turn on WebSocket support. The server terminal and the agents need it.
 
@@ -137,4 +234,5 @@ Then on each server:
 sudo docker rm -f zwarm-agent
 ```
 
-The data stays in the `zwarm_data` volume until you delete it.
+The data stays in the `zwarm_data` volume until you delete it. If you install Zwarm on this server again, it
+picks up where it left off.

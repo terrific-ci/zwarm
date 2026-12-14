@@ -26,16 +26,18 @@ If the new version doesn't start, the old one comes back with the backup.
 
 ### Update by hand
 
-The button needs Zwarm to run as a service in the swarm. If it doesn't, or if you'd rather use the
-command line, pull the new image and deploy again:
+If you'd rather use the command line, [back up](#back-up-zwarm) first, then run this on a manager:
 
 ```bash
-sudo docker pull terrificci/zwarm:latest
+sudo docker service update --image terrificci/zwarm:latest zwarm_server
 ```
 
-```bash
-sudo docker stack deploy -c zwarm.yml zwarm
-```
+For one exact version, use its number, such as `terrificci/zwarm:1.0.0`.
+
+<Warning>
+  Did you use the installer? Don't deploy `zwarm.yml` over it. That drops the server Zwarm is pinned to, its
+  port and its domain.
+</Warning>
 
 Replace the agents too, with a new add-server command on each server.
 

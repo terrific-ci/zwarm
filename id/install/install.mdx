@@ -1,19 +1,94 @@
 ---
 title: "Pasang"
-description: "Tambahkan Zwarm ke Docker Swarm: satu stack untuk servernya, satu container per server untuk agennya."
+description: "Pasang Zwarm dengan satu perintah, atau dengan file stack di swarm yang sudah berjalan."
 ---
 
 ## Sebelum mulai
 
-- Docker Swarm, dan akses ke salah satu pengendalinya. Belum punya? Jalankan `sudo docker swarm init`.
-- Linux 64-bit, amd64 atau arm64.
-- Port 8080 yang kosong di server, atau port lain pilihanmu.
-- Port yang dipakai Swarm antar server: `2377/tcp`, `7946/tcp`, `7946/udp`, dan `4789/udp`. Jaringan
-  terenkripsi juga butuh protokol ESP.
+- Linux 64-bit, amd64 atau arm64, dengan `sudo` dan `curl`.
+- Port 8080 yang kosong, atau port lain pilihanmu. Untuk domain, port 80 dan 443 juga.
+- Lebih dari satu server? Buka port yang dipakai Swarm di antaranya: `2377/tcp`, `7946/tcp`, `7946/udp`, dan
+  `4789/udp`. Jaringan terenkripsi juga butuh protokol ESP.
+
+Pemasang sudah diuji di Ubuntu 24.04 (arm64). Distro lain belum diuji.
 
 Satu image, [`terrificci/zwarm`](https://hub.docker.com/r/terrificci/zwarm), berisi server dan agennya.
 
-## Pasang server Zwarm
+## Pasang dengan satu perintah
+
+Di server:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/terrific-ci/zwarm/main/install.sh | sudo sh
+```
+
+Sudah punya swarm? Jalankan di pengendali. Swarm-nya tidak berubah.
+
+Langkah pemasangnya:
+
+<Steps>
+  <Step title="Bahasa">
+    Inggris atau Indonesia.
+  </Step>
+  <Step title="Docker">
+    Dipasang kalau belum ada. Kalau sudah ada, pilih dibiarkan atau diperbarui. Pembaruan bisa memulai ulang
+    container yang berjalan.
+  </Step>
+  <Step title="Swarm">
+    Dinyalakan kalau belum aktif. Kalau server punya lebih dari satu alamat IP, pilih yang bisa dihubungi server
+    lain.
+  </Step>
+  <Step title="Cara membuka Zwarm">
+    Domain sendiri dengan HTTPS lewat [DNZ Proxy](/id/access/proxy), atau port 8080 saja. Domain bisa
+    disambungkan nanti di menu **Akses**.
+  </Step>
+  <Step title="Akun kamu">
+    Akun pertama menjadi Pemilik. Password minimal 12 karakter. Zwarm baru menyala setelah akun tersimpan, jadi
+    tidak ada orang lain yang bisa mengambilnya.
+  </Step>
+  <Step title="Tautan">
+    Zwarm dan agen di server ini dijalankan, lalu tautan untuk membukanya ditampilkan.
+  </Step>
+</Steps>
+
+Setelah masuk, Zwarm hanya menanyakan dua hal lagi: **Keamanan**, untuk kode verifikasi dari ponsel, dan
+**Service pertama**. Keduanya bisa dilewati.
+
+Untuk memasang tanpa pertanyaan, isi [variable pemasang](/id/install/configuration#pemasang).
+
+### Pakai domain
+
+Pilih asal sertifikat HTTPS-nya:
+
+| | Let's Encrypt | Sertifikat sendiri |
+| --- | --- | --- |
+| Yang dibutuhkan | Domain di Cloudflare, dan [token](https://dash.cloudflare.com/profile/api-tokens) dengan izin **Zone Read** dan **DNS Edit** | Berkas sertifikat lengkap dengan rantainya dan kunci privat tanpa password, keduanya PEM, di server ini |
+| Catatan DNS | Dituliskan untukmu | Kamu arahkan sendiri domainnya ke server ini |
+| Perpanjangan | Otomatis | Kamu unggah yang baru sebelum berakhir |
+
+Setelah itu pilih domain dan subdomainnya, misalnya `zwarm.example.com`, lalu periksa alamat IP yang dituju
+pengunjung. Untuk Let's Encrypt, kamu juga perlu menyetujui ketentuannya. Alamat email boleh kosong.
+
+Sertifikat bisa butuh beberapa menit. Kalau domain belum siap saat pemasang selesai, pemasang menyebutkan apa
+yang kurang dan memberi tautan dengan port 8080 untuk sementara.
+
+<Note>
+  Dengan sertifikat sendiri, domain lain belum mendapat sertifikat otomatis. Untuk menyalakannya, buka **Akses →
+  Atur proxy**, setujui ketentuan Let's Encrypt, lalu simpan.
+</Note>
+
+### Jalankan lagi
+
+Aman. Data, akun, dan versi yang berjalan tetap sama. Pemasang menyalakan agen kalau mati, dan memeriksa
+domainmu lagi.
+
+Versi baru dipasang dari tombol **Update Zwarm**, bukan dari pemasang. Lihat
+[Update dan cadangan](/id/install/upgrading).
+
+## Pasang dengan file stack
+
+Pakai cara ini kalau kamu ingin memasang Zwarm sendiri di swarm yang sudah berjalan. Agennya ditambahkan
+setelahnya.
 
 <Steps>
   <Step title="Ambil file stack">
@@ -77,9 +152,21 @@ Satu image, [`terrificci/zwarm`](https://hub.docker.com/r/terrificci/zwarm), ber
     Segera buka `http://<IP server>:8080`. Halaman penyiapan terbuka untuk siapa saja sampai akun pertama
     dibuat, lalu tertutup.
   </Step>
+  <Step title="Ikuti penyiapannya">
+    Ada lima langkah:
+
+    1. **Akun.** Akun pertama menjadi Pemilik. Password minimal 12 karakter.
+    2. **Keamanan.** Tambahkan kode verifikasi dari ponsel, atau lewati dulu.
+    3. **Server.** Beri nama swarm, lalu pilih **Docker di server ini**.
+    4. **Proxy.** Pilih [DNZ Proxy](/id/access/proxy) atau proxy sendiri. Bisa diganti nanti.
+    5. **Service pertama.** Pilih jenisnya, atau pilih **Lewati dulu**.
+  </Step>
 </Steps>
 
 ## Pasang agen di tiap server
+
+Pemasang sudah melakukannya di servernya sendiri. Lakukan ini untuk server lain di swarm, atau untuk semua server
+kalau kamu memakai file stack.
 
 Tanpa agen, Zwarm tetap bisa memasang dan mengubah service. Yang tidak bisa: menampilkan pemakaian CPU,
 memori, dan disk, memeriksa keamanan, membersihkan disk, dan membuka terminal.
@@ -103,7 +190,7 @@ dibutuhkannya.
     curl -fsSL http://10.0.0.1:8080/api/join.sh | sudo sh -s -- http://10.0.0.1:8080 <token>
     ```
 
-    Buat satu perintah untuk tiap server, termasuk server tempat Zwarm berjalan.
+    Buat satu perintah untuk tiap server.
   </Step>
 </Steps>
 
@@ -116,10 +203,21 @@ Dalam sekitar 10 detik, pemakaian server muncul di halaman **Server**.
 
 ## Lindungi halaman Zwarm
 
-Port 8080 memakai HTTP biasa. Sebelum dipakai lewat internet, lakukan salah satu:
+Port 8080 memakai HTTP biasa, dan tetap terbuka walaupun kamu memakai domain, karena agen melapor ke Zwarm lewat
+port itu.
 
-- Pasang proxy dengan HTTPS di depannya, lalu arahkan ke port 8080.
-- Batasi port 8080 ke IP kamu sendiri di [Keamanan → Firewall](/id/security/firewall).
+<Warning>
+  Docker membuka port 8080 walaupun `ufw` memblokirnya, dan [firewall Zwarm](/id/security/firewall) selalu
+  membiarkannya terbuka. Batasi di firewall penyedia server.
+</Warning>
+
+| Zwarm dibuka lewat | Izinkan port 8080 dari |
+| --- | --- |
+| Domain | Server kamu saja |
+| Port 8080 | Server kamu dan alamat IP kamu |
+
+Sebelum Zwarm dipakai lewat internet, beri HTTPS: pilih domain saat memasang, atau pasang proxy kamu sendiri di
+depannya dan arahkan ke port 8080.
 
 Kalau memakai proxy sendiri, nyalakan dukungan WebSocket. Terminal server dan agen membutuhkannya.
 
@@ -137,4 +235,5 @@ Lalu di tiap server:
 sudo docker rm -f zwarm-agent
 ```
 
-Datanya tetap ada di volume `zwarm_data` sampai kamu menghapusnya.
+Datanya tetap ada di volume `zwarm_data` sampai kamu menghapusnya. Kalau Zwarm dipasang lagi di server ini, data
+itu dipakai lagi.

@@ -3,53 +3,31 @@ title: "Mulai cepat"
 description: "Siapkan Zwarm di satu server dan pasang service pertamamu."
 ---
 
-Panduan ini dimulai dari satu server Linux dan berakhir dengan service yang berjalan. Sudah punya swarm?
-Langsung ke [Pasang](/id/install/install).
+Panduan ini dimulai dari satu server Linux dan berakhir dengan service yang berjalan. Sudah punya swarm, atau
+ingin penjelasan lengkap? Lihat [Pasang](/id/install/install).
 
 <Steps>
-  <Step title="Nyalakan swarm">
-    Di server, pasang Docker kalau belum ada, lalu aktifkan mode Swarm:
+  <Step title="Jalankan pemasang">
+    Di server:
 
     ```bash
-    curl -fsSL https://get.docker.com | sudo sh
+    curl -fsSL https://raw.githubusercontent.com/terrific-ci/zwarm/main/install.sh | sudo sh
     ```
 
-    ```bash
-    sudo docker swarm init
-    ```
-
-    Kalau server punya lebih dari satu alamat IP, Docker meminta kamu memilih salah satu dengan
-    `--advertise-addr`. Pakai alamat yang bisa dihubungi server lain.
+    Docker dipasang kalau belum ada, swarm dinyalakan, lalu Zwarm dan agennya dipasang.
   </Step>
-  <Step title="Pasang Zwarm">
-    Unduh [file stack](/id/install/install#pasang-server-zwarm), lalu jalankan:
+  <Step title="Jawab beberapa pertanyaan">
+    - **Lewat apa Zwarm dibuka?** Domain sendiri dengan HTTPS, atau port 8080 saja. Domain bisa disambungkan
+      nanti.
+    - **Akun kamu.** Akun ini menjadi Pemilik. Password minimal 12 karakter.
 
-    ```bash
-    curl -fsSLO https://raw.githubusercontent.com/terrific-ci/zwarm/main/zwarm.yml
-    ```
-
-    ```bash
-    sudo docker stack deploy -c zwarm.yml zwarm
-    ```
-
-    Buka `http://<IP server>:8080`.
+    Kalau memakai domain, siapkan [token Cloudflare atau berkas sertifikat](/id/install/install#pakai-domain).
   </Step>
-  <Step title="Ikuti penyiapannya">
-    Ada lima langkah:
+  <Step title="Buka tautannya">
+    Di akhir, pemasang menampilkan tautan ke Zwarm. Masuk, lalu selesaikan dua langkah:
 
-    1. **Akun.** Akun pertama menjadi Pemilik. Password minimal 12 karakter.
-    2. **Keamanan.** Tambahkan kode verifikasi dari ponsel, atau lewati dulu.
-    3. **Server.** Beri nama swarm, lalu pilih **Docker di server ini**.
-    4. **Proxy.** Pilih [DNZ Proxy](/id/access/proxy) atau proxy sendiri. Bisa diganti nanti.
-    5. **Service pertama.** Pilih jenisnya, atau pilih **Lewati dulu**.
-
-    <Warning>
-      Orang pertama yang membuka halaman ini membuat akun Pemilik. Lakukan segera setelah memasang.
-    </Warning>
-  </Step>
-  <Step title="Jalankan agen di server ini">
-    Agen melaporkan pemakaian dan mengerjakan tugas seperti pembersihan dan terminal. Ikuti
-    [Pasang agen](/id/install/install#pasang-agen-di-tiap-server).
+    1. **Keamanan.** Tambahkan kode verifikasi dari ponsel, atau lewati dulu.
+    2. **Service pertama.** Pilih jenisnya, atau pilih **Lewati dulu**.
   </Step>
   <Step title="Pasang service">
     Buka **Service → Service baru**, lalu pilih **Database → PostgreSQL**. Zwarm mengisi password,

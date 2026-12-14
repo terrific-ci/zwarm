@@ -26,16 +26,18 @@ Kalau versi baru tidak bisa menyala, versi lama dinyalakan lagi dengan cadangann
 
 ### Update manual
 
-Tombolnya hanya berfungsi kalau Zwarm berjalan sebagai service di swarm. Kalau tidak, atau kalau kamu lebih
-suka memakai perintah, ambil image baru lalu jalankan lagi:
+Kalau kamu lebih suka memakai perintah, [cadangkan](#cadangkan-zwarm) dulu, lalu jalankan ini di pengendali:
 
 ```bash
-sudo docker pull terrificci/zwarm:latest
+sudo docker service update --image terrificci/zwarm:latest zwarm_server
 ```
 
-```bash
-sudo docker stack deploy -c zwarm.yml zwarm
-```
+Untuk satu versi tertentu, pakai nomornya, misalnya `terrificci/zwarm:1.0.0`.
+
+<Warning>
+  Memasang lewat pemasang? Jangan jalankan `zwarm.yml` di atasnya. Kunci ke servernya, port, dan domainnya akan
+  hilang.
+</Warning>
 
 Ganti juga agennya, dengan perintah tambah server yang baru di tiap server.
 

@@ -17,6 +17,42 @@ Untuk log agen, di servernya:
 sudo docker logs --tail 100 zwarm-agent
 ```
 
+## Saat memasang
+
+Kalau domain belum siap saat pemasang selesai, Zwarm terus mencoba. Jalankan pemasang lagi untuk mengeceknya.
+Penyebabnya ditampilkan. Data dan akun kamu tetap.
+
+<AccordionGroup>
+  <Accordion title="Port 80 dan 443 sudah dipakai">
+    DNZ Proxy butuh keduanya. Lihat apa yang memakainya:
+
+    ```bash
+    sudo ss -ltnp '( sport = :80 or sport = :443 )'
+    ```
+
+    Matikan program itu, lalu jalankan pemasang lagi. Atau lanjut lewat port 8080 saja, dan sambungkan domain
+    nanti di menu **Akses**.
+  </Accordion>
+  <Accordion title="Port 8080 sudah dipakai">
+    Pemasang meminta port lain. Tanpa terminal, isi `ZWARM_PORT`, misalnya `8090`.
+  </Accordion>
+  <Accordion title="“Cloudflare menolak token ini”">
+    Salin lagi seluruh tokennya, atau buat yang baru dengan izin **Zone Read** dan **DNS Edit**. Kalau token
+    *tidak bisa melihat domain apa pun*, beri akses ke zone domainmu.
+  </Accordion>
+  <Accordion title="Domain sudah punya catatan lain di Cloudflare">
+    Zwarm tidak menimpa catatan yang bukan buatannya. Buka halaman DNS domainmu di Cloudflare, lalu arahkan catatan
+    itu ke alamat IP yang ditampilkan pemasang.
+  </Accordion>
+  <Accordion title="Domain atau sertifikatnya belum siap">
+    Jalankan pemasang lagi dan baca baris **Penyebab**. Pastikan port 80 dan 443 terbuka di firewall penyedia
+    server dan domainnya mengarah ke server ini. Sementara itu, pakai `http://<IP server>:8080`.
+  </Accordion>
+  <Accordion title="“Server ini hanya pekerja (worker)”">
+    Zwarm berjalan di pengendali. Jalankan pemasang di sana.
+  </Accordion>
+</AccordionGroup>
+
 ## Masalah yang sering muncul
 
 <AccordionGroup>
