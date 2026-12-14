@@ -1,0 +1,51 @@
+---
+title: "Servers"
+description: "See what each server uses, and empty, restart or remove one without stopping your services."
+---
+
+**Servers** shows managers and workers, with CPU, memory, disk, network and what runs on each. Charts
+cover the last hour.
+
+<Frame>
+  <img src="/images/servers.png" alt="The Servers page with a card for each manager and worker" />
+</Frame>
+
+**IO delay** is the time the CPU spends waiting for the disk. The higher it is, the longer services wait.
+
+## If a server disconnects
+
+Swarm moves its services to other servers if they fit. Services that keep data on that server stop until
+it returns, because their data isn't anywhere else.
+
+Check that the server is on and that port 7946 is open, then choose **Check now**.
+
+## Empty a server
+
+Do this before you turn a server off or repair it. Open the server's menu and choose **Empty server**.
+
+Zwarm first shows what will happen: which copies move and where to, which wait for room, and which
+databases go down because their data is only there. Data stays on the server and isn't deleted.
+
+**Put back to work** lets the server take services again. Copies that moved stay where they are.
+
+## Restart a server
+
+**Restart server** moves its services first, then restarts it. This takes about 2 minutes. Services that
+keep data on this server are down in the meantime.
+
+## Remove a server
+
+**Remove from swarm** moves its services, takes the manager role away, takes the server out of the swarm
+and removes the Zwarm agent.
+
+Docker stays installed, and volumes stay on the server's disk.
+
+Zwarm stops you when removing a server would do damage:
+
+- It is the only manager, or too few managers would be left.
+- Zwarm itself runs on it.
+- A database has its only data there.
+
+<Warning>
+  If the server is off when you remove it, run `docker swarm leave` on it when it comes back.
+</Warning>

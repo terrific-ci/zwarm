@@ -1,0 +1,51 @@
+---
+title: "Server"
+description: "Lihat pemakaian tiap server, lalu kosongkan, mulai ulang, atau keluarkan server tanpa menghentikan service."
+---
+
+**Server** menampilkan pengendali dan pekerja, dengan CPU, memori, disk, jaringan, dan isi masing-masing.
+Grafiknya mencakup 1 jam terakhir.
+
+<Frame>
+  <img src="/images/servers.png" alt="Halaman Server dengan satu kartu untuk tiap pengendali dan pekerja" />
+</Frame>
+
+**IO delay** adalah waktu yang dihabiskan CPU untuk menunggu disk. Makin tinggi, makin lama service menunggu.
+
+## Kalau server terputus
+
+Swarm memindahkan service-nya ke server lain kalau muat. Service yang datanya ada di server itu berhenti
+sampai server kembali, karena datanya tidak ada di tempat lain.
+
+Pastikan server menyala dan port 7946 terbuka, lalu pilih **Cek sekarang**.
+
+## Kosongkan server
+
+Lakukan ini sebelum mematikan atau memperbaiki server. Buka menu server, lalu pilih **Kosongkan server**.
+
+Zwarm menunjukkan dulu apa yang akan terjadi: salinan mana yang pindah dan ke mana, mana yang menunggu tempat,
+dan database mana yang mati karena datanya hanya ada di sana. Data tetap di server dan tidak dihapus.
+
+**Aktifkan lagi** membuat server menerima service lagi. Salinan yang sudah pindah tetap di tempat barunya.
+
+## Mulai ulang server
+
+**Mulai ulang server** memindahkan service-nya dulu, baru memulai ulang. Prosesnya sekitar 2 menit. Service
+yang datanya ada di server ini mati selama itu.
+
+## Keluarkan server
+
+**Keluarkan dari swarm** memindahkan service-nya, mencabut peran pengendali, mengeluarkan server dari swarm,
+dan melepas agen Zwarm.
+
+Docker tetap terpasang, dan volume tetap ada di disk server.
+
+Zwarm mencegahnya kalau akibatnya merusak:
+
+- Server itu satu-satunya pengendali, atau pengendali yang tersisa terlalu sedikit.
+- Zwarm sendiri berjalan di sana.
+- Ada database yang datanya hanya di sana.
+
+<Warning>
+  Kalau server sedang mati saat dikeluarkan, jalankan `docker swarm leave` di sana setelah menyala lagi.
+</Warning>

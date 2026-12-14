@@ -1,0 +1,35 @@
+---
+title: "Security check"
+description: "Zwarm checks your servers and images every hour, ranks what it finds, and helps you fix it."
+---
+
+**Security** lists what needs fixing, worst first. Zwarm checks every hour, or when you choose
+**Check again**.
+
+<Frame>
+  <img src="/images/security.png" alt="The Security page with problems ranked by level, a table of servers, and automatic protection" />
+</Frame>
+
+## What it looks for
+
+| Level | Problem | Fix |
+| --- | --- | --- |
+| **Critical** | The Docker API is open on port 2375 | [Firewall](/security/firewall) |
+| **Critical** | A database port is open to anyone | [Firewall](/security/firewall) |
+| **Important** | SSH accepts passwords | [SSH](/security/ssh) |
+| **Important** | An image has critical holes | [Images](/security/updates-and-images#images) |
+| **Suggested** | Security updates are waiting | [Updates](/security/updates-and-images) |
+| **Suggested** | A server needs a restart | [Updates](/security/updates-and-images) |
+| **Suggested** | An image was never scanned | [Images](/security/updates-and-images#images) |
+
+**Review** on a problem shows what will change before anything does.
+
+## Automatic protection
+
+Three switches. Turn on the ones you want.
+
+- **Block IPs that guess passwords.** After 5 failed SSH tries, an address is blocked for 24 hours. You can
+  unblock it. If a server already runs fail2ban, Zwarm leaves this to it.
+- **Check images before installing.** An image with critical holes is held if a fix already exists. If the
+  scan itself fails, the image is installed anyway.
+- **Install updates every night.** Around 03:00, one server at a time.

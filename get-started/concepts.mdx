@@ -1,0 +1,54 @@
+---
+title: "Concepts"
+description: "The words Zwarm uses, and what they are called in Docker."
+---
+
+Zwarm uses everyday words. Docker's own terms only appear in raw mode.
+
+| In Zwarm | In Docker | What it is |
+| --- | --- | --- |
+| Service | Service | One thing that runs: a site, an API, a database. |
+| Group | Stack | Services that belong together, such as a shop and its database. |
+| Copy | Replica or task | One running instance of a service. |
+| Server | Node | A machine in the swarm. |
+| Manager | Manager node | A server that helps run the cluster. |
+| Worker | Worker node | A server that only runs services. |
+| Settings file | Config | A read-only file that is given to a service. |
+| Empty a server | Drain | Move everything off a server. |
+| Open port | Published port | A port people outside the swarm can reach. |
+
+## How Zwarm is built
+
+<CardGroup cols={2}>
+  <Card title="Zwarm server" icon="window">
+    The web interface. It runs as one service on a manager and talks to Docker there. Its data is a
+    SQLite database in a volume.
+  </Card>
+  <Card title="Agent" icon="robot">
+    A container on every server. It sends CPU, memory, disk and health to Zwarm every 10 seconds, and
+    does work Swarm can't do, such as cleanup, security checks and the terminal.
+  </Card>
+</CardGroup>
+
+Agents connect to Zwarm, never the other way around, so you don't open an extra port on each server.
+
+Zwarm doesn't show its own service in the Services list.
+
+## Where settings live
+
+Zwarm keeps a service's settings in Docker itself, on the service. If Zwarm is down, your services
+keep running and every `docker` command still works. What Zwarm adds is kept in
+[labels](/services/compose#zwarm-labels) that start with `zwarm.`.
+
+## How many managers you need
+
+Managers vote, and more than half must be up for the swarm to accept changes. Running services keep
+running either way.
+
+| Managers | Can lose |
+| --- | --- |
+| 1 | 0 |
+| 3 | 1 |
+| 5 | 2 |
+
+An even number doesn't help: 4 managers still only survive losing 1.

@@ -1,0 +1,70 @@
+---
+title: "Upgrade and back up"
+description: "Update Zwarm from the sidebar, and keep a copy of its data."
+---
+
+## Update Zwarm
+
+When a new version is out, **Update Zwarm** shows up in the sidebar for Owners and Admins. Open it to
+read the release notes, then choose **Update now**.
+
+Zwarm then:
+
+1. Backs up its own data.
+2. Downloads the new version to every connected server.
+3. Replaces the agents, one server at a time.
+4. Restarts itself. The page is away for about a minute, then reconnects.
+
+Your services keep running the whole time.
+
+If the new version doesn't start, the old one comes back with the backup.
+
+<Note>
+  Servers that are disconnected during the update keep their old agent. Run a new
+  [add-server command](/servers/add) on them, or wait for the next update.
+</Note>
+
+### Update by hand
+
+The button needs Zwarm to run as a service in the swarm. If it doesn't, or if you'd rather use the
+command line, pull the new image and deploy again:
+
+```bash
+sudo docker pull terrificci/zwarm:latest
+```
+
+```bash
+sudo docker stack deploy -c zwarm.yml zwarm
+```
+
+Replace the agents too, with a new add-server command on each server.
+
+## Back up Zwarm
+
+Zwarm's data is the `/data` folder in the `zwarm_data` volume. The safest copy is made while Zwarm is
+stopped. Run these on the server Zwarm runs on:
+
+```bash
+sudo docker service scale zwarm_server=0
+```
+
+```bash
+sudo docker run --rm -v zwarm_data:/data:ro -v "$PWD":/backup alpine tar czf /backup/zwarm-data.tgz -C /data .
+```
+
+```bash
+sudo docker service scale zwarm_server=1
+```
+
+Your services aren't affected while Zwarm is stopped.
+
+This backs up Zwarm only. It doesn't include the data of your services, such as your databases. Back
+those up with their own tools.
+
+## Restore
+
+With Zwarm stopped, unpack the copy into the volume and start Zwarm again:
+
+```bash
+sudo docker run --rm -v zwarm_data:/data -v "$PWD":/backup alpine sh -c "rm -rf /data/* && tar xzf /backup/zwarm-data.tgz -C /data"
+```

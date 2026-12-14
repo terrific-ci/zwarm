@@ -1,0 +1,74 @@
+---
+title: "Mode raw dan file Compose"
+description: "Tulis service sebagai teks Compose: pilihan yang didukung, rujukan ke secret, dan label yang dibaca Zwarm."
+---
+
+Semua formulir punya tampilan raw. Isinya file Compose, jadi kamu bisa menempel file yang sudah ada lewat
+**Service baru → Impor file Compose** atau **Tulis raw**.
+
+```yaml
+services:
+  shop:
+    image: ghcr.io/acme/shop:2.8.0
+    networks: [shop]
+    environment:
+      LOG_LEVEL: ${global.LOG_LEVEL}
+      DB_PASSWORD: ${global.postgres_app_password}
+    healthcheck:
+      test: wget -q -O /dev/null http://localhost:3000/health
+      interval: 10s
+    deploy:
+      replicas: 2
+      labels:
+        zwarm.kind: web
+        zwarm.domain: shop.example.com
+        zwarm.port: "3000"
+      resources:
+        reservations: { memory: 256M }
+        limits: { memory: 512M }
+    expose: ["3000"]
+networks:
+  shop:
+```
+
+`name:` di awal file menentukan grupnya.
+
+## Secret di raw
+
+Isi secret tidak pernah ditulis. Yang tampil hanya rujukannya:
+
+| Yang ditulis | Artinya |
+| --- | --- |
+| `${global.NAMA}` | Ambil nilainya dari [Global](/id/services/secrets-and-variables). |
+| `${secret.NAMA}` | Pertahankan nilai yang sudah dimiliki service ini. |
+| `$$` | Tanda `$` biasa. |
+| `${NAMA:-nilai}` | Memakai `nilai`. Zwarm tidak membaca variable di shell kamu. |
+
+## Label Zwarm
+
+| Label | Kegunaan |
+| --- | --- |
+| `zwarm.kind` | Jenisnya: `web`, `api`, `worker`, `database`, `cache`, `proxy`, `storage`, `queue`, atau `other`. |
+| `zwarm.domain` | Domain service ini, dipisahkan koma. |
+| `zwarm.port` | Port yang dipakai proxy dan service lain. |
+| `zwarm.page` | Halaman untuk gambar situs, misalnya `/`. |
+| `zwarm.repo`, `zwarm.branch` | Repo dan cabang asal [rilis](/id/releases/automatic). |
+
+Label lain dibiarkan apa adanya.
+
+## Pilihan yang didukung
+
+| Tempat | Pilihan |
+| --- | --- |
+| Service | `image`, `command`, `entrypoint`, `environment`, `labels`, `user`, `working_dir`, `hostname`, `init`, `read_only`, `stop_grace_period`, `cap_add`, `cap_drop`, `dns`, `sysctls`, `extra_hosts`, `ulimits`, `networks`, `ports`, `expose`, `volumes`, `tmpfs`, `healthcheck`, `secrets`, `configs`, `logging`, `mem_limit`, `restart`, `deploy` |
+| `deploy` | `replicas`, `mode`, `labels`, `update_config`, `rollback_config`, `resources`, `placement`, `restart_policy` |
+
+Selain itu, misalnya `build` atau `depends_on`, tidak dipakai. Zwarm menyebutkan apa saja yang dilewati
+sebelum kamu memasang.
+
+Saat mengubah service yang sudah ada, pilihan Docker yang tidak dikenal formulir tetap dipertahankan.
+
+## Pemeriksaan
+
+Zwarm menandai baris yang tidak bisa dibaca. Zwarm juga mencegah service yang menyimpan data dipasang dengan
+lebih dari 1 salinan, dan menawarkan untuk mengubahnya menjadi 1.

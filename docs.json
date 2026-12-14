@@ -1,0 +1,278 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "Zwarm",
+  "description": "Run a Docker Swarm from one place: install services from forms, connect domains, manage servers, database accounts and security.",
+  "colors": {
+    "primary": "#3B6FE0",
+    "light": "#7EA4F8",
+    "dark": "#3B6FE0"
+  },
+  "favicon": "/favicon.svg",
+  "logo": {
+    "light": "/logo/light.svg",
+    "dark": "/logo/dark.svg"
+  },
+  "appearance": {
+    "default": "dark"
+  },
+  "background": {
+    "color": {
+      "light": "#FBFBFC",
+      "dark": "#000000"
+    }
+  },
+  "fonts": {
+    "family": "Inter"
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/terrific-ci/zwarm"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Install",
+      "href": "/install/install"
+    }
+  },
+  "navigation": {
+    "languages": [
+      {
+        "language": "en",
+        "default": true,
+        "tabs": [
+          {
+            "tab": "Guide",
+            "groups": [
+              {
+                "group": "Get started",
+                "pages": [
+                  "index",
+                  "get-started/quickstart",
+                  "get-started/concepts"
+                ]
+              },
+              {
+                "group": "Install",
+                "pages": [
+                  "install/install",
+                  "install/configuration",
+                  "install/upgrading",
+                  "install/troubleshooting"
+                ]
+              },
+              {
+                "group": "Services",
+                "pages": [
+                  "services/overview",
+                  "services/install",
+                  "services/engines",
+                  "services/edit",
+                  "services/compose",
+                  "services/import",
+                  "services/updates",
+                  "services/secrets-and-variables",
+                  "services/logs"
+                ]
+              },
+              {
+                "group": "Database accounts",
+                "pages": [
+                  "data/accounts",
+                  "data/connect"
+                ]
+              },
+              {
+                "group": "Servers",
+                "pages": [
+                  "servers/overview",
+                  "servers/add",
+                  "servers/terminal",
+                  "servers/storage"
+                ]
+              },
+              {
+                "group": "Access and network",
+                "pages": [
+                  "access/proxy",
+                  "access/domains",
+                  "access/certificates",
+                  "access/networks"
+                ]
+              },
+              {
+                "group": "Releases from git",
+                "pages": [
+                  "releases/connect",
+                  "releases/automatic"
+                ]
+              },
+              {
+                "group": "Security",
+                "pages": [
+                  "security/overview",
+                  "security/firewall",
+                  "security/ssh",
+                  "security/updates-and-images"
+                ]
+              },
+              {
+                "group": "Notifications",
+                "pages": [
+                  "notifications/channels",
+                  "notifications/webhook"
+                ]
+              },
+              {
+                "group": "Team",
+                "pages": [
+                  "team/users-and-roles",
+                  "team/sign-in"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Changelog",
+            "groups": [
+              {
+                "group": "Releases",
+                "pages": [
+                  "changelog"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "language": "id",
+        "tabs": [
+          {
+            "tab": "Panduan",
+            "groups": [
+              {
+                "group": "Mulai",
+                "pages": [
+                  "id/index",
+                  "id/get-started/quickstart",
+                  "id/get-started/concepts"
+                ]
+              },
+              {
+                "group": "Pasang",
+                "pages": [
+                  "id/install/install",
+                  "id/install/configuration",
+                  "id/install/upgrading",
+                  "id/install/troubleshooting"
+                ]
+              },
+              {
+                "group": "Service",
+                "pages": [
+                  "id/services/overview",
+                  "id/services/install",
+                  "id/services/engines",
+                  "id/services/edit",
+                  "id/services/compose",
+                  "id/services/import",
+                  "id/services/updates",
+                  "id/services/secrets-and-variables",
+                  "id/services/logs"
+                ]
+              },
+              {
+                "group": "Akun database",
+                "pages": [
+                  "id/data/accounts",
+                  "id/data/connect"
+                ]
+              },
+              {
+                "group": "Server",
+                "pages": [
+                  "id/servers/overview",
+                  "id/servers/add",
+                  "id/servers/terminal",
+                  "id/servers/storage"
+                ]
+              },
+              {
+                "group": "Akses dan jaringan",
+                "pages": [
+                  "id/access/proxy",
+                  "id/access/domains",
+                  "id/access/certificates",
+                  "id/access/networks"
+                ]
+              },
+              {
+                "group": "Rilis dari git",
+                "pages": [
+                  "id/releases/connect",
+                  "id/releases/automatic"
+                ]
+              },
+              {
+                "group": "Keamanan",
+                "pages": [
+                  "id/security/overview",
+                  "id/security/firewall",
+                  "id/security/ssh",
+                  "id/security/updates-and-images"
+                ]
+              },
+              {
+                "group": "Notifikasi",
+                "pages": [
+                  "id/notifications/channels",
+                  "id/notifications/webhook"
+                ]
+              },
+              {
+                "group": "Tim",
+                "pages": [
+                  "id/team/users-and-roles",
+                  "id/team/sign-in"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Catatan rilis",
+            "groups": [
+              {
+                "group": "Rilis",
+                "pages": [
+                  "id/changelog"
+                ]
+              }
+            ]
+          }
+        ],
+        "navbar": {
+          "links": [
+            {
+              "label": "GitHub",
+              "href": "https://github.com/terrific-ci/zwarm"
+            }
+          ],
+          "primary": {
+            "type": "button",
+            "label": "Pasang",
+            "href": "/id/install/install"
+          }
+        }
+      }
+    ]
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/terrific-ci/zwarm"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+---
+title: "Firewall"
+description: "Close ports on every server at once, including the ones Docker opens, with a change that undoes itself if you get locked out."
+---
+
+**Security → Firewall** lists every open port, what uses it, and whether it's better closed.
+
+<Frame>
+  <img src="/images/firewall.png" alt="The Firewall page with open ports, who can connect to each, and ports better closed" />
+</Frame>
+
+## Why not just ufw?
+
+Ports that Docker publishes slip past most firewalls, because Docker writes its own rules. Zwarm's
+firewall covers those ports too. It has its own rules and doesn't touch those of ufw, firewalld or Docker.
+
+It turns on the first time you close a port, and applies to all servers. A disconnected server joins once
+it's back.
+
+## Choose who can connect
+
+| Choice | Who gets in |
+| --- | --- |
+| **Anyone** | The whole internet |
+| **Other servers** | Only servers in this swarm |
+| **Certain IPs** | The addresses you list |
+| **Refused** | Nobody |
+
+**Close all** closes everything that has no reason to be open. Ports 80 and 443, SSH, and the ports
+servers need for each other stay open.
+
+## You can't lock yourself out
+
+After a change, Zwarm asks **Can you still open everything?** If you don't confirm within 2 minutes, the old
+rules come back.
+
+## Good to know
+
+- Your VM provider may have its own firewall. Set that one in your account there.
+- If a server also runs ufw or firewalld, open new ports there too. Zwarm tells you which servers these
+  are.
+- **Turn off firewall** removes Zwarm's rules. Closed ports can be reached again.

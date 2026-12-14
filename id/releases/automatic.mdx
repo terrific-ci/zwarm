@@ -1,0 +1,119 @@
+---
+title: "Rilis otomatis"
+description: "Zwarm menunggu pipeline kamu, menemukan image hasilnya, lalu mengganti salinan satu per satu."
+---
+
+Pipeline kamu yang membangun dan menguji. Kalau berhasil, Zwarm memasang hasilnya. Zwarm tidak pernah membangun
+image sendiri.
+
+<Steps>
+  <Step title="Kamu push ke cabangnya">
+    Zwarm menampilkan job dan log pipeline selama berjalan.
+  </Step>
+  <Step title="Pipeline berhasil">
+    Zwarm mencari image yang dibuat dari commit itu, paling lama 1 jam.
+  </Step>
+  <Step title="Salinan diganti satu per satu">
+    Versi lama tetap melayani sampai yang baru siap. Hasilnya ditandai di commit.
+  </Step>
+</Steps>
+
+## Siapkan
+
+Pilih repo dan cabangnya saat [memasang service](/id/services/install). Untuk service yang sudah berjalan,
+hubungkan reponya dari halaman **Rilis** service itu.
+
+## Beri nama image supaya bisa ditemukan
+
+Image harus bisa dilacak ke commit-nya. Salah satu dari ini cukup:
+
+| Cara | Contoh untuk commit `3f9c2ab` |
+| --- | --- |
+| Git tag di commit | Tag `v2.8.1`, image `2.8.1` atau `v2.8.1` |
+| Commit sebagai tag image | `3f9c2ab`, `sha-3f9c2ab`, `main-3f9c2ab`, atau commit lengkap |
+| Label di image yang bernomor versi | `org.opencontainers.image.revision` |
+
+<Warning>
+  `latest` tidak bisa dipakai. Tag itu tidak menunjukkan asal commit-nya.
+</Warning>
+
+## Contoh pipeline
+
+<CodeGroup>
+```yaml GitHub Actions
+# .github/workflows/release.yml
+name: release
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+permissions:
+  contents: read
+  packages: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/acme/shop
+          tags: |
+            type=sha,prefix=
+            type=semver,pattern={{version}}
+      - uses: docker/build-push-action@v6
+        with:
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+```
+
+```yaml GitLab CI
+# .gitlab-ci.yml
+stages: [build]
+
+build:
+  stage: build
+  image: docker:28
+  services: [docker:28-dind]
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_COMMIT_TAG
+  script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+    - VERSION="${CI_COMMIT_TAG:-$CI_COMMIT_SHORT_SHA}"
+    - docker build --label "org.opencontainers.image.revision=$CI_COMMIT_SHA" -t "$CI_REGISTRY_IMAGE:$VERSION" .
+    - docker push "$CI_REGISTRY_IMAGE:$VERSION"
+```
+</CodeGroup>
+
+Zwarm menampilkan file ini dengan nama image kamu yang sudah terisi.
+
+## Aturan rilis
+
+| Aturan | Nyala | Mati |
+| --- | --- | --- |
+| **Rilis otomatis** | Dipasang setiap pipeline berhasil | Menunggu kamu menekan **Rilis sekarang** |
+| **Kembali sendiri jika gagal** | Versi sebelumnya dipasang lagi | Dijeda dan menunggu kamu |
+
+Rilis dianggap gagal kalau salinan baru belum siap setelah 15 menit.
+
+Kalau beberapa pipeline selesai berdekatan, hanya yang terbaru yang dipasang. Pipeline yang selesai sebelum repo
+dihubungkan tidak pernah dipasang sendiri.
+
+## Kalau ada yang gagal
+
+Buka rilisnya untuk melihat job yang gagal, lognya, dan kemungkinan penyebabnya. Dari sana kamu bisa menjalankan
+ulang job yang gagal, menghentikan pipeline, atau kembali ke versi sebelumnya.
+
+| Pesan | Yang perlu dilakukan |
+| --- | --- |
+| Image untuk commit ini tidak ada di registry | Periksa cara image diberi tag, dan [login registry](/id/releases/connect#login-ke-registry). |
+| Salinan baru belum siap setelah 15 menit | Baca [log](/id/services/logs) service dan health check-nya. |
+| Pipeline gagal | Perbaiki lalu push lagi, atau jalankan ulang. Versi lama tetap berjalan. |

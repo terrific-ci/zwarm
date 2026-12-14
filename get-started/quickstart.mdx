@@ -1,0 +1,75 @@
+---
+title: "Quickstart"
+description: "Set up Zwarm on one server and install your first service."
+---
+
+This takes you from one Linux server to a running service. If you already have a swarm, start at
+[Install](/install/install) instead.
+
+<Steps>
+  <Step title="Start a swarm">
+    On the server, install Docker if it isn't there, then turn on Swarm mode:
+
+    ```bash
+    curl -fsSL https://get.docker.com | sudo sh
+    ```
+
+    ```bash
+    sudo docker swarm init
+    ```
+
+    If the server has more than one IP address, Docker asks you to pick one with `--advertise-addr`. Use
+    the address your other servers can reach.
+  </Step>
+  <Step title="Install Zwarm">
+    Download the [stack file](/install/install#install-the-zwarm-server), then deploy it:
+
+    ```bash
+    curl -fsSLO https://raw.githubusercontent.com/terrific-ci/zwarm/main/zwarm.yml
+    ```
+
+    ```bash
+    sudo docker stack deploy -c zwarm.yml zwarm
+    ```
+
+    Open `http://<server IP>:8080`.
+  </Step>
+  <Step title="Follow the setup">
+    Zwarm asks for five things:
+
+    1. **Account.** The first account is the Owner. Passwords need at least 12 characters.
+    2. **Security.** Add a verification code from your phone, or skip it for now.
+    3. **Servers.** Name the swarm and choose **Docker on this server**.
+    4. **Proxy.** Choose [DNZ Proxy](/access/proxy) or your own proxy. You can change this later.
+    5. **First service.** Pick a type, or choose **Skip for now**.
+
+    <Warning>
+      The first person to open this page creates the Owner account. Do it right after installing.
+    </Warning>
+  </Step>
+  <Step title="Start the agent on this server">
+    The agent reports usage and runs jobs such as cleanup and the terminal. Follow
+    [Install the agent](/install/install#install-the-agent-on-each-server).
+  </Step>
+  <Step title="Install a service">
+    Open **Services → New service**, then pick **Database → PostgreSQL**. Zwarm fills in the password,
+    storage, port and health check. Review it and choose **Install**.
+  </Step>
+</Steps>
+
+## Next
+
+<CardGroup cols={2}>
+  <Card title="Install your own code" icon="box" href="/services/install">
+    From a repo or a ready image.
+  </Card>
+  <Card title="Add another server" icon="server" href="/servers/add">
+    One command on the new server.
+  </Card>
+  <Card title="Add a domain" icon="globe" href="/access/domains">
+    With HTTPS handled for you.
+  </Card>
+  <Card title="Get notified" icon="bell" href="/notifications/channels">
+    Telegram, email, Slack and more.
+  </Card>
+</CardGroup>

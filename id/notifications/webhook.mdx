@@ -1,0 +1,85 @@
+---
+title: "Webhook"
+description: "Terima notifikasi Zwarm sebagai JSON di alatmu sendiri, dan pastikan pengirimnya benar Zwarm."
+---
+
+Zwarm mengirim permintaan `POST` ke alamatmu untuk tiap notifikasi.
+
+```json
+{
+  "event": "service.down",
+  "target": "shop_checkout-api",
+  "title": "checkout-api berhenti",
+  "message": "Di wrk-02 sejak 07:00. 5 salinan lain tetap jalan.",
+  "url": "https://zwarm.example.com/services/shop_checkout-api",
+  "at": 1767225600
+}
+```
+
+| Isian | Artinya |
+| --- | --- |
+| `event` | Apa yang terjadi. Lihat daftar di bawah. |
+| `target` | Tentang apa, misalnya sebuah service atau server |
+| `title`, `message` | Teks untuk orang, dalam bahasa kanalnya |
+| `url` | Halamannya di Zwarm |
+| `at` | Waktu Unix dalam detik |
+
+Pakai `event` dan `target` di kode kamu. Teksnya bisa berubah antar versi.
+
+## Kejadian
+
+| Event | Artinya |
+| --- | --- |
+| `service.down` | Service gagal atau berhenti |
+| `node.down` | Server terputus |
+| `release.failed` | Update gagal |
+| `release.ok` | Update berhasil |
+| `usage.high` | RAM, CPU, atau disk hampir penuh |
+| `cert.failed` | Sertifikat gagal diperpanjang |
+| `security.issue` | Ada masalah keamanan |
+| `patch.available` | Patch tersedia |
+| `recovered` | Masalahnya sudah selesai |
+| `git.denied`, `token.expiring` | Token git ditolak atau hampir habis |
+| `zwarm.update`, `zwarm.update-failed` | Ada versi Zwarm baru, atau update-nya gagal |
+| `test` | Kamu menekan **Kirim tes** |
+
+## Periksa tanda tangannya
+
+Isi **Kunci tanda tangan** di kanalnya. Setiap permintaan lalu membawa dua header:
+
+| Header | Isinya |
+| --- | --- |
+| `x-zwarm-timestamp` | Waktu Unix dalam detik |
+| `x-zwarm-signature` | `sha256=` diikuti HMAC-SHA256 dari `timestamp.body`, dalam hex |
+
+Hitung dari body mentah, sebelum JSON-nya dibaca.
+
+<CodeGroup>
+```js Node.js
+import { createHmac, timingSafeEqual } from 'node:crypto'
+
+export function fromZwarm(rawBody, headers, key) {
+  const time = headers['x-zwarm-timestamp']
+  if (Math.abs(Date.now() / 1000 - Number(time)) > 300) return false
+  const expected = 'sha256=' + createHmac('sha256', key).update(`${time}.${rawBody}`).digest('hex')
+  const got = headers['x-zwarm-signature'] ?? ''
+  return got.length === expected.length && timingSafeEqual(Buffer.from(got), Buffer.from(expected))
+}
+```
+
+```python Python
+import hashlib, hmac, time
+
+def from_zwarm(raw_body: bytes, headers, key: str) -> bool:
+    sent = headers["x-zwarm-timestamp"]
+    if abs(time.time() - int(sent)) > 300:
+        return False
+    digest = hmac.new(key.encode(), sent.encode() + b"." + raw_body, hashlib.sha256).hexdigest()
+    return hmac.compare_digest(headers.get("x-zwarm-signature", ""), "sha256=" + digest)
+```
+</CodeGroup>
+
+## Alamat yang bisa dipakai
+
+Alamat di jaringan dalam bisa dipakai. Alamat yang hanya ada di dalam server Zwarm, seperti `localhost`, ditolak.
+Begitu juga alamat yang mengalihkan ke tempat lain. Pakai alamat akhirnya.

@@ -1,0 +1,34 @@
+---
+title: "Logs"
+description: "Read and search the logs of every service in one place, and follow new lines live."
+---
+
+**Logs** in the sidebar shows every service together. The **Logs** tab of a service shows only that one.
+
+<Frame>
+  <img src="/images/logs.png" alt="The Logs page with filters for service, server, level and time" />
+</Frame>
+
+Filter by group, service, copy, server, level (info, warning, error) and time, from the last 15 minutes to
+the last 7 days. Search looks in the message. Docker doesn't store a level, so Zwarm works it out from the
+text of each line.
+
+- **Follow latest** shows new lines as they arrive. It stops when you scroll up.
+- **Click a line** for its copy and version, and whether the copy stopped afterwards.
+- **Download** saves what you see.
+
+## How long logs are kept
+
+Docker keeps the logs on the server where a copy ran. Zwarm reads them from there and doesn't store its
+own copy. That means:
+
+- Logs of a disconnected server come back once it reconnects.
+- Logs older than 7 days can be deleted with [disk cleanup](/servers/storage), but only when you choose
+  it.
+- If you send a service's logs somewhere else (**Edit → Advanced → Send logs to**), they may not be
+  readable here.
+
+## Terminal access
+
+The **Terminal access** tab lists who opened a [server terminal](/servers/terminal) and what they typed.
+Only Owners and Admins can see it.

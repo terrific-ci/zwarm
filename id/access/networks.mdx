@@ -1,0 +1,48 @@
+---
+title: "Jaringan"
+description: "Lihat service mana yang bisa saling menghubungi, cek sambungan, dan enkripsi lalu lintas antar server."
+---
+
+Service hanya bisa saling menghubungi kalau berada di jaringan yang sama. **Jaringan** menggambarkannya sebagai
+peta. Klik satu service untuk melihat apa yang bisa dan tidak bisa dihubunginya.
+
+<Frame>
+  <img src="/images/networks.png" alt="Halaman Jaringan: peta siapa bisa menghubungi siapa, dengan service yang dipilih disorot" />
+</Frame>
+
+## Ubah siapa bisa menghubungi siapa
+
+Pilih satu service, lalu **Ubah jaringan**. Salinannya dimulai ulang bergantian.
+
+Jangan taruh database di jaringan yang tidak membutuhkannya. Service yang punya domain tetap berada di jaringan
+proxy, karena tanpa itu pengunjung tidak bisa mencapainya.
+
+## Cek sambungan
+
+Sambungan yang gagal tampil paling atas beserta kemungkinan penyebabnya. Untuk mengecek yang lain, pilih **Cek
+sambungan lain**, lalu pilih service dan isi alamat seperti `db:5432`. Zwarm mencobanya dari semua server tempat
+service itu berjalan.
+
+| Hasil | Biasanya berarti |
+| --- | --- |
+| **Ditolak** | Tujuannya tidak berjalan, atau memakai port lain. |
+| **Tidak ada jawaban** | Tertahan firewall. |
+| **Nama tidak dikenal** | Namanya salah ketik, atau jaringannya berbeda. |
+
+## Enkripsi lalu lintas antar server
+
+Nyalakan kalau server kamu saling berbicara lewat jaringan yang tidak kamu percaya.
+
+Docker hanya bisa mengenkripsi jaringan saat jaringan itu dibuat. Karena itu Zwarm membuat jaringan baru,
+memindahkan service satu per satu, lalu menghapus yang lama. Alamat dan domain tetap sama. Service yang hanya
+punya satu salinan berhenti sebentar.
+
+<Note>
+  Enkripsi memakai protokol ESP antar server. Buka protokol itu kalau ada firewall di antaranya. Pemakaian CPU
+  sedikit naik.
+</Note>
+
+## Buat atau hapus jaringan
+
+**Buat jaringan** hanya meminta nama dan pilihan enkripsi. Jaringan bisa dihapus setelah tidak dipakai service
+mana pun.

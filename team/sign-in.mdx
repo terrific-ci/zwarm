@@ -1,0 +1,48 @@
+---
+title: "Sign-in"
+description: "Passwords, verification codes, backup codes, devices, and rules for the whole team."
+---
+
+Your own sign-in is under your profile, in **Settings → Sign-in** and **Settings → Devices**.
+
+## Verification codes
+
+A code from your phone protects the account even if the password leaks. It works with any authenticator app,
+such as Google Authenticator, Aegis or 1Password.
+
+1. Open **Settings → Sign-in** and turn on the verification code.
+2. Scan the QR code and enter the 6 digits.
+3. Save the backup codes somewhere safe. They aren't shown again.
+
+Each backup code works once, for when you lose your phone. You can create new ones, which makes the old ones
+stop working.
+
+<Note>
+  The [server terminal](/servers/terminal) only opens for accounts with a verification code.
+</Note>
+
+## Reset a password
+
+An Owner or Admin opens **Users**, picks the person, and chooses **Reset password**:
+
+| Way | How it works |
+| --- | --- |
+| **Send a link** | The person makes a new password. The link works once and for 1 hour. |
+| **Temporary password** | Zwarm makes one and shows it once. It must be changed at sign-in. |
+
+Lost the phone and the backup codes? An Owner or Admin can reset the verification code in the same place.
+
+## Rules for everyone
+
+Set these on the **Users** page, under **Sign-in rules**:
+
+- **Require a verification code.** People without one set it up the next time they sign in.
+- **Sign out automatically** after a time without use. The default is 12 hours.
+- **Password length.** At least 12 characters by default.
+
+After 5 wrong tries, sign-in waits for 1 minute. Everyone signs in again after 30 days at the latest.
+
+## Devices
+
+**Settings → Devices** shows where you're signed in. Sign out one device, or everywhere else at once.
+Changing your password also signs out your other devices.

@@ -1,0 +1,71 @@
+---
+title: "Pengenalan"
+description: "Zwarm mengatur Docker Swarm dari satu tempat: pasang service lewat formulir, sambungkan domain, dan urus server, akun database, serta keamanan."
+---
+
+Zwarm ("Swarm With A Zee") adalah aplikasi web untuk mengatur satu atau beberapa server dengan Docker
+Swarm. Service dipasang dan diperbarui lewat formulir, bukan YAML. Keadaan tiap server terlihat jelas, dan
+sebagian besar masalah bisa dibereskan tanpa SSH.
+
+Zwarm berjalan di dalam swarm yang diaturnya: satu server Zwarm, dan satu agen kecil di tiap server.
+
+<Frame>
+  <img src="/images/overview.png" alt="Ringkasan Zwarm: domain, proxy, service, dan databasenya dalam satu peta, dengan yang perlu ditangani di atas" />
+</Frame>
+
+<CardGroup cols={2}>
+  <Card title="Mulai cepat" icon="rocket" href="/id/get-started/quickstart">
+    Dari server kosong sampai service pertama berjalan.
+  </Card>
+  <Card title="Pasang" icon="download" href="/id/install/install">
+    Tambahkan Zwarm ke swarm yang sudah ada.
+  </Card>
+  <Card title="Impor service" icon="file-import" href="/id/services/import">
+    Atur service yang sudah berjalan lewat Zwarm, tanpa memulainya ulang.
+  </Card>
+  <Card title="Rilis dari git" icon="code-branch" href="/id/releases/connect">
+    Hubungkan GitHub atau GitLab, lalu pasang setiap build yang berhasil.
+  </Card>
+</CardGroup>
+
+## Yang bisa kamu lakukan
+
+<AccordionGroup>
+  <Accordion title="Menjalankan service" icon="layer-group">
+    Pasang kode sendiri, database siap pakai, atau template. Ubah, tambah salinan, mulai ulang, dan
+    kembali ke versi sebelumnya. Editor Compose tersedia kalau dibutuhkan. Lihat
+    [Service](/id/services/overview).
+  </Accordion>
+  <Accordion title="Memberi tiap app akun database sendiri" icon="key">
+    Buat akun di PostgreSQL, MySQL, MariaDB, Redis, dan Zee3, lalu tentukan siapa yang boleh menghapus di
+    tiap tabel. Lihat [Akun database](/id/data/accounts).
+  </Accordion>
+  <Accordion title="Mengurus server" icon="server">
+    Pantau CPU, memori, disk, dan jaringan. Tambah, kosongkan, mulai ulang, atau keluarkan server,
+    bersihkan disk, dan buka terminal yang tercatat. Lihat [Server](/id/servers/overview).
+  </Accordion>
+  <Accordion title="Membuka service ke luar" icon="globe">
+    Biarkan DNZ Proxy mengurus domain dan HTTPS, atau buka port dan pakai proxy sendiri. Lihat
+    [Proxy](/id/access/proxy).
+  </Accordion>
+  <Accordion title="Menemukan dan memperbaiki masalah keamanan" icon="shield">
+    Periksa SSH, firewall, pembaruan, dan image. Perubahan yang berisiko kembali sendiri kalau tidak
+    dikonfirmasi. Lihat [Keamanan](/id/security/overview).
+  </Accordion>
+  <Accordion title="Bekerja bersama tim" icon="users">
+    Undang rekan dengan salah satu dari empat role, dan batasi ke service yang mereka butuhkan. Lihat
+    [Pengguna dan role](/id/team/users-and-roles).
+  </Accordion>
+</AccordionGroup>
+
+## Pengaman bawaan
+
+- **Database tetap satu salinan.** Zwarm mengunci jumlah salinan service yang menyimpan data, karena
+  salinan kedua akan berisi data yang berbeda.
+- **Akun app tidak bisa menghapus.** Akun database untuk app bisa membaca dan menulis, dan hanya bisa
+  menghapus di tabel yang kamu centang.
+- **Perubahan firewall dan SSH kembali sendiri** kalau tidak dikonfirmasi tepat waktu, jadi kamu tidak
+  terkunci di luar.
+- **Volume tidak pernah dihapus**, baik saat disk dibersihkan maupun saat service dihapus.
+
+Zwarm tersedia dalam bahasa Inggris dan Indonesia.

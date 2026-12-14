@@ -1,0 +1,48 @@
+---
+title: "Cara masuk"
+description: "Password, kode verifikasi, kode cadangan, perangkat, dan aturan untuk seluruh tim."
+---
+
+Cara masuk untuk akunmu sendiri ada di profil, di **Pengaturan → Cara masuk** dan **Pengaturan → Perangkat**.
+
+## Kode verifikasi
+
+Kode dari ponsel menjaga akun walau password bocor. Bisa dipakai dengan aplikasi autentikator apa pun, misalnya
+Google Authenticator, Aegis, atau 1Password.
+
+1. Buka **Pengaturan → Cara masuk**, lalu aktifkan kode verifikasi.
+2. Pindai kode QR dan masukkan 6 angkanya.
+3. Simpan kode cadangannya di tempat aman. Kode itu tidak ditampilkan lagi.
+
+Tiap kode cadangan berlaku sekali, untuk dipakai saat ponselmu hilang. Kamu bisa membuat yang baru, dan kode lama
+langsung tidak berlaku.
+
+<Note>
+  [Terminal server](/id/servers/terminal) hanya terbuka untuk akun yang punya kode verifikasi.
+</Note>
+
+## Reset password
+
+Pemilik atau Admin membuka **Pengguna**, memilih orangnya, lalu memilih **Reset password**:
+
+| Cara | Yang terjadi |
+| --- | --- |
+| **Kirim tautan** | Orangnya membuat password baru sendiri. Tautan berlaku sekali dan selama 1 jam. |
+| **Password sementara** | Dibuatkan Zwarm dan ditampilkan sekali. Wajib diganti saat masuk. |
+
+Ponsel dan kode cadangannya hilang? Pemilik atau Admin bisa mereset kode verifikasinya di tempat yang sama.
+
+## Aturan untuk semua orang
+
+Atur di halaman **Pengguna**, di bagian **Aturan masuk**:
+
+- **Wajibkan kode verifikasi.** Yang belum punya diminta mengaktifkannya saat masuk berikutnya.
+- **Keluar otomatis** setelah beberapa lama tidak dipakai. Bawaannya 12 jam.
+- **Panjang password.** Bawaannya minimal 12 karakter.
+
+Setelah 5 kali salah, proses masuk ditahan 1 menit. Paling lama 30 hari sekali, semua orang harus masuk lagi.
+
+## Perangkat
+
+**Pengaturan → Perangkat** menampilkan di mana saja kamu sedang masuk. Keluarkan satu perangkat, atau semua yang
+lain sekaligus. Mengganti password juga mengeluarkan perangkat lain.

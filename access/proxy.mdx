@@ -1,0 +1,70 @@
+---
+title: "Proxy"
+description: "Choose how visitors reach your services: domains and HTTPS through DNZ Proxy, or open ports behind your own proxy."
+---
+
+A proxy receives visitors and passes them to the right service. Zwarm works in one of two ways. Choose
+under **Access → Proxy settings**, and switch any time.
+
+| | Automatic with DNZ Proxy | Use my own proxy |
+| --- | --- | --- |
+| You do | Type a domain name | Set up domains in your proxy |
+| HTTPS certificates | Created and renewed for you | Handled by your proxy |
+| What Zwarm opens | Ports 80 and 443 | One port per service |
+
+## Automatic with DNZ Proxy
+
+<Steps>
+  <Step title="Free up ports 80 and 443">
+    They must be unused on the servers you choose. If another proxy runs there, stop it first.
+  </Step>
+  <Step title="Choose the servers that receive visitors">
+    Pick more than one so your sites stay up if a server goes down. Zwarm detects their public IPs. Edit
+    them if a server is behind a router.
+  </Step>
+  <Step title="Add a Cloudflare token, if you use Cloudflare">
+    With a token, Zwarm writes the DNS records of your domains for you. It needs the **Zone Read** and
+    **DNS Edit** permissions. Without one, you point domains to your servers yourself.
+  </Step>
+  <Step title="Agree to the Let's Encrypt terms">
+    The email address is optional.
+  </Step>
+</Steps>
+
+Zwarm installs DNZ Proxy on the servers you chose, without the DNS server that DNZ can also run. New and
+removed copies are followed automatically.
+
+### Use a DNZ you already have
+
+Choose **Use an existing one**, pick its service, and enter the username and password of a DNZ superadmin.
+
+## Use your own proxy
+
+Zwarm only opens ports. Point your proxy at any server's IP and the port of the service. Visitors still
+reach a running copy, even when it's on another server.
+
+<Warning>
+  A published port is open to everyone. If it's only for your proxy, limit it in the
+  [firewall](/security/firewall).
+</Warning>
+
+## Switch to your own proxy
+
+Get your proxy ready first. When you switch:
+
+- Domains stop going through DNZ Proxy.
+- Databases opened through a domain can't be reached that way anymore.
+- DNS records that Zwarm made on Cloudflare are deleted.
+- The DNZ Proxy that Zwarm installed is removed. A DNZ you already had keeps running, without the domains
+  Zwarm added.
+
+## Next
+
+<CardGroup cols={2}>
+  <Card title="Domains" icon="globe" href="/access/domains">
+    Connect a domain to a service.
+  </Card>
+  <Card title="Certificates" icon="lock" href="/access/certificates">
+    See, renew and upload certificates.
+  </Card>
+</CardGroup>

@@ -1,0 +1,65 @@
+---
+title: "Konfigurasi"
+description: "Environment variable, opsi perintah, dan file yang disimpan Zwarm."
+---
+
+Hampir semuanya diatur lewat tampilan web. Pilihan di sini hanya untuk cara Zwarm dinyalakan.
+
+## Server
+
+`zwarm` dan `zwarm serve` sama-sama menjalankan server.
+
+| Variable | Opsi | Bawaan | Kegunaan |
+| --- | --- | --- | --- |
+| `ZWARM_ADDR` | `--addr` | `0.0.0.0:8080` | Alamat tampilan web. |
+| `ZWARM_DATA` | `--data` | `/data` di image | Folder database dan kunci. |
+| `ZWARM_DOCKER` | `--docker` | Socket Docker setempat | Docker di server ini, misalnya `unix:///var/run/docker.sock`. |
+| `ZWARM_AGENT_TOKEN` | `--agent-token` | Dibuat lalu disimpan | Token yang dipakai agen untuk masuk. |
+| `ZWARM_IMAGE` | `--image` | `terrificci/zwarm` | Image Zwarm dan agennya. Isi kalau kamu memakai mirror. |
+| `RUST_LOG` | | `zwarm=info,warn` | Seberapa banyak yang ditulis Zwarm ke log. |
+
+## Agen
+
+`zwarm agent` menjalankan agen. Perintah dari **Tambah server** sudah mengisi semuanya.
+
+| Variable | Opsi | Kegunaan |
+| --- | --- | --- |
+| `ZWARM_URL` | `--url` | Alamat server Zwarm, misalnya `http://10.0.0.1:8080`. |
+| `ZWARM_AGENT_TOKEN` | `--token` | Token agen. |
+| `ZWARM_DOCKER` | `--docker` | Docker di server ini, kalau bukan di socket yang biasa. |
+| `ZWARM_SHOT_IMAGE` | | Image untuk mengambil gambar situs. Bawaannya `zenika/alpine-chrome:124`. |
+
+Perintah lengkapnya:
+
+```bash
+sudo docker run -d --name zwarm-agent --restart always --privileged --pid host \
+  --label zwarm.internal=true -v /var/run/docker.sock:/var/run/docker.sock \
+  -e ZWARM_URL=http://10.0.0.1:8080 -e ZWARM_AGENT_TOKEN=<token> terrificci/zwarm:latest agent
+```
+
+## Isi folder data
+
+| File | Isinya |
+| --- | --- |
+| `zwarm.db` | Akun, pengaturan, riwayat, dan aktivitas. |
+| `zwarm.key` | Kunci untuk mengenkripsi token dan password yang tersimpan. |
+| `backup/` | 3 cadangan database terakhir, dibuat sebelum tiap update Zwarm. |
+
+<Warning>
+  Cadangkan `zwarm.key` bersama `zwarm.db`. Tanpa kunci itu, token dan password yang tersimpan tidak bisa
+  dibaca.
+</Warning>
+
+## Alamat yang dihubungi Zwarm
+
+Buka alamat ini kalau lalu lintas keluar dari server dibatasi:
+
+| Alamat | Untuk |
+| --- | --- |
+| `registry-1.docker.io` dan registry milikmu | Image dan versinya |
+| `endoflife.date` | Versi baru database dan produk lain yang dikenal, sehari sekali |
+| `api.github.com` | Rilis baru Zwarm, setiap 6 jam |
+| `api.cloudflare.com` | Hanya kalau ada token Cloudflare |
+| GitHub atau GitLab kamu | Hanya kalau ada akun yang terhubung |
+
+Pengecekan rilis Zwarm bisa dimatikan di **Pengaturan → Tentang Zwarm**.

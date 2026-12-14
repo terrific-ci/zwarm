@@ -1,0 +1,35 @@
+---
+title: "Server terminal"
+description: "Open a terminal on any server from Zwarm, with a verification code every time and a record of every command."
+---
+
+Open a shell on a server without SSH. It goes through the Zwarm agent, so it also works when SSH is
+closed, and even when the server has dropped out of the swarm.
+
+## Turn it on
+
+The terminal is off until you turn it on under **Servers → Terminal**. Only Owners and Admins can use it,
+and they need a [verification code](/team/sign-in#verification-codes) on their account.
+
+## Open a terminal
+
+1. On a server, choose **Open terminal**.
+2. Choose who to sign in as: a regular user, or root.
+3. Enter the code from your phone. It is asked every time.
+
+Keep several servers open in tabs.
+
+<Frame>
+  <img src="/images/terminal.png" alt="A server terminal in Zwarm, signed in to a manager" />
+</Frame>
+
+Zwarm suggests commands as you type and offers a fix for typos. Press Tab to complete.
+
+A terminal closes after 15 idle minutes, when you sign out, or when your role changes.
+
+## History
+
+**Logs → Terminal access** shows who opened a terminal, on which server, for how long and from which IP
+address, with the commands they ran. Wrong codes are listed too. Records are kept for 90 days.
+
+Typed passwords aren't recorded, and values that look like passwords in a command are replaced by `***`.

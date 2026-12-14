@@ -1,0 +1,35 @@
+---
+title: "Disk space"
+description: "See what fills each server's disk and clean up old images and logs. Volumes are never deleted."
+---
+
+**Storage** shows what is on each server's disk: images, volumes, logs, temporary files, the system and
+free space, and how much can be freed.
+
+<Frame>
+  <img src="/images/storage.png" alt="The Storage page with disk contents per server and what can be freed" />
+</Frame>
+
+## Clean up
+
+Clean one server, a group of servers or all of them. Pick what goes:
+
+| What | What stays |
+| --- | --- |
+| Old image versions | Images in use, and the last two versions of each image |
+| Stopped containers | Everything that is running |
+| Image build leftovers | Made again when needed |
+| Logs older than 7 days | Newer logs. Deleted logs can't be read again. |
+
+<Note>
+  Volumes are never deleted here, even when no service uses them.
+</Note>
+
+## Automatic cleanup
+
+Turn on **Automatic cleanup** to clean every server on Sunday at 03:00, in the time zone of the person who
+turned it on. It leaves logs alone.
+
+## When a disk is nearly full
+
+Zwarm can [notify you](/notifications/channels) when a disk is over 90% full.

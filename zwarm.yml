@@ -1,0 +1,34 @@
+# Zwarm on a Docker Swarm. Run on a manager:
+#   docker stack deploy -c zwarm.yml zwarm
+# The agent is a separate container on each server: https://github.com/terrific-ci/zwarm#readme
+services:
+  server:
+    image: ${ZWARM_IMAGE:-terrificci/zwarm:latest}
+    environment:
+      ZWARM_IMAGE: ${ZWARM_IMAGE:-terrificci/zwarm:latest}
+    volumes:
+      - data:/data
+      - /var/run/docker.sock:/var/run/docker.sock
+    ports:
+      - 8080:8080
+    healthcheck:
+      test: ["CMD", "zwarm", "healthcheck"]
+      interval: 15s
+      timeout: 4s
+      start_period: 10s
+    stop_grace_period: 20s
+    deploy:
+      # Zwarm keeps its data in SQLite on one server, so two copies must never run at once.
+      replicas: 1
+      update_config:
+        order: stop-first
+        failure_action: rollback
+      placement:
+        # With more than one manager, pin Zwarm to the server that holds its data:
+        # constraints: [node.hostname == mgr-01]
+        constraints: [node.role == manager]
+      labels:
+        zwarm.internal: "true"
+
+volumes:
+  data:

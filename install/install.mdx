@@ -1,0 +1,140 @@
+---
+title: "Install"
+description: "Add Zwarm to a Docker Swarm: one stack for the server, one container per server for the agent."
+---
+
+## Before you start
+
+- A Docker Swarm, and access to one of its managers. No swarm yet? Run `sudo docker swarm init`.
+- 64-bit Linux, on amd64 or arm64.
+- Port 8080 free on your servers, or another port of your choice.
+- The ports Swarm uses between servers: `2377/tcp`, `7946/tcp`, `7946/udp` and `4789/udp`. Encrypted
+  networks also need the ESP protocol.
+
+One image, [`terrificci/zwarm`](https://hub.docker.com/r/terrificci/zwarm), holds both the server and
+the agent.
+
+## Install the Zwarm server
+
+<Steps>
+  <Step title="Get the stack file">
+    On a manager:
+
+    ```bash
+    curl -fsSLO https://raw.githubusercontent.com/terrific-ci/zwarm/main/zwarm.yml
+    ```
+
+    It contains:
+
+    ```yaml zwarm.yml
+    services:
+      server:
+        image: ${ZWARM_IMAGE:-terrificci/zwarm:latest}
+        environment:
+          ZWARM_IMAGE: ${ZWARM_IMAGE:-terrificci/zwarm:latest}
+        volumes:
+          - data:/data
+          - /var/run/docker.sock:/var/run/docker.sock
+        ports:
+          - 8080:8080
+        healthcheck:
+          test: ["CMD", "zwarm", "healthcheck"]
+          interval: 15s
+          timeout: 4s
+          start_period: 10s
+        stop_grace_period: 20s
+        deploy:
+          replicas: 1
+          update_config:
+            order: stop-first
+            failure_action: rollback
+          placement:
+            constraints: [node.role == manager]
+          labels:
+            zwarm.internal: "true"
+
+    volumes:
+      data:
+    ```
+
+    <Warning>
+      More than one manager? Zwarm's data is in a volume on a single server. Pin Zwarm to that server, or
+      it starts empty when Swarm moves it:
+
+      ```yaml
+      constraints: [node.hostname == mgr-01]
+      ```
+    </Warning>
+
+    Keep `replicas: 1` and the `zwarm.internal` label. Zwarm uses the label to find its own service when
+    it updates itself.
+  </Step>
+  <Step title="Deploy it">
+    ```bash
+    sudo docker stack deploy -c zwarm.yml zwarm
+    ```
+  </Step>
+  <Step title="Create the Owner account">
+    Open `http://<server IP>:8080` right away. The setup page is open to anyone until the first account
+    exists, then it closes.
+  </Step>
+</Steps>
+
+## Install the agent on each server
+
+Without the agent, Zwarm can still install and change services. It can't show CPU, memory and disk use,
+run security checks, clean up disks or open a terminal.
+
+The agent is a normal container, because a swarm service can't get the host access it needs.
+
+<Steps>
+  <Step title="Open Zwarm at the right address">
+    The command uses the address in your browser. Open Zwarm at an address your servers can reach, such
+    as `http://10.0.0.1:8080`, not `localhost`.
+  </Step>
+  <Step title="Get the command">
+    Go to **Servers → Add server** and choose **One command → Create command**. A command works on one
+    server and expires after 1 hour.
+  </Step>
+  <Step title="Run it on the server">
+    Servers that are already in the swarm stay as they are. The script only adds the agent:
+
+    ```bash
+    curl -fsSL http://10.0.0.1:8080/api/join.sh | sudo sh -s -- http://10.0.0.1:8080 <token>
+    ```
+
+    Create one command per server, including the server Zwarm runs on.
+  </Step>
+</Steps>
+
+Within about 10 seconds, the server's usage shows up on the **Servers** page.
+
+<Note>
+  The agent runs with `--privileged` and `--pid host`, and has access to Docker. That is the same as root
+  on the server. The same goes for anyone who is an Owner or Admin in Zwarm.
+</Note>
+
+## Protect the Zwarm page
+
+Port 8080 is plain HTTP. Before you use it over the internet, do one of these:
+
+- Put a proxy with HTTPS in front of it, and send it to port 8080.
+- Limit port 8080 to your own IP addresses in [Security → Firewall](/security/firewall).
+
+If you use your own proxy, turn on WebSocket support. The server terminal and the agents need it.
+
+## Remove Zwarm
+
+Your services keep running without Zwarm.
+
+```bash
+sudo docker stack rm zwarm
+```
+
+Then on each server:
+
+```bash
+sudo docker rm -f zwarm-agent
+```
+
+The data stays in the `zwarm_data` volume until you delete it.

@@ -1,0 +1,75 @@
+---
+title: "Mulai cepat"
+description: "Siapkan Zwarm di satu server dan pasang service pertamamu."
+---
+
+Panduan ini dimulai dari satu server Linux dan berakhir dengan service yang berjalan. Sudah punya swarm?
+Langsung ke [Pasang](/id/install/install).
+
+<Steps>
+  <Step title="Nyalakan swarm">
+    Di server, pasang Docker kalau belum ada, lalu aktifkan mode Swarm:
+
+    ```bash
+    curl -fsSL https://get.docker.com | sudo sh
+    ```
+
+    ```bash
+    sudo docker swarm init
+    ```
+
+    Kalau server punya lebih dari satu alamat IP, Docker meminta kamu memilih salah satu dengan
+    `--advertise-addr`. Pakai alamat yang bisa dihubungi server lain.
+  </Step>
+  <Step title="Pasang Zwarm">
+    Unduh [file stack](/id/install/install#pasang-server-zwarm), lalu jalankan:
+
+    ```bash
+    curl -fsSLO https://raw.githubusercontent.com/terrific-ci/zwarm/main/zwarm.yml
+    ```
+
+    ```bash
+    sudo docker stack deploy -c zwarm.yml zwarm
+    ```
+
+    Buka `http://<IP server>:8080`.
+  </Step>
+  <Step title="Ikuti penyiapannya">
+    Ada lima langkah:
+
+    1. **Akun.** Akun pertama menjadi Pemilik. Password minimal 12 karakter.
+    2. **Keamanan.** Tambahkan kode verifikasi dari ponsel, atau lewati dulu.
+    3. **Server.** Beri nama swarm, lalu pilih **Docker di server ini**.
+    4. **Proxy.** Pilih [DNZ Proxy](/id/access/proxy) atau proxy sendiri. Bisa diganti nanti.
+    5. **Service pertama.** Pilih jenisnya, atau pilih **Lewati dulu**.
+
+    <Warning>
+      Orang pertama yang membuka halaman ini membuat akun Pemilik. Lakukan segera setelah memasang.
+    </Warning>
+  </Step>
+  <Step title="Jalankan agen di server ini">
+    Agen melaporkan pemakaian dan mengerjakan tugas seperti pembersihan dan terminal. Ikuti
+    [Pasang agen](/id/install/install#pasang-agen-di-tiap-server).
+  </Step>
+  <Step title="Pasang service">
+    Buka **Service → Service baru**, lalu pilih **Database → PostgreSQL**. Zwarm mengisi password,
+    penyimpanan, port, dan health check. Periksa, lalu pilih **Pasang**.
+  </Step>
+</Steps>
+
+## Berikutnya
+
+<CardGroup cols={2}>
+  <Card title="Pasang kode sendiri" icon="box" href="/id/services/install">
+    Dari repo atau image jadi.
+  </Card>
+  <Card title="Tambah server" icon="server" href="/id/servers/add">
+    Satu perintah di server baru.
+  </Card>
+  <Card title="Tambah domain" icon="globe" href="/id/access/domains">
+    HTTPS diurus untukmu.
+  </Card>
+  <Card title="Nyalakan notifikasi" icon="bell" href="/id/notifications/channels">
+    Telegram, email, Slack, dan lainnya.
+  </Card>
+</CardGroup>

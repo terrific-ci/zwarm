@@ -1,0 +1,56 @@
+---
+title: "Connect to a database"
+description: "Connect a service or your own computer to a database, through the swarm, DNZ Proxy or a direct port."
+---
+
+The **Overview** tab of a database shows who uses it, how many connections are open, and the address to
+copy.
+
+## Connect a service to an account
+
+On the **Database accounts** tab, choose **Connect** on an account and pick a service on the same network.
+Zwarm fills in the address and password in that service, and its copies restart one by one.
+
+To do it yourself, copy the address and add it to the service's
+[secrets and variables](/services/secrets-and-variables). The password isn't in the copied address. It
+lives in the secret named next to it.
+
+## Three ways in
+
+| Address | For | What outsiders see |
+| --- | --- | --- |
+| **Inside the swarm** | Services on the same network | Nothing. Not open to the internet. |
+| **Through DNZ Proxy** | Computers outside the swarm | Only the proxy's address |
+| **Direct port** | Computers outside, without a domain | The server's address |
+
+## Open it from outside
+
+Use this to reach a database from your laptop, for example.
+
+<Steps>
+  <Step title="Pick a way">
+    Choose **Through DNZ Proxy** or **Direct port**, then **Open**. DNZ Proxy is the safer choice, because
+    the server's address stays hidden. It needs [DNZ Proxy](/access/proxy) and a domain.
+  </Step>
+  <Step title="Limit who gets in">
+    Enter the IP addresses that may connect, such as `203.0.113.7` or `198.51.100.0/24`. `0.0.0.0/0` lets
+    anyone try to sign in.
+  </Step>
+  <Step title="Sign in with a limited account">
+    Make an [app account](/data/accounts) instead of using the main one.
+  </Step>
+</Steps>
+
+Opening a direct port restarts the database once, so connections drop briefly.
+
+**Close access** cuts off computers outside the swarm right away. Services inside aren't affected.
+
+<Note>
+  Zee3 opened through DNZ Proxy gets a normal HTTPS address. It can't be limited by IP, so anyone can
+  reach it, but they still need an access key.
+</Note>
+
+## Buckets in Zee3
+
+On the **Access keys** tab you create a bucket with **Create bucket**, and an access key for each app.
+Names use 3 to 63 lowercase letters, numbers or dashes.

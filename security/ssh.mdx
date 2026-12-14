@@ -1,0 +1,36 @@
+---
+title: "SSH"
+description: "Turn off SSH passwords, change the port, or close SSH completely, without locking yourself out."
+---
+
+Anyone on the internet can keep guessing an SSH password. An SSH key can't be guessed.
+
+## Turn off passwords
+
+Choose **Review** next to **SSH still accepts passwords**. Zwarm checks three things first:
+
+- An SSH key is installed on each server.
+- That key has been used in the last 30 days.
+- Who still signs in with a password, so you can install their key first.
+
+Then it changes one server at a time.
+
+<Note>
+  If you don't confirm within 5 minutes, the old settings come back. Open connections keep working, so try
+  signing in from a second window before you confirm.
+</Note>
+
+Zwarm writes its setting to `/etc/ssh/sshd_config.d/00-zwarm.conf` and leaves your own file alone.
+
+## Limit or move SSH
+
+On the **Firewall** page, edit the SSH row to:
+
+- **Limit who can connect** to certain IP addresses.
+- **Change the port.** The old port closes only after the new one passes a test.
+- **Close SSH.** Servers then open only from the [terminal in Zwarm](/servers/terminal).
+
+<Warning>
+  Before you close SSH, try the Zwarm terminal, and make sure you can reach the server through your
+  provider's console in case the agent stops.
+</Warning>

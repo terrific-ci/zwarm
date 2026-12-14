@@ -1,0 +1,63 @@
+---
+title: "Sertifikat"
+description: "Sertifikat HTTPS otomatis, unggahan sendiri, wildcard, penyedia DNS lain, dan CA privat untuk domain internal."
+---
+
+Domain yang ditambahkan di Akses mendapat sertifikat sendiri dan diperpanjang otomatis. Buka **Akses →
+Sertifikat** untuk melihat mana yang berlaku, memperbaiki yang gagal, atau untuk kebutuhan khusus.
+
+<Frame>
+  <img src="/images/certificates.png" alt="Halaman Sertifikat dengan jenis, masa berlaku, dan status tiap sertifikat" />
+</Frame>
+
+## Buat sendiri
+
+Pilih **Sertifikat baru**. Awali namanya dengan `*.` untuk mencakup semua subdomain, misalnya `*.example.com`.
+
+Zwarm membuktikan domain itu milikmu dengan salah satu cara:
+
+| Cara | Yang dibutuhkan |
+| --- | --- |
+| **Catatan DNS** | Cloudflare atau penyedia DNS lain yang bisa ditulis Zwarm. Wajib untuk wildcard. |
+| **Server proxy** | Domain yang sudah mengarah ke server kamu. |
+
+Tiap langkahnya terlihat di log langsung. Sertifikat lama tetap dipakai sampai yang baru siap, jadi tidak ada
+jeda.
+
+## Unggah sendiri
+
+Pilih **Unggah** untuk sertifikat yang kamu beli atau dapat dari perusahaan. Sertakan sertifikat perantaranya.
+
+Sertifikat unggahan tidak diperpanjang otomatis. Zwarm mengingatkan 14 hari sebelum berakhir.
+
+## Penerbit dan penyedia DNS lain
+
+Kebanyakan orang tidak membutuhkan tab ini.
+
+- **Akun ACME:** Let's Encrypt, server staging-nya, ZeroSSL, atau alamat ACME lain.
+- **Kredensial DNS:** Cloudflare, RFC 2136, webhook, atau manual. **Uji** menambahkan satu catatan lalu
+  menghapusnya, untuk membuktikan kredensialnya berfungsi.
+- **Resolver:** memilih akun dan cara pembuktian untuk domainmu, dengan aturan per domain. *Otomatis* memakai
+  catatan DNS kalau bisa, selain itu server proxy.
+
+Nyalakan **Satu sertifikat wildcard per domain** kalau subdomainmu banyak. Cara ini lebih hemat kuota Let's
+Encrypt.
+
+## CA privat
+
+Untuk domain yang hanya ada di dalam jaringanmu, misalnya `nas.kantor.lan`, buat penerbit sertifikat sendiri.
+
+<Steps>
+  <Step title="Buat CA-nya">
+    Buka **CA privat**. Beri nama, lalu isi domain dan IP yang boleh ditandatangani. Perangkat menolak
+    sertifikat di luar daftar itu.
+  </Step>
+  <Step title="Pasang root di tiap perangkat">
+    Zwarm menyediakan unduhan untuk Windows, Android, dan Linux, profil untuk iPhone, iPad, dan Mac, serta kode
+    QR untuk ponsel.
+  </Step>
+  <Step title="Pakai">
+    Domain internal langsung mendapat sertifikat. Alat lain seperti Traefik, Caddy, dan certbot bisa meminta
+    sendiri lewat alamat ACME CA ini, dengan kunci yang dibuat sekali.
+  </Step>
+</Steps>

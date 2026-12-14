@@ -1,0 +1,61 @@
+---
+title: "Service"
+description: "Lihat semua service di swarm, apakah sehat, berapa pemakaiannya, dan apa yang perlu ditangani."
+---
+
+Service adalah satu hal yang berjalan: situs, API, atau database. Halaman **Service** mengelompokkannya
+menurut jenis, lengkap dengan logo asli produknya, versi, salinan, dan status online.
+
+<Frame>
+  <img src="/images/services.png" alt="Halaman Service: kartu tiap service dengan versi, salinan, pemakaian, dan kesehatannya" />
+</Frame>
+
+## Jenis
+
+| Jenis | Untuk |
+| --- | --- |
+| Web App | Situs yang dibuka orang di browser. Halaman depannya ditampilkan sebagai gambar. |
+| REST API | Dipanggil service lain atau lewat domain. |
+| Worker | Bekerja di belakang layar. Tidak menerima sambungan. |
+| Database, Caching, Object Storage, Message Queue | Menyimpan data. Dikunci di 1 salinan. |
+| Proxy | Menerima pengunjung. Hanya boleh ada satu. |
+| Lainnya | Selain itu semua. |
+
+Zwarm mengenali jenisnya dari image. Kalau perlu, atur sendiri dengan
+[label](/id/services/compose#label-zwarm) `zwarm.kind`.
+
+## Peta di Ringkasan
+
+**Ringkasan** menunjukkan jalur sebuah permintaan: domain, proxy, service, database. Klik satu kartu untuk
+melihat rinciannya. Masalah tampil paling atas, dengan penyebab dan tombol untuk memperbaikinya. Pindah dari
+**Alur** ke **Penempatan** untuk melihat salinan mana berjalan di server mana.
+
+## Di dalam satu service
+
+<Frame>
+  <img src="/images/service.png" alt="Halaman satu service dengan pemakaian sekarang, salinan per server, health check, dan rilis" />
+</Frame>
+
+- **Kondisi sekarang:** permintaan, waktu jawab, CPU, memori, dan jaringan, dibandingkan dengan yang biasa
+  untuk service ini.
+- **Salinan:** tempat tiap salinan berjalan, versinya, dan penyebabnya kalau gagal.
+- **Service yang dipanggil:** service lain yang dibutuhkannya, dan apakah bisa dihubungi.
+- **Health check:** hasil pengecekan terakhir.
+- **Rilis terakhir:** versi yang pernah berjalan, siapa yang memasangnya, dan cara kembali.
+
+Tab di atasnya menuju [Akun database](/id/data/accounts) (untuk service yang punya),
+[Secrets and Variables](/id/services/secrets-and-variables), dan [Log](/id/services/logs).
+
+## Matikan service
+
+Ubah salinannya menjadi 0. Pengaturan dan datanya tetap ada, dan **Nyalakan** menjalankannya lagi.
+
+## Hapus service
+
+Buka **Ubah → Umum → Hapus service**, lalu ketik namanya. Semua salinan langsung berhenti dan pengaturannya
+tidak bisa dikembalikan. Volumenya tetap ada, jadi kamu bisa memasangnya lagi dengan volume yang sama.
+
+## Kenapa ada service yang cukup 1 salinan
+
+Tiap salinan database menyimpan datanya sendiri. Dengan dua salinan, isinya lama-lama berbeda dan data bisa
+rusak. Karena itu Zwarm menguncinya di 1 salinan. Kalau kurang kuat, tambah CPU dan memorinya.

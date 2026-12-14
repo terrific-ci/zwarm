@@ -1,0 +1,34 @@
+---
+title: "Impor service yang sudah berjalan"
+description: "Atur service yang dipasang tanpa Zwarm. Tidak ada yang dimulai ulang."
+---
+
+Service yang sudah berjalan di swarm langsung terlihat di Zwarm dengan tanda **Belum diimpor**. Kamu bisa
+melihatnya, tetapi belum bisa mengubahnya. Impor supaya bisa diubah, diperbarui, dan diatur salinannya.
+
+<Steps>
+  <Step title="Buka daftarnya">
+    Pilih **Service → Service baru → Impor service yang sudah berjalan**. Pemberitahuan di halaman Service
+    juga menuju ke sana.
+  </Step>
+  <Step title="Pilih service">
+    Tentukan jenis dan grup tiap service. Zwarm sudah mengisi sarannya.
+  </Step>
+  <Step title="Periksa secret-nya">
+    Nilai yang terlihat seperti password sudah dicentang. Nilai yang dicentang disembunyikan di Zwarm mulai
+    sekarang.
+  </Step>
+  <Step title="Impor">
+    Zwarm hanya menambahkan label ke service. Container-nya tetap berjalan.
+  </Step>
+</Steps>
+
+## Yang perlu diketahui
+
+- **File Compose yang dulu kamu pakai tetap berlaku.** Kalau `docker stack deploy` dijalankan lagi dengan file
+  lama, perubahan dari Zwarm tertimpa. Pilih satu tempat untuk mengubah.
+- **Database** tetap di server yang menyimpan datanya. Impor dulu sebelum
+  [mengosongkan atau mengeluarkan](/id/servers/overview#kosongkan-server) server itu. Kalau belum, Zwarm
+  menolak mengosongkannya supaya datanya aman.
+- **Proxy yang sudah ada** tetap berjalan. Lihat [Proxy](/id/access/proxy) untuk menyambungkan DNZ yang sudah
+  kamu punya.

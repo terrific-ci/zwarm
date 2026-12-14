@@ -1,0 +1,57 @@
+---
+title: "Connect GitHub or GitLab"
+description: "Link a GitHub account or organization, GitLab.com, or your own GitLab, so services can follow your repos."
+---
+
+Connect an account under **Integrations**, then pick a repo when you install a service. You can connect
+several accounts.
+
+## GitHub
+
+You approve the access on GitHub, so there is no token to copy.
+
+<Steps>
+  <Step title="Choose where to install">
+    A personal account, or an organization you own.
+  </Step>
+  <Step title="Create the GitHub App">
+    GitHub creates an app just for your Zwarm, with the permissions already filled in.
+  </Step>
+  <Step title="Choose the repos">
+    All of them, or only some. You can change this on GitHub any time.
+  </Step>
+</Steps>
+
+| Permission | Used to |
+| --- | --- |
+| Read code | Find the git tag and commit being released |
+| Read and re-run Actions | Show status and logs, and re-run or stop when you press the button |
+| Mark commits | Show the release result on GitHub |
+
+Zwarm can't change your code.
+
+## GitLab
+
+Works with GitLab.com and with your own GitLab, also on an office network.
+
+1. Choose **GitLab.com** or **Self-hosted**, and enter the address if it's yours.
+2. Create an access token with the `api` scope and paste it.
+3. If your GitLab uses a self-signed certificate, add its CA certificate.
+
+The token is stored encrypted and is never shown again. Zwarm reminds you 14 days before it expires.
+
+## If Zwarm isn't reachable from the internet
+
+Automatic releases still work. GitHub and GitLab normally tell Zwarm about new code. If they can't reach
+it, Zwarm checks every minute instead.
+
+## Log in to your registry
+
+For private images, add a login under **Integrations → Registry**. Every server uses the same login. The
+password is tested before it is saved, and stored encrypted.
+
+## Next
+
+<Card title="Automatic releases" icon="code-branch" href="/releases/automatic">
+  Install a new version after every successful build.
+</Card>

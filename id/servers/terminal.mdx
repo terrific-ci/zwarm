@@ -1,0 +1,35 @@
+---
+title: "Terminal server"
+description: "Buka terminal server mana pun dari Zwarm, dengan kode verifikasi setiap kali dan catatan semua perintah."
+---
+
+Buka shell di server tanpa SSH. Jalurnya lewat agen Zwarm, jadi tetap bisa dipakai saat SSH ditutup, bahkan
+saat server terlepas dari swarm.
+
+## Nyalakan
+
+Terminal mati sampai kamu menyalakannya di **Server → Terminal**. Hanya Pemilik dan Admin yang bisa memakainya,
+dan akunnya harus punya [kode verifikasi](/id/team/sign-in#kode-verifikasi).
+
+## Buka terminal
+
+1. Di sebuah server, pilih **Buka terminal**.
+2. Pilih masuk sebagai siapa: pengguna biasa atau root.
+3. Masukkan kode dari ponsel. Kode diminta setiap kali.
+
+Beberapa server bisa dibuka sekaligus dalam tab.
+
+<Frame>
+  <img src="/images/terminal.png" alt="Terminal server di Zwarm, tersambung ke pengendali" />
+</Frame>
+
+Zwarm memberi saran saat kamu mengetik dan menawarkan perbaikan untuk salah ketik. Tekan Tab untuk melengkapi.
+
+Terminal tertutup setelah 15 menit diam, saat kamu keluar, atau saat role kamu berubah.
+
+## Riwayat
+
+**Log → Akses terminal** menampilkan siapa yang membuka terminal, di server mana, berapa lama, dan dari IP mana,
+beserta perintah yang dijalankan. Kode yang salah juga tercatat. Catatan disimpan 90 hari.
+
+Password yang diketik tidak dicatat, dan nilai yang terlihat seperti password di dalam perintah diganti `***`.

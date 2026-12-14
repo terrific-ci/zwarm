@@ -1,0 +1,80 @@
+---
+title: "Mesin siap pakai"
+description: "Database, cache, object storage, dan message queue yang dipasang Zwarm lengkap dengan password, penyimpanan, dan health check."
+---
+
+Pilih jenisnya, lalu mesinnya. Zwarm menawarkan versi yang ada di registry dan mengisi sisanya.
+
+## Database
+
+| Mesin | Port | Memori | Sudah ada akun app |
+| --- | --- | --- | --- |
+| PostgreSQL | 5432 | 512 MB | Ya |
+| MySQL | 3306 | 512 MB | Ya |
+| MariaDB | 3306 | 512 MB | Ya |
+| MongoDB | 27017 | 512 MB | Ya |
+| Oracle (edisi Free, data maksimal 12 GB) | 1521 | 2 GB | Tidak |
+| SQL Server (Express) | 1433 | 2 GB | Tidak |
+
+Untuk SQL Server, kamu harus menyetujui lisensi Microsoft dulu.
+
+## Caching
+
+| Mesin | Port | Memori |
+| --- | --- | --- |
+| Redis | 6379 | 256 MB |
+| Valkey | 6379 | 256 MB |
+| Memcached | 11211 | 256 MB |
+| Dragonfly | 6379 | 512 MB |
+
+Untuk Redis, Valkey, dan Dragonfly, kamu memilih apa yang terjadi saat memori penuh dan apakah isinya
+disimpan ke disk. Seperempat memori disisakan untuk pekerjaan itu. Memcached tidak memakai password dan tidak
+menyimpan apa pun ke disk.
+
+## Object storage
+
+Semuanya memakai S3, jadi service kamu cukup diberi alamat dan kunci.
+
+| Mesin | Port S3 | Panel admin | Memori |
+| --- | --- | --- | --- |
+| Zee3 (disarankan) | 9000 | 9001 | 512 MB |
+| RustFS | 9000 | 9001 | 512 MB |
+| Garage | 3900 | Tidak ada | 256 MB |
+| SeaweedFS | 8333 | 9333 | 512 MB |
+| MinIO | 9000 | 9001 | 512 MB |
+
+Zwarm membuat kunci akses dan bucket pertamanya. Garage memakai region `garage`.
+
+## Message queue
+
+| Mesin | Port | Panel admin | Memori |
+| --- | --- | --- | --- |
+| RabbitMQ | 5672 | 15672 | 512 MB |
+| NATS, dengan JetStream | 4222 | 8222 | 256 MB |
+| Kafka | 9092 | Tidak ada | 1 GB |
+
+Kafka dipasang tanpa password. Biarkan hanya di jaringan dalam.
+
+## Yang disiapkan Zwarm
+
+- **Password acak**, disimpan sebagai secret di
+  [Secrets and Variables](/id/services/secrets-and-variables). Namanya mengikuti nama service, misalnya
+  `postgres_password`.
+- **Akun kedua untuk app kamu**, di database yang ditandai di atas. Namanya `app`, bisa membaca dan menulis,
+  dan tidak bisa menghapus. Password-nya `postgres_app_password`.
+- **Volume** yang tetap ada saat service dihapus, di server pilihanmu. Pilih server yang jarang diganti.
+- **Health check**, dan mulai ulang otomatis kalau mesinnya berhenti.
+- **Satu salinan**, dikunci, dan tertutup dari internet.
+
+Angka memori itu titik awal. Ubah saat memasang, atau nanti di **Ubah → Server dan sumber daya**.
+
+## Pakai dari service lain
+
+Service lain di grup yang sama menghubunginya lewat nama. Untuk service PostgreSQL bernama `postgres`:
+
+```text
+postgres://app:<password>@postgres:5432/<database>
+```
+
+Supaya alamat dan password-nya diisikan, pakai
+[**Sambungkan**](/id/data/connect#sambungkan-service-ke-akun) di halaman akun.

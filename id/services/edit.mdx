@@ -1,0 +1,78 @@
+---
+title: "Ubah service"
+description: "Semua bagian formulir Ubah: image, volume, port, update, sumber daya, health check, dan pilihan lanjutan."
+---
+
+Buka satu service, lalu pilih **Ubah**. Panel di samping menampilkan apa yang akan berubah dan bagaimana
+update berjalan. Tidak ada yang terjadi sebelum kamu memilih **Terapkan**.
+
+<Frame>
+  <img src="/images/edit.png" alt="Halaman Ubah dengan daftar bagian di kiri dan daftar perubahan di kanan" />
+</Frame>
+
+## Umum
+
+Image dan versinya, jumlah salinan, memori per salinan, siapa yang bisa membuka, serta secret dan variable.
+
+## Volume
+
+| Jenis | Untuk |
+| --- | --- |
+| Volume Docker | Data milik satu service. Tetap ada walau service dihapus. |
+| Folder server | Folder di server, misalnya `/srv/data`. Zwarm memeriksa apakah folder itu ada di tiap server dan bisa membuatkannya. Khusus Pemilik dan Admin. |
+| NFS | Folder bersama di jaringan. Semua salinan melihat file yang sama. |
+| Memori sementara | Cepat, dan hilang saat service berhenti. |
+
+<Warning>
+  Volume Docker biasa terpisah di tiap server. Kalau service berjalan di beberapa server dan semua salinan
+  harus melihat file yang sama, pakai NFS.
+</Warning>
+
+## Alamat dan port
+
+- **Siapa yang bisa memanggil:** hanya service lain, lewat domain, atau lewat port.
+- **Nama lain:** nama tambahan yang bisa dipakai service lain untuk menghubunginya.
+- **Dibuka di:** *Semua server* meneruskan pengunjung ke salinan yang berjalan, di server mana pun. *Hanya
+  server yang menjalankan service* meneruskannya langsung ke salinan di server itu.
+
+## Salinan dan update
+
+Berapa salinan yang berjalan, dan bagaimana versi baru menggantikan yang lama. Lihat
+[Update](/id/services/updates).
+
+## Server dan sumber daya
+
+- **Memori disediakan** selalu tersedia untuk service ini. Swarm tidak menaruh salinan di server yang sisa
+  memorinya kurang.
+- **Batas memori:** service dimulai ulang kalau melewatinya.
+- **CPU disediakan dan batasnya**, batas jumlah proses, dan GPU.
+- **Dijalankan di:** semua server, server tertentu, atau server dengan label tertentu.
+
+Halaman ini menampilkan pemakaian tertinggi dalam 7 hari terakhir, supaya batasnya pas.
+
+## Health check
+
+| Cara | Dianggap sehat jika |
+| --- | --- |
+| Dari image | Pengecekan bawaan image berhasil. |
+| HTTP | Alamatnya menjawab dengan status yang diharapkan, biasanya 200. Butuh `curl` atau `wget` di image. |
+| Perintah | Perintahnya selesai tanpa error. |
+| Tidak ada | Prosesnya berjalan. |
+
+**Coba sekarang** menjalankan pengecekan di salinan yang sedang berjalan sebelum kamu menyimpannya. Pakai
+**Waktu persiapan** untuk service yang lama menyala. Kegagalan selama waktu itu tidak dihitung.
+
+## Lanjutan
+
+Perintah dan argumen, user, folder kerja, hostname, file config, izin kernel, batas sistem, server DNS,
+label, dan tujuan log. Hampir semua service berjalan baik tanpa mengubah bagian ini.
+
+## Raw
+
+Pindah dari **Visual** ke **Raw** untuk mengubah service yang sama sebagai
+[teks Compose](/id/services/compose). Perubahan di satu sisi terlihat di sisi lain.
+
+## Kalau orang lain sudah mengubahnya
+
+Zwarm memberi tahu kalau service berubah saat kamu sedang mengubahnya. Muat pengaturan terbaru, lalu ulangi
+perubahanmu.

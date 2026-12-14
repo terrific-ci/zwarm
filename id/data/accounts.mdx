@@ -1,0 +1,87 @@
+---
+title: "Akun database"
+description: "Beri tiap app akun sendiri, tentukan izinnya per tabel, kelompok key, atau bucket, dan ganti password dengan aman."
+---
+
+Kalau semua service masuk sebagai admin, satu app yang bermasalah bisa menghilangkan semua datamu. Zwarm
+memudahkan kamu memberi tiap app akun sendiri yang tidak bisa menghapus.
+
+Berlaku untuk **PostgreSQL, MySQL, MariaDB, Redis**, dan **Zee3**. Buka service-nya, lalu tab **Akun
+database**.
+
+<Frame>
+  <img src="/images/accounts.png" alt="Halaman Akun database dengan akun untuk app dan admin, dan tabel izin" />
+</Frame>
+
+## App atau admin
+
+| | Akun app | Akun admin |
+| --- | --- | --- |
+| Untuk | Service | Orang yang mengurus database |
+| Baca dan tulis | Ya, bisa dibatasi | Semuanya |
+| Hapus | Hanya di yang kamu centang | Semuanya |
+| Ubah struktur | Tidak | Ya |
+
+## Buat akun
+
+<Steps>
+  <Step title="Pilih untuk siapa">
+    Pilih **Buat akun**, lalu **App** atau **Admin**, dan beri nama.
+  </Step>
+  <Step title="Tentukan izinnya">
+    Centang Baca, Tulis, dan Hapus untuk tiap baris. Isi barisnya tergantung mesinnya:
+
+    | Mesin | Izin diatur per |
+    | --- | --- |
+    | PostgreSQL, MySQL, MariaDB | Tabel |
+    | Redis | Kelompok key, yaitu awalan nama key |
+    | Zee3 | Bucket |
+
+    Centang **Hapus** hanya kalau app memang butuh. Kalau isi tabel lain ikut terhapus, Zwarm
+    menyebutkannya.
+  </Step>
+  <Step title="Pilih siapa yang memakai">
+    Pilih satu service, lalu Zwarm memasukkan akun barunya ke secret dan variable service itu. Salinannya
+    dimulai ulang satu per satu. Bisa juga nanti.
+  </Step>
+  <Step title="Batasi waktunya, kalau perlu">
+    Akun mati sendiri setelah waktunya habis. Cocok untuk orang yang hanya membantu seminggu. Waktunya bisa
+    diperpanjang.
+  </Step>
+</Steps>
+
+Password dibuat oleh Zwarm. Untuk app, password langsung disimpan di secret. Untuk admin, password hanya
+ditampilkan sekali, jadi segera salin.
+
+Ingin tahu apa yang dijalankan Zwarm? Pilih **Lihat SQL** atau **Lihat perintah**.
+
+## Migrasi
+
+Akun app sengaja tidak bisa membuat atau mengubah tabel. Jalankan migrasi dengan akun admin.
+
+Tabel yang dibuat belakangan mengikuti baris **Tabel baru nanti**.
+
+## Ganti password
+
+Pilih **Ganti password** di akunnya. Untuk service, Zwarm memasang password baru dan memulai ulang salinannya
+satu per satu. Kalau mesinnya mendukung, password lama dan baru sama-sama berlaku sampai semua salinan
+pindah.
+
+Kalau password dipegang seseorang, yang baru ditampilkan sekali untuk kamu teruskan.
+
+## Saran
+
+Zwarm menandai akun yang perlu dilihat:
+
+- Beberapa service memakai satu akun. **Pisahkan** memberi salah satunya akun sendiri.
+- Ada service yang masuk sebagai admin.
+- Ada akun tanpa password.
+- Ada akun app yang bisa mengubah struktur tabel, biasanya karena dibuat di luar Zwarm.
+
+## Yang perlu diketahui
+
+- Akun utama tidak bisa dihapus atau dimatikan. Zwarm memakainya untuk mengatur akun lain.
+- Akun yang masih dipakai service tidak bisa dihapus. Pindahkan service-nya dulu.
+- Zwarm tahu siapa yang memakai sebuah akun dari variable tiap service. Kalau username dan password-nya tidak
+  ditemukan di sana, pindahkan service itu secara manual.
+- Untuk database lain, seperti MongoDB, pakai alat bawaan mesinnya.

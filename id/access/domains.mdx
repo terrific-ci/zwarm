@@ -1,0 +1,64 @@
+---
+title: "Domain dan port"
+description: "Sambungkan domain ke service, dengan HTTPS, cache, penyaring serangan, password, atau halaman perbaikan."
+---
+
+**Akses** menampilkan semua domain, tujuannya, dan apakah DNS serta sertifikatnya sudah siap.
+
+<Frame>
+  <img src="/images/access.png" alt="Halaman Akses dengan domain, service yang dibuka tiap domain, dan port terbuka" />
+</Frame>
+
+## Tambah domain
+
+Butuh [DNZ Proxy](/id/access/proxy).
+
+<Steps>
+  <Step title="Isi domainnya">
+    Pilih **Tambah domain**, lalu ketik namanya, misalnya `shop.example.com`.
+  </Step>
+  <Step title="Pilih yang dibuka">
+    Sebuah service dan port-nya, atau **Alamat lain** untuk mengalihkan pengunjung ke tempat lain.
+  </Step>
+  <Step title="Arahkan domain ke server">
+    Kalau domainnya ada di akun Cloudflare kamu, Zwarm yang mengurusnya. Kalau tidak, buat catatan A di penyedia
+    DNS dengan IP yang ditampilkan Zwarm.
+  </Step>
+</Steps>
+
+Sertifikat dibuat setelah domain mengarah ke server kamu.
+
+<Note>
+  Zwarm tidak pernah mengubah catatan DNS yang bukan buatannya. Kalau nama ini sudah ada di Cloudflare, hapus
+  catatan lamanya atau arahkan sendiri ke server kamu.
+</Note>
+
+## Pilihan tiap domain
+
+| Pilihan | Kegunaan |
+| --- | --- |
+| **HTTPS** | Membuat sertifikat dan memperpanjangnya. |
+| **Alihkan www** | `www.example.com` membuka `example.com`. |
+| **Percepat halaman** | Menyimpan gambar dan file yang sering dibuka. |
+| **Saring serangan** | Menolak permintaan yang mencurigakan. |
+| **Minta password** | Hanya yang punya username dan password bisa masuk. |
+| **Halaman perbaikan** | Menampilkan pesanmu saat service sedang diperbaiki. |
+
+## Buka port
+
+Pakai ini kalau proxy kamu perlu mencapai sebuah service, atau kalau service-nya tidak memakai HTTP.
+
+Pilih **Buka port**, lalu service-nya, port yang didengarkannya, dan port yang dibuka. Port itu terbuka di semua
+server.
+
+Database punya cara sendiri untuk dibuka, dengan daftar IP yang boleh masuk. Lihat
+[Sambungkan ke database](/id/data/connect).
+
+## Domain belum aktif?
+
+| Status | Yang perlu dilakukan |
+| --- | --- |
+| **Menunggu** | DNS baru saja diubah. Tunggu beberapa menit. |
+| **Diatur sendiri** | Arahkan domain ke IP yang tampil di halamannya. |
+| **Milik catatan lain** | Nama ini sudah ada di Cloudflare. Hapus atau ubah catatannya. |
+| Sertifikat **Gagal dibuat** | Buka sertifikatnya. Penyebabnya tertulis di sana, dan dicoba lagi otomatis. |

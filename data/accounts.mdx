@@ -1,0 +1,87 @@
+---
+title: "Database accounts"
+description: "Give each app its own account, choose per table, key group or bucket what it can do, and replace passwords safely."
+---
+
+When every app signs in as admin, one broken app can lose all your data. Zwarm makes it easy to give each
+app its own account that can't delete.
+
+It works for **PostgreSQL, MySQL, MariaDB, Redis** and **Zee3**. Open the service, then the **Database
+accounts** tab.
+
+<Frame>
+  <img src="/images/accounts.png" alt="The Database accounts page with accounts for apps and admins, and a permission table" />
+</Frame>
+
+## App or admin
+
+| | App account | Admin account |
+| --- | --- | --- |
+| For | Services | People who run the database |
+| Read and write | Yes, you can limit it | Everything |
+| Delete | Only where you tick it | Everything |
+| Change structure | No | Yes |
+
+## Create an account
+
+<Steps>
+  <Step title="Choose who it is for">
+    Choose **Create account**, then **App** or **Admin**, and give it a name.
+  </Step>
+  <Step title="Choose what it can do">
+    Tick Read, Write and Delete per item. What an item is depends on the engine:
+
+    | Engine | Permissions are per |
+    | --- | --- |
+    | PostgreSQL, MySQL, MariaDB | Table |
+    | Redis | Key group, the start of a key's name |
+    | Zee3 | Bucket |
+
+    Tick **Delete** only where the app really needs it. If rows in other tables would be deleted too,
+    Zwarm says which.
+  </Step>
+  <Step title="Choose who uses it">
+    Pick a service and Zwarm puts the new account in its secrets and variables. Its copies restart one by
+    one. You can also leave this for later.
+  </Step>
+  <Step title="Set a time limit, if you want">
+    The account turns itself off when time runs out. Handy for someone who helps out for a week. You can
+    extend it.
+  </Step>
+</Steps>
+
+Zwarm makes the password. For an app it goes straight into a secret. For an admin it is shown once, so
+copy it right away.
+
+Want to see what Zwarm runs? Choose **View SQL** or **View commands**.
+
+## Migrations
+
+App accounts can't create or change tables, on purpose. Run migrations with an admin account.
+
+Tables made later are covered by the **Future tables** row.
+
+## Change a password
+
+Choose **Change password** on the account. For services, Zwarm puts the new password in place and restarts
+their copies one by one. Where the engine allows it, the old and new password both work until every copy
+has moved.
+
+If a person holds the password, you see the new one once, to pass on.
+
+## Suggestions
+
+Zwarm points out accounts that are worth a look:
+
+- Several services share one account. **Split off** gives one of them its own.
+- A service signs in as admin.
+- An account has no password.
+- An app account can change the table structure, usually because it was made outside Zwarm.
+
+## Good to know
+
+- The main account can't be deleted or turned off. Zwarm uses it to manage the others.
+- An account that a service still uses can't be deleted. Move the service first.
+- Zwarm finds out who uses an account from each service's variables. If it can't find the username and
+  password there, move that service by hand.
+- For other databases, such as MongoDB, use the engine's own tools.

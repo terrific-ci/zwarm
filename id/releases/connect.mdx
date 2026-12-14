@@ -1,0 +1,56 @@
+---
+title: "Hubungkan GitHub atau GitLab"
+description: "Hubungkan akun atau organisasi GitHub, GitLab.com, atau GitLab milikmu supaya service mengikuti repo."
+---
+
+Hubungkan akun di **Integrasi**, lalu pilih repo saat memasang service. Boleh lebih dari satu akun.
+
+## GitHub
+
+Kamu menyetujui izinnya di GitHub, jadi tidak ada token yang perlu disalin.
+
+<Steps>
+  <Step title="Pilih tempat memasang">
+    Akun pribadi, atau organisasi yang kamu miliki.
+  </Step>
+  <Step title="Buat GitHub App">
+    GitHub membuat app khusus untuk Zwarm kamu, dengan izin yang sudah diisi.
+  </Step>
+  <Step title="Pilih reponya">
+    Semua atau beberapa saja. Bisa diubah di GitHub kapan saja.
+  </Step>
+</Steps>
+
+| Izin | Dipakai untuk |
+| --- | --- |
+| Membaca kode | Menemukan git tag dan commit yang dirilis |
+| Membaca dan menjalankan ulang Actions | Menampilkan status dan log, serta menjalankan ulang atau menghentikan saat kamu menekan tombolnya |
+| Menandai commit | Menampilkan hasil rilis di GitHub |
+
+Zwarm tidak bisa mengubah kode kamu.
+
+## GitLab
+
+Bisa GitLab.com maupun GitLab di server sendiri, termasuk di jaringan kantor.
+
+1. Pilih **GitLab.com** atau **Server sendiri**, dan isi alamatnya kalau milikmu.
+2. Buat access token dengan izin `api`, lalu tempel.
+3. Kalau GitLab kamu memakai sertifikat buatan sendiri, tambahkan sertifikat CA-nya.
+
+Token disimpan terenkripsi dan tidak ditampilkan lagi. Zwarm mengingatkan 14 hari sebelum token berakhir.
+
+## Kalau Zwarm tidak bisa dihubungi dari internet
+
+Rilis otomatis tetap berjalan. Biasanya GitHub dan GitLab yang mengabari Zwarm saat ada kode baru. Kalau mereka
+tidak bisa menghubunginya, Zwarm mengecek sendiri setiap menit.
+
+## Login ke registry
+
+Untuk image privat, tambahkan login di **Integrasi → Registry**. Semua server memakai login yang sama.
+Password-nya dicoba dulu sebelum disimpan, dan disimpan terenkripsi.
+
+## Berikutnya
+
+<Card title="Rilis otomatis" icon="code-branch" href="/id/releases/automatic">
+  Pasang versi baru setiap kali build berhasil.
+</Card>

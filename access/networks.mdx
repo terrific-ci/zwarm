@@ -1,0 +1,48 @@
+---
+title: "Networks"
+description: "See which services can reach each other, test a connection, and encrypt traffic between servers."
+---
+
+Services can only reach each other when they share a network. **Network** draws this as a map. Click a
+service to see what it can and can't reach.
+
+<Frame>
+  <img src="/images/networks.png" alt="The Network page: a map of which service can reach which, with the selected service highlighted" />
+</Frame>
+
+## Change who can reach whom
+
+Choose a service, then **Change networks**. Its copies restart one by one.
+
+Keep databases off networks they don't need to be on. Services with a domain stay on the proxy's network,
+otherwise visitors can't reach them.
+
+## Test a connection
+
+Failing connections are listed at the top, with the likely reason. To test another one, choose
+**Check another connection**, then a service and an address such as `db:5432`. Zwarm tries it from every
+server that runs the service.
+
+| Result | Usually means |
+| --- | --- |
+| **Refused** | The target isn't running, or listens on another port. |
+| **No answer** | A firewall is in the way. |
+| **Unknown name** | The name is misspelled, or they don't share a network. |
+
+## Encrypt traffic between servers
+
+Turn this on if your servers talk over a network you don't trust.
+
+Docker can only encrypt a network when it is created. So Zwarm makes a new network, moves the services one
+by one, then deletes the old one. Addresses and domains stay the same. Services with a single copy stop
+briefly.
+
+<Note>
+  Encryption uses the ESP protocol between servers. Open it if a firewall sits between them. CPU use goes
+  up slightly.
+</Note>
+
+## Create or delete a network
+
+**Create network** asks for a name and whether to encrypt it. A network can be deleted once no service
+uses it.

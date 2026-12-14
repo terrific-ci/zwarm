@@ -1,0 +1,65 @@
+---
+title: "Mengatasi masalah"
+description: "Masalah yang sering muncul pada Zwarm, agen, dan swarm, beserta cara memperbaikinya."
+---
+
+## Baca log Zwarm
+
+Zwarm tidak menampilkan service miliknya sendiri, jadi baca lognya di pengendali:
+
+```bash
+sudo docker service logs --tail 100 zwarm_server
+```
+
+Untuk log agen, di servernya:
+
+```bash
+sudo docker logs --tail 100 zwarm-agent
+```
+
+## Masalah yang sering muncul
+
+<AccordionGroup>
+  <Accordion title="Zwarm kosong dan meminta akun baru">
+    Zwarm pindah ke pengendali lain, sedangkan datanya masih di server lama. Kunci ke server lama di
+    `zwarm.yml` dengan `node.hostname == <server>`, lalu jalankan lagi.
+  </Accordion>
+  <Accordion title="“Agen belum melapor”">
+    Agen tidak berjalan, atau tidak bisa menghubungi Zwarm. Periksa lognya. Kalau alamatnya salah, buka
+    Zwarm di alamat yang bisa dihubungi server, lalu jalankan
+    [perintah tambah server](/id/servers/add) yang baru.
+  </Accordion>
+  <Accordion title="Server tersambung lalu terputus">
+    Buka `7946/tcp` dan `7946/udp` di kedua server. Kalau service di server berbeda tidak bisa saling
+    menghubungi, biasanya `4789/udp` yang belum dibuka.
+  </Accordion>
+  <Accordion title="Server sudah tergabung di swarm lain">
+    Keluar dulu dari swarm lama, lalu jalankan perintahnya lagi:
+
+    ```bash
+    sudo docker swarm leave
+    ```
+  </Accordion>
+  <Accordion title="Salinan belum dapat tempat">
+    Tidak ada server dengan sisa memori sebesar yang disediakan untuk tiap salinan. Turunkan **Memori per
+    salinan**, kurangi salinan lain, atau [tambah server](/id/servers/add).
+  </Accordion>
+  <Accordion title="“Kehabisan memori”">
+    Service melewati batas memorinya lalu dihentikan. Naikkan **Batas memori** di **Ubah → Server dan sumber
+    daya**. Halaman itu menampilkan pemakaian tertinggi dalam 7 hari terakhir.
+  </Accordion>
+  <Accordion title="Satu service tidak bisa menghubungi service lain">
+    Buka **Jaringan**, lalu pakai **Cek sambungan lain**. Zwarm mencoba alamatnya dari semua server tempat
+    service itu berjalan, lalu memberi tahu penyebab gagalnya.
+  </Accordion>
+  <Accordion title="“Service ini belum diurus Zwarm”">
+    Service itu dibuat di luar Zwarm. [Impor dulu](/id/services/import). Tidak ada yang dimulai ulang.
+  </Accordion>
+  <Accordion title="“Terlalu sering mencoba” saat masuk">
+    Setelah 5 kali salah password atau kode, tunggu satu menit sebelum mencoba lagi.
+  </Accordion>
+  <Accordion title="Lupa password">
+    Minta [tautan reset](/id/team/sign-in#reset-password) ke Pemilik atau Admin. Pemilik terakhir tidak bisa
+    direset dari luar, jadi beri role Pemilik ke satu orang lagi.
+  </Accordion>
+</AccordionGroup>

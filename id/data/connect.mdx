@@ -1,0 +1,56 @@
+---
+title: "Sambungkan ke database"
+description: "Sambungkan service atau komputermu ke database, lewat swarm, DNZ Proxy, atau port langsung."
+---
+
+Tab **Ringkasan** di sebuah database menampilkan siapa yang memakainya, berapa koneksi yang terbuka, dan
+alamat yang bisa disalin.
+
+## Sambungkan service ke akun
+
+Di tab **Akun database**, pilih **Sambungkan** pada satu akun, lalu pilih service di jaringan yang sama. Zwarm
+mengisi alamat dan password-nya di service itu, lalu salinannya dimulai ulang satu per satu.
+
+Kalau ingin mengisinya sendiri, salin alamatnya dan tambahkan ke
+[secret dan variable](/id/services/secrets-and-variables) service. Alamat yang disalin tidak berisi password.
+Password-nya ada di secret yang namanya tertulis di sebelahnya.
+
+## Tiga jalan masuk
+
+| Alamat | Untuk | Yang terlihat dari luar |
+| --- | --- | --- |
+| **Di dalam swarm** | Service di jaringan yang sama | Tidak ada. Tidak terbuka ke internet. |
+| **Lewat DNZ Proxy** | Komputer di luar swarm | Hanya alamat proxy |
+| **Port langsung** | Komputer di luar, tanpa domain | Alamat server |
+
+## Buka dari luar
+
+Pakai ini untuk menghubungi database dari laptop, misalnya.
+
+<Steps>
+  <Step title="Pilih jalannya">
+    Pilih **Lewat DNZ Proxy** atau **Port langsung**, lalu **Buka**. DNZ Proxy lebih aman karena alamat server
+    tidak terlihat. Cara ini butuh [DNZ Proxy](/id/access/proxy) dan sebuah domain.
+  </Step>
+  <Step title="Batasi yang boleh masuk">
+    Isi alamat IP yang boleh tersambung, misalnya `203.0.113.7` atau `198.51.100.0/24`. Dengan `0.0.0.0/0`,
+    siapa saja bisa mencoba masuk.
+  </Step>
+  <Step title="Masuk dengan akun terbatas">
+    Buat [akun app](/id/data/accounts), jangan pakai akun utama.
+  </Step>
+</Steps>
+
+Membuka port langsung memulai ulang database satu kali, jadi koneksinya terputus sebentar.
+
+**Tutup akses** langsung memutus komputer di luar swarm. Service di dalam tidak terpengaruh.
+
+<Note>
+  Zee3 yang dibuka lewat DNZ Proxy mendapat alamat HTTPS biasa. Alamat ini tidak bisa dibatasi per IP, jadi
+  siapa saja bisa membukanya, tetapi kunci akses tetap dibutuhkan.
+</Note>
+
+## Bucket di Zee3
+
+Di tab **Kunci akses**, buat bucket dengan **Buat bucket**, dan satu kunci akses untuk tiap app. Nama bucket
+terdiri dari 3 sampai 63 huruf kecil, angka, atau tanda hubung.

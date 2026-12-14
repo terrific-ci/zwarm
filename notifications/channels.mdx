@@ -1,0 +1,52 @@
+---
+title: "Notifications"
+description: "Get a message on Telegram, email, Slack, WhatsApp and more when something breaks, without the noise."
+---
+
+Choose **Notifications → Add channel**, fill in the details, and press **Send test**.
+
+<Frame>
+  <img src="/images/notifications.png" alt="The Notifications page with channels, a table of events per channel, and quiet settings" />
+</Frame>
+
+## Channels
+
+| Channel | What you need |
+| --- | --- |
+| **Telegram** | A bot token from @BotFather. Add the bot to your group and send `/start`. |
+| **Email** | An SMTP server, or an API key from Resend or SendGrid |
+| **Slack** | The URL of an Incoming Webhook |
+| **Discord** | A webhook URL, from the channel's Integrations settings |
+| **Microsoft Teams** | A webhook URL from Workflows |
+| **ntfy** | A server and a topic. Use a name that's hard to guess, because anyone who knows it can read it. |
+| **WhatsApp** | A Twilio account and an approved message template. Variable 1 is the title, variable 2 the message. |
+| **SMS** | A Twilio account and a sender number |
+| **Webhook** | Your own address. See [Webhook](/notifications/webhook). |
+
+Each channel has its own language. Twilio charges per message, so keep WhatsApp and SMS for emergencies.
+
+## What gets sent
+
+Choose **All**, **What needs attention** or **Emergencies only** for each channel, or tick events one by one
+in the table.
+
+| Event | Sent when |
+| --- | --- |
+| A service fails or stops | It stays down for 20 seconds |
+| A server disconnects | It stays away for 20 seconds |
+| An update fails | Also when a git token is refused or about to expire |
+| RAM, CPU or disk nearly full | CPU or RAM is over 90% for 5 minutes, or a disk is over 90% |
+| A certificate fails to renew | Also 14 days before an uploaded one expires |
+| Security problems | The hourly check finds something new |
+| Back to normal | A problem is solved |
+| An update succeeds | A new version runs |
+| A patch is available | There is a newer version of something you run |
+
+**Emergencies only** sends services that stop, servers that disconnect, and critical security problems.
+
+## Keep it quiet
+
+- **Merge repeated messages.** One problem, one message. On by default.
+- **Quiet hours.** Between 22:00 and 06:00 only emergencies get through. On by default, and you can change
+  the hours.
+- **Daily summary.** One email in the morning. Needs an Email channel.

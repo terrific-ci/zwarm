@@ -1,0 +1,58 @@
+---
+title: "Copies, updates and going back"
+description: "Scale a service, install a new version, choose how copies are replaced and return to an earlier version."
+---
+
+## Change the number of copies
+
+Use **Copies** on the service page. Zwarm shows how many more fit on your servers. Services that store
+data are locked at 1 copy.
+
+## Install a new version
+
+Change **Version** in **Edit**, or let a [pipeline release it](/releases/automatic). Copies are replaced
+the way you set under **Edit → Copies and updates**:
+
+| Setting | New services start with | What it does |
+| --- | --- | --- |
+| Replaced at a time | 1 | More is faster, with fewer copies left to serve. |
+| Delay | 10 seconds | The wait between copies. |
+| Watched for | 30 seconds | How long a new copy must keep running to count. |
+| Order | Stop the old one first | *Start the new one first* doesn't cut visitors off, but needs more memory. |
+| If it fails | Go back to the old version | Or pause, or continue. |
+| Allowed to fail | 0% | The share of copies that may fail. |
+
+The page tells you in plain words what will happen, and about how long it takes.
+
+## When an update pauses
+
+If **If it fails** is set to *Pause the update*, the old copies keep serving and the service shows up
+under what needs attention. Read the log of the failed copy on the service page, then choose **Resume
+update** or **Go back**.
+
+## Go back
+
+**Latest releases** on the service page lists earlier versions. Choose **Go back to …** to install one
+again. Copies are replaced one by one.
+
+[Disk cleanup](/servers/storage) keeps the last two versions of each image, so you can always go back one
+step.
+
+## Patches for known products
+
+Once a day Zwarm checks for new versions of products it knows, such as PostgreSQL, MySQL, MariaDB,
+MongoDB, Redis, Valkey, RabbitMQ, Kafka, Grafana and WordPress. The service shows how many patches behind
+it is and how long its version is supported.
+
+Choose the patch to see what happens, including which services can't reach it in the meantime. If the new
+version doesn't start, the old one runs again.
+
+<Warning>
+  A new major version of PostgreSQL can't read the old data. Zwarm doesn't install it directly. Install
+  the new version as a new service, then move the data over.
+</Warning>
+
+## Restart
+
+**Restart** replaces copies one at a time, so visitors aren't cut off. *All at once* is faster, with a few
+seconds offline.

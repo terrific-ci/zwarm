@@ -1,0 +1,36 @@
+---
+title: "SSH"
+description: "Matikan password SSH, ganti port, atau tutup SSH sepenuhnya, tanpa terkunci di luar."
+---
+
+Siapa pun di internet bisa menebak password SSH berulang kali. Kunci SSH tidak bisa ditebak.
+
+## Matikan password
+
+Pilih **Tinjau** di sebelah **SSH masih menerima password**. Zwarm memeriksa tiga hal dulu:
+
+- Kunci SSH sudah terpasang di tiap server.
+- Kunci itu pernah dipakai dalam 30 hari terakhir.
+- Siapa yang masih masuk dengan password, supaya kuncinya bisa dipasang dulu.
+
+Setelah itu server diubah satu per satu.
+
+<Note>
+  Kalau tidak dikonfirmasi dalam 5 menit, pengaturan lama kembali. Sambungan yang sedang terbuka tetap jalan, jadi
+  coba masuk dari jendela kedua sebelum mengonfirmasi.
+</Note>
+
+Zwarm menulis pengaturannya di `/etc/ssh/sshd_config.d/00-zwarm.conf` dan tidak mengubah file milikmu.
+
+## Batasi atau pindahkan SSH
+
+Di halaman **Firewall**, ubah baris SSH untuk:
+
+- **Membatasi siapa yang boleh masuk** ke alamat IP tertentu.
+- **Mengganti port.** Port lama baru ditutup setelah yang baru berhasil dites.
+- **Menutup SSH.** Server lalu hanya bisa dibuka dari [terminal di Zwarm](/id/servers/terminal).
+
+<Warning>
+  Sebelum menutup SSH, coba dulu terminal Zwarm, dan pastikan server bisa dibuka lewat konsol dari penyedianya
+  kalau suatu saat agennya mati.
+</Warning>

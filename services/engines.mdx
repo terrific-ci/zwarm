@@ -1,0 +1,81 @@
+---
+title: "Ready-made engines"
+description: "Databases, caches, object storage and message queues that Zwarm installs with a password, storage and a health check."
+---
+
+Pick a type, then an engine. Zwarm offers the versions found in the registry and fills in the rest.
+
+## Databases
+
+| Engine | Port | Memory | App account included |
+| --- | --- | --- | --- |
+| PostgreSQL | 5432 | 512 MB | Yes |
+| MySQL | 3306 | 512 MB | Yes |
+| MariaDB | 3306 | 512 MB | Yes |
+| MongoDB | 27017 | 512 MB | Yes |
+| Oracle (free edition, up to 12 GB of data) | 1521 | 2 GB | No |
+| SQL Server (Express) | 1433 | 2 GB | No |
+
+SQL Server asks you to accept Microsoft's license first.
+
+## Caching
+
+| Engine | Port | Memory |
+| --- | --- | --- |
+| Redis | 6379 | 256 MB |
+| Valkey | 6379 | 256 MB |
+| Memcached | 11211 | 256 MB |
+| Dragonfly | 6379 | 512 MB |
+
+For Redis, Valkey and Dragonfly you choose what happens when memory is full, and whether the cache is
+saved to disk. A quarter of the memory is kept free for that work. Memcached has no password and saves
+nothing to disk.
+
+## Object storage
+
+Every option speaks S3, so your services only need an address and keys.
+
+| Engine | S3 port | Admin panel | Memory |
+| --- | --- | --- | --- |
+| Zee3 (recommended) | 9000 | 9001 | 512 MB |
+| RustFS | 9000 | 9001 | 512 MB |
+| Garage | 3900 | None | 256 MB |
+| SeaweedFS | 8333 | 9333 | 512 MB |
+| MinIO | 9000 | 9001 | 512 MB |
+
+Zwarm makes the access keys and the first bucket. Garage uses the region `garage`.
+
+## Message queues
+
+| Engine | Port | Admin panel | Memory |
+| --- | --- | --- | --- |
+| RabbitMQ | 5672 | 15672 | 512 MB |
+| NATS, with JetStream | 4222 | 8222 | 256 MB |
+| Kafka | 9092 | None | 1 GB |
+
+Kafka is installed without a password. Keep it on the internal network.
+
+## What Zwarm sets up
+
+- **A random password**, saved as a secret in
+  [Secrets and Variables](/services/secrets-and-variables). It is named after the service, such as
+  `postgres_password`.
+- **A second account for your app**, on databases marked above. It is called `app`, reads and writes,
+  and can't delete data. Its password is `postgres_app_password`.
+- **A volume** that stays when the service is deleted, on the server you choose. Pick one you rarely
+  replace.
+- **A health check**, and a restart if the engine stops.
+- **One copy**, locked, and closed to the internet.
+
+Memory is a starting point. Change it while installing, or later in **Edit → Servers and resources**.
+
+## Use it from another service
+
+Other services in the same group reach it by name. With a PostgreSQL service named `postgres`:
+
+```text
+postgres://app:<password>@postgres:5432/<database>
+```
+
+To fill in the address and password for you, use
+[**Connect**](/data/connect#connect-a-service-to-an-account) on the accounts page.

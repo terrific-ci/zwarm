@@ -1,0 +1,32 @@
+---
+title: "Import running services"
+description: "Let Zwarm manage services that were installed without it. Nothing restarts."
+---
+
+Services that already run on the swarm show up in Zwarm right away, marked **Not imported**. You can look
+at them, but not change them. Import them to edit, update and scale them from Zwarm.
+
+<Steps>
+  <Step title="Open the list">
+    Go to **Services → New service → Import running services**. A notice on the Services page leads there
+    too.
+  </Step>
+  <Step title="Pick services">
+    Choose the type and group of each service. Zwarm suggests both.
+  </Step>
+  <Step title="Check the secrets">
+    Values that look like passwords are already ticked. Ticked values are hidden in Zwarm from now on.
+  </Step>
+  <Step title="Import">
+    Zwarm only adds labels to the service. Containers keep running as they are.
+  </Step>
+</Steps>
+
+## Good to know
+
+- **Compose files you deployed before still work.** If you run `docker stack deploy` again with the old
+  file, it overwrites what you changed in Zwarm. Pick one place to make changes.
+- **Databases** stay on the server that holds their data. Import them before you
+  [empty or remove](/servers/overview#empty-a-server) that server. Zwarm refuses to empty it otherwise,
+  to protect the data.
+- **Your existing proxy** keeps running. See [Proxy](/access/proxy) to connect DNZ you already have.

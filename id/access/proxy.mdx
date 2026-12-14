@@ -1,0 +1,70 @@
+---
+title: "Proxy"
+description: "Tentukan cara pengunjung mencapai service: domain dan HTTPS lewat DNZ Proxy, atau port terbuka di belakang proxy sendiri."
+---
+
+Proxy menerima pengunjung lalu meneruskannya ke service yang tepat. Ada dua cara. Pilih di **Akses → Atur
+proxy**, dan bisa diganti kapan saja.
+
+| | Otomatis dengan DNZ Proxy | Pakai proxy sendiri |
+| --- | --- | --- |
+| Tugas kamu | Mengetik nama domain | Mengatur domain di proxy kamu |
+| Sertifikat HTTPS | Dibuat dan diperpanjang otomatis | Diurus proxy kamu |
+| Yang dibuka Zwarm | Port 80 dan 443 | Satu port per service |
+
+## Otomatis dengan DNZ Proxy
+
+<Steps>
+  <Step title="Kosongkan port 80 dan 443">
+    Keduanya harus kosong di server yang dipilih. Kalau ada proxy lain di sana, matikan dulu.
+  </Step>
+  <Step title="Pilih server yang menerima pengunjung">
+    Pilih lebih dari satu supaya situs tetap terbuka saat satu server mati. IP publiknya terbaca otomatis. Ubah
+    kalau server ada di belakang router.
+  </Step>
+  <Step title="Isi token Cloudflare, kalau kamu memakainya">
+    Dengan token, Zwarm menuliskan catatan DNS domainmu. Token butuh izin **Zone Read** dan **DNS Edit**. Tanpa
+    token, arahkan sendiri domainmu ke server.
+  </Step>
+  <Step title="Setujui ketentuan Let's Encrypt">
+    Alamat email boleh kosong.
+  </Step>
+</Steps>
+
+Zwarm memasang DNZ Proxy di server yang kamu pilih, tanpa server DNS yang juga dimiliki DNZ. Salinan yang
+bertambah atau berkurang diikuti otomatis.
+
+### Pakai DNZ yang sudah ada
+
+Pilih **Pakai yang sudah ada**, pilih service-nya, lalu isi username dan password superadmin DNZ.
+
+## Pakai proxy sendiri
+
+Zwarm hanya membuka port. Arahkan proxy kamu ke IP server mana pun dan port service-nya. Pengunjung tetap
+sampai ke salinan yang berjalan, walau ada di server lain.
+
+<Warning>
+  Port yang dibuka bisa dihubungi siapa saja. Kalau hanya untuk proxy kamu, batasi di
+  [firewall](/id/security/firewall).
+</Warning>
+
+## Pindah ke proxy sendiri
+
+Siapkan proxy kamu dulu. Setelah pindah:
+
+- Domain berhenti lewat DNZ Proxy.
+- Database yang dibuka lewat domain tidak bisa lagi dihubungi dengan cara itu.
+- Catatan DNS buatan Zwarm di Cloudflare dihapus.
+- DNZ Proxy yang dipasang Zwarm dilepas. DNZ yang sudah kamu punya sebelumnya tetap berjalan, tanpa domain yang
+  ditambahkan Zwarm.
+
+## Berikutnya
+
+<CardGroup cols={2}>
+  <Card title="Domain" icon="globe" href="/id/access/domains">
+    Sambungkan domain ke service.
+  </Card>
+  <Card title="Sertifikat" icon="lock" href="/id/access/certificates">
+    Lihat, perpanjang, dan unggah sertifikat.
+  </Card>
+</CardGroup>

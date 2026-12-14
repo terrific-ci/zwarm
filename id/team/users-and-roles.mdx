@@ -1,0 +1,52 @@
+---
+title: "Pengguna dan role"
+description: "Undang rekan, pilih salah satu dari empat role, batasi ke service tertentu, dan lihat siapa mengubah apa."
+---
+
+Beri setiap orang akun sendiri. Kamu bisa melihat siapa melakukan apa, dan mencabut akses satu orang tanpa
+mengganggu yang lain.
+
+<Frame>
+  <img src="/images/users.png" alt="Halaman Pengguna dengan role, akses service, dan kode verifikasi tiap orang" />
+</Frame>
+
+## Role
+
+| | Pemilik | Admin | Pengelola service | Pelihat |
+| --- | --- | --- | --- | --- |
+| Lihat status dan log | Ya | Ya | Service pilihan | Service pilihan |
+| Pasang, perbarui, dan atur salinan service | Ya | Ya | Service pilihan | Tidak |
+| Ganti secret dan variable | Ya | Ya | Service pilihan | Tidak |
+| Domain, sertifikat, proxy, integrasi | Ya | Ya | Tidak | Tidak |
+| Tambah, lepas, dan amankan server | Ya | Ya | Tidak | Tidak |
+| Pakai folder server dan izin kernel | Ya | Ya | Tidak | Tidak |
+| Undang dan atur pengguna | Ya | Ya, kecuali Pemilik | Tidak | Tidak |
+| Tunjuk Pemilik | Ya | Tidak | Tidak | Tidak |
+
+Isi secret tidak pernah ditampilkan ke siapa pun, apa pun role-nya. Tombol yang tidak boleh dipakai sebuah role
+tidak ditampilkan.
+
+Pengelola service dan Pelihat mendapat **Semua service**, atau grup dan service yang kamu pilih.
+
+## Undang seseorang
+
+1. Buka **Pengguna → Undang pengguna**. Isi username, lalu pilih role dan service-nya.
+2. Salin tautannya dan kirim sendiri, misalnya lewat chat. Zwarm tidak mengirimkannya lewat email.
+
+Tautan berlaku sekali dan selama 24 jam. Rekanmu membuat password-nya sendiri. Kalau tautannya sudah lewat waktu,
+buka undangannya lalu pilih **Buat tautan baru**.
+
+## Ubah atau cabut akses
+
+Buka satu pengguna untuk mengganti role atau service-nya, mereset password, atau mengeluarkannya dari sebuah
+perangkat.
+
+- **Nonaktifkan** mengeluarkannya dari semua perangkat, tetapi akunnya tetap ada. Bisa diaktifkan lagi.
+- **Hapus pengguna** tidak bisa dibatalkan. Catatan aktivitasnya tetap ada.
+
+Harus selalu ada minimal satu Pemilik yang aktif.
+
+## Lihat siapa mengubah apa
+
+Tab **Aktivitas** mencatat semua perubahan, lengkap dengan waktu, orang, dan service-nya. Saring menurut pengguna,
+atau cari tindakannya. Yang dikerjakan Zwarm sendiri ditandai **Otomatis**.

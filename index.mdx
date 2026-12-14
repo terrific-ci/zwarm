@@ -1,0 +1,70 @@
+---
+title: "Introduction"
+description: "Zwarm runs a Docker Swarm from one place: install services from forms, connect domains, and look after servers, database accounts and security."
+---
+
+Zwarm ("Swarm With A Zee") is a web app for people who run one or more servers with Docker Swarm. You
+install and update services from forms instead of YAML, see what every server is doing, and fix most
+problems without opening an SSH session.
+
+It runs inside the swarm it manages: one Zwarm server, and a small agent on every server.
+
+<Frame>
+  <img src="/images/overview.png" alt="The Zwarm overview: domains, the proxy, services and their databases drawn as one map, with what needs attention on top" />
+</Frame>
+
+<CardGroup cols={2}>
+  <Card title="Quickstart" icon="rocket" href="/get-started/quickstart">
+    From an empty server to a running service.
+  </Card>
+  <Card title="Install" icon="download" href="/install/install">
+    Add Zwarm to a swarm you already have.
+  </Card>
+  <Card title="Import services" icon="file-import" href="/services/import">
+    Bring running services into Zwarm without restarting them.
+  </Card>
+  <Card title="Release from git" icon="code-branch" href="/releases/connect">
+    Connect GitHub or GitLab and install each successful build.
+  </Card>
+</CardGroup>
+
+## What you can do
+
+<AccordionGroup>
+  <Accordion title="Run services" icon="layer-group">
+    Install your own code, a ready-made database or a template. Edit, scale, restart and go back to an
+    earlier version. A raw Compose editor is there when you want it. See [Services](/services/overview).
+  </Accordion>
+  <Accordion title="Give every app its own database account" icon="key">
+    Create accounts in PostgreSQL, MySQL, MariaDB, Redis and Zee3, and choose per table who may delete.
+    See [Database accounts](/data/accounts).
+  </Accordion>
+  <Accordion title="Look after servers" icon="server">
+    See CPU, memory, disk and network. Add, empty, restart or remove a server, free up disk space, and
+    open a terminal that is recorded. See [Servers](/servers/overview).
+  </Accordion>
+  <Accordion title="Open services to the world" icon="globe">
+    Let DNZ Proxy handle domains and HTTPS, or publish ports and use your own proxy. See
+    [Proxy](/access/proxy).
+  </Accordion>
+  <Accordion title="Find and fix security problems" icon="shield">
+    Check SSH, the firewall, updates and images. Risky changes undo themselves unless you confirm them.
+    See [Security](/security/overview).
+  </Accordion>
+  <Accordion title="Work as a team" icon="users">
+    Invite people with one of four roles, and limit them to the services they need. See
+    [Users and roles](/team/users-and-roles).
+  </Accordion>
+</AccordionGroup>
+
+## Built-in guardrails
+
+- **Databases stay at one copy.** Zwarm locks the copy count of services that store data, because a
+  second copy would hold different data.
+- **App accounts can't delete.** A database account made for an app reads and writes, and deletes only
+  in the tables you tick.
+- **Firewall and SSH changes go back by themselves** if you don't confirm them in time, so you can't
+  lock yourself out.
+- **Volumes are never deleted** by disk cleanup, or when you delete a service.
+
+Zwarm's interface is in English and Indonesian.

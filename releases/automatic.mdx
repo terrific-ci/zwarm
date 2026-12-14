@@ -1,0 +1,119 @@
+---
+title: "Automatic releases"
+description: "Zwarm waits for your pipeline, finds the image it built, and replaces copies one by one."
+---
+
+Your pipeline builds and tests. When it succeeds, Zwarm installs the result. Zwarm never builds images
+itself.
+
+<Steps>
+  <Step title="You push to the branch">
+    Zwarm shows the pipeline's jobs and logs while it runs.
+  </Step>
+  <Step title="The pipeline succeeds">
+    Zwarm looks for the image that was built from that commit, for up to 1 hour.
+  </Step>
+  <Step title="Copies are replaced one by one">
+    The old version keeps serving until the new one is ready. The result is marked on the commit.
+  </Step>
+</Steps>
+
+## Set it up
+
+Choose a connected repo and a branch when you [install a service](/services/install). For a service that
+already runs, connect the repo from its **Releases** page.
+
+## Name your images so Zwarm can find them
+
+An image must be traceable to its commit. Any of these works:
+
+| How | Example for commit `3f9c2ab` |
+| --- | --- |
+| A git tag on the commit | Tag `v2.8.1`, image `2.8.1` or `v2.8.1` |
+| The commit as image tag | `3f9c2ab`, `sha-3f9c2ab`, `main-3f9c2ab`, or the full commit |
+| A label on an image with a version number | `org.opencontainers.image.revision` |
+
+<Warning>
+  `latest` doesn't work. It doesn't say which commit it came from.
+</Warning>
+
+## Example pipelines
+
+<CodeGroup>
+```yaml GitHub Actions
+# .github/workflows/release.yml
+name: release
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+permissions:
+  contents: read
+  packages: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/acme/shop
+          tags: |
+            type=sha,prefix=
+            type=semver,pattern={{version}}
+      - uses: docker/build-push-action@v6
+        with:
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+```
+
+```yaml GitLab CI
+# .gitlab-ci.yml
+stages: [build]
+
+build:
+  stage: build
+  image: docker:28
+  services: [docker:28-dind]
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_COMMIT_TAG
+  script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+    - VERSION="${CI_COMMIT_TAG:-$CI_COMMIT_SHORT_SHA}"
+    - docker build --label "org.opencontainers.image.revision=$CI_COMMIT_SHA" -t "$CI_REGISTRY_IMAGE:$VERSION" .
+    - docker push "$CI_REGISTRY_IMAGE:$VERSION"
+```
+</CodeGroup>
+
+Zwarm shows this file with your own image name filled in.
+
+## Release rules
+
+| Rule | On | Off |
+| --- | --- | --- |
+| **Release automatically** | Installs after each successful pipeline | Waits until you press **Release now** |
+| **Go back if it fails** | Puts the previous version back | Pauses and waits for you |
+
+A release fails if the new copies aren't ready after 15 minutes.
+
+If several pipelines finish close together, only the newest is installed. Pipelines that finished before
+you connected the repo are never installed by themselves.
+
+## When something fails
+
+Open the release to see the job that failed, its log and the likely cause. From there you can re-run the
+failed jobs, stop the pipeline, or go back to an earlier version.
+
+| Message | What to do |
+| --- | --- |
+| There's no image for this commit in the registry | Check how the image is tagged, and the [registry login](/releases/connect#log-in-to-your-registry). |
+| The new copies weren't ready after 15 minutes | Read the service's [logs](/services/logs) and its health check. |
+| Pipeline failed | Fix it and push again, or re-run it. The old version keeps running. |

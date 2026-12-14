@@ -1,0 +1,140 @@
+---
+title: "Pasang"
+description: "Tambahkan Zwarm ke Docker Swarm: satu stack untuk servernya, satu container per server untuk agennya."
+---
+
+## Sebelum mulai
+
+- Docker Swarm, dan akses ke salah satu pengendalinya. Belum punya? Jalankan `sudo docker swarm init`.
+- Linux 64-bit, amd64 atau arm64.
+- Port 8080 yang kosong di server, atau port lain pilihanmu.
+- Port yang dipakai Swarm antar server: `2377/tcp`, `7946/tcp`, `7946/udp`, dan `4789/udp`. Jaringan
+  terenkripsi juga butuh protokol ESP.
+
+Satu image, [`terrificci/zwarm`](https://hub.docker.com/r/terrificci/zwarm), berisi server dan agennya.
+
+## Pasang server Zwarm
+
+<Steps>
+  <Step title="Ambil file stack">
+    Di pengendali:
+
+    ```bash
+    curl -fsSLO https://raw.githubusercontent.com/terrific-ci/zwarm/main/zwarm.yml
+    ```
+
+    Isinya:
+
+    ```yaml zwarm.yml
+    services:
+      server:
+        image: ${ZWARM_IMAGE:-terrificci/zwarm:latest}
+        environment:
+          ZWARM_IMAGE: ${ZWARM_IMAGE:-terrificci/zwarm:latest}
+        volumes:
+          - data:/data
+          - /var/run/docker.sock:/var/run/docker.sock
+        ports:
+          - 8080:8080
+        healthcheck:
+          test: ["CMD", "zwarm", "healthcheck"]
+          interval: 15s
+          timeout: 4s
+          start_period: 10s
+        stop_grace_period: 20s
+        deploy:
+          replicas: 1
+          update_config:
+            order: stop-first
+            failure_action: rollback
+          placement:
+            constraints: [node.role == manager]
+          labels:
+            zwarm.internal: "true"
+
+    volumes:
+      data:
+    ```
+
+    <Warning>
+      Punya lebih dari satu pengendali? Data Zwarm ada di volume pada satu server. Kunci Zwarm ke server
+      itu, kalau tidak, isinya kosong saat Swarm memindahkannya:
+
+      ```yaml
+      constraints: [node.hostname == mgr-01]
+      ```
+    </Warning>
+
+    Biarkan `replicas: 1` dan label `zwarm.internal`. Zwarm memakai label itu untuk menemukan service
+    miliknya saat memperbarui diri.
+  </Step>
+  <Step title="Jalankan">
+    ```bash
+    sudo docker stack deploy -c zwarm.yml zwarm
+    ```
+  </Step>
+  <Step title="Buat akun Pemilik">
+    Segera buka `http://<IP server>:8080`. Halaman penyiapan terbuka untuk siapa saja sampai akun pertama
+    dibuat, lalu tertutup.
+  </Step>
+</Steps>
+
+## Pasang agen di tiap server
+
+Tanpa agen, Zwarm tetap bisa memasang dan mengubah service. Yang tidak bisa: menampilkan pemakaian CPU,
+memori, dan disk, memeriksa keamanan, membersihkan disk, dan membuka terminal.
+
+Agen dijalankan sebagai container biasa, karena service di swarm tidak bisa mendapat akses ke server yang
+dibutuhkannya.
+
+<Steps>
+  <Step title="Buka Zwarm di alamat yang tepat">
+    Perintahnya memakai alamat di browser kamu. Buka Zwarm di alamat yang bisa dihubungi server, misalnya
+    `http://10.0.0.1:8080`, bukan `localhost`.
+  </Step>
+  <Step title="Ambil perintahnya">
+    Buka **Server → Tambah server**, lalu pilih **Satu perintah → Buat perintah**. Tiap perintah hanya
+    untuk satu server dan berlaku 1 jam.
+  </Step>
+  <Step title="Jalankan di server">
+    Server yang sudah ada di swarm tidak berubah. Skrip ini hanya menambahkan agen:
+
+    ```bash
+    curl -fsSL http://10.0.0.1:8080/api/join.sh | sudo sh -s -- http://10.0.0.1:8080 <token>
+    ```
+
+    Buat satu perintah untuk tiap server, termasuk server tempat Zwarm berjalan.
+  </Step>
+</Steps>
+
+Dalam sekitar 10 detik, pemakaian server muncul di halaman **Server**.
+
+<Note>
+  Agen berjalan dengan `--privileged` dan `--pid host`, serta punya akses ke Docker. Itu setara dengan root
+  di server. Begitu juga dengan siapa pun yang menjadi Pemilik atau Admin di Zwarm.
+</Note>
+
+## Lindungi halaman Zwarm
+
+Port 8080 memakai HTTP biasa. Sebelum dipakai lewat internet, lakukan salah satu:
+
+- Pasang proxy dengan HTTPS di depannya, lalu arahkan ke port 8080.
+- Batasi port 8080 ke IP kamu sendiri di [Keamanan → Firewall](/id/security/firewall).
+
+Kalau memakai proxy sendiri, nyalakan dukungan WebSocket. Terminal server dan agen membutuhkannya.
+
+## Lepas Zwarm
+
+Service kamu tetap berjalan tanpa Zwarm.
+
+```bash
+sudo docker stack rm zwarm
+```
+
+Lalu di tiap server:
+
+```bash
+sudo docker rm -f zwarm-agent
+```
+
+Datanya tetap ada di volume `zwarm_data` sampai kamu menghapusnya.

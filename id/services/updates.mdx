@@ -1,0 +1,58 @@
+---
+title: "Salinan, update, dan kembali"
+description: "Atur jumlah salinan, pasang versi baru, tentukan cara menggantinya, dan kembali ke versi sebelumnya."
+---
+
+## Ubah jumlah salinan
+
+Pakai **Salinan** di halaman service. Zwarm menunjukkan berapa lagi yang masih muat di server. Service yang
+menyimpan data dikunci di 1 salinan.
+
+## Pasang versi baru
+
+Ganti **Versi** di **Ubah**, atau biarkan [pipeline merilisnya](/id/releases/automatic). Salinan diganti
+mengikuti pengaturan di **Ubah → Salinan dan update**:
+
+| Pengaturan | Awalnya | Kegunaan |
+| --- | --- | --- |
+| Diganti sekaligus | 1 | Makin banyak makin cepat, tetapi makin sedikit yang melayani. |
+| Jeda | 10 detik | Waktu tunggu antar salinan. |
+| Dipantau selama | 30 detik | Berapa lama salinan baru harus berjalan supaya dianggap berhasil. |
+| Urutan | Matikan yang lama dulu | *Nyalakan yang baru dulu* tidak memutus pengunjung, tetapi butuh memori lebih. |
+| Jika gagal | Kembali ke versi lama | Atau jeda, atau lanjutkan. |
+| Boleh gagal | 0% | Bagian salinan yang boleh gagal. |
+
+Halaman itu menjelaskan apa yang akan terjadi, dan kira-kira berapa lama.
+
+## Kalau update dijeda
+
+Jika **Jika gagal** diisi *Jeda update*, salinan lama tetap melayani dan service-nya muncul di daftar yang
+perlu ditangani. Baca log salinan yang gagal di halaman service, lalu pilih **Lanjutkan update** atau
+**Kembali**.
+
+## Kembali ke versi sebelumnya
+
+**Rilis terakhir** di halaman service berisi versi yang pernah dipakai. Pilih **Kembali ke …** untuk
+memasangnya lagi. Salinannya diganti satu per satu.
+
+[Pembersihan disk](/id/servers/storage) menyisakan dua versi terakhir tiap image, jadi kamu selalu bisa kembali
+satu langkah.
+
+## Patch untuk produk yang dikenal
+
+Sekali sehari Zwarm memeriksa versi baru produk yang dikenalnya, seperti PostgreSQL, MySQL, MariaDB, MongoDB,
+Redis, Valkey, RabbitMQ, Kafka, Grafana, dan WordPress. Halaman service menunjukkan berapa patch yang
+tertinggal dan sampai kapan versinya didukung.
+
+Pilih patch-nya untuk melihat apa yang akan terjadi, termasuk service mana yang tidak bisa menghubunginya
+sementara waktu. Kalau versi baru tidak bisa menyala, versi lama dijalankan lagi.
+
+<Warning>
+  Versi utama PostgreSQL yang baru tidak bisa membaca data lama. Zwarm tidak memasangnya langsung. Pasang
+  versi baru sebagai service baru, lalu pindahkan datanya.
+</Warning>
+
+## Mulai ulang
+
+**Mulai ulang** mengganti salinan satu per satu, jadi pengunjung tidak terputus. *Semua sekaligus* lebih
+cepat, tetapi terputus beberapa detik.

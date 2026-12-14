@@ -1,0 +1,35 @@
+---
+title: "Log"
+description: "Baca dan cari log semua service di satu tempat, dan ikuti baris baru secara langsung."
+---
+
+**Log** di sidebar menampilkan semua service sekaligus. Tab **Log** di satu service hanya menampilkan service
+itu.
+
+<Frame>
+  <img src="/images/logs.png" alt="Halaman Log dengan saringan service, server, tingkat, dan waktu" />
+</Frame>
+
+Saring menurut grup, service, salinan, server, tingkat (info, peringatan, error), dan waktu, dari 15 menit
+sampai 7 hari terakhir. Pencarian mencari di dalam pesannya. Docker tidak menyimpan tingkat log, jadi Zwarm
+menentukannya dari isi tiap baris.
+
+- **Ikuti yang terbaru** menampilkan baris baru begitu masuk. Berhenti saat kamu menggulir ke atas.
+- **Klik satu baris** untuk melihat salinan dan versinya, dan apakah salinan itu berhenti setelahnya.
+- **Unduh** menyimpan yang sedang tampil.
+
+## Berapa lama log disimpan
+
+Docker menyimpan log di server tempat salinannya berjalan. Zwarm membacanya dari sana dan tidak menyimpan
+salinan sendiri. Artinya:
+
+- Log di server yang terputus muncul lagi setelah server itu tersambung.
+- Log yang lebih dari 7 hari bisa dihapus lewat [pembersihan disk](/id/servers/storage), hanya kalau kamu
+  memilihnya.
+- Kalau log sebuah service dikirim ke tempat lain (**Ubah → Lanjutan → Simpan log ke**), bisa jadi tidak
+  terbaca di sini.
+
+## Akses terminal
+
+Tab **Akses terminal** menampilkan siapa yang membuka [terminal server](/id/servers/terminal) dan apa yang
+diketiknya. Hanya Pemilik dan Admin yang bisa melihatnya.

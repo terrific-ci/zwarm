@@ -1,0 +1,51 @@
+---
+title: "Notifikasi"
+description: "Dapat kabar lewat Telegram, email, Slack, WhatsApp, dan lainnya saat ada masalah, tanpa kebanyakan pesan."
+---
+
+Pilih **Notifikasi → Tambah kanal**, isi datanya, lalu tekan **Kirim tes**.
+
+<Frame>
+  <img src="/images/notifications.png" alt="Halaman Notifikasi dengan kanal, tabel kejadian per kanal, dan pengaturan supaya tidak berisik" />
+</Frame>
+
+## Kanal
+
+| Kanal | Yang dibutuhkan |
+| --- | --- |
+| **Telegram** | Token bot dari @BotFather. Masukkan bot ke grup, lalu kirim `/start`. |
+| **Email** | Server SMTP, atau API key dari Resend atau SendGrid |
+| **Slack** | Alamat Incoming Webhook |
+| **Discord** | Alamat webhook, dari pengaturan Integrasi di channel |
+| **Microsoft Teams** | Alamat webhook dari Workflows |
+| **ntfy** | Server dan topic. Pakai nama yang sulit ditebak, karena siapa pun yang tahu bisa membacanya. |
+| **WhatsApp** | Akun Twilio dan template pesan yang sudah disetujui. Isi 1 untuk judul, isi 2 untuk pesannya. |
+| **SMS** | Akun Twilio dan nomor pengirim |
+| **Webhook** | Alamat milikmu. Lihat [Webhook](/id/notifications/webhook). |
+
+Tiap kanal punya bahasa sendiri. Twilio dibayar per pesan, jadi pakai WhatsApp dan SMS untuk yang darurat saja.
+
+## Yang dikirim
+
+Pilih **Semua**, **Yang perlu ditangani**, atau **Hanya darurat** untuk tiap kanal, atau centang kejadiannya satu
+per satu di tabel.
+
+| Kejadian | Dikirim saat |
+| --- | --- |
+| Service gagal atau berhenti | Belum pulih setelah 20 detik |
+| Server terputus | Belum kembali setelah 20 detik |
+| Update gagal | Termasuk saat token git ditolak atau hampir habis |
+| RAM, CPU, atau disk hampir penuh | CPU atau RAM di atas 90% selama 5 menit, atau disk di atas 90% |
+| Sertifikat gagal diperpanjang | Termasuk 14 hari sebelum sertifikat unggahan berakhir |
+| Masalah keamanan | Pemeriksaan tiap jam menemukan hal baru |
+| Kembali normal | Masalahnya sudah selesai |
+| Update berhasil | Versi baru sudah berjalan |
+| Patch tersedia | Ada versi lebih baru dari yang kamu pakai |
+
+**Hanya darurat** mengirim service yang berhenti, server yang terputus, dan masalah keamanan tingkat darurat.
+
+## Supaya tidak berisik
+
+- **Gabungkan pesan yang sama.** Satu masalah, satu pesan. Nyala sejak awal.
+- **Jam tenang.** Antara 22.00 dan 06.00 hanya yang darurat yang dikirim. Nyala sejak awal, dan jamnya bisa diubah.
+- **Ringkasan harian.** Satu email setiap pagi. Butuh kanal Email.

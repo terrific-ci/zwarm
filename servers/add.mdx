@@ -1,0 +1,88 @@
+---
+title: "Add a server"
+description: "Join a new server to the swarm with one command, or step by step."
+---
+
+## What you need
+
+- 64-bit Linux, amd64 or arm64
+- `sudo` on the new server
+- A network connection to a manager and to Zwarm
+
+## Worker or manager
+
+Choose **Worker** for most servers. Workers only run services. Add managers so the swarm survives losing
+one, and keep the number odd. See [How many managers you need](/get-started/concepts#how-many-managers-you-need).
+
+## With one command
+
+<Steps>
+  <Step title="Create the command">
+    Open Zwarm at an address the new server can reach. Go to **Servers → Add server**, choose the role,
+    then **One command → Create command**.
+  </Step>
+  <Step title="Run it on the new server">
+    Through SSH or your provider's console:
+
+    ```bash
+    curl -fsSL http://10.0.0.1:8080/api/join.sh | sudo sh -s -- http://10.0.0.1:8080 <token>
+    ```
+  </Step>
+  <Step title="Watch it connect">
+    The page follows each step: open ports, install Docker, join the swarm, start the agent.
+  </Step>
+</Steps>
+
+A command works for one server and expires after 1 hour. If a step fails, fix it and run the same command
+again.
+
+You can read the script first under **View the script**. It:
+
+1. Opens the swarm ports in `ufw` or `firewalld`, if one of them is on.
+2. Installs Docker from `get.docker.com`, unless it's already there.
+3. Joins the swarm.
+4. Starts the Zwarm agent.
+
+After this you don't need SSH for daily work.
+
+## Step by step
+
+Choose **Manual steps** if you'd rather run each command yourself.
+
+<Steps>
+  <Step title="Open ports between servers">
+    | Port | For |
+    | --- | --- |
+    | `2377/tcp` | Joining the manager |
+    | `7946/tcp` and `7946/udp` | Servers finding each other |
+    | `4789/udp` | Traffic between services |
+    | ESP protocol | Encrypted networks |
+
+    Only open these to your other servers, never to the internet.
+  </Step>
+  <Step title="Install Docker">
+    ```bash
+    curl -fsSL https://get.docker.com | sudo sh
+    ```
+  </Step>
+  <Step title="Join the swarm">
+    Choose **Create worker token** or **Create manager token** and run the command you get.
+  </Step>
+  <Step title="Start the agent">
+    Run the second command from the same page.
+  </Step>
+</Steps>
+
+<Warning>
+  A manager token gives full access to the swarm. If it leaked, choose **Replace token**. Servers that
+  already joined aren't affected.
+</Warning>
+
+## Not connecting?
+
+| Problem | Fix |
+| --- | --- |
+| Connection refused | Open port 2377 on the manager. |
+| Already part of a swarm | Run `sudo docker swarm leave`, then try again. |
+| Connects, then drops | Open port 7946 on both servers. |
+| Picked the wrong IP | Add `--advertise-addr <IP>` to the join command. |

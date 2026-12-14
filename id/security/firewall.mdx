@@ -1,0 +1,42 @@
+---
+title: "Firewall"
+description: "Tutup port di semua server sekaligus, termasuk yang dibuka Docker, dengan perubahan yang kembali sendiri kalau kamu terkunci."
+---
+
+**Keamanan → Firewall** menampilkan semua port terbuka, apa yang memakainya, dan mana yang sebaiknya ditutup.
+
+<Frame>
+  <img src="/images/firewall.png" alt="Halaman Firewall dengan port terbuka, siapa yang bisa masuk, dan port yang sebaiknya ditutup" />
+</Frame>
+
+## Kenapa tidak cukup dengan ufw?
+
+Port yang dibuka Docker lolos dari sebagian besar firewall, karena Docker menulis aturannya sendiri. Firewall
+Zwarm menjaga port itu juga. Aturannya terpisah dan tidak menyentuh aturan ufw, firewalld, atau Docker.
+
+Firewall menyala saat pertama kali kamu menutup port, dan berlaku di semua server. Server yang terputus menyusul
+setelah tersambung.
+
+## Tentukan siapa yang bisa masuk
+
+| Pilihan | Yang bisa masuk |
+| --- | --- |
+| **Siapa saja** | Seluruh internet |
+| **Sesama server** | Hanya server di swarm ini |
+| **IP tertentu** | Alamat yang kamu isi |
+| **Ditolak** | Tidak ada |
+
+**Tutup semua** menutup semua port yang tidak perlu terbuka. Port 80 dan 443, SSH, dan port yang dibutuhkan antar
+server tetap terbuka.
+
+## Kamu tidak akan terkunci
+
+Setelah perubahan, Zwarm bertanya **Semuanya masih bisa dibuka?** Kalau tidak dikonfirmasi dalam 2 menit, aturan
+lama kembali.
+
+## Yang perlu diketahui
+
+- Penyedia VM mungkin punya firewall sendiri. Atur di akun penyedianya.
+- Kalau server juga memakai ufw atau firewalld, port baru perlu dibuka di sana juga. Zwarm menyebutkan server
+  mana saja.
+- **Matikan firewall** melepas aturan Zwarm. Port yang ditutup bisa dihubungi lagi.

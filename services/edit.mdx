@@ -1,0 +1,78 @@
+---
+title: "Edit a service"
+description: "Every section of the edit form: image, volumes, ports, updates, resources, health checks and advanced options."
+---
+
+Open a service and choose **Edit**. The panel on the side lists what will change and how the update will
+run. Nothing happens until you choose **Apply**.
+
+<Frame>
+  <img src="/images/edit.png" alt="The Edit page with sections on the left and the list of changes on the right" />
+</Frame>
+
+## General
+
+The image and version, the number of copies, memory per copy, who can open the service, and its secrets
+and variables.
+
+## Volumes
+
+| Type | Use it for |
+| --- | --- |
+| Docker volume | Data of one service. Kept even if the service is deleted. |
+| Server folder | A folder on the server, such as `/srv/data`. Zwarm checks that it exists on each server and can create it. Owners and Admins only. |
+| NFS | A shared folder on the network. Every copy sees the same files. |
+| Temporary memory | Fast, and gone when the service stops. |
+
+<Warning>
+  A normal Docker volume is separate on each server. If a service runs on several servers and every copy
+  must see the same files, use NFS.
+</Warning>
+
+## Address and ports
+
+- **Who can call it:** other services only, through a domain, or through a port.
+- **Other names:** extra names other services can use to reach it.
+- **Open on:** *All servers* sends visitors to a running copy, whichever server it's on. *Only servers
+  running the service* sends them straight to the copy on that server.
+
+## Copies and updates
+
+How many copies run, and how new versions replace old ones. See [Updates](/services/updates).
+
+## Servers and resources
+
+- **Memory reserved** is always available to the service. Swarm won't place a copy on a server without
+  that much room.
+- **Memory limit:** the service is restarted if it goes over.
+- **CPU reserved and limit**, a process limit, and GPUs.
+- **Runs on:** all servers, chosen servers, or servers with certain labels.
+
+The page shows the highest use in the last 7 days, so you can pick limits that fit.
+
+## Health check
+
+| How | Healthy when |
+| --- | --- |
+| From the image | The image's own check passes. |
+| HTTP | The address answers with the status you expect, usually 200. Needs `curl` or `wget` in the image. |
+| Command | The command finishes without an error. |
+| None | The process is running. |
+
+**Try it now** runs the check in a running copy before you save it. Use **Warm-up time** for services that
+start slowly. Failures don't count during that time.
+
+## Advanced
+
+The command and arguments, user, working folder, hostname, config files, kernel permissions, system
+limits, DNS servers, labels and where logs go. Almost every service runs fine without touching this.
+
+## Raw
+
+Switch from **Visual** to **Raw** to edit the same service as [Compose text](/services/compose). Changes
+in one show up in the other.
+
+## If someone else changed it
+
+Zwarm tells you when the service changed while you were editing. Load the latest settings, then redo your
+change.

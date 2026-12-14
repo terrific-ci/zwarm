@@ -1,0 +1,64 @@
+---
+title: "Domains and ports"
+description: "Connect a domain to a service, with HTTPS, caching, attack filtering, a password or a maintenance page."
+---
+
+**Access** lists every domain, where it goes, and whether its DNS and certificate are ready.
+
+<Frame>
+  <img src="/images/access.png" alt="The Access page with domains, the service each one opens, and the open ports" />
+</Frame>
+
+## Add a domain
+
+This needs [DNZ Proxy](/access/proxy).
+
+<Steps>
+  <Step title="Enter the domain">
+    Choose **Add domain** and type the name, such as `shop.example.com`.
+  </Step>
+  <Step title="Choose what it opens">
+    A service and its port, or **Another address** to redirect visitors somewhere else.
+  </Step>
+  <Step title="Point the domain at your servers">
+    If the domain is on your Cloudflare account, Zwarm does this. Otherwise, create A records at your DNS
+    provider with the IPs Zwarm shows.
+  </Step>
+</Steps>
+
+The certificate is created once the domain points to your servers.
+
+<Note>
+  Zwarm never changes a DNS record it didn't make. If Cloudflare already has one for this name, delete it
+  or point it at your servers yourself.
+</Note>
+
+## Options per domain
+
+| Option | What it does |
+| --- | --- |
+| **HTTPS** | Creates a certificate and renews it. |
+| **Redirect www** | `www.example.com` opens `example.com`. |
+| **Speed up pages** | Caches images and files people open often. |
+| **Filter attacks** | Blocks suspicious requests. |
+| **Ask for a password** | Only people with the username and password get in. |
+| **Maintenance page** | Shows your message while you work on the service. |
+
+## Publish a port
+
+Use this when your own proxy needs to reach a service, or when a service doesn't speak HTTP.
+
+Choose **Publish a port**, then the service, the port it listens on, and the port to open. The port is
+open on every server.
+
+Databases have their own way to open up, with a list of allowed IPs. See
+[Connect to a database](/data/connect).
+
+## Domain not live yet?
+
+| Status | What to do |
+| --- | --- |
+| **Waiting** | DNS was just changed. Give it a few minutes. |
+| **Set by you** | Point the domain to the IPs shown on its page. |
+| **Another record** | Cloudflare already has a record for this name. Delete it or change it. |
+| Certificate **Failed** | Open the certificate. It says why, and it retries by itself. |

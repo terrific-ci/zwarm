@@ -1,0 +1,35 @@
+---
+title: "Ruang disk"
+description: "Lihat apa yang memenuhi disk tiap server, lalu bersihkan image dan log lama. Volume tidak pernah dihapus."
+---
+
+**Storage** menampilkan isi disk tiap server: image, volume, log, file sementara, sistem, dan ruang kosong,
+beserta berapa yang bisa dibersihkan.
+
+<Frame>
+  <img src="/images/storage.png" alt="Halaman Storage dengan isi disk per server dan yang bisa dibersihkan" />
+</Frame>
+
+## Bersihkan
+
+Bersihkan satu server, satu kelompok server, atau semuanya. Pilih yang dihapus:
+
+| Yang dihapus | Yang tetap ada |
+| --- | --- |
+| Image versi lama | Image yang dipakai, dan dua versi terakhir tiap image |
+| Container yang sudah berhenti | Semua yang sedang berjalan |
+| Sisa pembuatan image | Dibuat lagi kalau dibutuhkan |
+| Log lebih dari 7 hari | Log yang lebih baru. Log yang dihapus tidak bisa dibaca lagi. |
+
+<Note>
+  Volume tidak pernah dihapus dari sini, walau tidak dipakai service mana pun.
+</Note>
+
+## Bersihkan otomatis
+
+Nyalakan **Bersihkan otomatis** untuk membersihkan semua server setiap Minggu pukul 03.00, menurut zona waktu
+orang yang menyalakannya. Log tidak ikut dihapus.
+
+## Saat disk hampir penuh
+
+Zwarm bisa [mengabari kamu](/id/notifications/channels) saat disk terisi lebih dari 90%.

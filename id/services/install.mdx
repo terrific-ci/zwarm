@@ -1,0 +1,64 @@
+---
+title: "Pasang service"
+description: "Pasang kode sendiri, mesin siap pakai, atau template, dan periksa semuanya sebelum dijalankan."
+---
+
+Buka **Service → Service baru**, lalu pilih yang ingin dijalankan.
+
+<Frame>
+  <img src="/images/new-service.png" alt="Halaman Service baru dengan pilihan kode sendiri, mesin siap pakai, dan cara lain" />
+</Frame>
+
+| Mulai dari | Untuk |
+| --- | --- |
+| **Web App, REST API, Worker** | Kode sendiri, dari repo atau image |
+| **Database, Caching, Object Storage, Message Queue** | [Mesin siap pakai](/id/services/engines) |
+| **Proxy** | DNZ Proxy, Traefik, atau Nginx |
+| **Template** | WordPress, Grafana dengan Prometheus, Uptime Kuma, Gitea, n8n |
+| **Impor file Compose** | `docker-compose.yml` yang sudah kamu punya |
+| **Salin service lain** | Pengaturan yang sama, tanpa datanya |
+| **Impor service yang sudah berjalan** | [Service yang dipasang tanpa Zwarm](/id/services/import) |
+| **Tulis raw** | [Teks Compose](/id/services/compose) |
+
+## Kode sendiri
+
+<Steps>
+  <Step title="Pilih asalnya">
+    **Repo:** pilih repo dan cabang dari [akun yang terhubung](/id/releases/connect). Zwarm mencari image,
+    port, dan variable-nya.
+
+    **Image jadi:** ketik nama dan versi image, misalnya `ghcr.io/acme/shop`.
+
+    Zwarm tidak membangun image. Itu tugas GitHub Actions atau GitLab CI/CD, lalu Zwarm memasang hasilnya.
+  </Step>
+  <Step title="Pilih siapa yang bisa membukanya">
+    - **Hanya service lain:** bisa dihubungi di dalam swarm lewat `http://<nama>:<port>`.
+    - **Lewat domain:** butuh [DNZ Proxy](/id/access/proxy). DNS dan HTTPS diurus otomatis.
+    - **Lewat port:** membuka port di server kamu.
+  </Step>
+  <Step title="Isi secret dan variable">
+    Ketik sendiri, ambil dari **Global**, atau impor file `.env`. Nama yang terlihat seperti password
+    menjadi secret.
+  </Step>
+  <Step title="Periksa dan pasang">
+    Zwarm memeriksa apakah image-nya ada, salinannya muat, port-nya kosong, dan jaringannya siap.
+    **Pengaturan lain** sudah terisi. Pilih **Pasang**.
+  </Step>
+</Steps>
+
+## Image privat
+
+Simpan login-nya sekali di **Integrasi → Registry**. Semua server memakainya. Zwarm mencoba login itu sebelum
+menyimpannya, dan menyimpan password-nya terenkripsi.
+
+## Grup
+
+Beri grup yang sama untuk service yang saling terkait. Service dalam satu grup berbagi jaringan dan bisa
+saling memanggil lewat nama. Grup juga dipakai untuk
+[membatasi yang boleh diatur seseorang](/id/team/users-and-roles).
+
+## Template
+
+Template memasang semua service dan password-nya sekaligus. Isi nama, domain, dan server tempat menyimpan
+data. Password-nya ada di [Secrets and Variables](/id/services/secrets-and-variables). Bisa dipakai service
+lain, tetapi tidak bisa dibaca lagi.

@@ -1,0 +1,89 @@
+---
+title: "Tambah server"
+description: "Gabungkan server baru ke swarm dengan satu perintah, atau langkah demi langkah."
+---
+
+## Yang dibutuhkan
+
+- Linux 64-bit, amd64 atau arm64
+- `sudo` di server baru
+- Sambungan jaringan ke salah satu pengendali dan ke Zwarm
+
+## Pekerja atau pengendali
+
+Pilih **Pekerja** untuk sebagian besar server. Pekerja hanya menjalankan service. Tambah pengendali supaya swarm
+tetap bisa diatur saat satu mati, dan jaga jumlahnya tetap ganjil. Lihat
+[Berapa pengendali yang dibutuhkan](/id/get-started/concepts#berapa-pengendali-yang-dibutuhkan).
+
+## Dengan satu perintah
+
+<Steps>
+  <Step title="Buat perintahnya">
+    Buka Zwarm di alamat yang bisa dihubungi server baru. Buka **Server → Tambah server**, pilih perannya,
+    lalu **Satu perintah → Buat perintah**.
+  </Step>
+  <Step title="Jalankan di server baru">
+    Lewat SSH atau konsol dari penyedia server:
+
+    ```bash
+    curl -fsSL http://10.0.0.1:8080/api/join.sh | sudo sh -s -- http://10.0.0.1:8080 <token>
+    ```
+  </Step>
+  <Step title="Tunggu sampai tersambung">
+    Halamannya mengikuti tiap langkah: buka port, pasang Docker, gabung ke swarm, jalankan agen.
+  </Step>
+</Steps>
+
+Satu perintah hanya untuk satu server dan berlaku 1 jam. Kalau satu langkah gagal, perbaiki lalu jalankan
+perintah yang sama lagi.
+
+Isi skripnya bisa dibaca dulu lewat **Lihat isi skrip**. Skrip itu:
+
+1. Membuka port swarm di `ufw` atau `firewalld`, kalau salah satunya menyala.
+2. Memasang Docker dari `get.docker.com`, kalau belum ada.
+3. Bergabung ke swarm.
+4. Menjalankan agen Zwarm.
+
+Setelah ini SSH tidak dibutuhkan untuk pekerjaan sehari-hari.
+
+## Langkah demi langkah
+
+Pilih **Langkah manual** kalau ingin menjalankan tiap perintah sendiri.
+
+<Steps>
+  <Step title="Buka port antar server">
+    | Port | Untuk |
+    | --- | --- |
+    | `2377/tcp` | Bergabung ke pengendali |
+    | `7946/tcp` dan `7946/udp` | Server saling menemukan |
+    | `4789/udp` | Lalu lintas antar service |
+    | Protokol ESP | Jaringan terenkripsi |
+
+    Buka hanya untuk server lain milikmu, jangan ke internet.
+  </Step>
+  <Step title="Pasang Docker">
+    ```bash
+    curl -fsSL https://get.docker.com | sudo sh
+    ```
+  </Step>
+  <Step title="Gabung ke swarm">
+    Pilih **Buat token pekerja** atau **Buat token pengendali**, lalu jalankan perintah yang muncul.
+  </Step>
+  <Step title="Jalankan agen">
+    Jalankan perintah kedua dari halaman yang sama.
+  </Step>
+</Steps>
+
+<Warning>
+  Token pengendali memberi akses penuh ke swarm. Kalau bocor, pilih **Ganti token**. Server yang sudah
+  bergabung tidak terpengaruh.
+</Warning>
+
+## Tidak tersambung?
+
+| Masalah | Perbaikan |
+| --- | --- |
+| Sambungan ditolak | Buka port 2377 di pengendali. |
+| Sudah tergabung di swarm lain | Jalankan `sudo docker swarm leave`, lalu coba lagi. |
+| Tersambung lalu terputus | Buka port 7946 di kedua server. |
+| IP yang dipakai salah | Tambahkan `--advertise-addr <IP>` ke perintah gabung. |

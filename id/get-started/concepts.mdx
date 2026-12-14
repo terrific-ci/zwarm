@@ -1,0 +1,56 @@
+---
+title: "Istilah"
+description: "Kata-kata yang dipakai Zwarm, dan sebutannya di Docker."
+---
+
+Zwarm memakai kata sehari-hari. Istilah Docker hanya muncul di mode raw.
+
+| Di Zwarm | Di Docker | Artinya |
+| --- | --- | --- |
+| Service | Service | Satu hal yang berjalan: situs, API, atau database. |
+| Grup | Stack | Beberapa service yang saling terkait, misalnya toko dan databasenya. |
+| Salinan | Replica atau task | Satu service yang sedang berjalan. Bisa lebih dari satu. |
+| Server | Node | Satu mesin di swarm. |
+| Pengendali | Manager node | Server yang ikut mengatur cluster. |
+| Pekerja | Worker node | Server yang hanya menjalankan service. |
+| File pengaturan | Config | File hanya-baca yang diberikan ke service. |
+| Kosongkan server | Drain | Memindahkan semua isi server ke server lain. |
+| Port terbuka | Published port | Port yang bisa dihubungi dari luar swarm. |
+
+## Susunan Zwarm
+
+<CardGroup cols={2}>
+  <Card title="Server Zwarm" icon="window">
+    Tampilan webnya. Berjalan sebagai satu service di pengendali dan berbicara dengan Docker di sana.
+    Datanya berupa database SQLite di sebuah volume.
+  </Card>
+  <Card title="Agen" icon="robot">
+    Satu container di tiap server. Mengirim CPU, memori, disk, dan kesehatan ke Zwarm setiap 10 detik, dan
+    mengerjakan hal yang tidak bisa dilakukan Swarm, seperti pembersihan, pemeriksaan keamanan, dan
+    terminal.
+  </Card>
+</CardGroup>
+
+Agen yang menghubungi Zwarm, bukan sebaliknya. Jadi tidak ada port tambahan yang perlu dibuka di tiap
+server.
+
+Service milik Zwarm sendiri tidak ditampilkan di daftar Service.
+
+## Tempat pengaturan disimpan
+
+Pengaturan service disimpan di Docker, pada service itu sendiri. Kalau Zwarm mati, service kamu tetap
+berjalan dan semua perintah `docker` tetap bisa dipakai. Tambahan dari Zwarm disimpan di
+[label](/id/services/compose#label-zwarm) yang diawali `zwarm.`.
+
+## Berapa pengendali yang dibutuhkan
+
+Pengendali mengambil keputusan bersama. Lebih dari separuhnya harus menyala supaya swarm bisa diubah.
+Service yang sudah berjalan tetap berjalan.
+
+| Pengendali | Boleh mati |
+| --- | --- |
+| 1 | 0 |
+| 3 | 1 |
+| 5 | 2 |
+
+Jumlah genap tidak menambah ketahanan. Dengan 4 pengendali, tetap hanya 1 yang boleh mati.

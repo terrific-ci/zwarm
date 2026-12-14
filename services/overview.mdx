@@ -1,0 +1,61 @@
+---
+title: "Services"
+description: "See every service in the swarm, whether it is healthy, how much it uses and what needs attention."
+---
+
+A service is one thing that runs: a site, an API, a database. **Services** lists them by type, with the
+real logo of each product, its version, its copies and whether it is online.
+
+<Frame>
+  <img src="/images/services.png" alt="The Services page: cards for each service with version, copies, usage and health" />
+</Frame>
+
+## Types
+
+| Type | For |
+| --- | --- |
+| Web App | A site people open in a browser. Gets a picture of its home page. |
+| REST API | Called by other services or through a domain. |
+| Worker | Works in the background. Takes no connections. |
+| Database, Caching, Object Storage, Message Queue | Services that store data. Locked at 1 copy. |
+| Proxy | Receives visitors. Only one can be installed. |
+| Other | Everything else. |
+
+Zwarm recognizes the type from the image. Set it yourself with the `zwarm.kind`
+[label](/services/compose#zwarm-labels).
+
+## The overview map
+
+**Overview** shows how a request travels: domain, proxy, service, database. Click a card for its details.
+Problems are listed on top, with the cause and a button to fix them. Switch from **Flow** to
+**Placement** to see which copy runs on which server.
+
+## Inside a service
+
+<Frame>
+  <img src="/images/service.png" alt="A service page with current usage, copies per server, health check and releases" />
+</Frame>
+
+- **Right now:** requests, response time, CPU, memory and network, compared with what is normal for this
+  service.
+- **Copies:** where each copy runs, its version, and why it failed if it did.
+- **Calls:** the services it depends on, and whether they can be reached.
+- **Health check:** the result of the latest checks.
+- **Latest releases:** which versions ran, who installed them, and a way back.
+
+The tabs lead to [Database accounts](/data/accounts) (for services that have them),
+[Secrets and Variables](/services/secrets-and-variables) and [Logs](/services/logs).
+
+## Turn off a service
+
+Set its copies to 0. Its settings and data are kept, and **Turn on** starts it again.
+
+## Delete a service
+
+Open **Edit → General → Delete service** and type its name. Every copy stops right away and its settings
+can't be restored. Volumes are kept, so you can install it again with the same volume.
+
+## Why some services stay at 1 copy
+
+Each copy of a database keeps its own data. With two copies, their contents drift apart and data can be
+damaged. Zwarm locks these services at 1 copy. If one needs more power, give it more CPU and memory.

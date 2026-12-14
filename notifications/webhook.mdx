@@ -1,0 +1,85 @@
+---
+title: "Webhook"
+description: "Receive Zwarm's notifications as JSON in your own tool, and check that they really came from Zwarm."
+---
+
+Zwarm sends a `POST` request to your address for each notification.
+
+```json
+{
+  "event": "service.down",
+  "target": "shop_checkout-api",
+  "title": "checkout-api stopped",
+  "message": "On wrk-02 since 07:00. The other 5 copies are still running.",
+  "url": "https://zwarm.example.com/services/shop_checkout-api",
+  "at": 1767225600
+}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `event` | What happened. See the list below. |
+| `target` | What it's about, such as a service or a server |
+| `title`, `message` | Text for people, in the channel's language |
+| `url` | The page in Zwarm |
+| `at` | Unix time in seconds |
+
+Use `event` and `target` in your code. The text can change between versions.
+
+## Events
+
+| Event | Meaning |
+| --- | --- |
+| `service.down` | A service fails or stops |
+| `node.down` | A server disconnects |
+| `release.failed` | An update fails |
+| `release.ok` | An update succeeds |
+| `usage.high` | RAM, CPU or disk is nearly full |
+| `cert.failed` | A certificate fails to renew |
+| `security.issue` | A security problem was found |
+| `patch.available` | A patch is available |
+| `recovered` | A problem is solved |
+| `git.denied`, `token.expiring` | A git token was refused or ends soon |
+| `zwarm.update`, `zwarm.update-failed` | A new Zwarm version is out, or its update failed |
+| `test` | You pressed **Send test** |
+
+## Check the signature
+
+Set a **Signing key** on the channel. Every request then has two headers:
+
+| Header | Content |
+| --- | --- |
+| `x-zwarm-timestamp` | Unix time in seconds |
+| `x-zwarm-signature` | `sha256=` and the HMAC-SHA256 of `timestamp.body`, in hex |
+
+Compute it over the raw body, before you parse the JSON.
+
+<CodeGroup>
+```js Node.js
+import { createHmac, timingSafeEqual } from 'node:crypto'
+
+export function fromZwarm(rawBody, headers, key) {
+  const time = headers['x-zwarm-timestamp']
+  if (Math.abs(Date.now() / 1000 - Number(time)) > 300) return false
+  const expected = 'sha256=' + createHmac('sha256', key).update(`${time}.${rawBody}`).digest('hex')
+  const got = headers['x-zwarm-signature'] ?? ''
+  return got.length === expected.length && timingSafeEqual(Buffer.from(got), Buffer.from(expected))
+}
+```
+
+```python Python
+import hashlib, hmac, time
+
+def from_zwarm(raw_body: bytes, headers, key: str) -> bool:
+    sent = headers["x-zwarm-timestamp"]
+    if abs(time.time() - int(sent)) > 300:
+        return False
+    digest = hmac.new(key.encode(), sent.encode() + b"." + raw_body, hashlib.sha256).hexdigest()
+    return hmac.compare_digest(headers.get("x-zwarm-signature", ""), "sha256=" + digest)
+```
+</CodeGroup>
+
+## Which addresses work
+
+Addresses on your private network work. Addresses that only exist inside the Zwarm server, such as
+`localhost`, are refused, and so are redirects. Use the final address.

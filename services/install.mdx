@@ -1,0 +1,63 @@
+---
+title: "Install a service"
+description: "Install your own code, a ready-made engine or a template, and review everything before it runs."
+---
+
+Open **Services → New service** and pick what you want to run.
+
+<Frame>
+  <img src="/images/new-service.png" alt="The New service page with types for your own code, ready-made engines and other ways" />
+</Frame>
+
+| Start from | Use it for |
+| --- | --- |
+| **Web App, REST API, Worker** | Your own code, from a repo or an image |
+| **Database, Caching, Object Storage, Message Queue** | [Ready-made engines](/services/engines) |
+| **Proxy** | DNZ Proxy, Traefik or Nginx |
+| **Template** | WordPress, Grafana with Prometheus, Uptime Kuma, Gitea, n8n |
+| **Import a Compose file** | A `docker-compose.yml` you already have |
+| **Copy another service** | Same settings, without the data |
+| **Import running services** | [Services installed without Zwarm](/services/import) |
+| **Write raw** | [Compose text](/services/compose) |
+
+## Your own code
+
+<Steps>
+  <Step title="Choose where it comes from">
+    **Repo:** pick a repo and branch from a [connected account](/releases/connect). Zwarm finds the
+    image, the port and the variables.
+
+    **Ready image:** type the image name and version, such as `ghcr.io/acme/shop`.
+
+    Zwarm doesn't build images. GitHub Actions or GitLab CI/CD does, and Zwarm installs the result.
+  </Step>
+  <Step title="Choose who can open it">
+    - **Other services only:** reachable inside the swarm at `http://<name>:<port>`.
+    - **Through a domain:** needs [DNZ Proxy](/access/proxy). DNS and HTTPS are handled for you.
+    - **Through a port:** opens a port on your servers.
+  </Step>
+  <Step title="Fill in secrets and variables">
+    Type them, take them from **Global**, or import a `.env` file. Names that look like passwords become
+    secrets.
+  </Step>
+  <Step title="Check and install">
+    Zwarm checks that the image exists, the copies fit, the port is free and the network is ready.
+    **More settings** is already filled in. Choose **Install**.
+  </Step>
+</Steps>
+
+## Private images
+
+Save the login once in **Integrations → Registry**. Every server uses it. Zwarm tests the login before
+it saves it, and stores the password encrypted.
+
+## Groups
+
+Give services that belong together the same group. Services in a group share a network and can call each
+other by name. A group is also how you [limit what a person can manage](/team/users-and-roles).
+
+## Templates
+
+A template installs all its services and passwords together. Fill in a name, a domain and the server that
+keeps the data. You'll find the passwords in [Secrets and Variables](/services/secrets-and-variables) and
+can use them in other services, but you can't read them back.

@@ -1,0 +1,30 @@
+---
+title: "Updates and images"
+description: "Install security updates one server at a time, and scan images for known holes on your own servers."
+---
+
+## Server updates
+
+**Security** shows how many security updates each server is missing. Choose **Review**, then **Install**.
+
+- **One server at a time.** Workers go first, the lead manager last.
+- **Restart only if needed.** Services move to other servers first. A server whose data can't move isn't
+  restarted.
+- **Docker isn't updated.** That would stop every service on the server, so do it yourself when it suits
+  you.
+
+To have this done around 03:00 every night, turn on **Install updates every night**.
+
+## Images
+
+Zwarm scans the images your services use for known holes, once a day after the first scan. It uses Trivy on
+your own server, so the image isn't sent anywhere.
+
+Open an image to see each hole, split in two:
+
+| Group | What to do |
+| --- | --- |
+| **Already fixed upstream** | Install the newer version, or rebuild your own image with an updated base image. |
+| **Waiting for a fix** | Nothing yet. Check again later. |
+
+After the update, choose **Scan again**.

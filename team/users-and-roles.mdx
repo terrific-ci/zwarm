@@ -1,0 +1,50 @@
+---
+title: "Users and roles"
+description: "Invite people, pick one of four roles, limit them to certain services, and see who changed what."
+---
+
+Give everyone their own account. You can see who did what, and take access away from one person without
+affecting the rest.
+
+<Frame>
+  <img src="/images/users.png" alt="The Users page with each person's role, service access and verification code" />
+</Frame>
+
+## Roles
+
+| | Owner | Admin | Service manager | Viewer |
+| --- | --- | --- | --- | --- |
+| View status and logs | Yes | Yes | Chosen services | Chosen services |
+| Install, update and scale services | Yes | Yes | Chosen services | No |
+| Replace secrets and variables | Yes | Yes | Chosen services | No |
+| Domains, certificates, proxy, integrations | Yes | Yes | No | No |
+| Add, remove and secure servers | Yes | Yes | No | No |
+| Use server folders and kernel permissions | Yes | Yes | No | No |
+| Invite and manage users | Yes | Yes, not Owners | No | No |
+| Appoint Owners | Yes | No | No | No |
+
+Secret values are never shown to anyone, whatever the role. Buttons a role can't use are hidden.
+
+Service managers and Viewers get **All services**, or the groups and services you choose.
+
+## Invite someone
+
+1. Open **Users → Invite user**. Enter a username, and choose the role and the services.
+2. Copy the link and send it yourself, in a chat for example. Zwarm doesn't email it.
+
+The link works once and for 24 hours. Your colleague chooses their own password. If the link expired, open
+the invitation and choose **Create a new link**.
+
+## Change or remove someone
+
+Open a user to change their role or services, reset their password, or sign them out of a device.
+
+- **Turn off** signs them out everywhere and keeps the account. You can turn it back on.
+- **Delete user** can't be undone. Their activity stays on record.
+
+There must always be at least one active Owner.
+
+## See who changed what
+
+The **Activity** tab lists every change with the time, the person and the service. Filter it by user, or
+search for an action. Things Zwarm did by itself are marked **Automatic**.

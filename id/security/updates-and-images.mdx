@@ -1,0 +1,31 @@
+---
+title: "Pembaruan dan image"
+description: "Pasang pembaruan keamanan satu server satu kali, dan pindai celah image di server sendiri."
+---
+
+## Pembaruan server
+
+**Keamanan** menampilkan berapa pembaruan keamanan yang belum dipasang di tiap server. Pilih **Tinjau**, lalu
+**Pasang**.
+
+- **Satu server dulu.** Pekerja lebih dulu, pengendali utama terakhir.
+- **Restart hanya kalau dibutuhkan.** Isinya dipindah dulu ke server lain. Server yang datanya tidak bisa
+  dipindah tidak direstart.
+- **Docker tidak ikut diperbarui.** Memperbaruinya menghentikan semua service di server itu, jadi lakukan sendiri
+  di waktu yang cocok.
+
+Supaya dikerjakan setiap malam sekitar pukul 03.00, nyalakan **Pasang pembaruan tiap malam**.
+
+## Image
+
+Zwarm memindai celah di image yang dipakai service kamu, sehari sekali setelah pemindaian pertama. Pemindaiannya
+memakai Trivy di server sendiri, jadi image tidak dikirim ke mana pun.
+
+Buka satu image untuk melihat celahnya, dibagi dua:
+
+| Kelompok | Yang perlu dilakukan |
+| --- | --- |
+| **Sudah ada perbaikannya** | Pasang versi yang lebih baru, atau bangun ulang image-mu dengan image dasar terbaru. |
+| **Menunggu perbaikan** | Belum ada. Periksa lagi nanti. |
+
+Setelah diperbarui, pilih **Pindai ulang**.

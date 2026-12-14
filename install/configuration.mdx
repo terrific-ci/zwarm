@@ -1,0 +1,65 @@
+---
+title: "Configuration"
+description: "Environment variables, command-line options and the files Zwarm keeps."
+---
+
+Almost everything is set in the web interface. These options are for how Zwarm itself starts.
+
+## Server
+
+`zwarm` and `zwarm serve` both start the server.
+
+| Variable | Option | Default | What it does |
+| --- | --- | --- | --- |
+| `ZWARM_ADDR` | `--addr` | `0.0.0.0:8080` | Address of the web interface. |
+| `ZWARM_DATA` | `--data` | `/data` in the image | Folder for the database and keys. |
+| `ZWARM_DOCKER` | `--docker` | The local Docker socket | Docker on this server, such as `unix:///var/run/docker.sock`. |
+| `ZWARM_AGENT_TOKEN` | `--agent-token` | Generated and stored | The token agents sign in with. |
+| `ZWARM_IMAGE` | `--image` | `terrificci/zwarm` | The image Zwarm and its agents run. Set it when you use a mirror. |
+| `RUST_LOG` | | `zwarm=info,warn` | How much Zwarm writes to its log. |
+
+## Agent
+
+`zwarm agent` starts the agent. The command from **Add server** fills these in for you.
+
+| Variable | Option | What it does |
+| --- | --- | --- |
+| `ZWARM_URL` | `--url` | Address of the Zwarm server, such as `http://10.0.0.1:8080`. |
+| `ZWARM_AGENT_TOKEN` | `--token` | The agent token. |
+| `ZWARM_DOCKER` | `--docker` | Docker on this server, if it isn't at the usual socket. |
+| `ZWARM_SHOT_IMAGE` | | Image used to take site pictures. Default `zenika/alpine-chrome:124`. |
+
+The full command looks like this:
+
+```bash
+sudo docker run -d --name zwarm-agent --restart always --privileged --pid host \
+  --label zwarm.internal=true -v /var/run/docker.sock:/var/run/docker.sock \
+  -e ZWARM_URL=http://10.0.0.1:8080 -e ZWARM_AGENT_TOKEN=<token> terrificci/zwarm:latest agent
+```
+
+## Files in the data folder
+
+| File | What it is |
+| --- | --- |
+| `zwarm.db` | Accounts, settings, history and activity. |
+| `zwarm.key` | The key that encrypts stored tokens and passwords. |
+| `backup/` | The last 3 copies of the database, made before each Zwarm update. |
+
+<Warning>
+  Back up `zwarm.key` together with `zwarm.db`. Without the key, stored tokens and passwords can't be
+  read.
+</Warning>
+
+## Addresses Zwarm reaches
+
+Open these if your servers limit outgoing traffic:
+
+| Address | For |
+| --- | --- |
+| `registry-1.docker.io` and your own registries | Images and versions |
+| `endoflife.date` | Newer versions of databases and other known products, once a day |
+| `api.github.com` | New Zwarm releases, every 6 hours |
+| `api.cloudflare.com` | Only with a Cloudflare token |
+| GitHub or your GitLab | Only with a connected account |
+
+You can turn off the Zwarm release check in **Settings → About Zwarm**.

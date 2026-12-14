@@ -1,0 +1,70 @@
+---
+title: "Update dan cadangan"
+description: "Update Zwarm dari sidebar, dan simpan cadangan datanya."
+---
+
+## Update Zwarm
+
+Saat ada versi baru, **Update Zwarm** muncul di sidebar untuk Pemilik dan Admin. Buka untuk membaca catatan
+rilisnya, lalu pilih **Update sekarang**.
+
+Setelah itu Zwarm:
+
+1. Mencadangkan datanya sendiri.
+2. Mengunduh versi baru ke semua server yang tersambung.
+3. Mengganti agen, satu server satu kali.
+4. Memulai ulang dirinya. Halaman tertutup sekitar satu menit, lalu tersambung lagi.
+
+Service kamu tetap berjalan selama itu.
+
+Kalau versi baru tidak bisa menyala, versi lama dinyalakan lagi dengan cadangannya.
+
+<Note>
+  Server yang terputus saat update tetap memakai agen lama. Jalankan
+  [perintah tambah server](/id/servers/add) yang baru di sana, atau tunggu update berikutnya.
+</Note>
+
+### Update manual
+
+Tombolnya hanya berfungsi kalau Zwarm berjalan sebagai service di swarm. Kalau tidak, atau kalau kamu lebih
+suka memakai perintah, ambil image baru lalu jalankan lagi:
+
+```bash
+sudo docker pull terrificci/zwarm:latest
+```
+
+```bash
+sudo docker stack deploy -c zwarm.yml zwarm
+```
+
+Ganti juga agennya, dengan perintah tambah server yang baru di tiap server.
+
+## Cadangkan Zwarm
+
+Data Zwarm ada di folder `/data` pada volume `zwarm_data`. Cadangan paling aman dibuat saat Zwarm mati.
+Jalankan ini di server tempat Zwarm berjalan:
+
+```bash
+sudo docker service scale zwarm_server=0
+```
+
+```bash
+sudo docker run --rm -v zwarm_data:/data:ro -v "$PWD":/backup alpine tar czf /backup/zwarm-data.tgz -C /data .
+```
+
+```bash
+sudo docker service scale zwarm_server=1
+```
+
+Service kamu tidak terpengaruh selama Zwarm mati.
+
+Yang dicadangkan hanya Zwarm. Data service kamu, misalnya isi database, tidak ikut. Cadangkan dengan alat
+masing-masing.
+
+## Pulihkan
+
+Saat Zwarm mati, buka cadangan ke dalam volume, lalu nyalakan Zwarm lagi:
+
+```bash
+sudo docker run --rm -v zwarm_data:/data -v "$PWD":/backup alpine sh -c "rm -rf /data/* && tar xzf /backup/zwarm-data.tgz -C /data"
+```

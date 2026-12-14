@@ -1,0 +1,64 @@
+---
+title: "Troubleshooting"
+description: "Common problems with Zwarm, its agents and the swarm, and how to fix them."
+---
+
+## Read Zwarm's own log
+
+Zwarm doesn't show its own service, so read its log on a manager:
+
+```bash
+sudo docker service logs --tail 100 zwarm_server
+```
+
+And an agent's log, on its server:
+
+```bash
+sudo docker logs --tail 100 zwarm-agent
+```
+
+## Common problems
+
+<AccordionGroup>
+  <Accordion title="Zwarm starts empty and asks for a new account">
+    Zwarm moved to another manager, and its data is still on the old one. Pin it to the old server in
+    `zwarm.yml` with `node.hostname == <server>`, then deploy again.
+  </Accordion>
+  <Accordion title="“The agent hasn't reported”">
+    The agent isn't running, or can't reach Zwarm. Check its log. If it uses the wrong address, open
+    Zwarm at an address the server can reach and run a new [add-server command](/servers/add).
+  </Accordion>
+  <Accordion title="A server joins, then drops">
+    Open `7946/tcp` and `7946/udp` on both servers. Services that can't reach each other across servers
+    usually need `4789/udp`.
+  </Accordion>
+  <Accordion title="“This server is already part of a swarm”">
+    Leave the old swarm first, then run the command again:
+
+    ```bash
+    sudo docker swarm leave
+    ```
+  </Accordion>
+  <Accordion title="Copies are waiting for room">
+    No server has enough free memory for the amount each copy reserves. Lower **Memory per copy**, remove
+    copies elsewhere, or [add a server](/servers/add).
+  </Accordion>
+  <Accordion title="“Out of memory”">
+    The service went over its memory limit and was stopped. Raise **Memory limit** under **Edit → Servers
+    and resources**. That page shows the highest use in the last 7 days.
+  </Accordion>
+  <Accordion title="One service can't reach another">
+    Open **Network** and use **Check another connection**. It tries the address from every server the
+    service runs on and tells you why it failed.
+  </Accordion>
+  <Accordion title="“Zwarm doesn't manage this service yet”">
+    The service was made outside Zwarm. [Import it](/services/import) first. Nothing restarts.
+  </Accordion>
+  <Accordion title="“Too many tries” when signing in">
+    After 5 wrong passwords or codes, wait a minute before trying again.
+  </Accordion>
+  <Accordion title="I lost my password">
+    Ask an Owner or Admin for a [reset link](/team/sign-in#reset-a-password). There is no way to reset the
+    last Owner from outside, so give a second person the Owner role.
+  </Accordion>
+</AccordionGroup>

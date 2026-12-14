@@ -1,0 +1,74 @@
+---
+title: "Raw mode and Compose files"
+description: "Write services as Compose text: supported options, references to secrets, and the labels Zwarm reads."
+---
+
+Every form has a raw view. It is a Compose file, so you can paste one you already have, under **New
+service → Import a Compose file** or **Write raw**.
+
+```yaml
+services:
+  shop:
+    image: ghcr.io/acme/shop:2.8.0
+    networks: [shop]
+    environment:
+      LOG_LEVEL: ${global.LOG_LEVEL}
+      DB_PASSWORD: ${global.postgres_app_password}
+    healthcheck:
+      test: wget -q -O /dev/null http://localhost:3000/health
+      interval: 10s
+    deploy:
+      replicas: 2
+      labels:
+        zwarm.kind: web
+        zwarm.domain: shop.example.com
+        zwarm.port: "3000"
+      resources:
+        reservations: { memory: 256M }
+        limits: { memory: 512M }
+    expose: ["3000"]
+networks:
+  shop:
+```
+
+`name:` at the top of the file sets the group.
+
+## Secrets in raw
+
+Secret values are never written out. You see a reference instead:
+
+| You write | It means |
+| --- | --- |
+| `${global.NAME}` | Take the value from [Global](/services/secrets-and-variables). |
+| `${secret.NAME}` | Keep the value this service already has. |
+| `$$` | A normal `$` sign. |
+| `${NAME:-value}` | Uses `value`. Zwarm doesn't read your shell's variables. |
+
+## Zwarm labels
+
+| Label | What it does |
+| --- | --- |
+| `zwarm.kind` | The type: `web`, `api`, `worker`, `database`, `cache`, `proxy`, `storage`, `queue` or `other`. |
+| `zwarm.domain` | Domains for this service, separated by commas. |
+| `zwarm.port` | The port the proxy and other services use. |
+| `zwarm.page` | The page used for the picture, such as `/`. |
+| `zwarm.repo`, `zwarm.branch` | The repo and branch [releases](/releases/automatic) come from. |
+
+Other labels are kept as they are.
+
+## Supported options
+
+| Where | Options |
+| --- | --- |
+| Service | `image`, `command`, `entrypoint`, `environment`, `labels`, `user`, `working_dir`, `hostname`, `init`, `read_only`, `stop_grace_period`, `cap_add`, `cap_drop`, `dns`, `sysctls`, `extra_hosts`, `ulimits`, `networks`, `ports`, `expose`, `volumes`, `tmpfs`, `healthcheck`, `secrets`, `configs`, `logging`, `mem_limit`, `restart`, `deploy` |
+| `deploy` | `replicas`, `mode`, `labels`, `update_config`, `rollback_config`, `resources`, `placement`, `restart_policy` |
+
+Anything else, such as `build` or `depends_on`, isn't used. Zwarm lists what it skipped before you
+install.
+
+When you edit an existing service, Docker options the form doesn't know are kept.
+
+## Checks
+
+Zwarm marks the line that can't be read. It also stops you from installing a service that stores data
+with more than 1 copy, and offers to set it to 1.

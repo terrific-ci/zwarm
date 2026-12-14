@@ -1,0 +1,35 @@
+---
+title: "Pemeriksaan keamanan"
+description: "Zwarm memeriksa server dan image setiap jam, mengurutkan temuannya, dan membantu memperbaikinya."
+---
+
+**Keamanan** menampilkan apa yang perlu diperbaiki, dari yang paling gawat. Zwarm memeriksa setiap jam, atau saat
+kamu memilih **Periksa ulang**.
+
+<Frame>
+  <img src="/images/security.png" alt="Halaman Keamanan dengan masalah menurut tingkatnya, tabel server, dan perlindungan otomatis" />
+</Frame>
+
+## Yang diperiksa
+
+| Tingkat | Masalah | Perbaikan |
+| --- | --- | --- |
+| **Darurat** | Docker API terbuka di port 2375 | [Firewall](/id/security/firewall) |
+| **Darurat** | Port database bisa dihubungi siapa saja | [Firewall](/id/security/firewall) |
+| **Penting** | SSH menerima password | [SSH](/id/security/ssh) |
+| **Penting** | Ada image dengan celah darurat | [Image](/id/security/updates-and-images#image) |
+| **Sebaiknya** | Pembaruan keamanan belum dipasang | [Pembaruan](/id/security/updates-and-images) |
+| **Sebaiknya** | Server perlu restart | [Pembaruan](/id/security/updates-and-images) |
+| **Sebaiknya** | Ada image yang belum dipindai | [Image](/id/security/updates-and-images#image) |
+
+**Tinjau** pada sebuah masalah menunjukkan apa yang akan berubah sebelum ada yang diubah.
+
+## Perlindungan otomatis
+
+Ada tiga sakelar. Nyalakan yang kamu mau.
+
+- **Blokir IP penebak password.** Setelah 5 kali gagal masuk lewat SSH, alamatnya diblokir 24 jam. Kamu bisa
+  membukanya lagi. Kalau server sudah memakai fail2ban, tugas ini diserahkan kepadanya.
+- **Periksa image sebelum dipasang.** Image dengan celah darurat ditahan kalau perbaikannya sudah ada. Kalau
+  pemindaiannya sendiri gagal, image tetap dipasang.
+- **Pasang pembaruan tiap malam.** Sekitar pukul 03.00, satu server satu kali.

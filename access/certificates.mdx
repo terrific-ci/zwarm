@@ -1,0 +1,65 @@
+---
+title: "Certificates"
+description: "Automatic HTTPS certificates, your own uploads, wildcards, other DNS providers, and a private CA for internal domains."
+---
+
+Domains you add in Access get a certificate by themselves and keep it renewed. Open **Access →
+Certificates** to see what is valid, fix what failed, or do something special.
+
+<Frame>
+  <img src="/images/certificates.png" alt="The Certificates page with each certificate, its type, how long it is valid and its status" />
+</Frame>
+
+## Create one yourself
+
+Choose **New certificate**. Start the name with `*.` to cover every subdomain, such as `*.example.com`.
+
+Zwarm proves the domain is yours in one of two ways:
+
+| Way | Needs |
+| --- | --- |
+| **DNS record** | Cloudflare or another DNS provider that Zwarm can write to. Required for wildcards. |
+| **Proxy servers** | A domain that already points to your servers. |
+
+Follow each step in the live log. The old certificate stays in use until the new one is ready, so there is
+no downtime.
+
+## Upload your own
+
+Choose **Upload** for a certificate you bought or got from your company. Include the intermediate
+certificates.
+
+Uploaded certificates don't renew by themselves. Zwarm reminds you 14 days before they expire.
+
+## Other issuers and DNS providers
+
+Most people never need these tabs.
+
+- **ACME accounts:** Let's Encrypt, its staging server, ZeroSSL, or any other ACME address.
+- **DNS credentials:** Cloudflare, RFC 2136, a webhook, or manual. **Test** adds a record and removes it
+  again, to prove the credential works.
+- **Resolvers:** pick the account and the method for your domains, with rules per domain. *Automatic* uses
+  a DNS record when it can, and the proxy servers otherwise.
+
+Turn on **One wildcard certificate per domain** if you have many subdomains. It uses less of the Let's
+Encrypt limit.
+
+## Private CA
+
+For domains that only exist inside your network, such as `nas.office.lan`, make your own certificate
+authority.
+
+<Steps>
+  <Step title="Make the CA">
+    Open **Private CA**. Give it a name and list the domains and IPs it may sign. Devices refuse
+    certificates outside that list.
+  </Step>
+  <Step title="Install the root on each device">
+    Zwarm has a download for Windows, Android and Linux, a profile for iPhone, iPad and Mac, and a QR code
+    for phones.
+  </Step>
+  <Step title="Use it">
+    Internal domains get their certificates right away. Other tools such as Traefik, Caddy and certbot can
+    ask for their own through the CA's ACME address, with a key you create once.
+  </Step>
+</Steps>
