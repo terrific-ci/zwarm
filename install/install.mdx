@@ -23,7 +23,11 @@ On the server:
 curl -fsSL https://raw.githubusercontent.com/terrific-ci/zwarm/main/install.sh | sudo sh
 ```
 
-Already have a swarm? Run it on a manager. The swarm stays as it is.
+Already have a swarm? Run it on a manager. The swarm stays as it is, and the installer lists its managers and
+workers.
+
+More than one manager? Run it on one of them only, the most stable one. Zwarm and its data stay on that server. If
+it goes down, the page is away until it's back, and services on your other servers keep running.
 
 The installer goes through these steps:
 

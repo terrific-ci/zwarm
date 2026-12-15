@@ -22,7 +22,11 @@ Di server:
 curl -fsSL https://raw.githubusercontent.com/terrific-ci/zwarm/main/install.sh | sudo sh
 ```
 
-Sudah punya swarm? Jalankan di pengendali. Swarm-nya tidak berubah.
+Sudah punya swarm? Jalankan di pengendali (manager). Swarm-nya tidak berubah, dan pemasang menampilkan daftar
+manager dan worker-nya.
+
+Manager lebih dari satu? Jalankan di salah satunya saja, yang paling stabil. Zwarm dan datanya menetap di server itu.
+Kalau server itu mati, halamannya tertutup sampai servernya menyala lagi. Service di server lain tetap berjalan.
 
 Langkah pemasangnya:
 
