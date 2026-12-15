@@ -65,11 +65,60 @@ Tables made later are covered by the **Future tables** row.
 
 ## Change a password
 
-Choose **Change password** on the account. For services, Zwarm puts the new password in place and restarts
-their copies one by one. Where the engine allows it, the old and new password both work until every copy
-has moved.
+Choose **Change password** on the account. One click changes it in the database and in every app that uses
+it. You see the plan first:
 
-If a person holds the password, you see the new one once, to pass on.
+- **Which apps change**, and where each one keeps the password: a separate variable, inside a connection
+  address, a value from **Global**, or a secret file.
+- **How long each app is down**, or that its copies go one by one and it stays online.
+- **What you need to change yourself.** Zwarm lists apps that seem to use this database but whose password it
+  can't find, services it doesn't manage, and passwords written in a config file, a start command or a
+  scheduled task.
+
+Zwarm makes a random password of letters and digits. Choose **Choose my own** to type one of 8
+to 128 characters. Symbols are fine, spaces aren't. Zwarm encodes it where it goes into an address.
+
+Press **Change it now** and follow the steps on the page. You can close it, the work goes on.
+
+### Is there an interruption?
+
+| Engine | New connections |
+| --- | --- |
+| MySQL 8.0.14 or later, MariaDB 10.4 or later, Redis, Valkey, Dragonfly, Zee3 | Keep working. The old and new password both work until every app has switched. |
+| PostgreSQL, older MySQL and MariaDB | Refused for a few seconds, until the apps have restarted. These know only one password at a time, so all apps switch together. Open connections keep working until their app restarts. |
+
+Each app restarts once, so an app with one copy is down for a moment on any engine. With two or more copies,
+they go in turn.
+
+### If something fails
+
+If the database refuses, an app doesn't start with the new password, or Zwarm itself stops halfway, the
+database and all apps go back to the old password. The page says what went wrong. The old password is only
+turned off after every app runs on the new one.
+
+If a server is unreachable, Zwarm keeps trying to go back for an hour. After that the page says the database
+and some apps may be on different passwords, with **Try again** for when the server is back.
+
+While a password is being changed, the database and its apps can't be edited, moved or deleted, and Zwarm
+can't be updated.
+
+### The main account
+
+For `root`, `postgres` or the Redis `default` account you also see **Save it in the settings of …**:
+
+- **Redis** starts with the password from its settings, so this is ticked. Redis restarts once at the end, for
+  a few seconds.
+- **PostgreSQL, MySQL and MariaDB** only read it when the database is first created. You can skip it, unless
+  the health check or a scheduled task uses it. Zwarm ticks it for you then.
+
+The main account of Zee3 is set in the service's own variables and can't be changed here.
+
+### Good to know
+
+- If a person holds the password, you see the new one once, to pass on.
+- [Previews](/releases/previews) that use this database change too.
+- If you later [go back to earlier settings](/services/history), the app keeps the password that works today.
+- Changing a password that reaches services you can't manage needs an Admin.
 
 ## Suggestions
 
