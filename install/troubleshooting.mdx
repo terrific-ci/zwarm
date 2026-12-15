@@ -48,6 +48,14 @@ shows the reason. Your data and account stay as they are.
     Run the installer again and read the line after **Reason**. Check that ports 80 and 443 are open in your
     provider's firewall and that the domain points to this server. Until then, use `http://<server IP>:8080`.
   </Accordion>
+  <Accordion title="Port 8080 no longer opens">
+    You closed other ports during installation and have signed in through your domain, so only your own servers can use
+    port 8080. Open Zwarm at the domain. If the domain is down, [go through SSH](/install/install#close-other-ports).
+  </Accordion>
+  <Accordion title="“Other ports are not closed yet”">
+    Zwarm tries again every minute. Look at **Security → Firewall** to see whether it's on, or choose **Close all**
+    there.
+  </Accordion>
   <Accordion title="“This server is only a worker”">
     Zwarm runs on a manager. Run the installer there.
   </Accordion>

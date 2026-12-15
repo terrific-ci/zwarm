@@ -48,6 +48,14 @@ Penyebabnya ditampilkan. Data dan akun kamu tetap.
     Jalankan pemasang lagi dan baca baris **Penyebab**. Pastikan port 80 dan 443 terbuka di firewall penyedia
     server dan domainnya mengarah ke server ini. Sementara itu, pakai `http://<IP server>:8080`.
   </Accordion>
+  <Accordion title="Port 8080 tidak bisa dibuka lagi">
+    Kamu menutup port lain saat memasang dan sudah masuk lewat domain, jadi port 8080 hanya untuk server kamu. Buka Zwarm
+    lewat domainnya. Kalau domainnya bermasalah, [masuk lewat SSH](/id/install/install#tutup-port-lain).
+  </Accordion>
+  <Accordion title="“Port lain belum tertutup”">
+    Zwarm mencoba lagi tiap menit. Lihat di **Keamanan → Firewall** apakah firewall sudah menyala, atau pilih **Tutup
+    semua** di sana.
+  </Accordion>
   <Accordion title="“Server ini hanya pekerja (worker)”">
     Zwarm berjalan di pengendali. Jalankan pemasang di sana.
   </Accordion>

@@ -14,7 +14,7 @@ description: "Close ports on every server at once, including the ones Docker ope
 Ports that Docker publishes slip past most firewalls, because Docker writes its own rules. Zwarm's
 firewall covers those ports too. It has its own rules and doesn't touch those of ufw, firewalld or Docker.
 
-It turns on the first time you close a port, and applies to all servers. A disconnected server joins once
+It turns on the first time you close a port, or [during installation](/install/install#close-other-ports), and applies to all servers. A disconnected server joins once
 it's back.
 
 ## Choose who can connect
@@ -36,8 +36,8 @@ rules come back.
 
 ## Good to know
 
-- Zwarm's own port, usually 8080, always stays open here, so that agents and this page keep working. Limit it in
-  your provider's firewall. See [Protect the Zwarm page](/install/install#protect-the-zwarm-page).
+- You can't change Zwarm's own port, usually 8080, here, so that agents and this page keep working. It's open to
+  anyone, unless you closed ports during installation and sign in through a domain. Then it shows **Other servers**. See [Protect the Zwarm page](/install/install#protect-the-zwarm-page).
 - Your VM provider may have its own firewall. Set that one in your account there.
 - If a server also runs ufw or firewalld, open new ports there too. Zwarm tells you which servers these
   are.

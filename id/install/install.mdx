@@ -42,6 +42,9 @@ Langkah pemasangnya:
     Domain sendiri dengan HTTPS lewat [DNZ Proxy](/id/access/proxy), atau port 8080 saja. Domain bisa
     disambungkan nanti di menu **Akses**.
   </Step>
+  <Step title="Tutup port lain">
+    Pilih apakah hanya port yang dibutuhkan yang [tetap terbuka](#tutup-port-lain).
+  </Step>
   <Step title="Akun kamu">
     Akun pertama menjadi Pemilik. Password minimal 12 karakter. Zwarm baru menyala setelah akun tersimpan, jadi
     tidak ada orang lain yang bisa mengambilnya.
@@ -76,6 +79,31 @@ yang kurang dan memberi tautan dengan port 8080 untuk sementara.
   Dengan sertifikat sendiri, domain lain belum mendapat sertifikat otomatis. Untuk menyalakannya, buka **Akses →
   Atur proxy**, setujui ketentuan Let's Encrypt, lalu simpan.
 </Note>
+
+### Tutup port lain
+
+Pemasang bisa menyalakan [firewall Zwarm](/id/security/firewall). Firewall ini juga menjaga port yang dibuka Docker,
+yang lolos dari `ufw`. Yang tetap terbuka:
+
+- HTTP (80) dan HTTPS (443)
+- SSH, di port yang dipakai server kamu
+- Port container yang sudah berjalan, kecuali yang berisiko seperti database
+- Port 8080, tergantung cara kamu membuka Zwarm
+
+| Zwarm dibuka lewat | Port 8080 |
+| --- | --- |
+| Domain | Terbuka sampai kamu pertama kali masuk lewat domain. Sekitar semenit kemudian, hanya server kamu yang bisa memakainya. |
+| Port 8080 | Tetap terbuka, karena hanya itu jalan masuknya. |
+
+Kalau sertifikat domainnya berakhir atau DNZ Proxy tidak dipakai lagi, port 8080 terbuka kembali supaya kamu tetap bisa
+masuk. Zwarm juga selalu bisa dibuka lewat SSH. Jalankan ini di komputer kamu, lalu buka `http://localhost:8080`:
+
+```bash
+ssh -L 8080:127.0.0.1:8080 <user>@<IP server>
+```
+
+Pertanyaan ini dilewati kalau SSH tidak ditemukan di server. Semua port bisa diubah nanti di menu
+**Keamanan → Firewall**.
 
 ### Jalankan lagi
 
@@ -203,12 +231,13 @@ Dalam sekitar 10 detik, pemakaian server muncul di halaman **Server**.
 
 ## Lindungi halaman Zwarm
 
-Port 8080 memakai HTTP biasa, dan tetap terbuka walaupun kamu memakai domain, karena agen melapor ke Zwarm lewat
-port itu.
+Port 8080 memakai HTTP biasa, dan agen melapor ke Zwarm lewat port itu. Kalau kamu memakai domain dan memilih
+[menutup port lain](#tutup-port-lain) saat memasang, Zwarm membatasinya hanya untuk server kamu. Selain itu, port ini
+tetap terbuka.
 
 <Warning>
-  Docker membuka port 8080 walaupun `ufw` memblokirnya, dan [firewall Zwarm](/id/security/firewall) selalu
-  membiarkannya terbuka. Batasi di firewall penyedia server.
+  Docker membuka port 8080 walaupun `ufw` memblokirnya. Kalau tidak dibatasi oleh Zwarm, batasi di firewall penyedia
+  server.
 </Warning>
 
 | Zwarm dibuka lewat | Izinkan port 8080 dari |

@@ -14,7 +14,7 @@ description: "Tutup port di semua server sekaligus, termasuk yang dibuka Docker,
 Port yang dibuka Docker lolos dari sebagian besar firewall, karena Docker menulis aturannya sendiri. Firewall
 Zwarm menjaga port itu juga. Aturannya terpisah dan tidak menyentuh aturan ufw, firewalld, atau Docker.
 
-Firewall menyala saat pertama kali kamu menutup port, dan berlaku di semua server. Server yang terputus menyusul
+Firewall menyala saat pertama kali kamu menutup port, atau [saat memasang](/id/install/install#tutup-port-lain), dan berlaku di semua server. Server yang terputus menyusul
 setelah tersambung.
 
 ## Tentukan siapa yang bisa masuk
@@ -36,8 +36,9 @@ lama kembali.
 
 ## Yang perlu diketahui
 
-- Port Zwarm sendiri, biasanya 8080, selalu terbuka di sini supaya agen dan halaman ini tidak terputus. Batasi di
-  firewall penyedia server. Lihat [Lindungi halaman Zwarm](/id/install/install#lindungi-halaman-zwarm).
+- Port Zwarm sendiri, biasanya 8080, tidak bisa diubah di sini supaya agen dan halaman ini tidak terputus. Port ini
+  terbuka untuk siapa saja, kecuali kalau kamu menutup port saat memasang dan masuk lewat domain. Saat itu tertulis
+  **Sesama server**. Lihat [Lindungi halaman Zwarm](/id/install/install#lindungi-halaman-zwarm).
 - Penyedia VM mungkin punya firewall sendiri. Atur di akun penyedianya.
 - Kalau server juga memakai ufw atau firewalld, port baru perlu dibuka di sana juga. Zwarm menyebutkan server
   mana saja.

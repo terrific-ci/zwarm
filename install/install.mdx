@@ -43,6 +43,9 @@ The installer goes through these steps:
     Your own domain with HTTPS through [DNZ Proxy](/access/proxy), or port 8080 only. You can connect a
     domain later, under **Access**.
   </Step>
+  <Step title="Close other ports">
+    Choose whether only the ports you need [stay open](#close-other-ports).
+  </Step>
   <Step title="Your account">
     The first account is the Owner. The password needs at least 12 characters. Zwarm starts after the
     account is saved, so nobody else can claim it.
@@ -77,6 +80,31 @@ missing and gives you a link with port 8080 to use until then.
   With your own certificate, other domains don't get automatic certificates yet. Open **Access → Proxy
   settings**, agree to the Let's Encrypt terms and save to turn them on.
 </Note>
+
+### Close other ports
+
+The installer can turn on [Zwarm's firewall](/security/firewall). It also covers the ports Docker opens, which `ufw`
+doesn't. These stay open:
+
+- HTTP (80) and HTTPS (443)
+- SSH, on the port your server uses
+- Ports of containers that already run, except risky ones such as databases
+- Port 8080, which depends on how you open Zwarm
+
+| You open Zwarm through | Port 8080 |
+| --- | --- |
+| A domain | Open until you first sign in through the domain. About a minute later, only your own servers can use it. |
+| Port 8080 | Stays open, because it's the only way in. |
+
+If the domain's certificate expires or you stop using DNZ Proxy, port 8080 opens again, so you can still get in. You
+can also reach Zwarm through SSH at any time. Run this on your computer, then open `http://localhost:8080`:
+
+```bash
+ssh -L 8080:127.0.0.1:8080 <user>@<server IP>
+```
+
+The installer skips this question if it can't find an SSH server. You can change every port later, under
+**Security → Firewall**.
 
 ### Run it again
 
@@ -203,11 +231,12 @@ Within about 10 seconds, the server's usage shows up on the **Servers** page.
 
 ## Protect the Zwarm page
 
-Port 8080 is plain HTTP, and it stays open when you use a domain, because agents report to Zwarm through it.
+Port 8080 is plain HTTP, and agents report to Zwarm through it. If you use a domain and let the installer
+[close other ports](#close-other-ports), Zwarm limits it to your own servers for you. Otherwise it stays open.
 
 <Warning>
-  Docker opens port 8080 even when `ufw` blocks it, and [Zwarm's firewall](/security/firewall) always leaves it
-  open. Limit it in your server provider's firewall.
+  Docker opens port 8080 even when `ufw` blocks it. If Zwarm doesn't limit it, limit it in your server provider's
+  firewall.
 </Warning>
 
 | You open Zwarm through | Allow port 8080 from |
