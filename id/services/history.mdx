@@ -1,0 +1,76 @@
+---
+title: "Riwayat pengaturan"
+description: "Lihat siapa mengubah pengaturan apa, bandingkan dengan yang sekarang, dan kembalikan pengaturan lama."
+---
+
+Setiap kali pengaturan service berubah, Zwarm menyimpan salinannya. Buka satu service, lalu pilih **Riwayat**
+untuk melihat siapa mengubah apa, dari yang terbaru. Satu kali simpan menjadi satu catatan, dengan nama yang
+sama seperti di formulir Ubah: *Batas memori dari 512 MB ke 1 GB*, *Domain shop.example.com ditambah*,
+*Variable LOG_LEVEL diganti*.
+
+Perubahan tanpa Zwarm, misalnya `docker service update` di server, juga tercatat dengan tanda **Di luar
+Zwarm**. Zwarm menemukannya dalam sekitar satu menit, atau langsung saat kamu membuka halamannya. Mulai ulang
+tidak dicatat, karena tidak mengubah pengaturan apa pun.
+
+## Kembalikan pengaturan lama
+
+1. Pilih **Kembali ke sini** di samping satu catatan. Kamu melihat semua pengaturan yang berbeda dengan
+   sekarang, dan akan menjadi apa.
+2. Periksa daftarnya, lalu pilih **Kembalikan**. Salinan diganti mengikuti pengaturan di
+   [Salinan dan update](/id/services/updates). Kalau yang berubah hanya jumlah salinan, tidak ada yang
+   dimulai ulang.
+
+Tepat setelah menyimpan perubahan, **Kembalikan** di pesan bagian bawah membuka perbandingan yang sama dengan
+pengaturan sebelumnya.
+
+Mengembalikan pengaturan juga tercatat sebagai catatan baru, jadi bisa dibatalkan dengan cara yang sama. Zwarm
+menjalankan pemeriksaan yang sama seperti perubahan biasa: apakah salinannya muat, dan apakah image, port, dan
+domainnya masih tersedia.
+
+### Versinya tetap, kecuali kamu minta
+
+Yang kembali adalah pengaturan, bukan versinya. Kalau waktu itu versinya berbeda, centang **Ikut kembali ke
+versi …** untuk menyertakannya. Untuk mengganti versinya saja, pakai
+[Rilis terakhir](/id/services/updates#kembali-ke-versi-sebelumnya).
+
+### Volume data
+
+Kalau pengaturan lama memakai volume lain, service akan membaca data dari tempat yang berbeda. Zwarm menyebut
+kedua volumenya dan meminta kamu mencentang **Saya mengerti, ganti volumenya** dulu. Volume yang sekarang tidak
+dihapus. Zwarm juga memperingatkan kalau volume lama sudah tidak ada di server mana pun, karena service akan
+mulai dari kosong.
+
+## Secret dan nilai Global
+
+Nilai secret tidak pernah ditampilkan. Kamu hanya melihat bahwa isinya ditambah, diganti, atau dihapus. Saat
+dikembalikan, nilai lamanya ikut kembali.
+
+Nilai dari **Global** terhubung lewat namanya. Saat dikembalikan, nama itu dihubungkan lagi dengan isi yang
+berlaku hari ini. Kalau namanya sudah tidak ada, Zwarm menyebut mana yang harus dibuat dulu.
+
+## Yang disimpan
+
+100 perubahan terakhir tiap service, sampai 180 hari. 10 yang terakhir selalu ada. Pengaturan lama disimpan
+dalam keadaan terenkripsi.
+
+Catatannya mulai saat kamu memasang atau [mengimpor](/id/services/import) service dengan versi Zwarm ini. Untuk
+service yang sudah ada, catatannya mulai dari pengaturan setelah Zwarm diperbarui.
+
+<Warning>
+  Menghapus service juga menghapus riwayatnya.
+</Warning>
+
+## Siapa yang bisa memakainya
+
+Semua yang bisa melihat service bisa membaca riwayatnya dan membandingkan. Pemilik, Admin, dan Pengelola
+service bisa mengembalikan pengaturan. Sebagian catatan memuat **Opsi lain**: pengaturan lewat Docker yang
+tidak ada di formulir Ubah. Hanya Pemilik dan Admin yang bisa mengembalikannya.
+
+## Kalau tidak bisa dikembalikan
+
+| Pesan | Yang perlu dilakukan |
+| --- | --- |
+| **… sudah tidak ada di Global** | Buat lagi nilainya di [Secrets and Variables](/id/services/secrets-and-variables). |
+| **File … sudah tidak ada** | File config atau secret-nya sudah dihapus dari Docker. Buat lagi dengan nama yang sama. |
+| **Domain … sekarang dipakai service lain** | Lepas dulu domainnya dari service itu. |
+| **Service ini baru saja diubah di tempat lain** | Muat pengaturan terbaru, lalu periksa lagi daftarnya. |
