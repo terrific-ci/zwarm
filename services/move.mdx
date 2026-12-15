@@ -47,6 +47,9 @@ goes for a lost connection, a full disk, a restart of Zwarm, or **Cancel**.
 
 You can cancel until the data matches and the service is starting on the new server.
 
+Zwarm gives up when the service has stopped three times on the new server, or isn't ready after 10 minutes. A
+health check that keeps failing counts too.
+
 If the service did start there but kept stopping, anything it wrote on the new server stays in that copy. Zwarm
 keeps the copy and lists it with the old data, so you can look at it before deleting it.
 
