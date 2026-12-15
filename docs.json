@@ -83,7 +83,8 @@
                   "services/move",
                   "services/secrets-and-variables",
                   "services/scheduled-tasks",
-                  "services/logs"
+                  "services/logs",
+                  "services/why-it-stopped"
                 ]
               },
               {
@@ -196,7 +197,8 @@
                   "id/services/move",
                   "id/services/secrets-and-variables",
                   "id/services/scheduled-tasks",
-                  "id/services/logs"
+                  "id/services/logs",
+                  "id/services/why-it-stopped"
                 ]
               },
               {
