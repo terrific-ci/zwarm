@@ -4,11 +4,42 @@ description: "Lihat apa yang memenuhi disk tiap server, lalu bersihkan image dan
 ---
 
 **Storage** menampilkan isi disk tiap server: image, volume, log, file sementara, sistem, dan ruang kosong,
-beserta berapa yang bisa dibersihkan.
+beserta berapa yang bisa dibersihkan dan [kapan tiap disk penuh](#kapan-penuh).
 
 <Frame>
   <img src="/images/storage.png" alt="Halaman Storage dengan isi disk per server dan yang bisa dibersihkan" />
 </Frame>
+
+## Kapan penuh
+
+Zwarm mencatat isi tiap disk empat kali sehari, lalu menghitung kapan penuhnya, misalnya **Penuh sekitar 9 hari
+lagi**. Di sebelahnya ada yang paling cepat bertambah: data sebuah service, image, log, file sementara container,
+sisa pembuatan image, atau file di luar Docker. Buka service-nya dari situ, atau pilih **Bersihkan**.
+
+Garis titik-titik di grafik menunjukkan ke mana isi disk menuju. Tepi atasnya berarti penuh.
+
+- **Belum cukup data.** Zwarm butuh tiga hari sebelum menyebut tanggal, dan menghitung ulang setelah disk
+  dibersihkan. Kalau disknya memang sudah hampir penuh, laju sebelumnya dipakai sampai datanya cukup.
+- **Tidak bertambah.** Isinya stabil atau berkurang, jadi tidak ada tanggalnya.
+- **Masih lebih dari 3 bulan.** Pertambahan dua minggu terakhir tidak bisa menebak lebih jauh dari itu. Kalau
+  datanya baru beberapa hari, yang tertulis **lebih dari 3 minggu**.
+
+Sekali menyalin file besar tidak dihitung sebagai pertambahan harian. Begitu juga file yang hilang lagi dalam satu
+setengah hari. Yang berulang tetap dihitung, misalnya backup mingguan yang tidak pernah dihapus.
+
+Kalau disk penuh sekitar seminggu lagi, server itu muncul di daftar yang perlu ditangani di **Ringkasan**, dan kamu
+dapat [satu kabar](/id/notifications/channels). Keduanya selesai sendiri setelah sisanya paling sedikit dua minggu.
+Kabar lain menyusul kalau disk terisi lebih dari 90%.
+
+<Note>
+  Yang diukur adalah disk tempat sistem server berada. Kalau data Docker disimpan di disk lain, disk itu belum
+  punya perkiraan.
+</Note>
+
+<Note>
+  Orang yang hanya boleh membuka [sebagian service](/id/team/users-and-roles) tetap melihat perkiraannya, tanpa nama
+  service lain.
+</Note>
 
 ## Bersihkan
 
@@ -40,7 +71,3 @@ lama** kalau sudah tidak dibutuhkan.
 
 Nyalakan **Bersihkan otomatis** untuk membersihkan semua server setiap Minggu pukul 03.00, menurut zona waktu
 orang yang menyalakannya. Log tidak ikut dihapus.
-
-## Saat disk hampir penuh
-
-Zwarm bisa [mengabari kamu](/id/notifications/channels) saat disk terisi lebih dari 90%.
