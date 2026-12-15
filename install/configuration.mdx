@@ -44,7 +44,7 @@ sudo docker run -d --name zwarm-agent --restart always --privileged --pid host \
 | Variable | Value |
 | --- | --- |
 | `ZWARM_LANG` | `en` or `id`. |
-| `ZWARM_DOCKER` | `skip` or `update`, when Docker is already installed. |
+| `ZWARM_DOCKER` | `skip` never installs or updates Docker, and stops the installer if Docker is missing. `update` updates it, or installs it if it's missing. |
 | `ZWARM_ADVERTISE_IP` | The address your other servers reach this one at. |
 | `ZWARM_SWARM_NAME` | The name shown in Zwarm. Default: the name of the server. |
 | `ZWARM_PORT` | The port Zwarm opens. Default `8080`. |

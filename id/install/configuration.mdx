@@ -44,7 +44,7 @@ sudo docker run -d --name zwarm-agent --restart always --privileged --pid host \
 | Variable | Isi |
 | --- | --- |
 | `ZWARM_LANG` | `en` atau `id`. |
-| `ZWARM_DOCKER` | `skip` atau `update`, kalau Docker sudah terpasang. |
+| `ZWARM_DOCKER` | `skip` tidak pernah memasang atau memperbarui Docker, dan pemasang berhenti kalau Docker belum ada. `update` memperbaruinya, atau memasangnya kalau belum ada. |
 | `ZWARM_ADVERTISE_IP` | Alamat server ini yang dihubungi server lain. |
 | `ZWARM_SWARM_NAME` | Nama yang tampil di Zwarm. Bawaannya nama server. |
 | `ZWARM_PORT` | Port yang dibuka Zwarm. Bawaannya `8080`. |
