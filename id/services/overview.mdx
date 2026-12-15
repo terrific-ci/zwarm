@@ -50,6 +50,38 @@ melihat rinciannya. Masalah tampil paling atas, dengan penyebab dan tombol untuk
 Tab di atasnya menuju [Akun database](/id/data/accounts) (untuk service yang punya),
 [Secrets and Variables](/id/services/secrets-and-variables), dan [Log](/id/services/logs).
 
+## Tinggalkan catatan
+
+Beri tahu rekanmu hal yang perlu diketahui sebelum menyentuh sebuah service, misalnya "jangan direstart saat jam
+kerja". Pilih **Tambah catatan** di sebelah nama service. Catatan berupa teks biasa, paling panjang 280 huruf,
+satu untuk tiap service.
+
+Catatannya tampil di bagian atas halaman service dengan nama penulis dan waktunya, dan sebagai ikon kecil di
+daftar service. Catatan juga muncul di dialog yang memang sudah meminta konfirmasi, misalnya mulai ulang atau
+hapus.
+
+Nyalakan **Tanya dulu sebelum mengganggu service ini** supaya catatannya muncul, beserta pertanyaan, sebelum
+setiap tindakan yang mengganggu service:
+
+- Memulai ulang, melanjutkan update yang dijeda, memasang versi atau patch, atau kembali ke versi sebelumnya.
+- Menerapkan pengaturan, secret, atau variable yang memulai ulang salinannya, atau mengubah jaringannya.
+- Mengurangi salinan, atau menghapus service.
+- Mengosongkan, memulai ulang, memperbarui, atau mengeluarkan server tempatnya berjalan.
+
+Melihat-lihat, membaca log, menambah salinan, dan menyalakan service yang mati tidak pernah ditanya.
+
+<Warning>
+  Catatan hanya memberi tahu, bukan mengunci. Siapa pun yang role-nya boleh tetap bisa melanjutkan setelah
+  membacanya. [Rilis otomatis](/id/releases/automatic),
+  [pembaruan server tiap malam](/id/security/updates-and-images), dan pekerjaan lain yang dilakukan Zwarm sendiri
+  tidak menunggunya.
+</Warning>
+
+Pemilik, Admin, dan Pengelola service bisa menulis catatan di service yang mereka kelola. Semua yang bisa melihat
+service-nya bisa membaca catatannya. Menulis, mengubah, atau menghapus catatan tidak memulai ulang apa pun dan
+tidak dihitung sebagai rilis. Catatan tetap ada saat service diubah atau [diimpor](/id/services/import), dan hilang
+saat service dihapus.
+
 ## Matikan service
 
 Ubah salinannya menjadi 0. Pengaturan dan datanya tetap ada, dan **Nyalakan** menjalankannya lagi.

@@ -50,6 +50,36 @@ Problems are listed on top, with the cause and a button to fix them. Switch from
 The tabs lead to [Database accounts](/data/accounts) (for services that have them),
 [Secrets and Variables](/services/secrets-and-variables) and [Logs](/services/logs).
 
+## Leave a note
+
+Tell your colleagues something they should know before they touch a service, such as "don't restart during
+working hours". Choose **Add note** next to the service's name. A note is plain text of up to 280 characters,
+and each service has one.
+
+The note sits at the top of the service page with who wrote it and when, and as a small icon in the service
+list. It also appears in dialogs that already ask you to confirm, such as restarting or deleting.
+
+Turn on **Ask before disturbing this service** to show the note, with a question, before every action that
+disturbs the service:
+
+- Restart it, resume a paused update, install a version or a patch, or go back to an earlier one.
+- Apply settings, secrets or variables that restart its copies, or change its networks.
+- Run fewer copies, or delete the service.
+- Empty, restart, update or remove a server it runs on.
+
+Looking around, reading logs, adding copies and turning on a stopped service never ask.
+
+<Warning>
+  A note informs people. It isn't a lock. Anyone with the right role can continue after reading it, and
+  [automatic releases](/releases/automatic), [nightly server updates](/security/updates-and-images) and other
+  work Zwarm does by itself don't wait for it.
+</Warning>
+
+Owners, Admins and Service managers can write notes on the services they manage. Everyone who can see the
+service can read its note. Writing, changing or removing a note doesn't restart anything and isn't a release.
+The note stays when you edit or [import](/services/import) the service, and goes away when the service is
+deleted.
+
 ## Turn off a service
 
 Set its copies to 0. Its settings and data are kept, and **Turn on** starts it again.
