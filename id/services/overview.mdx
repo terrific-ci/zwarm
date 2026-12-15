@@ -99,8 +99,12 @@ Service tanpa data dipindah sendiri oleh Swarm. Untuk database atau service lain
 
 Buka **Ubah → Umum → Hapus service**, lalu ketik namanya. Semua salinan langsung berhenti. Pengaturan,
 [riwayat](/id/services/history), dan [tugas terjadwalnya](/id/services/scheduled-tasks) ikut dihapus dan tidak bisa
-dikembalikan. Volumenya tetap ada, jadi kamu bisa memasangnya lagi dengan volume yang sama.
+dikembalikan. Begitu juga [password akun](/id/data/accounts) database yang disimpan Zwarm, kecuali yang dipakai service
+lain. Salin dulu yang masih kamu perlukan.
+
+Volumenya tetap ada, jadi kamu bisa memasangnya lagi dengan volume yang sama.
 [Cadangan](/id/data/backups#semua-database-sekaligus) databasenya juga tetap disimpan.
+Database yang sedang dicadangkan, dipulihkan, atau dipindah belum bisa dihapus.
 
 ## Kenapa ada service yang cukup 1 salinan
 
