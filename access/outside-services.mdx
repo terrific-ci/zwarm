@@ -1,0 +1,76 @@
+---
+title: "Outside services"
+description: "Watch the payment, SMS, email and other services your apps depend on, and know when the problem isn't yours."
+---
+
+Apps often depend on something outside your servers, such as a payment or SMS provider. When that fails, your
+app looks broken. Zwarm can check those services and tell you which one it is.
+
+Open **Network → Outside services**. Owners and Admins can watch up to 50 of them.
+
+## Watch a service
+
+Choose **Watch a service** and fill in:
+
+- **Address:** a web address such as `api.example.com` or `https://status.example.com/health`, or a host and port
+  such as `smtp.example.com:587`. For a host and port, Zwarm only checks whether it can connect.
+- **Name:** filled in from the address. Change it if you like.
+- **Check every:** 1, 5 or 15 minutes.
+- **Used by:** your services that depend on it.
+
+Below that, **Used by your apps, not watched yet** suggests addresses found in your services' variables. Zwarm only
+shows the host name and port. Paths, usernames, passwords and the rest of the value are left out.
+
+<Warning>
+  Don't put a key or password in the address. Zwarm refuses usernames, passwords and anything after a question
+  mark, but it can't recognize a key in the path. Owners and Admins can read the address.
+</Warning>
+
+### More options
+
+| Option | Default |
+| --- | --- |
+| **Answer code that counts as fine** | Anything below 500. That includes "not found" and "sign in first", because the service did answer. |
+| **Word the answer must contain** | None. Zwarm looks in the first 32 KB, and doesn't save the answer. |
+| **Counts as slow when it takes over** | 3 seconds |
+
+## What you see
+
+Each service shows whether it answers, how long that takes compared with the last 24 hours, how many checks failed
+in the last 7 days, and its latest trouble with how long it lasted. Zwarm keeps the last 20 troubles for 90 days.
+
+The services you connected it to show it too. Their page lists their outside services, and says so at the top when
+one has a problem, such as **Uses: Midtrans (not answering)**. Service managers and Viewers see this for the
+services they can open, without the full address.
+
+**Check now** checks right away. **Pause** stops the checks and keeps the history.
+
+## When something breaks
+
+| State | When |
+| --- | --- |
+| **Not answering** or **Has a problem** | Two checks in a row fail. After the first one, Zwarm tries again within 30 seconds. |
+| **Slow** | Three checks in a row take longer than the limit |
+| **Answering** | Two checks in a row succeed, or three after being slow |
+
+The problem then shows up on **Overview**, and channels with **An outside service fails or is slow** get a
+[notification](/notifications/channels). Channels with **Back to normal** get another one when it's over.
+
+A service that has never answered isn't reported, because its address may be wrong. You only see that on this page.
+
+### When everything fails at once
+
+If every outside service stops answering at the same time, and Docker Hub can't be reached either, the likely cause
+is the Zwarm server's own internet. You get one message about that instead of one for each service. Your services'
+history isn't affected. When the connection is back, the message that says so arrives too.
+
+This needs at least two outside services, or a Zwarm server that could reach Docker Hub before. Messages to Telegram,
+email and the like also need the internet, so they may only arrive once it's back.
+
+## What can be checked
+
+Zwarm checks from the server it runs on, so a service can look fine there while a firewall blocks another server.
+Use [Check another connection](/access/networks#test-a-connection) to test from the server your app is on.
+
+Only addresses on the internet work. Addresses on a private network, inside the swarm or on the server itself are
+refused, also when a name or a redirect leads there. Sending your own headers, such as an API key, isn't possible.
