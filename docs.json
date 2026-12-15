@@ -78,6 +78,7 @@
                   "services/compose",
                   "services/import",
                   "services/updates",
+                  "services/resize",
                   "services/secrets-and-variables",
                   "services/logs"
                 ]
@@ -185,6 +186,7 @@
                   "id/services/compose",
                   "id/services/import",
                   "id/services/updates",
+                  "id/services/resize",
                   "id/services/secrets-and-variables",
                   "id/services/logs"
                 ]
