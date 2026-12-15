@@ -36,7 +36,8 @@ its output. The output appears while the task runs. Zwarm keeps the last 64 KB o
 
 A failed task shows on the service page and in **Overview** until it succeeds. To get a message too, tick
 **A scheduled task fails** for a [channel](/notifications/channels). The output is never in the message,
-because it may contain secrets.
+because it may contain secrets. A failure during [quiet hours](/notifications/channels#keep-it-quiet) is sent when they
+end, which by default is 06:00.
 
 ## Run, pause or delete
 
