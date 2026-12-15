@@ -1,0 +1,66 @@
+---
+title: "Size suggestions"
+description: "Zwarm watches what each service really uses and suggests memory and CPU limits that fit."
+---
+
+A limit that is too low gets a service stopped. One that is too high keeps memory that no other service can
+use. Zwarm keeps the highest use of every copy and suggests a size once it has seen enough.
+
+## Where you see it
+
+- **Services:** a notice with every service worth resizing, and how much reserved memory that frees. Choose
+  **Review** for the list.
+- **On the service's page:** one suggestion with its reason, such as "At most 310 MB used in 7 days, with a
+  limit of 2 GB".
+- **Edit → Servers and resources:** **Use 512 MB** below a field fills in the suggested number.
+
+Nothing is shown when the current size already fits.
+
+## Resize
+
+Choose **Resize**. Zwarm shows the old and new numbers, and what will happen:
+
+| Copies | What happens |
+| --- | --- |
+| Several | They restart one by one, also when the service normally updates several at once. |
+| One | The service stops briefly. |
+| One, set to start the new copy first | The new copy starts before the old one stops. |
+
+The change is listed under **Users → Activity**, with the numbers before and after. Owners, Admins, and
+Service managers for their own services can resize. [Import](/services/import) a service made outside Zwarm
+first.
+
+## How long it watches
+
+| Service | Needed |
+| --- | --- |
+| Most services | 3 days |
+| Databases, caches and other services that store data, and Java | 7 days, so weekly jobs are included |
+
+Until then, the service's page says how much longer it takes. Zwarm looks back up to 15 days. Raising the memory limit, running fewer copies, or switching to another image
+starts the count again. A new version of the same image doesn't.
+
+Running out of memory doesn't wait: the next time Zwarm sees it, it suggests a higher limit.
+
+## What it suggests
+
+- **Memory limit:** the highest use of one copy plus room to spare, more if its use is spiky. Lowered only
+  when that makes a real difference.
+- **Memory reserved:** close to what a copy normally uses, never more than its limit.
+- **CPU limit:** raised when the service is often held back. Never lowered, because an unused CPU limit takes
+  nothing away from other services.
+
+A suggestion is never more than fits on one server. If a service needs more than that, Zwarm says so instead.
+
+<Note>
+  Use is read every 10 seconds. A shorter spike can be missed, which is why there is always room to spare.
+</Note>
+
+## Databases and caches
+
+PostgreSQL, MySQL, Redis, Kafka and similar services size their cache from the memory they get. Zwarm is
+careful with them: it lowers the limit by at most half at a time, and never below the minimum for that
+product.
+
+Cache sizes written in the variables or the command, such as `-Xmx` or `shared_buffers`, are respected.
+Zwarm can't see sizes written in a config file. Check those before lowering the limit.
