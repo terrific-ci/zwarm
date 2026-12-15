@@ -1,0 +1,191 @@
+---
+title: "Pratinjau"
+description: "Beri tiap pull request atau merge request alamat sementara sendiri, diperbarui setiap push dan dihapus setelah ditutup."
+---
+
+Pratinjau adalah salinan kecil dan terpisah dari sebuah service, yang menjalankan kode dari satu pull request.
+Buka alamatnya untuk mencoba perubahan sebelum digabung. Di GitLab, ini berlaku untuk merge request.
+
+Pratinjau mati sampai kamu menyalakannya di sebuah service.
+
+## Yang dibutuhkan
+
+- Repo GitHub atau GitLab yang [terhubung](/id/releases/connect) ke service.
+- [DNZ Proxy](/id/access/proxy), karena tiap pratinjau butuh alamat sendiri.
+- Domain di service itu sendiri. Dari sana Zwarm tahu port mana yang dibuka.
+- Pipeline yang mengirim image untuk tiap pull request. Zwarm tidak pernah membangun image sendiri.
+
+Kalau ada yang kurang, tab **Pratinjau** menyebutkannya.
+
+## Nyalakan
+
+Buka service-nya, lalu **Pratinjau → Nyalakan pratinjau**. Siapa pun yang boleh mengelola service itu bisa
+melakukannya.
+
+<Steps>
+  <Step title="Pilih alamat dasar">
+    Dengan `preview.example.com`, pull request 12 dari `shop` mendapat `shop-pr-12.preview.example.com`.
+
+    Kalau domainnya ada di akun Cloudflare yang terhubung, Zwarm menambah dan menghapus catatan DNS-nya. Kalau
+    tidak, arahkan `*.preview.example.com` ke server proxy satu kali saja. Alamat di bawah domain Zwarm sendiri
+    tidak boleh dipakai.
+  </Step>
+  <Step title="Pilih yang ikut ke pratinjau">
+    Zwarm menampilkan semua rahasia, dan apa pun yang tampak seperti database atau penyimpanan. Untuk
+    masing-masing, pilih **Nilai lain**, **Keluarkan**, atau **Sama**. Pratinjau baru bisa dinyalakan setelah
+    semuanya dipilih.
+  </Step>
+  <Step title="Atur batasnya">
+    Paling banyak 5 sekaligus, dihapus setelah 7 hari tanpa push, masing-masing 512 MB memori. Sesuaikan dengan
+    servermu.
+  </Step>
+</Steps>
+
+<Warning>
+  Dengan **Sama** di alamat database, kode yang belum digabung bisa mengubah atau menghapus data asli. Pakai
+  **Nilai lain** yang menuju database percobaan.
+</Warning>
+
+Di **Nilai lain**, `{url}` diganti alamat pratinjaunya, misalnya `https://shop-pr-12.preview.example.com`.
+
+Kalau service-nya nanti mendapat variabel rahasia atau database baru, pratinjau baru menunggu sampai kamu
+memilih untuk variabel itu juga.
+
+## Kirim image untuk tiap pull request
+
+Image-nya harus membawa **commit terakhir dari pull request**, di tag atau di labelnya. Salah satu dari ini cukup
+untuk commit `3f9c2ab` di pull request 12:
+
+| Cara | Contoh |
+| --- | --- |
+| Commit sebagai tag image | Commit lengkap, `3f9c2ab`, `sha-3f9c2ab`, 8 huruf pertamanya, atau `pr-12-3f9c2ab` |
+| Nomornya sebagai tag image, commit-nya di label | `pr-12` atau `mr-12`, dengan `org.opencontainers.image.revision` berisi commit lengkap |
+
+Nama image-nya sama dengan yang sudah dipakai service.
+
+<CodeGroup>
+```yaml GitHub Actions
+# .github/workflows/preview.yml
+name: preview
+on: pull_request
+permissions:
+  contents: read
+  packages: write
+jobs:
+  build:
+    # Forks don't get your registry password, so skip them.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: ghcr.io/acme/shop:${{ github.event.pull_request.head.sha }}
+          labels: org.opencontainers.image.revision=${{ github.event.pull_request.head.sha }}
+```
+
+```yaml GitLab CI
+# .gitlab-ci.yml
+preview:
+  stage: build
+  image: docker:28
+  services: [docker:28-dind]
+  rules:
+    # Forks run in their own project, without your registry password.
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_SOURCE_PROJECT_ID == $CI_PROJECT_ID
+  script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+    - SHA="${CI_MERGE_REQUEST_SOURCE_BRANCH_SHA:-$CI_COMMIT_SHA}"
+    - docker build --label "org.opencontainers.image.revision=$SHA" -t "$CI_REGISTRY_IMAGE:$SHA" .
+    - docker push "$CI_REGISTRY_IMAGE:$SHA"
+```
+</CodeGroup>
+
+**Contoh CI** di tab Pratinjau menampilkan berkas ini dengan nama image kamu.
+
+<Warning>
+  Di GitHub, jangan memakai `github.sha` sebagai tag. Pada pull request, isinya commit gabungan sementara, bukan
+  commit yang di-push, jadi Zwarm tidak menemukannya. Dengan `docker/metadata-action`, isi
+  `DOCKER_METADATA_PR_HEAD_SHA: "true"`.
+</Warning>
+
+Zwarm mencari image-nya setelah pipeline selesai, paling lama 1 jam.
+
+## Ikuti pratinjau
+
+Tab **Pratinjau** menampilkan semua pull request yang terbuka, beserta alamat, log, dan apa yang ditunggu.
+
+| Keadaan | Artinya |
+| --- | --- |
+| Pipeline berjalan, Menunggu image | Zwarm menunggu pipeline mengirim image-nya |
+| Sedang dimulai, Siap | Sedang dipasang, atau sudah bisa dibuka |
+| Menunggu tempat | Batasnya tercapai. Dimulai setelah ada pratinjau yang berakhir. |
+| Perlu izin | Datang dari fork. Lihat di bawah. |
+| Gagal | Alasannya ada di sebelahnya. Perbaiki lalu push, atau tekan **Bangun ulang**. |
+| Tidak berjalan | Dihapus manual, atau terlalu lama tanpa push. Muncul lagi setelah push berikutnya atau **Mulai lagi**. |
+
+Setiap push mengganti pratinjaunya. Commit sebelumnya tetap bisa dibuka sampai image yang baru siap.
+
+Zwarm juga menulis alamatnya di pull request, dalam satu komentar yang terus diperbarui. Matikan di pengaturannya
+kalau tidak perlu.
+
+## Pull request dari fork
+
+Kode dari fork ditulis orang di luar repomu, jadi Zwarm **tidak pernah menjalankannya sendiri**. Baca
+perubahannya, lalu tekan **Izinkan**. Izinnya hanya untuk satu commit itu. Setelah ada push baru, izinnya
+diminta lagi.
+
+Pipeline kamu biasanya juga tidak mengirim image untuk fork, karena fork tidak mendapat password registry.
+Bangun dan kirim image itu sendiri, dengan commit sebagai tag. Jangan memakai `pull_request_target` untuk
+mengakalinya.
+
+## Bedanya dengan service utama
+
+| | Pratinjau |
+| --- | --- |
+| Salinan | 1 |
+| Memori dan CPU | Sesuai batasmu, dan paling banyak 1 core |
+| Penyimpanan | Tidak pernah dibagi. Mulai kosong, dan dihapus bersama pratinjaunya. |
+| Port | Tidak ada. Hanya bisa dibuka lewat alamatnya. |
+| Jaringan | Jaringan proxy, bersama service lain yang punya domain. Nyalakan **Sambungkan ke jaringan service ini** supaya bisa menghubungi yang lain, misalnya database. |
+| Label sendiri, alias tambahan, folder server, izin kernel | Tidak ikut |
+
+Perubahan di service utama sampai ke pratinjau pada push berikutnya atau saat dibangun ulang. Menyimpan alamat,
+batas memori, atau pilihan variabel yang berbeda akan menyusun ulang semua pratinjau.
+
+Pratinjau tidak muncul di daftar service maupun di peta, tidak mengirim notifikasi, dan tidak termasuk
+[rilis otomatis](/id/releases/automatic).
+
+## Kapan pratinjau dihapus
+
+- Pull request-nya digabung atau ditutup.
+- Tidak ada push selama jumlah hari yang kamu atur.
+- Kamu menghapusnya, mematikan pratinjau, atau menghapus service utamanya.
+
+Alamat, catatan DNS, dan penyimpanannya ikut dihapus. Kalau Zwarm sedang mati atau tidak mendapat kabarnya,
+semuanya dibereskan dalam satu menit setelah Zwarm menyala lagi.
+
+## Kalau pull request-nya banyak
+
+Tiap alamat baru meminta sertifikat sendiri, dan Let's Encrypt membatasi jumlahnya per minggu. Nyalakan
+[satu sertifikat wildcard per domain](/id/access/certificates) kalau kamu membuka banyak pull request.
+
+Image lama tetap ada di server sampai kamu [membersihkannya](/id/servers/storage).
+
+## Masalah
+
+| Pesan | Yang dilakukan |
+| --- | --- |
+| GitHub App-mu belum boleh membaca pull request | App yang dibuat dengan versi Zwarm sebelumnya belum punya izin ini. Di GitHub, buka **Permissions & events** app itu, ubah **Pull requests** menjadi **Read and write**, lalu setujui perubahannya di halaman pemasangan. |
+| Komentar tidak terkirim | Izin yang sama. Pratinjau tetap berjalan tanpa izin itu. |
+| Image untuk commit ini tidak muncul selama satu jam | Periksa tag atau label yang dipakai pipeline, lalu tekan **Bangun ulang**. |
+| Aplikasinya berhenti sendiri | Baca log-nya. Sering kali karena ada variabel yang dikeluarkan. |
