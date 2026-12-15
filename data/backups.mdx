@@ -68,9 +68,14 @@ Zwarm lists a backup as good only if all of this is true:
 - The whole file reached the storage.
 - The size and checksum of the stored file match what was sent.
 
-Anything else is listed as failed, with the reason, and its leftovers are removed. Zwarm
-[can tell you](/notifications/channels) when a backup fails, or when there hasn't been a good one for longer
-than your schedule allows.
+Anything else is listed as failed, with the reason, and its leftovers are removed. Zwarm tries a failed
+scheduled backup again after 30 minutes, three times in all, unless that can't help, as with a refused key. It [can tell you](/notifications/channels) when
+that doesn't help, or when there hasn't been a good one for longer than your schedule allows.
+
+<Note>
+  In MySQL and MariaDB, a view whose table was deleted can't be backed up. Zwarm leaves it out and names it
+  next to the backup.
+</Note>
 
 Older backups are deleted only after a newer one is good. The last good one always stays, whatever its age.
 

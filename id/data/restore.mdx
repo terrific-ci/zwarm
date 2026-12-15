@@ -22,7 +22,7 @@ Pilih **Gantikan isi …** dan ketik nama service-nya. Lalu Zwarm:
 2. Membaca cadangan pilihanmu dari awal sampai akhir, untuk memastikan berkasnya utuh.
 3. Menahan app supaya tidak masuk ke database, lalu mengganti isinya.
 
-Database yang tidak ada di cadangan dibiarkan. Kalau ada yang gagal di tengah jalan, Zwarm mengembalikan isi
+Database yang tidak ada di cadangan dibiarkan, dan akun memakai password yang sekarang. Kalau ada yang gagal di tengah jalan, Zwarm mengembalikan isi
 yang baru saja dicadangkan.
 
 Setelah selesai, Zwarm mencocokkan database, tabel, dan akunnya dengan cadangannya, lalu menampilkan hasilnya.
@@ -86,7 +86,7 @@ Berkas `.json` mencatat database, image, ukuran, dan SHA-256 miliknya.
     Tunggu sampai databasenya siap. Untuk PostgreSQL, dengan akun utamamu setelah `-U`:
 
     ```bash
-    gunzip -c backup.sql.gz | docker exec -i restored psql -X -q -v ON_ERROR_STOP=1 -U postgres -d template1
+    gunzip -c backup.sql.gz | docker exec -i restored psql -X -q -o /dev/null -v ON_ERROR_STOP=1 -U postgres -d template1
     ```
 
     Untuk MySQL:

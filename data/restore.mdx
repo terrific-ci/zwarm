@@ -22,7 +22,7 @@ Choose **Replace what … holds** and type the service's name. Then Zwarm:
 2. Reads the backup you chose from start to end, to be sure it is complete.
 3. Keeps apps out of the database, and replaces the data.
 
-Databases that aren't in the backup stay. If something goes wrong halfway, Zwarm puts the fresh backup back.
+Databases that aren't in the backup stay, and accounts keep the passwords they have now. If something goes wrong halfway, Zwarm puts the fresh backup back.
 
 When it's done, Zwarm compares databases, tables and accounts with the backup and shows what it found.
 
@@ -85,7 +85,7 @@ The `.json` file says which database, image, size and SHA-256 belong to it.
     Wait until the database is ready. For PostgreSQL, with your main account after `-U`:
 
     ```bash
-    gunzip -c backup.sql.gz | docker exec -i restored psql -X -q -v ON_ERROR_STOP=1 -U postgres -d template1
+    gunzip -c backup.sql.gz | docker exec -i restored psql -X -q -o /dev/null -v ON_ERROR_STOP=1 -U postgres -d template1
     ```
 
     For MySQL:
