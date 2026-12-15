@@ -32,7 +32,7 @@ in the table.
 
 | Event | Sent when |
 | --- | --- |
-| A service fails or stops | It stays down for 20 seconds |
+| A service fails or stops | It stays down for 20 seconds, or keeps restarting |
 | A server disconnects | It stays away for 20 seconds |
 | A domain can't be opened | Two checks in a row fail. See [how domains are checked](/access/domains#is-the-domain-open-for-visitors). |
 | An update fails | Also when a git token is refused or about to expire, or a service could not be moved |
@@ -49,6 +49,10 @@ in the table.
 
 **Emergencies only** sends services that stop, servers that disconnect, domains that can't be opened,
 and critical security problems.
+
+For a service that stopped or an update that failed, the message includes [the cause](/services/why-it-stopped) when
+Zwarm knows it. Log lines, variable names and addresses are never sent. When several services stop at once, the
+merged message lists only their names.
 
 ## Keep it quiet
 
