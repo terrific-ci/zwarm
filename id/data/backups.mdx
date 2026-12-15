@@ -1,0 +1,106 @@
+---
+title: "Cadangkan database"
+description: "Cadangkan PostgreSQL, MySQL, dan MariaDB sesuai jadwal ke penyimpanan S3, dan pastikan tiap cadangannya utuh."
+---
+
+Zwarm mencadangkan **PostgreSQL** (termasuk image pgvector, PostGIS, TimescaleDB, dan Bitnami), **MySQL**, dan
+**MariaDB**. Tiap cadangan berisi semua database di service itu, beserta akun dan izinnya. App kamu tetap
+berjalan selama dicadangkan.
+
+Jenis lain belum bisa dicadangkan dari Zwarm. Tab **Cadangan**-nya akan mengatakannya.
+
+## Nyalakan cadangan
+
+<Steps>
+  <Step title="Buka tab Cadangan">
+    Buka service databasenya, lalu **Cadangan → Nyalakan cadangan**. Hanya Pemilik dan Admin yang bisa.
+  </Step>
+  <Step title="Pilih tempatnya">
+    Pertama kali, pilih **Tambah tempat**. Satu tempat bisa dipakai banyak database.
+  </Step>
+  <Step title="Pilih kapan, dan disimpan berapa lama">
+    Bawaannya tiap hari pukul 02.00 dan disimpan 14 hari. Kamu juga bisa memilih seminggu sekali, atau tiap
+    beberapa jam.
+  </Step>
+</Steps>
+
+Cadangan pertama mulai dalam semenit. Setelah itu halamannya menunjukkan kapan yang terakhir dibuat,
+seberapa besar, dan kapan yang berikutnya.
+
+## Tempat menyimpan cadangan
+
+Cadangan disimpan di penyimpanan S3: AWS, Cloudflare R2, Backblaze B2, Wasabi, MinIO atau Zee3 milikmu
+sendiri, dan lainnya.
+
+| Isian | Diisi dengan |
+| --- | --- |
+| Alamat S3 | Alamatnya tanpa nama bucket, misalnya `https://s3.eu-central-1.amazonaws.com` |
+| Region | Kosongkan untuk `us-east-1`, atau kalau penyimpananmu tidak punya region |
+| Access key, secret key | Kunci yang boleh membaca, menulis, melihat daftar, dan menghapus di bucket ini |
+| Folder | Boleh kosong. Isi kalau bucket-nya juga dipakai untuk hal lain. |
+
+**Coba dan simpan** menulis satu berkas kecil, membacanya kembali, lalu menghapusnya. Kalau gagal, tidak ada
+yang disimpan dan Zwarm menjelaskan sebabnya. Secret key disimpan terenkripsi dan tidak pernah ditampilkan
+lagi.
+
+Untuk memakai service penyimpanan di swarm yang sama, pilih **Service di sini**. Port-nya tidak perlu dibuka.
+
+<Warning>
+  Simpan cadangan jauh dari server yang dilindunginya. Kalau penyimpanannya satu server dengan databasenya,
+  kehilangan server itu berarti kehilangan keduanya. Zwarm mengingatkan kalau begitu keadaannya.
+</Warning>
+
+## Enkripsi cadangan
+
+Nyalakan **Enkripsi cadangan** saat menambah tempat, kalau kamu tidak mau penyedia penyimpanannya bisa membaca
+isinya. Setelah tempatnya tersimpan, Zwarm menampilkan kuncinya. Simpan di luar Zwarm, misalnya di pengelola
+password.
+
+<Warning>
+  Tanpa kunci ini, cadangannya tidak bisa dibuka siapa pun. Kalau Zwarm ikut hilang, hanya salinanmu yang
+  tersisa.
+</Warning>
+
+Kuncinya bisa dilihat lagi di **Storage → Tempat cadangan → Kunci**. Berkasnya memakai format terbuka
+[age](https://age-encryption.org), jadi bisa juga [dibuka tanpa Zwarm](/id/data/restore#pulihkan-tanpa-zwarm).
+
+## Kapan cadangan dianggap berhasil
+
+Zwarm mencatat sebuah cadangan berhasil hanya kalau semua ini terpenuhi:
+
+- Alat cadangan milik databasenya selesai tanpa galat.
+- Seluruh berkasnya sampai di tempat penyimpanan.
+- Ukuran dan checksum berkas yang tersimpan sama dengan yang dikirim.
+
+Selain itu dicatat gagal beserta sebabnya, dan sisanya dibersihkan. Termasuk kalau databasenya berhenti atau
+pindah server di tengah jalan.
+
+Cadangan terjadwal yang gagal dicoba lagi
+setelah 30 menit, tiga kali seluruhnya, kecuali kalau percuma, misalnya kuncinya ditolak. Zwarm
+[bisa mengabari kamu](/id/notifications/channels) kalau tetap gagal, atau kalau sudah terlalu lama tidak ada
+cadangan yang berhasil menurut jadwalmu.
+
+<Note>
+  Di MySQL dan MariaDB, view yang tabelnya sudah dihapus tidak bisa dicadangkan. Zwarm melewatinya dan
+  menyebutkan namanya di sebelah cadangannya.
+</Note>
+
+Cadangan lama baru dihapus setelah ada yang lebih baru dan berhasil. Yang terakhir berhasil tidak pernah
+dihapus, setua apa pun.
+
+## Sebelum update
+
+Kalau cadangan menyala, Zwarm mencadangkan database sebelum mengganti versinya. Kalau cadangannya gagal,
+versinya tidak diganti. Kamu tetap bisa memilih **Lanjut tanpa cadangan**.
+
+## Semua database sekaligus
+
+**Storage → Cadangan database** menampilkan semua database dengan cadangan terakhirnya, dan mana yang
+belum punya.
+
+Cadangan dari service yang sudah dihapus tetap disimpan. Carinya di **Dari service yang sudah dihapus**. Di
+sana kamu bisa memulihkannya atau menghapus semuanya.
+
+<Card title="Pulihkan cadangan" icon="clock-rotate-left" href="/id/data/restore">
+  Ke service baru, menggantikan isi yang sekarang, atau sendiri tanpa Zwarm.
+</Card>
