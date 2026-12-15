@@ -65,11 +65,70 @@ Tabel yang dibuat belakangan mengikuti baris **Tabel baru nanti**.
 
 ## Ganti password
 
-Pilih **Ganti password** di akunnya. Untuk service, Zwarm memasang password baru dan memulai ulang salinannya
-satu per satu. Kalau mesinnya mendukung, password lama dan baru sama-sama berlaku sampai semua salinan
-pindah.
+Pilih **Ganti password** di akunnya. Satu klik menggantinya di database dan di semua app yang memakainya.
+Rencananya tampil dulu:
 
-Kalau password dipegang seseorang, yang baru ditampilkan sekali untuk kamu teruskan.
+- **App mana yang berganti**, dan di mana password-nya tersimpan: variable terpisah, di dalam alamat koneksi,
+  nilai dari **Global**, atau file secret.
+- **Berapa lama tiap app berhenti**, atau bahwa salinannya bergantian sehingga tetap online.
+- **Yang harus kamu ganti sendiri.** Zwarm menyebut app yang tampaknya memakai database ini tetapi
+  password-nya tidak ditemukan, service yang belum diurus Zwarm, dan password yang tertulis di file config,
+  perintah mulai, atau tugas terjadwal.
+
+Zwarm membuat password acak dari huruf dan angka. Pilih **Isi sendiri** untuk mengetiknya, 8 sampai
+128 karakter. Tanda baca boleh, spasi tidak. Zwarm mengodekannya kalau masuk ke dalam alamat.
+
+Tekan **Ganti sekarang** lalu ikuti langkahnya di halaman itu. Halamannya boleh ditutup, pekerjaannya tetap
+berjalan.
+
+### Apakah ada gangguan?
+
+| Mesin | Sambungan baru |
+| --- | --- |
+| MySQL 8.0.14 ke atas, MariaDB 10.4 ke atas, Redis, Valkey, Dragonfly, Zee3 | Tetap jalan. Password lama dan baru sama-sama berlaku sampai semua app berganti. |
+| PostgreSQL, MySQL dan MariaDB yang lebih lama | Ditolak beberapa detik, sampai app-nya selesai dimulai ulang. Mesin ini hanya mengenal satu password, jadi semua app berganti bersamaan. Sambungan yang sudah terbuka tetap jalan sampai app-nya dimulai ulang. |
+
+Tiap app dimulai ulang sekali, jadi app dengan satu salinan berhenti sebentar di mesin apa pun. Kalau
+salinannya dua atau lebih, salinannya bergantian.
+
+### Kalau ada yang gagal
+
+Kalau database menolak, ada app yang tidak mau menyala dengan password baru, atau Zwarm sendiri berhenti di
+tengah jalan, database dan semua app kembali ke password lama. Halamannya menyebut sebabnya. Password lama
+baru dimatikan setelah semua app berjalan dengan yang baru.
+
+Kalau ada server yang tidak bisa dihubungi, Zwarm terus mencoba mengembalikannya selama satu jam. Setelah itu
+halamannya memberi tahu bahwa database dan sebagian app mungkin memakai password berbeda, dengan tombol **Coba
+lagi** untuk dipakai setelah servernya kembali.
+
+Selama password diganti, database dan app-nya tidak bisa diubah, dipindah, dicadangkan, dipulihkan, atau
+dihapus, dan Zwarm tidak bisa diperbarui. Sebaliknya juga begitu: penggantian tidak dimulai selama salah satunya
+sedang dipindah, dicadangkan, atau dipulihkan. [Cadangan](/id/data/backups) terjadwal menunggu, lalu berjalan
+sesudahnya.
+
+### Akun utama
+
+Untuk `root`, `postgres`, atau akun `default` di Redis ada pilihan **Simpan juga di pengaturan …**:
+
+- **Redis, Valkey, dan Dragonfly** menyala dengan password dari pengaturannya, jadi pilihan ini sudah dicentang.
+  Databasenya dimulai ulang sekali di akhir: beberapa detik untuk Redis dan Valkey, sekitar sepuluh detik untuk
+  Dragonfly. Selama itu app tidak bisa menyambung.
+- **PostgreSQL, MySQL, dan MariaDB** hanya membacanya saat database pertama kali dibuat. Boleh dilewati,
+  kecuali kalau pemeriksaan kesehatan atau tugas terjadwal memakainya. Zwarm mencentangnya untukmu kalau
+  begitu.
+
+Akun utama Zee3 diatur di variable service-nya sendiri dan tidak bisa diganti dari sini. Untuk akun lainnya,
+[tujuan cadangan](/id/data/backups) yang memakai kunci yang sama ikut diganti.
+
+### Perlu diketahui
+
+- Kalau MySQL atau MariaDB punya aturan password sendiri, misalnya wajib memakai tanda baca, password buatan
+  Zwarm bisa ditolak. Tidak ada yang berubah saat itu. Isi sendiri password yang sesuai aturannya.
+- Kalau password dipegang seseorang, yang baru ditampilkan sekali untuk kamu teruskan.
+- [Pratinjau](/id/releases/previews) yang memakai database ini ikut diganti.
+- Kalau nanti kamu [kembali ke pengaturan sebelumnya](/id/services/history), app-nya tetap memakai password
+  yang berlaku hari ini.
+- Mengganti password yang dipakai service di luar bagianmu perlu Admin.
 
 ## Saran
 
