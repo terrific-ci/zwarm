@@ -56,6 +56,7 @@
                 "pages": [
                   "index",
                   "get-started/quickstart",
+                  "get-started/search",
                   "get-started/concepts"
                 ]
               },
@@ -180,6 +181,7 @@
                 "pages": [
                   "id/index",
                   "id/get-started/quickstart",
+                  "id/get-started/search",
                   "id/get-started/concepts"
                 ]
               },
