@@ -116,6 +116,7 @@
                 "pages": [
                   "access/proxy",
                   "access/domains",
+                  "access/visitor-pages",
                   "access/certificates",
                   "access/networks",
                   "access/outside-services"
@@ -238,6 +239,7 @@
                 "pages": [
                   "id/access/proxy",
                   "id/access/domains",
+                  "id/access/visitor-pages",
                   "id/access/certificates",
                   "id/access/networks",
                   "id/access/outside-services"

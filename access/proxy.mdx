@@ -54,6 +54,7 @@ Get your proxy ready first. When you switch:
 
 - Domains stop going through DNZ Proxy.
 - Databases opened through a domain can't be reached that way anymore.
+- [Maintenance pages](/access/visitor-pages) that are on stop, and your own proxy decides what visitors see.
 - DNS records that Zwarm made on Cloudflare are deleted.
 - The DNZ Proxy that Zwarm installed is removed. A DNZ you already had keeps running, without the domains
   Zwarm added.
@@ -63,6 +64,9 @@ Get your proxy ready first. When you switch:
 <CardGroup cols={2}>
   <Card title="Domains" icon="globe" href="/access/domains">
     Connect a domain to a service.
+  </Card>
+  <Card title="Maintenance and error pages" icon="screwdriver-wrench" href="/access/visitor-pages">
+    Your name, logo and message for visitors.
   </Card>
   <Card title="Certificates" icon="lock" href="/access/certificates">
     See, renew and upload certificates.
