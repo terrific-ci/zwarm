@@ -1,0 +1,184 @@
+---
+title: "Previews"
+description: "Give every pull request or merge request its own temporary address, updated on each push and removed when it closes."
+---
+
+A preview is a small, separate copy of a service that runs the code of one pull request. Open its address to
+try the change before you merge it. On GitLab the same works for merge requests.
+
+Previews are off until you turn them on for a service.
+
+## What you need
+
+- A [connected](/releases/connect) GitHub or GitLab repo on the service.
+- [DNZ Proxy](/access/proxy), because each preview needs its own address.
+- A domain on the service itself. That tells Zwarm which port to open.
+- A pipeline that pushes an image for each pull request. Zwarm never builds images itself.
+
+If something is missing, the **Previews** tab says what.
+
+## Turn it on
+
+Open the service, then **Previews → Turn on previews**. Anyone who can manage the service can do this.
+
+<Steps>
+  <Step title="Choose a base address">
+    With `preview.example.com`, pull request 12 of `shop` gets `shop-pr-12.preview.example.com`.
+
+    If the domain is in your connected Cloudflare account, Zwarm adds and removes the DNS records. Otherwise
+    point `*.preview.example.com` to your proxy servers once. An address under Zwarm's own domain isn't allowed.
+  </Step>
+  <Step title="Choose what previews get">
+    Zwarm lists the secrets, and everything that looks like a database or storage. For each one, pick **Other
+    value**, **Leave out** or **Same**. You can't turn previews on until every one has a choice.
+  </Step>
+  <Step title="Set the limits">
+    At most 5 at once, removed after 7 days without a push, 512 MB of memory each. Change them to fit your servers.
+  </Step>
+</Steps>
+
+<Warning>
+  With **Same** on a database address, code that isn't merged yet can change or delete your real data. Use
+  **Other value** with a test database.
+</Warning>
+
+In **Other value**, `{url}` becomes the address of the preview, such as
+`https://shop-pr-12.preview.example.com`.
+
+If the service later gets a new secret or database variable, new previews wait until you choose for it too.
+
+## Push an image for each pull request
+
+The image must carry the **latest commit of the pull request**, as its tag or in its label. Any of these works
+for commit `3f9c2ab` of pull request 12:
+
+| How | Example |
+| --- | --- |
+| The commit as image tag | The full commit, `3f9c2ab`, `sha-3f9c2ab`, the first 8 characters, or `pr-12-3f9c2ab` |
+| The number as image tag, with the commit in the label | `pr-12` or `mr-12`, with `org.opencontainers.image.revision` set to the full commit |
+
+The image name is the one the service already uses.
+
+<CodeGroup>
+```yaml GitHub Actions
+# .github/workflows/preview.yml
+name: preview
+on: pull_request
+permissions:
+  contents: read
+  packages: write
+jobs:
+  build:
+    # Forks don't get your registry password, so skip them.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: ghcr.io/acme/shop:${{ github.event.pull_request.head.sha }}
+          labels: org.opencontainers.image.revision=${{ github.event.pull_request.head.sha }}
+```
+
+```yaml GitLab CI
+# .gitlab-ci.yml
+preview:
+  stage: build
+  image: docker:28
+  services: [docker:28-dind]
+  rules:
+    # Forks run in their own project, without your registry password.
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_SOURCE_PROJECT_ID == $CI_PROJECT_ID
+  script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+    - SHA="${CI_MERGE_REQUEST_SOURCE_BRANCH_SHA:-$CI_COMMIT_SHA}"
+    - docker build --label "org.opencontainers.image.revision=$SHA" -t "$CI_REGISTRY_IMAGE:$SHA" .
+    - docker push "$CI_REGISTRY_IMAGE:$SHA"
+```
+</CodeGroup>
+
+**CI example** on the Previews tab shows this file with your own image name filled in.
+
+<Warning>
+  On GitHub, don't tag with `github.sha`. On a pull request that is a temporary merge commit, not the commit that
+  was pushed, so Zwarm won't find it. With `docker/metadata-action`, set `DOCKER_METADATA_PR_HEAD_SHA: "true"`.
+</Warning>
+
+Zwarm looks for the image after the pipeline finishes, for up to 1 hour.
+
+## Follow a preview
+
+The **Previews** tab lists every open pull request with its address, its logs and what it's waiting for.
+
+| Status | Meaning |
+| --- | --- |
+| Pipeline running, Waiting for image | Zwarm waits for your pipeline to push the image |
+| Starting, Ready | Being installed, or open at its address |
+| Waiting for a slot | The limit is reached. It starts when another preview ends. |
+| Needs approval | It comes from a fork. See below. |
+| Failed | The reason is next to it. Fix it and push, or press **Rebuild**. |
+| Not running | Removed by hand, or no push for too long. The next push or **Start again** brings it back. |
+
+A push replaces the preview. The earlier commit stays open until the new image is ready.
+
+Zwarm also posts the address on the pull request, in one comment that it keeps up to date. Turn this off in the
+settings if you don't want it.
+
+## Pull requests from forks
+
+Code from a fork is written by someone outside your repo, so Zwarm **never runs it by itself**. Read the
+changes, then press **Allow**. The approval covers that one commit. After a new push, it needs approval again.
+
+Your pipeline normally doesn't push an image for a fork either, because forks don't get your registry password.
+Build and push that image yourself, tagged with the commit. Never use `pull_request_target` to get around this.
+
+## How a preview differs from the service
+
+| | Preview |
+| --- | --- |
+| Copies | 1 |
+| Memory and CPU | Your limit, and at most 1 core |
+| Storage | Never shared. Starts empty, and is deleted with the preview. |
+| Ports | None. It's only reachable through its address. |
+| Network | The proxy's network, together with other services that have a domain. Turn on **Connect to this service's network** to let it reach the rest, such as a database. |
+| Own labels, extra aliases, server folders, kernel permissions | Left out |
+
+Changes to the main service reach a preview at its next push or rebuild. Saving a different address, memory limit
+or variable choice rebuilds all previews.
+
+Previews don't appear in the service list or on the map, send no notifications, and aren't part of
+[automatic releases](/releases/automatic).
+
+## When a preview is removed
+
+- The pull request is merged or closed.
+- There was no push for the number of days you set.
+- You remove it, turn previews off, or delete the main service.
+
+Its address, DNS record and storage go with it. If Zwarm was off or missed the news, it cleans up within a minute
+after it's back.
+
+## Many pull requests
+
+Every new address asks for its own certificate, and Let's Encrypt limits how many you get per week. Turn on
+[one wildcard certificate per domain](/access/certificates) if you open many pull requests.
+
+Old images stay on your servers until you [clean them up](/servers/storage).
+
+## Problems
+
+| Message | What to do |
+| --- | --- |
+| Your GitHub App can't read pull requests yet | Apps made with an earlier version of Zwarm lack this permission. On GitHub, open the app's **Permissions & events**, set **Pull requests** to **Read and write**, then accept the change on the installation. |
+| Comments aren't getting through | Same permission. Previews keep working without it. |
+| No image for this commit after an hour | Check the tag or label your pipeline uses, then press **Rebuild**. |
+| The app keeps stopping | Read its logs. A variable you left out is often the cause. |

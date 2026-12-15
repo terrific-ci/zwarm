@@ -111,7 +111,8 @@
                 "group": "Releases from git",
                 "pages": [
                   "releases/connect",
-                  "releases/automatic"
+                  "releases/automatic",
+                  "releases/previews"
                 ]
               },
               {
@@ -218,7 +219,8 @@
                 "group": "Rilis dari git",
                 "pages": [
                   "id/releases/connect",
-                  "id/releases/automatic"
+                  "id/releases/automatic",
+                  "id/releases/previews"
                 ]
               },
               {
