@@ -89,6 +89,7 @@
                 "group": "Database accounts",
                 "pages": [
                   "data/accounts",
+                  "data/query",
                   "data/connect"
                 ]
               },
@@ -200,6 +201,7 @@
                 "group": "Akun database",
                 "pages": [
                   "id/data/accounts",
+                  "id/data/query",
                   "id/data/connect"
                 ]
               },

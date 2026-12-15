@@ -1,0 +1,103 @@
+---
+title: "Lihat isi database"
+description: "Buka tabel, jalankan query, dan temukan yang lambat dari browser. Hanya membaca, dan databasenya sendiri yang menjaganya."
+---
+
+Kamu tidak perlu program lain untuk melihat isi sebuah tabel. Buka service PostgreSQL, MySQL, atau MariaDB,
+lalu tab **Data**.
+
+Halaman ini hanya membaca. Apa pun yang kamu lakukan di sana tidak bisa mengubah datamu.
+
+## Nyalakan
+
+Pilih **Nyalakan**. Zwarm menambahkan satu akun ke databasenya, `zwarm_read`, dengan password yang hanya
+diketahui Zwarm. Akun itu bisa membaca tabelmu dan tidak lebih: tidak bisa mengubah, tidak bisa membuka berkas di
+server, dan tidak bisa melihat password akun lain. Akunnya tidak tampil di halaman Akun database.
+
+**Matikan** menghapus akun itu lagi. Menghapus service-nya juga.
+
+## Tabel
+
+**Tabel** menampilkan semua tabel dan perkiraan jumlah barisnya. Angkanya dari statistik database sendiri, jadi bisa
+sedikit meleset.
+
+Pilih satu tabel untuk melihat isinya, 100 baris sekali buka. Kamu bisa:
+
+- Mengurutkan dengan memilih nama kolom.
+- Menyaring satu kolom, misalnya `status sama dengan dibayar`.
+- Memilih **Kolom** untuk melihat jenis, kunci, dan tabel yang ditunjuk sebuah kolom.
+- Memilih isi yang panjang untuk membacanya utuh.
+
+Beberapa tampilan memang sengaja dibedakan:
+
+| Yang tampil | Artinya |
+| --- | --- |
+| `NULL` | Tidak ada nilainya |
+| *teks kosong* | Ada nilainya, tetapi kosong |
+| `3 MB, tidak dibaca` | Terlalu besar untuk dibaca di sini |
+| `••••••` | Nama kolomnya seperti password, token, atau secret. Klik untuk menampilkan kolomnya |
+
+Kamu bisa melihat sampai 10.000 baris. Untuk yang lebih jauh, pakai saringan.
+
+## Query
+
+Ketik satu perintah SQL lalu pilih **Jalankan**, atau tekan Ctrl + Enter (⌘ + Enter di Mac).
+
+- Yang tampil 500 baris pertama, atau kurang kalau isinya sangat besar.
+- Query berhenti sendiri setelah 15 detik. **Batalkan**, menutup tab, atau sambungan yang putus menghentikannya lebih
+  cepat, juga di databasenya.
+- Kalau ada yang salah, kamu melihat pesan asli dari databasenya dan letaknya di query.
+- **Lihat rencananya** menunjukkan cara database mengerjakannya, tanpa menjalankannya.
+- **Unduh CSV** menyimpan baris yang tampil. Kolom yang disembunyikan tetap tersembunyi, dan isi yang akan dijalankan
+  sebagai rumus oleh aplikasi spreadsheet dibuat tidak berbahaya.
+
+50 query terakhirmu hanya tersimpan di browsermu.
+
+Untuk mengubah data, pakai programmu sendiri dengan akun dari [Akun database](/id/data/accounts).
+
+## Yang lambat
+
+**Sedang berjalan** menampilkan query yang sudah berjalan lebih dari satu detik, dan transaksi yang dibiarkan terbuka.
+Pemilik dan Admin bisa menghentikan satu query.
+
+**Paling banyak memakan waktu** menampilkan query yang paling membebani database secara keseluruhan, tanpa nilai di
+dalamnya. **Kenapa lambat?** memeriksa rencananya. Kalau satu tabel besar dibaca seluruhnya dan indeks mungkin menolong,
+nama kolomnya disebut.
+
+Tidak semua database mencatatnya sejak awal:
+
+| Mesin | Yang dibutuhkan |
+| --- | --- |
+| PostgreSQL | `pg_stat_statements`. Pilih **Nyalakan catatan query** dan Zwarm menyalakannya. Databasenya dimulai ulang sekali |
+| MariaDB | Performance schema. Pilih **Nyalakan catatan query** dan Zwarm menyalakannya. Databasenya dimulai ulang sekali |
+| MySQL | Tidak ada, sudah menyala sejak awal |
+
+Kalau datanya tidak disimpan di volume, Zwarm tidak mau menyalakan catatannya, karena datanya akan hilang saat dimulai
+ulang. [Tambahkan penyimpanan](/id/services/edit) dulu.
+
+**Kenapa lambat?** tidak tersedia untuk MariaDB, karena MariaDB tidak menyimpan contoh query-nya. Di MariaDB, **Lihat
+rencananya** menunjukkan tabel yang dibaca seluruhnya, tanpa menyebut kolomnya.
+
+## Siapa yang bisa membukanya
+
+Pemilik, Admin, dan Pengelola service untuk service yang dipilihkan untuknya. Pelihat tidak bisa.
+
+<Warning>
+  Setiap query dan setiap tabel yang dibuka tercatat di **Pengguna → Aktivitas**, lengkap dengan orangnya, databasenya,
+  dan teks query-nya. Teks itu bisa memuat data pribadi, misalnya alamat email di dalam saringan. Pemilik dan Admin
+  melihat catatan semua orang. Yang lain hanya melihat catatannya sendiri. Zwarm menyimpan 10.000 catatan terakhir.
+</Warning>
+
+## Perlu diketahui
+
+- Tabel PostgreSQL dengan aturan per baris (row level security) bisa menampilkan lebih sedikit baris dari isinya. Zwarm
+  menuliskannya di atas tabel itu.
+- Di MariaDB, Zwarm menolak membuka halaman ini kalau semua akun, termasuk akun baca, diberi izin mengubah data
+  (izin untuk `PUBLIC` atau untuk akun tanpa nama). Cabut dulu izin itu.
+- Isi biner dari MySQL dan MariaDB ditampilkan sebagai `0x…`.
+- Satu query tetap bisa memakai banyak memori database, misalnya dengan menyusun satu nilai ratusan megabyte. Sisakan
+  ruang untuk itu di batas memorinya.
+- Fungsi buatan pemilik database tetap bisa dipanggil di dalam query. Apa yang dilakukan fungsi itu di luar database
+  tidak bisa dibatasi Zwarm.
+- Zwarm menjalankan program `psql`, `mysql`, atau `mariadb` yang ada di dalam container database itu sendiri. Image yang
+  tidak menyertakannya tidak bisa memakai halaman ini.
