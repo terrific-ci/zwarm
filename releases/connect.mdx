@@ -45,10 +45,35 @@ The token is stored encrypted and is never shown again. Zwarm reminds you 14 day
 Automatic releases still work. GitHub and GitLab normally tell Zwarm about new code. If they can't reach
 it, Zwarm checks every minute instead.
 
-## Log in to your registry
+## Your own registry
 
-For private images, add a login under **Integrations → Registry**. Every server uses the same login. The
-password is tested before it is saved, and stored encrypted.
+Add a Docker registry under **Integrations → Registry**. You can add more than one, and each works on every
+server.
+
+1. Enter the registry address, such as `registry.example.com` or `10.0.0.5:5000`.
+2. Choose **With password** and fill in the login, or **No password** if the registry is open to anyone who
+   can reach it.
+3. Choose **Test** to try it, then **Save**.
+
+Zwarm only saves a registry that answers and accepts the login. The password is stored encrypted. When you
+change it, services installed or imported in Zwarm get the new login without restarting.
+
+### Registries without HTTPS
+
+If the registry doesn't use HTTPS, Zwarm says so and asks for your permission first. Once you allow it, Zwarm
+adds the address to `insecure-registries` in `/etc/docker/daemon.json` on every server, including servers you
+add later. Other settings in that file stay, and no container restarts. Removing the registry in Zwarm takes the
+address out again.
+
+<Warning>
+  Without HTTPS, images and passwords travel unencrypted. Only use this on your own network.
+</Warning>
+
+If Docker on a server doesn't accept the change, Zwarm puts the old settings back and names that server. This
+happens when Docker there is started with its own `--insecure-registry` option. Add the address to that option
+yourself.
+
+A registry with a self-signed certificate isn't accepted. Give it a trusted certificate.
 
 ## Next
 

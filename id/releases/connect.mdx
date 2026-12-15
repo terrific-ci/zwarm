@@ -44,10 +44,35 @@ Token disimpan terenkripsi dan tidak ditampilkan lagi. Zwarm mengingatkan 14 har
 Rilis otomatis tetap berjalan. Biasanya GitHub dan GitLab yang mengabari Zwarm saat ada kode baru. Kalau mereka
 tidak bisa menghubunginya, Zwarm mengecek sendiri setiap menit.
 
-## Login ke registry
+## Registry sendiri
 
-Untuk image privat, tambahkan login di **Integrasi → Registry**. Semua server memakai login yang sama.
-Password-nya dicoba dulu sebelum disimpan, dan disimpan terenkripsi.
+Tambahkan Docker registry di **Integrasi → Registry**. Boleh lebih dari satu, dan semuanya berlaku di semua
+server.
+
+1. Isi alamat registry, misalnya `registry.example.com` atau `10.0.0.5:5000`.
+2. Pilih **Dengan password** lalu isi login-nya, atau **Tanpa password** kalau registry-nya terbuka untuk siapa
+   pun yang bisa menghubunginya.
+3. Pilih **Tes** untuk mencobanya, lalu **Simpan**.
+
+Zwarm hanya menyimpan registry yang menjawab dan menerima login-nya. Password-nya disimpan terenkripsi. Kalau
+kamu menggantinya, service yang dipasang atau diimpor di Zwarm mendapat login baru tanpa dimulai ulang.
+
+### Registry tanpa HTTPS
+
+Kalau registry-nya tidak memakai HTTPS, Zwarm memberi tahu dan meminta izinmu dulu. Setelah diizinkan, Zwarm
+menambahkan alamatnya ke `insecure-registries` di `/etc/docker/daemon.json` di semua server, termasuk server yang
+ditambahkan nanti. Pengaturan lain di berkas itu tetap, dan tidak ada container yang dimulai ulang. Kalau
+registry-nya dihapus dari Zwarm, alamatnya ikut dikeluarkan.
+
+<Warning>
+  Tanpa HTTPS, image dan password dikirim tanpa enkripsi. Pakai hanya di jaringan sendiri.
+</Warning>
+
+Kalau Docker di suatu server tidak menerima perubahannya, Zwarm mengembalikan pengaturan lama dan menyebut
+server itu. Ini terjadi kalau Docker di sana dijalankan dengan opsi `--insecure-registry` sendiri. Tambahkan
+alamatnya ke opsi itu.
+
+Registry dengan sertifikat buatan sendiri tidak diterima. Pakai sertifikat yang tepercaya.
 
 ## Berikutnya
 
