@@ -1,0 +1,98 @@
+---
+title: "Gradual releases"
+description: "Let a few visitors try a new version first. Zwarm goes back on its own when it fails more often than the old one."
+---
+
+With a gradual release, the new version runs next to the old one and gets only part of your visitors. If it does
+well, it gets more, until everyone is on it. If it doesn't, all visitors go back to the old version, which never
+stopped running.
+
+This is for apps that visitors reach on a domain through [DNZ Proxy](/access/proxy).
+
+## Start one
+
+<Steps>
+  <Step title="Open the service and choose Releases">
+    Then choose **Release now**, or **Release a new version** if the service isn't connected to a repo.
+  </Step>
+  <Step title="Choose Gradually">
+    Zwarm first checks whether both versions fit in memory, and shows how much the second one needs.
+  </Step>
+  <Step title="Pick a pace">
+    | Pace | Visitors on the new version | Each step |
+    | --- | --- | --- |
+    | **Quick** | 25%, 50%, everyone | 5 minutes |
+    | **Normal** | 10%, 50%, everyone | 10 minutes |
+    | **Careful** | 5%, 20%, 50%, everyone | 30 minutes |
+  </Step>
+</Steps>
+
+To do this for every release from git, turn on **Gradually** under **Release automatically** on the same page.
+
+<Warning>
+  Both versions use the same database during the release. A database change must work for the old and the new
+  version. Add a column first, for example, and remove the old one in a later release.
+</Warning>
+
+## While it runs
+
+The **Releases** page shows the share of visitors on each version, how many requests fail, how fast each version
+answers, and when the next step comes. You can close the page.
+
+- **Continue now** goes to the next step without waiting.
+- **Go back to …** sends everyone back to the old version. Nothing has to be downloaded.
+
+A visitor who gets the new version keeps it until the release ends. This uses a cookie, so programs that don't
+keep cookies can get either version on each request.
+
+You can't change, restart or delete the service until the release ends.
+
+## When Zwarm goes back
+
+| What it sees | When |
+| --- | --- |
+| The new version fails more often | At once, from 5 failed requests. Only a clear difference counts: at least 2 percentage points more than the old version. |
+| The new version is much slower | At the end of a step: twice as slow, and at least 150 milliseconds more. |
+| A copy stops or its health check fails | At once |
+| The new version isn't ready within 15 minutes | Before any visitor gets it |
+
+A failed request is one that got a 5xx answer or no answer. Both versions are compared over the same minutes, so
+errors that the old version has too don't count against the new one.
+
+Going back takes a few seconds. Until then, visitors on the new version can still see its errors. That's why only a
+few get it first.
+
+The page then says what went wrong, with the reason [the copy stopped](/services/why-it-stopped) if it did. You
+also get the **update fails** [notification](/notifications/channels).
+
+## Few visitors
+
+Zwarm compares the versions once each has answered 50 requests in a step. With fewer, it doesn't guess. The page
+says **Too few visitors to judge**, and the release waits at this step until more come or you choose **Continue
+now**.
+
+## If something is interrupted
+
+Zwarm remembers every step. If Zwarm or DNZ Proxy restarts during a release, visitors stay where they are and the
+release continues. If someone changes or deletes the service outside Zwarm, the release stops.
+
+If a newer version comes out of the pipeline in the meantime, the current one goes back and the newer one is
+released.
+
+## What can't be released gradually
+
+The choice isn't offered, and the page says why, if:
+
+- The service stores data or has a volume. Two versions would write to the same place.
+- It opens a port directly, or runs once on every server.
+- It has no domain through DNZ Proxy.
+- There isn't enough free memory for both versions.
+- The current version has problems, so there's nothing to compare with.
+
+## Good to know
+
+- **Domain cache.** If [cache](/access/domains) is on for the domain, a stored page can come from either version.
+- **Other services** that call this one by name get the old version until the end. Only visitors on the domain are
+  split.
+- **Settings history and releases** show one change, not every step. A version that went back is listed as
+  **Went back**.
