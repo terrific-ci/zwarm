@@ -1,0 +1,80 @@
+---
+title: "Pindahkan service dan datanya"
+description: "Pindahkan database, cache, atau service lain yang menyimpan data ke server lain. Data lama tetap ada sampai kamu hapus."
+---
+
+Database berjalan di tempat datanya. Untuk memindahkannya ke server lain, Zwarm menyalin datanya ke sana,
+memastikan salinannya sama persis, lalu menyalakan service di server baru.
+
+Hanya Pemilik dan Admin yang bisa memindahkan service.
+
+## Cara memindahkan
+
+<Steps>
+  <Step title="Buka service, lalu pilih Pindahkan">
+    Zwarm menghitung datanya dan memeriksa semua server. Server yang tidak bisa dipakai menampilkan alasannya,
+    misalnya memori atau ruang disk kurang, atau port yang sudah terpakai.
+  </Step>
+  <Step title="Pilih server">
+    Halaman ini menunjukkan berapa lama service berhenti, dan service mana yang tidak bisa membaca datanya
+    selama itu.
+  </Step>
+  <Step title="Pilih Pindahkan ke">
+    Halamannya boleh ditutup. Kemajuannya tetap terlihat di halaman service.
+  </Step>
+</Steps>
+
+## Yang terjadi
+
+| Langkah | Service |
+| --- | --- |
+| Menyalin data | Tetap berjalan |
+| Menghentikan service, lalu menyalin perubahan terakhir dan mencocokkan semua isinya | Berhenti |
+| Menyalakan di server baru | Berjalan lagi |
+
+Semua berkas dicocokkan, termasuk pemilik dan izinnya. Service baru menyala di server baru kalau isi kedua
+sisi sama persis.
+
+Waktu berhentinya terutama untuk mencocokkan isi, jadi bergantung pada ukuran data dan kecepatan disk. Untuk
+database besar, pilih waktu yang sepi.
+
+Datanya terenkripsi selama dikirim. Jalurnya lewat Zwarm, jadi tidak ada port tambahan yang harus dibuka.
+Service dipindah satu per satu.
+
+## Kalau ada yang gagal
+
+Service berjalan lagi di server lama dengan datanya sendiri, dan salinan yang belum selesai dihapus. Ini juga
+berlaku kalau sambungan terputus, disk penuh, Zwarm dimulai ulang, atau kamu memilih **Batalkan**.
+
+Pemindahan bisa dibatalkan sampai datanya cocok dan service mulai menyala di server baru.
+
+Kalau service sempat menyala di sana tetapi terus berhenti, yang sempat ditulisnya ada di salinan itu. Zwarm
+menyimpan salinannya dan menampilkannya bersama data lama, jadi kamu bisa memeriksanya sebelum menghapus.
+
+## Data lama
+
+Data di server lama tidak diubah dan tidak dihapus. Pembersihan disk juga melewatinya.
+
+Kalau service sudah berjalan baik, pilih **Hapus data lama** di halaman **Pindahkan** milik service itu atau
+di **Storage**. Data yang dihapus tidak bisa dikembalikan.
+
+<Note>
+  Kalau server baru sudah punya volume dengan nama yang sama, Zwarm membiarkannya dan memakai nama baru,
+  misalnya `data-2`. Ini ditampilkan sebelum kamu mulai.
+</Note>
+
+## Yang perlu diketahui
+
+- **Service lain** tetap menemukannya dengan nama yang sama. Tidak ada yang perlu diubah.
+- **Aplikasi di luar swarm** yang tersambung ke alamat server perlu memakai alamat server baru. Zwarm
+  menampilkannya sebelum kamu mulai.
+- **Untuk memindahkan kembali**, lakukan hal yang sama ke arah sebaliknya. Yang disalin adalah data dari server
+  baru, bukan data lama.
+
+## Yang tidak bisa dipindah
+
+- Service dengan lebih dari satu salinan, atau yang berjalan di semua server.
+- Data di folder server, di NFS, atau di volume yang juga dipakai service lain.
+- Service yang [belum diimpor](/id/services/import).
+- Ke server dengan jenis prosesor berbeda, karena datanya belum tentu terbaca di sana.
+- Proxy, karena domain kamu mengarah ke servernya.

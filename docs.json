@@ -80,6 +80,7 @@
                   "services/updates",
                   "services/resize",
                   "services/history",
+                  "services/move",
                   "services/secrets-and-variables",
                   "services/scheduled-tasks",
                   "services/logs"
@@ -192,6 +193,7 @@
                   "id/services/updates",
                   "id/services/resize",
                   "id/services/history",
+                  "id/services/move",
                   "id/services/secrets-and-variables",
                   "id/services/scheduled-tasks",
                   "id/services/logs"

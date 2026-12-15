@@ -23,8 +23,13 @@ Pastikan server menyala dan port 7946 terbuka, lalu pilih **Cek sekarang**.
 
 Lakukan ini sebelum mematikan atau memperbaiki server. Buka menu server, lalu pilih **Kosongkan server**.
 
-Zwarm menunjukkan dulu apa yang akan terjadi: salinan mana yang pindah dan ke mana, mana yang menunggu tempat,
-dan database mana yang mati karena datanya hanya ada di sana. Data tetap di server dan tidak dihapus.
+Zwarm menunjukkan dulu apa yang akan terjadi: salinan mana yang pindah dan ke mana, dan mana yang menunggu
+tempat.
+
+Untuk database dan service lain yang menyimpan data, kamu bisa memilih server tujuannya. Zwarm
+[memindahkan service dan datanya](/id/services/move) dulu, baru mengosongkan server. Kalau kamu memilih **Tetap di
+sini, mati**, service itu mati sampai server aktif lagi. Kalau ada yang gagal dipindah, server tidak jadi
+dikosongkan.
 
 **Aktifkan lagi** membuat server menerima service lagi. Salinan yang sudah pindah tetap di tempat barunya.
 
@@ -47,7 +52,7 @@ Zwarm mencegahnya kalau akibatnya merusak:
 
 - Server itu satu-satunya pengendali, atau pengendali yang tersisa terlalu sedikit.
 - Zwarm sendiri berjalan di sana.
-- Ada database yang datanya hanya di sana.
+- Ada database yang datanya hanya di sana. [Pindahkan](/id/services/move) dulu.
 
 <Warning>
   Kalau server sedang mati saat dikeluarkan, jalankan `docker swarm leave` di sana setelah menyala lagi.
