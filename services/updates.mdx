@@ -57,7 +57,8 @@ Images that don't record their version, such as Grafana, Prometheus, Kafka and W
 tag: `grafana/grafana:12.3.0`, not `latest`.
 
 Choose the patch to see what happens, including which services can't reach it in the meantime. If the new
-version doesn't start, the old one runs again.
+version doesn't start, the old one runs again. If the service has [backups](/data/backups) turned on, Zwarm
+makes one first.
 
 <Warning>
   A new major version of PostgreSQL can't read the old data. Zwarm doesn't install it directly. Install

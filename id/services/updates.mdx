@@ -57,7 +57,8 @@ Image yang tidak mencatat versinya, seperti Grafana, Prometheus, Kafka, dan Word
 `grafana/grafana:12.3.0`, bukan `latest`.
 
 Pilih patch-nya untuk melihat apa yang akan terjadi, termasuk service mana yang tidak bisa menghubunginya
-sementara waktu. Kalau versi baru tidak bisa menyala, versi lama dijalankan lagi.
+sementara waktu. Kalau versi baru tidak bisa menyala, versi lama dijalankan lagi. Kalau
+[cadangan](/id/data/backups) service itu menyala, Zwarm mencadangkannya dulu.
 
 <Warning>
   Versi utama PostgreSQL yang baru tidak bisa membaca data lama. Zwarm tidak memasangnya langsung. Pasang

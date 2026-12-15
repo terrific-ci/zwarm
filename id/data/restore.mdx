@@ -1,0 +1,111 @@
+---
+title: "Pulihkan cadangan"
+description: "Pulihkan database ke service baru atau menggantikan isinya, di Zwarm baru, atau sendiri dengan psql dan mysql."
+---
+
+Buka service databasenya, lalu **Cadangan**, dan pilih **Pulihkan** di cadangan yang kamu mau. Hanya Pemilik
+dan Admin yang bisa memulihkan atau mengunduh cadangan.
+
+## Ke service baru
+
+Ini pilihan bawaannya. Zwarm membuat service baru dengan image dan pengaturan yang sama, lalu mengisinya. Yang
+sekarang tidak disentuh, jadi kamu bisa memeriksa isinya dulu.
+
+Password akun-akun databasenya sama dengan saat dicadangkan. Akun utamanya (misalnya `postgres` atau `root`)
+memakai password yang sekarang berlaku di service asalnya.
+
+## Menggantikan isi yang sekarang
+
+Pilih **Gantikan isi …** dan ketik nama service-nya. Lalu Zwarm:
+
+1. Mencadangkan dulu isi yang sekarang.
+2. Membaca cadangan pilihanmu dari awal sampai akhir, untuk memastikan berkasnya utuh.
+3. Menahan app supaya tidak masuk ke database, lalu mengganti isinya.
+
+Database yang tidak ada di cadangan dibiarkan. Kalau ada yang gagal di tengah jalan, Zwarm mengembalikan isi
+yang baru saja dicadangkan.
+
+Setelah selesai, Zwarm mencocokkan database, tabel, dan akunnya dengan cadangannya, lalu menampilkan hasilnya.
+
+<Note>
+  TimescaleDB dan PostGIS butuh image dengan ekstensi yang sama, jadi pulihkan ke image asal cadangannya.
+</Note>
+
+## Di Zwarm baru
+
+Cadangan tidak bergantung pada Zwarm yang membuatnya. Di sebelah tiap cadangan ada berkas kecil yang
+menjelaskan isinya.
+
+1. Pasang Zwarm, lalu pilih **Storage → Tempat cadangan → Tambah tempat**.
+2. Isi alamat, bucket, dan folder yang sama. Zwarm menampilkan semua cadangan yang ditemukan di sana.
+3. Kalau cadangannya terenkripsi, pilih **Pulihkan** di salah satunya, lalu **Masukkan kunci**.
+
+## Pulihkan tanpa Zwarm
+
+Cadangan adalah berkas SQL biasa yang dikompres dengan gzip. Unduh dengan tombol di sebelahnya, atau langsung
+dari bucket-mu:
+
+```text
+<folder>/zwarm-backups/<service>/20261215T190000Z-k3vd9x.sql.gz
+<folder>/zwarm-backups/<service>/20261215T190000Z-k3vd9x.sql.gz.json
+```
+
+Berkas `.json` mencatat database, image, ukuran, dan SHA-256 miliknya.
+
+<Steps>
+  <Step title="Buka cadangan yang terenkripsi">
+    Lewati kalau namanya tidak berakhiran `.age`. Pasang [age](https://github.com/FiloSottile/age), taruh
+    kunci yang kamu simpan di `key.txt`, lalu jalankan:
+
+    ```bash
+    age -d -i key.txt -o backup.sql.gz backup.sql.gz.age
+    ```
+  </Step>
+  <Step title="Nyalakan database kosong">
+    Pakai image yang tercatat di berkas `.json`. Untuk PostgreSQL:
+
+    ```bash
+    docker run -d --name restored -e POSTGRES_PASSWORD='<password>' postgres:17
+    ```
+
+    Untuk MySQL:
+
+    ```bash
+    docker run -d --name restored -e MYSQL_ROOT_PASSWORD='<password>' mysql:8.4
+    ```
+
+    Untuk MariaDB:
+
+    ```bash
+    docker run -d --name restored -e MARIADB_ROOT_PASSWORD='<password>' mariadb:11.4
+    ```
+
+    Kalau database asalnya memakai akun utama lain, misalnya `POSTGRES_USER=app`, isi yang sama di sini.
+  </Step>
+  <Step title="Masukkan cadangannya">
+    Tunggu sampai databasenya siap. Untuk PostgreSQL, dengan akun utamamu setelah `-U`:
+
+    ```bash
+    gunzip -c backup.sql.gz | docker exec -i restored psql -X -q -v ON_ERROR_STOP=1 -U postgres -d template1
+    ```
+
+    Untuk MySQL:
+
+    ```bash
+    gunzip -c backup.sql.gz | docker exec -i restored sh -c 'mysql --binary-mode --default-character-set=utf8mb4 -u root -p"$MYSQL_ROOT_PASSWORD"'
+    ```
+
+    Untuk MariaDB:
+
+    ```bash
+    gunzip -c backup.sql.gz | docker exec -i restored sh -c 'mariadb --binary-mode --default-character-set=utf8mb4 -u root -p"$MARIADB_ROOT_PASSWORD"'
+    ```
+  </Step>
+</Steps>
+
+Perintahnya berhenti di galat pertama. Supaya datanya tersimpan, tambahkan volume di `docker run`.
+
+<Warning>
+  Memasukkan cadangan menggantikan database yang ada di dalamnya. Jangan pernah menjalankan perintah ini ke
+  database yang masih kamu perlukan.
+</Warning>

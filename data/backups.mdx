@@ -1,0 +1,91 @@
+---
+title: "Back up a database"
+description: "Back up PostgreSQL, MySQL and MariaDB on a schedule to S3 storage, with a check that every backup is complete."
+---
+
+Zwarm backs up **PostgreSQL** (including pgvector, PostGIS, TimescaleDB and Bitnami images), **MySQL** and
+**MariaDB**. Each backup holds every database in the service, plus its accounts and their permissions.
+Your apps keep working while it runs.
+
+Other engines can't be backed up from Zwarm yet. Their **Backups** tab says so.
+
+## Turn on backups
+
+<Steps>
+  <Step title="Open the Backups tab">
+    Open the database service, then **Backups → Turn on backups**. Only Owners and Admins can do this.
+  </Step>
+  <Step title="Choose a place">
+    Choose **Add a place** the first time. One place can serve many databases.
+  </Step>
+  <Step title="Choose when, and for how long">
+    Every day at 02:00, kept for 14 days, unless you change it. You can also choose once a week, or every
+    few hours.
+  </Step>
+</Steps>
+
+The first backup starts within a minute. After that, the page shows when the last one was made, how big it
+is, and when the next one comes.
+
+## Where backups are kept
+
+Backups go to S3 storage: AWS, Cloudflare R2, Backblaze B2, Wasabi, your own MinIO or Zee3, and others.
+
+| Field | What to enter |
+| --- | --- |
+| S3 address | The address without the bucket name, such as `https://s3.eu-central-1.amazonaws.com` |
+| Region | Leave it empty for `us-east-1`, or when your storage has no regions |
+| Access key, secret key | A key that may read, write, list and delete in this bucket |
+| Folder | Optional. Use it when the bucket holds other things too. |
+
+**Test and save** writes a small file, reads it back and deletes it. If that doesn't work, nothing is saved
+and Zwarm says why. The secret key is stored encrypted and never shown again.
+
+To use a storage service in the same swarm, choose **A service here**. It doesn't need an open port.
+
+<Warning>
+  Keep backups away from the server they protect. If the storage runs on the same server as the database,
+  losing that server loses both. Zwarm warns you when that is the case.
+</Warning>
+
+## Encrypt backups
+
+Turn on **Encrypt backups** when you add a place, if you don't want the storage provider to be able to read
+them. Zwarm shows the key once the place is saved. Keep it outside Zwarm, in a password manager for example.
+
+<Warning>
+  Without this key, nobody can open the backups. If Zwarm is lost too, your copy is the only one left.
+</Warning>
+
+You can see the key again under **Storage → Where backups are kept → Key**. The files use the open
+[age](https://age-encryption.org) format, so they also [open without Zwarm](/data/restore#restore-without-zwarm).
+
+## When a backup counts
+
+Zwarm lists a backup as good only if all of this is true:
+
+- The database's own backup tool finished without errors.
+- The whole file reached the storage.
+- The size and checksum of the stored file match what was sent.
+
+Anything else is listed as failed, with the reason, and its leftovers are removed. Zwarm
+[can tell you](/notifications/channels) when a backup fails, or when there hasn't been a good one for longer
+than your schedule allows.
+
+Older backups are deleted only after a newer one is good. The last good one always stays, whatever its age.
+
+## Before an update
+
+When backups are on, Zwarm backs up the database before it changes the version. If that backup fails, the
+version stays as it is. You can still choose **Continue without a backup**.
+
+## All databases at once
+
+**Storage → Database backups** lists every database with its last backup, and which ones have none.
+
+Backups of a deleted service are kept. Find them under **From deleted services**, where you can restore them
+or delete them all.
+
+<Card title="Restore a backup" icon="clock-rotate-left" href="/data/restore">
+  Into a new service, over the current data, or by hand without Zwarm.
+</Card>

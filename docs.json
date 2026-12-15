@@ -90,6 +90,13 @@
                 ]
               },
               {
+                "group": "Database backups",
+                "pages": [
+                  "data/backups",
+                  "data/restore"
+                ]
+              },
+              {
                 "group": "Servers",
                 "pages": [
                   "servers/overview",
@@ -194,6 +201,13 @@
                 "pages": [
                   "id/data/accounts",
                   "id/data/connect"
+                ]
+              },
+              {
+                "group": "Cadangan database",
+                "pages": [
+                  "id/data/backups",
+                  "id/data/restore"
                 ]
               },
               {
