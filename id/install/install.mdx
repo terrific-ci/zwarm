@@ -45,6 +45,10 @@ Langkah pemasangnya:
   <Step title="Tutup port lain">
     Pilih apakah hanya port yang dibutuhkan yang [tetap terbuka](#tutup-port-lain).
   </Step>
+  <Step title="Perlindungan otomatis">
+    Blokir alamat yang menebak password SSH, dan pasang pembaruan keamanan tiap malam.
+    [Penjelasannya](#perlindungan-otomatis).
+  </Step>
   <Step title="Akun kamu">
     Akun pertama menjadi Pemilik. Password minimal 12 karakter. Zwarm baru menyala setelah akun tersimpan, jadi
     tidak ada orang lain yang bisa mengambilnya.
@@ -69,8 +73,16 @@ Pilih asal sertifikat HTTPS-nya:
 | Catatan DNS | Dituliskan untukmu | Kamu arahkan sendiri domainnya ke server ini |
 | Perpanjangan | Otomatis | Kamu unggah yang baru sebelum berakhir |
 
-Setelah itu pilih domain dan subdomainnya, misalnya `zwarm.example.com`, lalu periksa alamat IP yang dituju
-pengunjung. Untuk Let's Encrypt, kamu juga perlu menyetujui ketentuannya. Alamat email boleh kosong.
+Periksa alamat IP yang dituju pengunjung, lalu pilih domain dan subdomainnya, misalnya `zwarm.example.com`. Untuk
+Let's Encrypt, kamu juga perlu menyetujui ketentuannya. Alamat email boleh kosong.
+
+Kalau memakai Cloudflare, pemasang langsung mengecek apakah domain itu sudah dipakai:
+
+| Di Cloudflare | Yang terjadi |
+| --- | --- |
+| Belum ada, atau sudah mengarah ke server ini | Domainnya dipakai |
+| Sudah mengarah ke tempat lain | Kamu memilih domain lain. Catatan yang ada tidak diubah |
+| Dipakai Zwarm di server lain | Kamu pilih: pindahkan ke server ini, atau pakai domain lain |
 
 Sertifikat bisa butuh beberapa menit. Kalau domain belum siap saat pemasang selesai, pemasang menyebutkan apa
 yang kurang dan memberi tautan dengan port 8080 untuk sementara.
@@ -104,6 +116,17 @@ ssh -L 8080:127.0.0.1:8080 <user>@<IP server>
 
 Pertanyaan ini dilewati kalau SSH tidak ditemukan di server. Semua port bisa diubah nanti di menu
 **Keamanan → Firewall**.
+
+### Perlindungan otomatis
+
+Pemasang menawarkan dua sakelar dari menu [**Keamanan → Perlindungan otomatis**](/id/security/overview#perlindungan-otomatis).
+Keduanya bisa diubah di sana nanti.
+
+- **Blokir alamat yang menebak password SSH.** Setelah 5 kali gagal, alamatnya diblokir selama 24 jam.
+- **Pasang pembaruan keamanan tiap malam.** Sekitar pukul 03.00. Server direstart kalau pembaruannya membutuhkan, jadi
+  service di server itu berhenti sebentar. Docker tidak ikut diperbarui.
+
+Sebelum kamu pertama kali masuk, pukul 03.00 mengikuti jam server. Setelah itu mengikuti zona waktu peramban kamu.
 
 ### Jalankan lagi
 

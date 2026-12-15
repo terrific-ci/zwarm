@@ -40,6 +40,10 @@ shows the reason. Your data and account stay as they are.
     Copy the whole token again, or create a new one with the **Zone Read** and **DNS Edit** permissions. If the
     token *cannot see any domain*, give it access to the zone of your domain.
   </Accordion>
+  <Accordion title="“The domain is already in use”">
+    The name already has a record in Cloudflare that points somewhere else. Pick another subdomain, or remove the record
+    in Cloudflare if you no longer need it. With `ZWARM_DOMAIN` set, the installer stops here, before installing Zwarm.
+  </Accordion>
   <Accordion title="The domain already has another record in Cloudflare">
     Zwarm doesn't overwrite records it didn't make. Open the DNS page of your domain in Cloudflare and point the
     record to the IP address the installer shows.

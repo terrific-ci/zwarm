@@ -7,7 +7,7 @@ description: "Zwarm checks your servers and images every hour, ranks what it fin
 **Check again**.
 
 <Frame>
-  <img src="/images/security.png" alt="The Security page with problems ranked by level, a table of servers, and automatic protection" />
+  <img src="/images/security.png" alt="The Security page with problems ranked by level, ports by who can reach them, and automatic protection" />
 </Frame>
 
 ## What it looks for
@@ -23,6 +23,21 @@ description: "Zwarm checks your servers and images every hour, ranks what it fin
 | **Suggested** | An image was never scanned | [Images](/security/updates-and-images#images) |
 
 **Review** on a problem shows what will change before anything does.
+
+## Ports
+
+**Ports** shows every port in use, by who can reach it:
+
+| Column | What it holds |
+| --- | --- |
+| **Open to the internet** | Anyone can connect, or only certain IPs. Ports that are better closed come first, in red. |
+| **Between servers** | Only servers in this swarm, once the [firewall](/security/firewall) is on. |
+| **Inside the server only** | In use, but closed from outside. |
+
+Ports inside the server also say why they're closed: the program only accepts connections from the server itself or the
+private network, or a firewall closes them. If a port is on one server, its name is shown too.
+
+Choose **Manage in Firewall** to change who can connect.
 
 ## Automatic protection
 

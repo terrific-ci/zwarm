@@ -46,6 +46,10 @@ The installer goes through these steps:
   <Step title="Close other ports">
     Choose whether only the ports you need [stay open](#close-other-ports).
   </Step>
+  <Step title="Automatic protection">
+    Block addresses that guess SSH passwords, and install security updates every night.
+    [What this does](#automatic-protection).
+  </Step>
   <Step title="Your account">
     The first account is the Owner. The password needs at least 12 characters. Zwarm starts after the
     account is saved, so nobody else can claim it.
@@ -70,8 +74,16 @@ Choose where the HTTPS certificate comes from:
 | DNS record | Written for you | You point the domain to this server |
 | Renewal | Automatic | You upload a new one before it expires |
 
-Then pick the domain and a subdomain, such as `zwarm.example.com`, and check the IP address visitors reach
-this server at. With Let's Encrypt you also agree to its terms. The email address is optional.
+Check the IP address visitors reach this server at, then pick the domain and a subdomain, such as
+`zwarm.example.com`. With Let's Encrypt you also agree to its terms. The email address is optional.
+
+With Cloudflare, the installer checks right away whether that domain is already in use:
+
+| In Cloudflare | What happens |
+| --- | --- |
+| Not there yet, or already points to this server | The domain is used |
+| Points somewhere else | You pick another domain. The existing record isn't changed |
+| Used by Zwarm on another server | You choose: move it to this server, or use another domain |
 
 The certificate can take a few minutes. If the domain isn't ready when the installer ends, it says what is
 missing and gives you a link with port 8080 to use until then.
@@ -105,6 +117,17 @@ ssh -L 8080:127.0.0.1:8080 <user>@<server IP>
 
 The installer skips this question if it can't find an SSH server. You can change every port later, under
 **Security → Firewall**.
+
+### Automatic protection
+
+The installer offers two of the switches in [**Security → Automatic protection**](/security/overview#automatic-protection).
+You can change both there later.
+
+- **Block addresses that guess SSH passwords.** After 5 failed tries, an address is blocked for 24 hours.
+- **Install security updates every night.** Around 03:00. The server restarts if an update needs it, so services on it
+  stop for a moment. Docker isn't updated.
+
+Until you first sign in, 03:00 follows the server's clock. After that it follows the time zone of your browser.
 
 ### Run it again
 

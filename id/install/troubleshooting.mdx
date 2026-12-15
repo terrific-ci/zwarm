@@ -44,6 +44,11 @@ Penyebabnya ditampilkan. Data dan akun kamu tetap.
     Zwarm tidak menimpa catatan yang bukan buatannya. Buka halaman DNS domainmu di Cloudflare, lalu arahkan catatan
     itu ke alamat IP yang ditampilkan pemasang.
   </Accordion>
+  <Accordion title="“Domain sudah dipakai”">
+    Nama itu sudah punya catatan di Cloudflare yang mengarah ke tempat lain. Pilih subdomain lain, atau hapus catatannya
+    di Cloudflare kalau sudah tidak dipakai. Kalau `ZWARM_DOMAIN` diisi, pemasang berhenti di sini dan belum memasang
+    Zwarm.
+  </Accordion>
   <Accordion title="Domain atau sertifikatnya belum siap">
     Jalankan pemasang lagi dan baca baris **Penyebab**. Pastikan port 80 dan 443 terbuka di firewall penyedia
     server dan domainnya mengarah ke server ini. Sementara itu, pakai `http://<IP server>:8080`.

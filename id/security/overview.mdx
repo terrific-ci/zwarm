@@ -7,7 +7,7 @@ description: "Zwarm memeriksa server dan image setiap jam, mengurutkan temuannya
 kamu memilih **Periksa ulang**.
 
 <Frame>
-  <img src="/images/security.png" alt="Halaman Keamanan dengan masalah menurut tingkatnya, tabel server, dan perlindungan otomatis" />
+  <img src="/images/security.png" alt="Halaman Keamanan dengan masalah menurut tingkatnya, port menurut siapa yang bisa menghubunginya, dan perlindungan otomatis" />
 </Frame>
 
 ## Yang diperiksa
@@ -23,6 +23,21 @@ kamu memilih **Periksa ulang**.
 | **Sebaiknya** | Ada image yang belum dipindai | [Image](/id/security/updates-and-images#image) |
 
 **Tinjau** pada sebuah masalah menunjukkan apa yang akan berubah sebelum ada yang diubah.
+
+## Port
+
+**Port** menampilkan semua port yang dipakai, menurut siapa yang bisa menghubunginya:
+
+| Kolom | Isinya |
+| --- | --- |
+| **Terbuka ke internet** | Bisa dihubungi siapa saja, atau hanya IP tertentu. Yang sebaiknya ditutup ada paling atas, berwarna merah. |
+| **Sesama server** | Hanya server di swarm ini, setelah [firewall](/id/security/firewall) menyala. |
+| **Hanya di dalam server** | Dipakai, tetapi tertutup dari luar. |
+
+Port di dalam server juga menyebut alasannya: programnya hanya menerima sambungan dari server itu sendiri atau jaringan
+dalam, atau ditutup firewall. Kalau portnya hanya ada di satu server, nama servernya ikut ditulis.
+
+Pilih **Atur di Firewall** untuk mengubah siapa yang bisa masuk.
 
 ## Perlindungan otomatis
 
