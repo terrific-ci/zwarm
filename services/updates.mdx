@@ -44,6 +44,18 @@ Once a day Zwarm checks for new versions of products it knows, such as PostgreSQ
 MongoDB, Redis, Valkey, RabbitMQ, Kafka, Grafana and WordPress. The service shows how many patches behind
 it is and how long its version is supported.
 
+Zwarm reads the version that is really running, so tags like `postgres:17` and `redis:latest` work too. It then
+asks the registry whether the new version is out for your image:
+
+| What you see | What it means |
+| --- | --- |
+| **Install 17.12** | The new version is out and can be installed now. A tag like `17-alpine` becomes `17.12-alpine`. |
+| **Import first** | The new version is out, but the service [isn't imported](/services/import) yet. |
+| **17.12 isn't out for this image yet** | The product released it, but the image's maker hasn't. Zwarm checks again every day. |
+
+Images that don't record their version, such as Grafana, Prometheus, Kafka and WordPress, need a full version in the
+tag: `grafana/grafana:12.3.0`, not `latest`.
+
 Choose the patch to see what happens, including which services can't reach it in the meantime. If the new
 version doesn't start, the old one runs again.
 

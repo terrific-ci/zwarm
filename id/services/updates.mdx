@@ -44,6 +44,18 @@ Sekali sehari Zwarm memeriksa versi baru produk yang dikenalnya, seperti Postgre
 Redis, Valkey, RabbitMQ, Kafka, Grafana, dan WordPress. Halaman service menunjukkan berapa patch yang
 tertinggal dan sampai kapan versinya didukung.
 
+Zwarm membaca versi yang benar-benar berjalan, jadi tag seperti `postgres:17` dan `redis:latest` juga bisa. Setelah itu
+Zwarm bertanya ke registry apakah versi barunya sudah ada untuk image-mu:
+
+| Yang terlihat | Artinya |
+| --- | --- |
+| **Pasang 17.12** | Versi barunya sudah ada dan bisa dipasang sekarang. Tag seperti `17-alpine` menjadi `17.12-alpine`. |
+| **Impor dulu** | Versi barunya sudah ada, tetapi service-nya [belum diimpor](/id/services/import). |
+| **17.12 belum ada untuk image ini** | Produknya sudah merilis, tetapi pembuat image belum. Zwarm mengeceknya lagi tiap hari. |
+
+Image yang tidak mencatat versinya, seperti Grafana, Prometheus, Kafka, dan WordPress, perlu versi lengkap di tag-nya:
+`grafana/grafana:12.3.0`, bukan `latest`.
+
 Pilih patch-nya untuk melihat apa yang akan terjadi, termasuk service mana yang tidak bisa menghubunginya
 sementara waktu. Kalau versi baru tidak bisa menyala, versi lama dijalankan lagi.
 
