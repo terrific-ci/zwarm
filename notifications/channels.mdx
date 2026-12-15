@@ -34,6 +34,7 @@ in the table.
 | --- | --- |
 | A service fails or stops | It stays down for 20 seconds |
 | A server disconnects | It stays away for 20 seconds |
+| A domain can't be opened | Two checks in a row fail. See [how domains are checked](/access/domains#is-the-domain-open-for-visitors). |
 | An update fails | Also when a git token is refused or about to expire |
 | RAM, CPU or disk nearly full | CPU or RAM is over 90% for 5 minutes, or a disk is over 90% |
 | A certificate fails to renew | Also 14 days before an uploaded one expires |
@@ -42,7 +43,8 @@ in the table.
 | An update succeeds | A new version runs |
 | A patch is available | There is a newer version of something you run |
 
-**Emergencies only** sends services that stop, servers that disconnect, and critical security problems.
+**Emergencies only** sends services that stop, servers that disconnect, domains that can't be opened,
+and critical security problems.
 
 ## Keep it quiet
 

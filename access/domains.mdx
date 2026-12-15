@@ -54,6 +54,35 @@ open on every server.
 Databases have their own way to open up, with a list of allowed IPs. See
 [Connect to a database](/data/connect).
 
+## Is the domain open for visitors?
+
+A service can run fine while its domain doesn't open. Every minute, Zwarm opens each domain of your running
+services the way a visitor would, also when you use your own proxy. The result is on the service's page.
+
+After two failures in a row, the domain shows up under what needs attention on **Overview**, and you get a
+[notification](/notifications/channels) with the reason. Channels with **Back to normal** on get one more message
+when it opens again.
+
+| Reason | What to check |
+| --- | --- |
+| Its address isn't in DNS | The DNS record was removed, or the domain expired. |
+| HTTPS has a problem | The certificate expired, is for another name, or isn't from a trusted issuer. |
+| The connection is refused | The proxy isn't running, or the domain points to another server. |
+| Its server can't be reached | The network between Zwarm and that address. |
+| No answer within 15 seconds | A firewall, or a service that is too busy. |
+| It answers with error 502 | The proxy can't reach the service, or the service itself fails. The same goes for other numbers from 500 up. |
+
+Any other answer counts as open, such as a login page, a redirect or "not found".
+
+<Note>
+  A domain that has never opened from the Zwarm server only shows a hint on the service's page. It may be meant for
+  your own network, or your network may not let a server open its own public address.
+</Note>
+
+Zwarm doesn't check domains with a maintenance page, wildcard domains (`*.example.com`), domains that only
+redirect, and services that are off or being updated. It also sends nothing when the Zwarm server itself has
+lost its internet connection. In your access logs, the checks show up as `Zwarm domain check`.
+
 ## Domain not live yet?
 
 | Status | What to do |
