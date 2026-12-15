@@ -22,9 +22,12 @@ Choose **Replace what … holds** and type the service's name. Then Zwarm:
 2. Reads the backup you chose from start to end, to be sure it is complete.
 3. Keeps apps out of the database, and replaces the data.
 
-Databases that aren't in the backup stay, and accounts keep the passwords they have now. If something goes wrong halfway, Zwarm puts the fresh backup back.
+Databases that aren't in the backup stay, and accounts keep the passwords they have now. If something goes wrong
+halfway, Zwarm puts the fresh backup back.
 
 When it's done, Zwarm compares databases, tables and accounts with the backup and shows what it found.
+In PostgreSQL, an account that got its access after the backup was made loses it, because access belongs to the
+tables that were replaced. Zwarm names those accounts, so you can set their access again.
 
 <Note>
   TimescaleDB and PostGIS need an image with the same extension, so restore into the image the backup came

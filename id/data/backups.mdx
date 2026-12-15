@@ -72,9 +72,13 @@ Zwarm mencatat sebuah cadangan berhasil hanya kalau semua ini terpenuhi:
 - Seluruh berkasnya sampai di tempat penyimpanan.
 - Ukuran dan checksum berkas yang tersimpan sama dengan yang dikirim.
 
-Selain itu dicatat gagal beserta sebabnya, dan sisanya dibersihkan. Cadangan terjadwal yang gagal dicoba lagi
-setelah 30 menit, tiga kali seluruhnya, kecuali kalau percuma, misalnya kuncinya ditolak. Zwarm [bisa mengabari kamu](/id/notifications/channels) kalau tetap
-gagal, atau kalau sudah terlalu lama tidak ada cadangan yang berhasil menurut jadwalmu.
+Selain itu dicatat gagal beserta sebabnya, dan sisanya dibersihkan. Termasuk kalau databasenya berhenti atau
+pindah server di tengah jalan.
+
+Cadangan terjadwal yang gagal dicoba lagi
+setelah 30 menit, tiga kali seluruhnya, kecuali kalau percuma, misalnya kuncinya ditolak. Zwarm
+[bisa mengabari kamu](/id/notifications/channels) kalau tetap gagal, atau kalau sudah terlalu lama tidak ada
+cadangan yang berhasil menurut jadwalmu.
 
 <Note>
   Di MySQL dan MariaDB, view yang tabelnya sudah dihapus tidak bisa dicadangkan. Zwarm melewatinya dan

@@ -22,10 +22,12 @@ Pilih **Gantikan isi …** dan ketik nama service-nya. Lalu Zwarm:
 2. Membaca cadangan pilihanmu dari awal sampai akhir, untuk memastikan berkasnya utuh.
 3. Menahan app supaya tidak masuk ke database, lalu mengganti isinya.
 
-Database yang tidak ada di cadangan dibiarkan, dan akun memakai password yang sekarang. Kalau ada yang gagal di tengah jalan, Zwarm mengembalikan isi
-yang baru saja dicadangkan.
+Database yang tidak ada di cadangan dibiarkan, dan akun memakai password yang sekarang. Kalau ada yang gagal
+di tengah jalan, Zwarm mengembalikan isi yang baru saja dicadangkan.
 
 Setelah selesai, Zwarm mencocokkan database, tabel, dan akunnya dengan cadangannya, lalu menampilkan hasilnya.
+Di PostgreSQL, akun yang baru diberi izin setelah cadangannya dibuat kehilangan izin itu, karena izinnya
+menempel di tabel yang diganti. Zwarm menyebutkan akunnya, jadi kamu bisa mengatur izinnya lagi.
 
 <Note>
   TimescaleDB dan PostGIS butuh image dengan ekstensi yang sama, jadi pulihkan ke image asal cadangannya.
