@@ -7,7 +7,7 @@
 #
 # Every question can be answered with an environment variable instead (sudo -E keeps them):
 #   ZWARM_LANG               en or id
-#   ZWARM_DOCKER             skip or update, when Docker is already installed
+#   ZWARM_DOCKER             skip: never install or update Docker; update: update it, or install it if missing
 #   ZWARM_ADVERTISE_IP       address other servers reach this one at
 #   ZWARM_SWARM_NAME         name shown in Zwarm (default: this server's name)
 #   ZWARM_PORT               port Zwarm opens (default: 8080)
@@ -19,6 +19,9 @@
 #   ZWARM_CERT_FILE, ZWARM_KEY_FILE   for upload, PEM files on this server
 #   ZWARM_DOMAIN             full domain for Zwarm, such as zwarm.example.com
 #   ZWARM_PUBLIC_IP          address visitors reach this server at
+#   ZWARM_FIREWALL           close: close other ports, keeping 80, 443, SSH and running services; keep: change nothing
+#   ZWARM_BLOCK_GUESSES      yes or no: block addresses that keep guessing SSH passwords
+#   ZWARM_AUTO_UPDATE        yes or no: install security updates around 03:00, and restart when needed
 #   ZWARM_USERNAME, ZWARM_PASSWORD    the first account
 #   ZWARM_IMAGE              image to run (default: terrificci/zwarm:latest)
 set -eu
@@ -126,6 +129,7 @@ public_ip() { curl -4 -fsS -m 6 https://cloudflare.com/cdn-cgi/trace 2>/dev/null
 docker_step() {
   title 'Docker' 'Docker'
   if ! have docker; then
+    [ "${ZWARM_DOCKER:-}" != skip ] || fail 'Docker is not installed, and ZWARM_DOCKER=skip says not to install it. Install Docker first, or unset ZWARM_DOCKER' 'Docker belum terpasang, dan ZWARM_DOCKER=skip melarang memasangnya. Pasang Docker dulu, atau hapus ZWARM_DOCKER'
     if [ -z "${ZWARM_DOCKER:-}" ] && [ -n "$TTY" ]; then
       say 'Docker is not installed yet.' 'Docker belum terpasang.'
       ask ZWARM_DOCKER 'Install it now? (y/n)' 'Pasang sekarang? (y/t)' y
@@ -207,6 +211,7 @@ explain() {
   case $(head -n 1 "$TMP/error" 2>/dev/null) in
     cloudflare_token) t 'Cloudflare refused this token' 'Cloudflare menolak token ini' ;;
     cloudflare_no_zone) t 'this token cannot see any domain; it needs Zone Read and DNS Edit' 'token ini tidak bisa melihat domain apa pun; izinnya harus Zone Read dan DNS Edit' ;;
+    cloudflare_refused) t 'Cloudflare does not let this token manage DNS; it needs Zone Read and DNS Edit' 'Cloudflare tidak mengizinkan token ini mengatur DNS; izinnya harus Zone Read dan DNS Edit' ;;
     cloudflare*) t 'Cloudflare cannot be reached' 'Cloudflare tidak bisa dihubungi' ;;
     domain_not_in_token) t 'the Cloudflare token cannot manage this domain' 'token Cloudflare tidak bisa mengatur domain ini' ;;
     bad_domain) t 'this is not a valid domain' 'domain ini tidak sah' ;;
@@ -273,18 +278,7 @@ proxy_step() {
   fi
   PROXY=dnz
 
-  title 'HTTPS certificate' 'Sertifikat HTTPS'
-  choice=${ZWARM_CERT:-}
-  if [ -z "$choice" ]; then
-    choose ZWARM_CERT 1 "$(t "Free and automatic, from Let's Encrypt (domain on Cloudflare)" "Gratis dan otomatis, dari Let's Encrypt (domain di Cloudflare)")" "$(t 'I have my own certificate files' 'Saya punya berkas sertifikat sendiri')"
-    if [ "$A" = 1 ]; then choice=letsencrypt; else choice=upload; fi
-  fi
-  case $choice in
-    letsencrypt) cloudflare_step ;;
-    upload) upload_step ;;
-    *) fail 'ZWARM_CERT is letsencrypt or upload' 'ZWARM_CERT diisi letsencrypt atau upload' ;;
-  esac
-
+  # Lebih dulu dari domain, untuk mengecek apakah domainnya sudah dipakai server lain.
   ip=${ZWARM_PUBLIC_IP:-}
   if [ -z "$ip" ]; then
     guess=$(public_ip); [ -n "$guess" ] || guess=$NODE_IP
@@ -298,7 +292,88 @@ proxy_step() {
   fi
   is_ip "$ip" || fail "$ip is not an IP address" "$ip bukan alamat IP"
   PUBLIC_IP=$ip
+
+  title 'HTTPS certificate' 'Sertifikat HTTPS'
+  choice=${ZWARM_CERT:-}
+  if [ -z "$choice" ]; then
+    choose ZWARM_CERT 1 "$(t "Free and automatic, from Let's Encrypt (domain on Cloudflare)" "Gratis dan otomatis, dari Let's Encrypt (domain di Cloudflare)")" "$(t 'I have my own certificate files' 'Saya punya berkas sertifikat sendiri')"
+    if [ "$A" = 1 ]; then choice=letsencrypt; else choice=upload; fi
+  fi
+  case $choice in
+    letsencrypt) cloudflare_step ;;
+    upload) upload_step ;;
+    *) fail 'ZWARM_CERT is letsencrypt or upload' 'ZWARM_CERT diisi letsencrypt atau upload' ;;
+  esac
 }
+
+# Port SSH di server ini, dibaca dengan cara yang sama dengan pemeriksaan di Zwarm.
+ssh_ports() {
+  have sshd || return 0
+  pgrep -x sshd >/dev/null 2>&1 || systemctl is-active --quiet ssh.socket 2>/dev/null || systemctl is-active --quiet sshd.socket 2>/dev/null || return 0
+  # Dengan ssh.socket, folder ini baru ada setelah ada yang masuk.
+  [ -d /run/sshd ] || mkdir -m 755 /run/sshd 2>/dev/null || true
+  sshd -T 2>/dev/null | awk '$1 == "port" { p = p (p == "" ? "" : ", ") $2 } END { print p }'
+}
+
+# Zwarm sendiri yang menutupnya lewat agen, karena port dari Docker lolos dari firewall biasa.
+firewall_step() {
+  FIREWALL=keep
+  case ${ZWARM_FIREWALL:-} in
+    close|'') ;;
+    keep) return 0 ;;
+    *) fail 'ZWARM_FIREWALL is close or keep' 'ZWARM_FIREWALL diisi close atau keep' ;;
+  esac
+  if [ -z "${ZWARM_FIREWALL:-}" ] && [ -z "$TTY" ]; then return 0; fi
+  ssh=$(ssh_ports)
+  if [ -z "$ssh" ]; then
+    # Tanpa tahu port SSH, menutup yang lain bisa mengunci pemilik server.
+    [ -z "${ZWARM_FIREWALL:-}" ] || fail 'ZWARM_FIREWALL=close needs to know the SSH port, but no SSH server was found here' 'ZWARM_FIREWALL=close perlu tahu port SSH, tapi SSH tidak ditemukan di server ini'
+    return 0
+  fi
+  if [ -z "${ZWARM_FIREWALL:-}" ]; then
+    title 'Close other ports?' 'Tutup port lain?'
+    if [ "$PROXY" = dnz ]; then
+      say "Only HTTP (80), HTTPS (443) and SSH ($ssh) stay open." "Hanya HTTP (80), HTTPS (443), dan SSH ($ssh) yang tetap terbuka."
+    else
+      say "Only HTTP (80), HTTPS (443), SSH ($ssh) and Zwarm ($PORT) stay open." "Hanya HTTP (80), HTTPS (443), SSH ($ssh), dan Zwarm ($PORT) yang tetap terbuka."
+    fi
+    say 'Containers that already run keep their ports, except risky ones such as databases.' 'Container yang sudah berjalan tetap memakai portnya, kecuali yang berisiko seperti database.'
+    choose ZWARM_FIREWALL 1 "$(t 'Close them' 'Tutup')" "$(t 'Leave them open' 'Biarkan terbuka')"
+    [ "$A" = 1 ] || return 0
+  fi
+  FIREWALL=close
+}
+
+# yes_no VARIABEL isi "English" "Indonesia"; hasilnya yes atau no di $A. Tanpa terminal, yang kosong berarti no.
+yes_no() {
+  case $2 in
+    yes|no) A=$2; return ;;
+    '') ;;
+    *) fail "$1 is yes or no" "$1 diisi yes atau no" ;;
+  esac
+  if [ -z "$TTY" ]; then A=no; return; fi
+  ask "$1" "$3 (y/n)" "$4 (y/t)" y
+  case $A in y|Y|yes|ya) A=yes ;; *) A=no ;; esac
+}
+
+# Sama dengan menu Keamanan -> Perlindungan otomatis.
+protect_step() {
+  BLOCK=no UPDATES=no
+  if [ -z "${ZWARM_BLOCK_GUESSES:-}" ] || [ -z "${ZWARM_AUTO_UPDATE:-}" ]; then
+    [ -z "$TTY" ] || title 'Automatic protection' 'Perlindungan otomatis'
+  fi
+  if [ -n "${ZWARM_BLOCK_GUESSES:-}" ] || [ -n "$(ssh_ports)" ]; then
+    yes_no ZWARM_BLOCK_GUESSES "${ZWARM_BLOCK_GUESSES:-}" 'Block an address for 24 hours after 5 wrong SSH passwords?' 'Blokir alamat selama 24 jam setelah 5 kali salah password SSH?'
+    BLOCK=$A
+  fi
+  if [ -n "${ZWARM_AUTO_UPDATE:-}" ] || have apt-get || have dnf || have yum; then
+    yes_no ZWARM_AUTO_UPDATE "${ZWARM_AUTO_UPDATE:-}" 'Install security updates around 03:00, and restart the server if they need it?' 'Pasang pembaruan keamanan sekitar pukul 03.00, dan restart server kalau dibutuhkan?'
+    UPDATES=$A
+  fi
+}
+
+# Selisih jam server dengan UTC, dalam menit. Zwarm memakai jam Anda setelah Anda masuk.
+offset() { date +%z | awk '{ m = substr($0, 2, 2) * 60 + substr($0, 4, 2); print (substr($0, 1, 1) == "-" ? -m : m) }'; }
 
 # pick_domain "dasar atau domain per baris"; baris berawalan "*." atau "+" masih butuh subdomain
 pick_domain() {
@@ -322,7 +397,29 @@ pick_domain() {
     case $A in *[!a-zA-Z0-9-]*|-*|*-|'') warn 'letters, digits and - only' 'hanya huruf, angka, dan -' ;; *) break ;; esac
   done
   DOMAIN=$A.$one
-  ok "$DOMAIN" "$DOMAIN"
+  [ "$UPLOAD" != 1 ] || ok "$DOMAIN" "$DOMAIN"
+}
+
+# Apakah domain ini boleh dipakai. Kalau tidak, pertanyaannya diulang; dari ZWARM_DOMAIN, pemasang berhenti.
+domain_free() {
+  if ! printf 'token=%s\ndomain=%s\nip=%s\n' "$TOKEN" "$DOMAIN" "$PUBLIC_IP" | zwarm domain >"$TMP/domain" 2>"$TMP/error"; then
+    case $(head -n 1 "$TMP/error") in bad_domain|domain_not_in_token) ;; *) fail "$(explain)" "$(explain)" ;; esac
+    [ -z "${ZWARM_DOMAIN:-}" ] || fail "$(explain)" "$(explain)"
+    warn "$(explain)" "$(explain)"; return 1
+  fi
+  read -r use by <"$TMP/domain" || true
+  case $use in
+    free) ok "$DOMAIN is available" "$DOMAIN bisa dipakai"; return 0 ;;
+    zwarm)
+      [ -z "${ZWARM_DOMAIN:-}" ] || fail "$DOMAIN is used by Zwarm on another server ($by). Remove its record in Cloudflare first, or choose another" "$DOMAIN dipakai Zwarm di server lain ($by). Hapus dulu catatannya di Cloudflare, atau pilih yang lain"
+      warn "$DOMAIN is used by Zwarm on another server ($by)." "$DOMAIN dipakai Zwarm di server lain ($by)."
+      ask ZWARM_DOMAIN 'Move it to this server? The other one loses this domain (y/n)' 'Pindahkan ke server ini? Server itu kehilangan domain ini (y/t)' "$(t n t)"
+      case $A in y|Y|yes|ya) return 0 ;; esac
+      return 1 ;;
+  esac
+  [ -z "${ZWARM_DOMAIN:-}" ] || fail "$DOMAIN is already in use ($by). Choose another" "$DOMAIN sudah dipakai ($by). Pilih yang lain"
+  warn "$DOMAIN is already in use ($by). Choose another." "$DOMAIN sudah dipakai ($by). Pilih yang lain."
+  return 1
 }
 
 cloudflare_step() {
@@ -338,7 +435,7 @@ cloudflare_step() {
     [ -z "$given" ] || fail "$(explain)" "$(explain)"
     warn "$(explain)" "$(explain)"
   done
-  pick_domain "$(cat "$TMP/zones")"
+  until pick_domain "$(cat "$TMP/zones")" && domain_free; do :; done
   EMAIL=${ZWARM_EMAIL:-}
   if [ -z "$EMAIL" ] && [ -n "$TTY" ] && [ -z "${ZWARM_AGREE:-}" ]; then
     ask ZWARM_EMAIL 'Email for certificate notices (may be empty)' 'Email untuk kabar sertifikat (boleh kosong)'; EMAIL=$A
@@ -404,7 +501,7 @@ account_step() {
 
 save_answers() {
   {
-    printf 'username=%s\npassword=%s\nswarm=%s\nproxy=%s\n' "$USERNAME" "$PASSWORD" "${ZWARM_SWARM_NAME:-$(printf '%s' "$NODE" | cut -c1-40)}" "$PROXY"
+    printf 'username=%s\npassword=%s\nswarm=%s\nproxy=%s\nfirewall=%s\nblock=%s\nupdates=%s\noffset=%s\n' "$USERNAME" "$PASSWORD" "${ZWARM_SWARM_NAME:-$(printf '%s' "$NODE" | cut -c1-40)}" "$PROXY" "$FIREWALL" "$BLOCK" "$UPDATES" "$(offset)"
     if [ "$PROXY" = dnz ]; then
       printf 'server=%s\nip=%s\ndomain=%s\n' "$NODE" "$PUBLIC_IP" "$DOMAIN"
       if [ "$UPLOAD" = 1 ]; then
@@ -490,6 +587,19 @@ start_agent() {
   ok 'The agent is running' 'Agen berjalan'
 }
 
+# Aturannya ditulis Zwarm ke server ini setelah dicoba; berkas yang lebih lama dari pemasangan ini tidak dihitung.
+wait_firewall() {
+  [ "$FIREWALL" = close ] || return 0
+  say 'Closing other ports (up to 2 minutes)…' 'Menutup port lain (paling lama 2 menit)…'
+  i=0
+  while [ $i -lt 40 ]; do
+    if [ -n "$(find /etc/zwarm/firewall.nft -newer "$TMP/begin" 2>/dev/null)" ]; then ok 'Other ports are closed' 'Port lain sudah ditutup'; return 0; fi
+    i=$((i + 1)); sleep 3
+  done
+  FIREWALL=late
+  warn 'Other ports are not closed yet. Zwarm keeps trying; check Security → Firewall.' 'Port lain belum tertutup. Zwarm terus mencoba; cek di menu Keamanan → Firewall.'
+}
+
 # --- 6. Link -------------------------------------------------------------------
 
 secure() { curl -fsS -m 6 ${1:+-k} -o /dev/null ${2:+--resolve "$DOMAIN:443:$2"} "https://$DOMAIN/api/session" 2>/dev/null; }
@@ -547,7 +657,11 @@ finish() {
   fi
   if [ -n "${USERNAME:-}" ]; then printf '\n  %s: %s\n' "$(t 'Username' 'Username')" "$USERNAME"; fi
   echo
-  if [ -n "$DOMAIN" ]; then
+  # Pemasangan ulang: port ini mungkin sudah dibatasi oleh firewall Zwarm.
+  if grep -q "^ *tcp dport $PORT drop" /etc/zwarm/firewall.nft 2>/dev/null; then return 0; fi
+  if [ -n "$DOMAIN" ] && [ "$FIREWALL" != keep ]; then
+    warn "Port $PORT stays open until you sign in at https://$DOMAIN. A minute later only your own servers can use it." "Port $PORT masih terbuka sampai Anda masuk lewat https://$DOMAIN. Semenit kemudian hanya server Anda sendiri yang bisa memakainya."
+  elif [ -n "$DOMAIN" ]; then
     warn "Port $PORT also opens Zwarm, without HTTPS. Once the domain works, limit it in your provider's firewall to your own servers." "Port $PORT juga membuka Zwarm, tanpa HTTPS. Setelah domainnya jalan, batasi di firewall penyedia server hanya untuk server Anda sendiri."
   else
     warn "This address has no HTTPS. Docker opens port $PORT even when ufw blocks it." "Alamat ini tanpa HTTPS. Docker membuka port $PORT walaupun ufw memblokirnya."
@@ -569,10 +683,11 @@ main() {
   have curl || fail 'curl is needed; install it first' 'curl dibutuhkan; pasang dulu'
   case $PORT in ''|*[!0-9]*) fail 'ZWARM_PORT is a number' 'ZWARM_PORT harus angka' ;; esac
   TMP=$(mktemp -d)
+  : >"$TMP/begin"
 
   INSTALLED=''
   if have docker && docker service inspect "$SERVICE" >/dev/null 2>&1; then INSTALLED=1; fi
-  DOMAIN='' UPLOAD='' USERNAME='' PUBLIC_IP='' PROXY=own EMAIL='' AGREE=''
+  DOMAIN='' UPLOAD='' USERNAME='' PUBLIC_IP='' PROXY=own EMAIL='' AGREE='' FIREWALL=keep
   docker_step
   swarm_step
 
@@ -600,6 +715,8 @@ main() {
     ok 'Data of an earlier Zwarm was found and will be used' 'Data Zwarm sebelumnya ditemukan dan akan dipakai'
   else
     proxy_step
+    firewall_step
+    protect_step
     account_step
     title 'Saving' 'Menyimpan'
     save_answers
@@ -607,6 +724,7 @@ main() {
   fi
   start_zwarm
   start_agent fresh
+  wait_firewall
   finish
 }
 

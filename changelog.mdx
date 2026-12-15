@@ -6,13 +6,34 @@ rss: true
 
 {/* Written by the Zwarm release workflow on every release. Edits here are overwritten. */}
 
-The latest release is **v1.0.0**, released December 15, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
+The latest release is **v1.1.0**, released December 15, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
 
 ```bash
-docker pull terrificci/zwarm:1.0.0
+docker pull terrificci/zwarm:1.1.0
 ```
 
-<Update label="v1.0.0" description="December 15, 2026" tags={["Latest"]}>
+<Update label="v1.1.0" description="December 15, 2026" tags={["Latest"]}>
+
+
+### New
+
+- **Close ports while installing:** the installer can close every port except 80, 443, SSH, and those of running containers. Databases and other risky ports are closed too.
+- **Ports at a glance:** Security now shows which ports are open to the internet, which only your servers can reach, and which are in use inside a server but closed from outside.
+- **Domain check while installing:** the installer checks in Cloudflare whether the domain is already in use before it installs Zwarm.
+- **Protection while installing:** the installer can also block addresses that keep guessing SSH passwords, and install security updates every night.
+- **More images recognized:** variants such as PostGIS, pgvector, TimescaleDB, Redis Stack, and Bitnami images now get the right logo and type, also for services installed without Zwarm.
+- **Updates for any tag:** Zwarm reads the version that is really running, so tags such as 17 or latest show available updates too. It also checks that the new version is out for your image.
+- **Your own registry:** add a Docker registry with or without a password. One without HTTPS works too: after you allow it, Zwarm sets up every server without restarting containers.
+- **Zwarm's own port:** if you use a domain and chose to close ports, port 8080 is limited to your own servers once you have signed in through the domain.
+
+### Fixed
+
+- **Installer:** `ZWARM_DOCKER=skip` no longer installs Docker. If Docker is missing, the installer stops and says so.
+- **Firewall:** SSH no longer gets closed on servers that start SSH only when someone connects, such as Ubuntu 24.04 after a restart.
+
+</Update>
+
+<Update label="v1.0.0" description="December 15, 2026">
 
 
 ### New

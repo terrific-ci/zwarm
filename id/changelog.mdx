@@ -6,13 +6,34 @@ rss: true
 
 {/* Ditulis otomatis setiap Zwarm dirilis. Perubahan di sini akan tertimpa. */}
 
-Rilis terbaru adalah **v1.0.0**, terbit 15 Desember 2026. Kalau Zwarm sudah berjalan, perbarui lewat tombol di sidebar-nya. Image-nya:
+Rilis terbaru adalah **v1.1.0**, terbit 15 Desember 2026. Kalau Zwarm sudah berjalan, perbarui lewat tombol di sidebar-nya. Image-nya:
 
 ```bash
-docker pull terrificci/zwarm:1.0.0
+docker pull terrificci/zwarm:1.1.0
 ```
 
-<Update label="v1.0.0" description="15 Desember 2026" tags={["Terbaru"]}>
+<Update label="v1.1.0" description="15 Desember 2026" tags={["Terbaru"]}>
+
+
+### Baru
+
+- **Tutup port saat memasang:** pemasang bisa menutup semua port kecuali 80, 443, SSH, dan port container yang sudah berjalan. Port database dan port berisiko lain ikut ditutup.
+- **Port sekali lihat:** menu Keamanan menampilkan port yang terbuka ke internet, yang hanya untuk sesama server, dan yang dipakai di dalam server tetapi tertutup dari luar.
+- **Cek domain saat memasang:** pemasang mengecek di Cloudflare apakah domainnya sudah dipakai, sebelum Zwarm dipasang.
+- **Perlindungan saat memasang:** pemasang juga bisa memblokir alamat yang terus menebak password SSH, dan memasang pembaruan keamanan tiap malam.
+- **Lebih banyak image dikenali:** varian seperti PostGIS, pgvector, TimescaleDB, Redis Stack, dan image Bitnami kini mendapat logo dan jenis yang benar, juga untuk service yang dipasang tanpa Zwarm.
+- **Update untuk tag apa pun:** Zwarm membaca versi yang benar-benar berjalan, jadi tag seperti 17 atau latest juga menampilkan update. Zwarm memastikan versi barunya sudah ada untuk image-mu.
+- **Registry sendiri:** tambahkan Docker registry dengan atau tanpa password. Yang tanpa HTTPS juga bisa: setelah kamu izinkan, Zwarm menyiapkan semua server tanpa memulai ulang container.
+- **Port Zwarm sendiri:** kalau memakai domain dan memilih menutup port, port 8080 hanya untuk sesama server setelah kamu masuk lewat domain.
+
+### Diperbaiki
+
+- **Pemasang:** `ZWARM_DOCKER=skip` tidak lagi memasang Docker. Kalau Docker belum ada, pemasang berhenti dan memberi tahu.
+- **Firewall:** SSH tidak lagi ikut tertutup di server yang baru menyalakan SSH saat ada yang masuk, misalnya Ubuntu 24.04 setelah restart.
+
+</Update>
+
+<Update label="v1.0.0" description="15 Desember 2026">
 
 
 ### Baru
