@@ -1,0 +1,76 @@
+---
+title: "Move a service with its data"
+description: "Move a database, cache or other service that stores data to another server. The old data stays until you delete it."
+---
+
+A database runs where its data is. To put it on another server, Zwarm copies the data there, checks that
+the copy is identical, and starts the service on the new server.
+
+Only Owners and Admins can move a service.
+
+## Move it
+
+<Steps>
+  <Step title="Open the service and choose Move">
+    Zwarm measures the data and checks every server. A server that can't take it shows the reason, such as
+    too little memory or disk space, or a port that is already in use.
+  </Step>
+  <Step title="Pick a server">
+    The page says how long the service will be offline, and which services can't read their data meanwhile.
+  </Step>
+  <Step title="Choose Move to">
+    You can close the page. The service keeps showing its progress.
+  </Step>
+</Steps>
+
+## What happens
+
+| Step | The service |
+| --- | --- |
+| Copy the data | Keeps running |
+| Stop it, then copy the last changes and compare everything | Offline |
+| Start on the new server | Online again |
+
+Every file is compared, with its owner and permissions. The service only starts on the new server when both
+sides are exactly the same.
+
+The time offline is mostly the comparison, so it grows with the size of the data and the speed of the
+disks. For a big database, pick a quiet time.
+
+The data is encrypted between the servers. It goes through Zwarm, so no extra port has to be open. Services
+move one at a time.
+
+## If something fails
+
+The service runs on the old server again, with its own data, and the unfinished copy is deleted. That also
+goes for a lost connection, a full disk, a restart of Zwarm, or **Cancel**.
+
+You can cancel until the data matches and the service is starting on the new server.
+
+## The old data
+
+The data on the old server isn't changed or deleted. Disk cleanup skips it too.
+
+Once the service works well, choose **Delete old data** on the service's **Move** page or in **Storage**.
+This can't be undone.
+
+<Note>
+  If the new server already has a volume with the same name, Zwarm leaves it alone and uses a new name, such
+  as `data-2`. The page says so before you start.
+</Note>
+
+## Good to know
+
+- **Other services** find the moved one under the same name. Nothing to change there.
+- **Apps outside the swarm** that connect to a server's own address need the new server's address. Zwarm
+  shows it before you start.
+- **To move back**, do the same in the other direction. The data from the new server is copied, not the old
+  data.
+
+## What can't be moved
+
+- A service with more than one copy, or one that runs on every server.
+- Data in a server folder, on NFS, or in a volume that another service also uses.
+- A service that [isn't imported](/services/import) yet.
+- A server with a different processor type, because the data may not be readable there.
+- The proxy, because your domains point to its server.
