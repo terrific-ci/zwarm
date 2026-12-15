@@ -1,0 +1,79 @@
+---
+title: "Layanan luar"
+description: "Pantau layanan pembayaran, SMS, email, dan lainnya yang dipakai app-mu, supaya tahu kalau masalahnya bukan di tempatmu."
+---
+
+App sering bergantung pada layanan di luar server, misalnya pembayaran atau SMS. Kalau layanan itu mati, app-mu yang
+terlihat rusak. Zwarm bisa mengecek layanan itu dan memberi tahu mana yang bermasalah.
+
+Buka **Jaringan → Layanan luar**. Pemilik dan Admin bisa memantau paling banyak 50 layanan.
+
+## Pantau sebuah layanan
+
+Pilih **Pantau layanan**, lalu isi:
+
+- **Alamat:** alamat web seperti `api.example.com` atau `https://status.example.com/health`, atau host dan port seperti
+  `smtp.example.com:587`. Untuk host dan port, Zwarm hanya mengecek apakah bisa disambungkan.
+- **Nama:** terisi sendiri dari alamatnya, dan bisa kamu ganti.
+- **Cek tiap:** 1, 5, atau 15 menit.
+- **Dipakai service:** service kamu yang bergantung padanya.
+
+Di bawahnya, **Dipakai app-mu, belum dipantau** menyarankan alamat yang terbaca dari variable service. Yang
+ditampilkan hanya nama host dan port-nya. Path, username, password, dan sisa nilainya tidak ikut.
+
+<Warning>
+  Jangan menaruh kunci atau password di alamatnya. Zwarm menolak username, password, dan semua yang ada sesudah tanda
+  tanya, tetapi tidak bisa mengenali kunci di dalam path. Pemilik dan Admin bisa membaca alamatnya.
+</Warning>
+
+### Lainnya
+
+| Pilihan | Bawaan |
+| --- | --- |
+| **Kode jawaban yang dianggap baik** | Semua di bawah 500. Termasuk "tidak ditemukan" dan "masuk dulu", karena layanannya tetap menjawab. |
+| **Kata yang harus ada di jawabannya** | Tidak ada. Zwarm mencarinya di 32 KB pertama, dan tidak menyimpan jawabannya. |
+| **Dianggap lambat kalau lebih dari** | 3 detik |
+
+## Yang terlihat
+
+Tiap layanan menunjukkan apakah ia menjawab, berapa lama dibandingkan 24 jam terakhir, berapa cek yang gagal dalam 7
+hari terakhir, dan gangguan terakhirnya beserta lamanya. Zwarm menyimpan 20 gangguan terakhir selama 90 hari.
+
+Service yang kamu sambungkan ikut menunjukkannya. Halamannya memuat daftar layanan luarnya, dan memberi tahu di bagian
+atas kalau ada yang bermasalah, misalnya **Memakai: Midtrans (sedang tidak menjawab)**. Pengelola service dan Pelihat
+melihat ini di service yang boleh mereka buka, tanpa alamat lengkapnya.
+
+**Cek sekarang** langsung mengecek. **Jeda** menghentikan pengecekan dan menyimpan riwayatnya.
+
+## Kalau ada yang bermasalah
+
+| Keadaan | Kapan |
+| --- | --- |
+| **Tidak menjawab** atau **Bermasalah** | Dua cek berturut-turut gagal. Setelah yang pertama, Zwarm mencoba lagi dalam 30 detik. |
+| **Lambat** | Tiga cek berturut-turut melewati batasnya |
+| **Menjawab** | Dua cek berturut-turut berhasil, atau tiga kalau sebelumnya lambat |
+
+Masalahnya lalu muncul di **Ringkasan**, dan kanal yang memilih **Layanan luar mati atau lambat** mendapat
+[notifikasi](/id/notifications/channels). Kanal yang memilih **Kembali normal** mendapat satu kabar lagi saat sudah
+selesai.
+
+Layanan yang belum pernah menjawab tidak dikabarkan, karena mungkin alamatnya yang salah. Itu hanya terlihat di halaman
+ini.
+
+### Kalau semuanya gagal bersamaan
+
+Kalau semua layanan luar berhenti menjawab pada saat yang sama, dan Docker Hub juga tidak bisa dihubungi, kemungkinan
+sebabnya internet di server Zwarm sendiri. Kamu mendapat satu pesan tentang itu, bukan satu untuk tiap layanan. Riwayat
+layanannya tidak terpengaruh. Saat sambungannya kembali, kabarnya juga dikirim.
+
+Ini butuh paling sedikit dua layanan luar, atau server Zwarm yang sebelumnya bisa menghubungi Docker Hub. Pesan ke
+Telegram, email, dan sejenisnya juga butuh internet, jadi bisa saja baru sampai setelah internetnya kembali.
+
+## Yang bisa dicek
+
+Zwarm mengecek dari server tempatnya berjalan. Jadi sebuah layanan bisa terlihat baik di sana, padahal server lain
+tertahan firewall. Pakai [Cek sambungan lain](/id/access/networks#cek-sambungan) untuk mencoba dari server tempat app-mu
+berjalan.
+
+Hanya alamat di internet yang bisa dipantau. Alamat di jaringan pribadi, di dalam swarm, atau di server itu sendiri
+ditolak, juga kalau sebuah nama atau pengalihan menuju ke sana. Mengirim header sendiri, misalnya kunci API, tidak bisa.

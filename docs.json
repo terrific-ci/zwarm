@@ -109,7 +109,8 @@
                   "access/proxy",
                   "access/domains",
                   "access/certificates",
-                  "access/networks"
+                  "access/networks",
+                  "access/outside-services"
                 ]
               },
               {
@@ -222,7 +223,8 @@
                   "id/access/proxy",
                   "id/access/domains",
                   "id/access/certificates",
-                  "id/access/networks"
+                  "id/access/networks",
+                  "id/access/outside-services"
                 ]
               },
               {
