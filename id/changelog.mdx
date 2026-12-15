@@ -1,9 +1,30 @@
 ---
 title: "Catatan rilis"
-description: "Semua rilis Zwarm, dari yang terbaru, beserta perubahannya."
+description: "Semua rilis Zwarm dari yang terbaru, dan apa yang berubah."
 rss: true
 ---
 
-{/* Ditulis oleh alur rilis Zwarm di setiap rilis. Perubahan di sini akan tertimpa. */}
+{/* Ditulis otomatis setiap Zwarm dirilis. Perubahan di sini akan tertimpa. */}
 
-Belum ada rilis.
+Rilis terbaru adalah **v1.0.0**, terbit 15 Desember 2026. Kalau Zwarm sudah berjalan, perbarui lewat tombol di sidebar-nya. Image-nya:
+
+```bash
+docker pull terrificci/zwarm:1.0.0
+```
+
+<Update label="v1.0.0" description="15 Desember 2026" tags={["Terbaru"]}>
+
+
+### Baru
+
+- **Pasang dengan satu perintah:** di server Linux baru, Docker, swarm, Zwarm, akun Anda, dan DNZ Proxy dengan HTTPS (kalau mau pakai domain) langsung disiapkan.
+- **Service:** pasang, edit, ubah jumlah salinan, mulai ulang, dan kembali ke versi lama lewat form, dengan editor Compose kalau dibutuhkan.
+- **Impor:** masukkan service yang sudah berjalan di swarm ke Zwarm tanpa memulai ulang.
+- **Akun database:** beri tiap app akunnya sendiri di PostgreSQL, MySQL, MariaDB, Redis, dan Zee3, dan pilih per tabel siapa yang boleh menghapus.
+- **Server:** lihat CPU, RAM, disk, dan jaringan, tambah atau kosongkan server, dan buka terminal yang tercatat.
+- **Akses:** sambungkan domain lewat DNZ Proxy dengan sertifikat otomatis, atau buka port sendiri.
+- **Keamanan:** periksa SSH, firewall, pembaruan, dan image, lalu perbaiki yang ditemukan.
+- **Tim:** undang rekan sebagai Pemilik, Admin, Pengelola, atau Pelihat, dengan kode verifikasi opsional.
+
+</Update>
+
