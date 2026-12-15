@@ -35,6 +35,9 @@ Hanya Pemilik dan Admin yang bisa memindahkan service.
 Semua berkas dicocokkan, termasuk pemilik dan izinnya. Service baru menyala di server baru kalau isi kedua
 sisi sama persis.
 
+Kalau service-nya punya domain lewat DNZ Proxy, pengunjung melihat [halaman perawatan](/id/access/visitor-pages)
+selama service berhenti. Halamannya dibuka lagi sendiri.
+
 Waktu berhentinya terutama untuk mencocokkan isi, jadi bergantung pada ukuran data dan kecepatan disk. Untuk
 database besar, pilih waktu yang sepi.
 
@@ -47,6 +50,9 @@ Service berjalan lagi di server lama dengan datanya sendiri, dan salinan yang be
 berlaku kalau sambungan terputus, disk penuh, Zwarm dimulai ulang, atau kamu memilih **Batalkan**.
 
 Pemindahan bisa dibatalkan sampai datanya cocok dan service mulai menyala di server baru.
+
+Zwarm berhenti mencoba kalau service sudah tiga kali berhenti di server baru, atau belum siap setelah 10 menit.
+Cek kesehatan yang terus gagal juga dihitung.
 
 Kalau service sempat menyala di sana tetapi terus berhenti, yang sempat ditulisnya ada di salinan itu. Zwarm
 menyimpan salinannya dan menampilkannya bersama data lama, jadi kamu bisa memeriksanya sebelum menghapus.
@@ -68,6 +74,8 @@ di **Storage**. Data yang dihapus tidak bisa dikembalikan.
 - **Service lain** tetap menemukannya dengan nama yang sama. Tidak ada yang perlu diubah.
 - **Aplikasi di luar swarm** yang tersambung ke alamat server perlu memakai alamat server baru. Zwarm
   menampilkannya sebelum kamu mulai.
+- **[Cadangan](/id/data/backups)** yang sedang dibuat atau dipulihkan harus selesai dulu sebelum service bisa
+  dipindah. Jadwalnya ikut pindah.
 - **Untuk memindahkan kembali**, lakukan hal yang sama ke arah sebaliknya. Yang disalin adalah data dari server
   baru, bukan data lama.
 

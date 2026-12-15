@@ -27,8 +27,10 @@ The page tells you in plain words what will happen, and about how long it takes.
 ## When an update pauses
 
 If **If it fails** is set to *Pause the update*, the old copies keep serving and the service shows up
-under what needs attention. Read the log of the failed copy on the service page, then choose **Resume
-update** or **Go back**.
+under what needs attention. The service page says [why the new version failed](/services/why-it-stopped). Then
+choose **Resume update** or **Go back**.
+
+With *Go back to the old version*, the page still explains what went wrong for 24 hours.
 
 ## Go back
 
@@ -60,7 +62,8 @@ Images that don't record their version, such as Grafana, Prometheus, Kafka and W
 tag: `grafana/grafana:12.3.0`, not `latest`.
 
 Choose the patch to see what happens, including which services can't reach it in the meantime. If the new
-version doesn't start, the old one runs again.
+version doesn't start, the old one runs again. If the service has [backups](/data/backups) turned on, Zwarm
+makes one first.
 
 <Warning>
   A new major version of PostgreSQL can't read the old data. Zwarm doesn't install it directly. Install

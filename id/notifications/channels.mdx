@@ -32,11 +32,15 @@ per satu di tabel.
 
 | Kejadian | Dikirim saat |
 | --- | --- |
-| Service gagal atau berhenti | Belum pulih setelah 20 detik |
+| Service gagal atau berhenti | Belum pulih setelah 20 detik, atau terus dimulai ulang |
 | Server terputus | Belum kembali setelah 20 detik |
 | Domain tidak bisa dibuka | Dua pengecekan berturut-turut gagal. Lihat [cara domain dicek](/id/access/domains#apakah-domainnya-terbuka-untuk-pengunjung). |
+| Perawatan lupa dimatikan | [Perawatan](/id/access/visitor-pages) tanpa waktu selesai sudah 2 jam, lalu tiap hari. Kalau ada waktunya: 10 menit sebelum dibuka lagi. |
 | Update gagal | Termasuk saat token git ditolak atau hampir habis, atau service tidak jadi pindah |
 | Tugas terjadwal gagal | Sebuah [tugas](/id/services/scheduled-tasks) berakhir dengan error, terlalu lama, atau tidak bisa dimulai |
+| Cadangan database gagal | Sudah gagal tiga kali, atau sudah terlalu lama tidak ada cadangan yang berhasil menurut jadwalnya |
+| Disk akan penuh dalam beberapa hari | Sisanya [sekitar seminggu](/id/servers/storage#kapan-penuh), dan bertahan begitu selama satu jam |
+| Layanan luar mati atau lambat | Dua cek berturut-turut gagal, atau tiga kali lambat. Lihat [layanan luar](/id/access/outside-services). |
 | RAM, CPU, atau disk hampir penuh | CPU atau RAM di atas 90% selama 5 menit, atau disk di atas 90% |
 | Sertifikat gagal diperpanjang | Termasuk 14 hari sebelum sertifikat unggahan berakhir |
 | Masalah keamanan | Pemeriksaan tiap jam menemukan hal baru |
@@ -46,6 +50,10 @@ per satu di tabel.
 
 **Hanya darurat** mengirim service yang berhenti, server yang terputus, domain yang tidak bisa dibuka, dan masalah
 keamanan tingkat darurat.
+
+Untuk service yang berhenti atau update yang gagal, pesannya memuat [sebabnya](/id/services/why-it-stopped) kalau
+Zwarm mengenalinya. Baris log, nama variable, dan alamat tidak pernah dikirim. Kalau beberapa service
+berhenti bersamaan, pesan gabungannya hanya menyebut nama-namanya.
 
 ## Supaya tidak berisik
 

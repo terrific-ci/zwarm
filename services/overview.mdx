@@ -40,11 +40,13 @@ Problems are listed on top, with the cause and a button to fix them. Switch from
   <img src="/images/service.png" alt="A service page with current usage, copies per server, health check and releases" />
 </Frame>
 
+- **Why it stopped:** the cause in plain words when a copy fails, and [what to do about it](/services/why-it-stopped).
 - **Right now:** requests, response time, CPU, memory and network, compared with what is normal for this
   service.
 - **Size:** a [memory or CPU limit that fits better](/services/resize), when there is one.
-- **Copies:** where each copy runs, its version, and why it failed if it did.
+- **Copies:** where each copy runs, its version, and how it ended if it failed.
 - **Calls:** the services it depends on, and whether they can be reached.
+- **Outside services:** whether the [services on the internet](/access/outside-services) it uses are answering.
 - **Health check:** the result of the latest checks.
 - **Domains:** whether each domain [opens for visitors](/access/domains#is-the-domain-open-for-visitors), and why not.
 - **Latest releases:** which versions ran, who installed them, and a way back.
@@ -98,6 +100,7 @@ Swarm moves services without data on its own. For a database or another service 
 Open **Edit → General → Delete service** and type its name. Every copy stops right away. Its settings,
 [history](/services/history) and [scheduled tasks](/services/scheduled-tasks) are deleted and can't be restored.
 Volumes are kept, so you can install it again with the same volume.
+A database's [backups](/data/backups#all-databases-at-once) are kept too.
 
 ## Why some services stay at 1 copy
 

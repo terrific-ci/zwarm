@@ -1,0 +1,96 @@
+---
+title: "Maintenance and error pages"
+description: "Show visitors your own message while you work on a service, and your name and logo when it can't be opened."
+---
+
+When a service can't be opened, visitors see a tidy page with your name and logo. Before bigger work, you can show
+them your own message instead.
+
+This needs [DNZ Proxy](/access/proxy), which makes these pages. With your own proxy, the pages come from that proxy.
+
+## Put a service in maintenance
+
+<Steps>
+  <Step title="Open the service and choose Maintenance">
+    If it has more than one domain, choose which ones to close.
+  </Step>
+  <Step title="Write a title and a message">
+    Both are optional. The preview next to it is the page visitors will get.
+  </Step>
+  <Step title="Choose when it opens again">
+    After 30 minutes, 1, 3 or 12 hours, or when you open it yourself.
+  </Step>
+  <Step title="Choose Show the page">
+    Visitors see it right away. The service keeps running.
+  </Step>
+</Steps>
+
+When you're done, choose **Open again** on the service's page. **Change** edits the message or the time.
+
+You can do the same for one domain in **Access**.
+
+### What visitors get
+
+- With a time, the page shows when you expect to be back and reloads by itself.
+- Search engines get status 503, so they know the page is only away for a while. With a time, the answer also has a
+  `Retry-After` header.
+- Apps that ask for JSON get JSON:
+
+```json
+{
+  "error": "maintenance",
+  "status": 503,
+  "title": "We're updating the shop",
+  "message": "Please come back soon.",
+  "until": "2026-12-16 09:00:00 UTC"
+}
+```
+
+### So you don't forget
+
+The service, its domain and **Overview** show that it's in maintenance. Channels with **Maintenance left on** get a
+[notification](/notifications/channels):
+
+- after 2 hours, and then every day, if you didn't choose a time;
+- 10 minutes before it opens by itself, if it was closed for half an hour or longer.
+
+Zwarm doesn't report a domain in maintenance as [one that can't be opened](/access/domains#is-the-domain-open-for-visitors).
+
+<Note>
+  When you [move a service with its data](/services/move), Zwarm shows the maintenance page while the service is
+  offline, and opens it again after the move.
+</Note>
+
+## Your name and logo
+
+Under **Access → Pages**, Owners and Admins set the name and logo shown on all of these pages, for every domain. They
+also set the title and message that are filled in each time someone starts maintenance.
+
+The logo can be a PNG, JPG, WebP, GIF or SVG of up to 48 KB. Larger images are resized for you. An SVG that contains
+scripts or loads something from another address is refused.
+
+<Note>
+  The name and logo are saved in DNZ Proxy. If you change them there, Zwarm shows the new ones.
+</Note>
+
+## When a service can't be opened
+
+This page shows by itself, also right after you turn a service off:
+
+| What happened | Visitors see |
+| --- | --- |
+| The service is off, or no copy is running | Service unavailable (503) |
+| The service just stopped | Bad gateway (502), for up to 10 seconds |
+| The service accepts the visit but never answers | Nothing. The browser keeps waiting, unless you set a response timeout for the domain's upstream in DNZ Proxy. Then: Gateway timeout (504). |
+
+To know that a service is gone, DNZ Proxy opens a connection to its port every 10 seconds. It doesn't request a page.
+
+Zwarm can't change the words on this page, because DNZ Proxy has no setting for them. On the maintenance page, the
+title and message are yours. The rest, such as "Expected back", is in English.
+
+## If you already use DNZ's own pages
+
+Zwarm never changes or removes a page you made in DNZ Proxy. That domain can't be put in maintenance from Zwarm until
+you remove the page in DNZ Proxy.
+
+If you remove or turn off Zwarm's page in DNZ Proxy, Zwarm ends the maintenance too.

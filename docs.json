@@ -83,7 +83,8 @@
                   "services/move",
                   "services/secrets-and-variables",
                   "services/scheduled-tasks",
-                  "services/logs"
+                  "services/logs",
+                  "services/why-it-stopped"
                 ]
               },
               {
@@ -92,6 +93,13 @@
                   "data/accounts",
                   "data/query",
                   "data/connect"
+                ]
+              },
+              {
+                "group": "Database backups",
+                "pages": [
+                  "data/backups",
+                  "data/restore"
                 ]
               },
               {
@@ -108,8 +116,10 @@
                 "pages": [
                   "access/proxy",
                   "access/domains",
+                  "access/visitor-pages",
                   "access/certificates",
-                  "access/networks"
+                  "access/networks",
+                  "access/outside-services"
                 ]
               },
               {
@@ -196,7 +206,8 @@
                   "id/services/move",
                   "id/services/secrets-and-variables",
                   "id/services/scheduled-tasks",
-                  "id/services/logs"
+                  "id/services/logs",
+                  "id/services/why-it-stopped"
                 ]
               },
               {
@@ -205,6 +216,13 @@
                   "id/data/accounts",
                   "id/data/query",
                   "id/data/connect"
+                ]
+              },
+              {
+                "group": "Cadangan database",
+                "pages": [
+                  "id/data/backups",
+                  "id/data/restore"
                 ]
               },
               {
@@ -221,8 +239,10 @@
                 "pages": [
                   "id/access/proxy",
                   "id/access/domains",
+                  "id/access/visitor-pages",
                   "id/access/certificates",
-                  "id/access/networks"
+                  "id/access/networks",
+                  "id/access/outside-services"
                 ]
               },
               {

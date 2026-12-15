@@ -4,11 +4,42 @@ description: "See what fills each server's disk and clean up old images and logs
 ---
 
 **Storage** shows what is on each server's disk: images, volumes, logs, temporary files, the system and
-free space, and how much can be freed.
+free space, how much can be freed, and [when each disk will be full](#when-disks-fill-up).
 
 <Frame>
   <img src="/images/storage.png" alt="The Storage page with disk contents per server and what can be freed" />
 </Frame>
+
+## When disks fill up
+
+Zwarm notes how full each disk is four times a day and works out when it will be full, such as **Full in about
+9 days**. Next to it you see what grows fastest: the data of a service, images, logs, temporary container files,
+image build leftovers, or files outside Docker. Open the service from there, or choose **Clean up**.
+
+The dotted line in the chart shows where the disk is heading. Its top edge is a full disk.
+
+- **Not enough data yet.** Zwarm needs three days before it names a date, and starts over after a cleanup.
+  If the disk was already about to fill up, the earlier pace is used until then.
+- **Not growing.** The disk is stable or getting emptier, so there is no date.
+- **Still more than 3 months away.** Growth of the last two weeks can't tell more than that. With only a few
+  days of data, Zwarm says **more than 3 weeks** instead.
+
+A single big copy doesn't count as daily growth, and neither do files that are gone again within a day and a
+half. Growth that repeats does count, such as a weekly backup that is never removed.
+
+When a disk is about a week from full, it shows up under what needs attention on **Overview**, and you get
+[one notification](/notifications/channels). Both go away once the disk has at least two weeks left. A separate
+notification follows when a disk is over 90% full.
+
+<Note>
+  Zwarm measures the disk that holds the server's system. If Docker keeps its data on another disk, that disk
+  has no estimate.
+</Note>
+
+<Note>
+  People who may only open [some services](/team/users-and-roles) see the estimate, but not the names of other
+  services.
+</Note>
 
 ## Clean up
 
@@ -25,6 +56,10 @@ Clean one server, a group of servers or all of them. Pick what goes:
   This clean-up never deletes volumes, even when no service uses them.
 </Note>
 
+## Database backups
+
+The same page shows which databases are [backed up](/data/backups), and where the backups are kept.
+
 ## Old data of moved services
 
 After you [move a service](/services/move), its old data stays on the old server. It's listed at the bottom
@@ -35,7 +70,3 @@ you no longer need it.
 
 Turn on **Automatic cleanup** to clean every server on Sunday at 03:00, in the time zone of the person who
 turned it on. It leaves logs alone.
-
-## When a disk is nearly full
-
-Zwarm can [notify you](/notifications/channels) when a disk is over 90% full.

@@ -1,6 +1,6 @@
 ---
 title: "Domain dan port"
-description: "Sambungkan domain ke service, dengan HTTPS, cache, penyaring serangan, password, atau halaman perbaikan."
+description: "Sambungkan domain ke service, dengan HTTPS, cache, penyaring serangan, password, atau halaman perawatan."
 ---
 
 **Akses** menampilkan semua domain, tujuannya, dan apakah DNS serta sertifikatnya sudah siap.
@@ -42,7 +42,7 @@ Sertifikat dibuat setelah domain mengarah ke server kamu.
 | **Percepat halaman** | Menyimpan gambar dan file yang sering dibuka. |
 | **Saring serangan** | Menolak permintaan yang mencurigakan. |
 | **Minta password** | Hanya yang punya username dan password bisa masuk. |
-| **Halaman perbaikan** | Menampilkan pesanmu saat service sedang diperbaiki. |
+| **Perawatan** | Menampilkan [pesanmu](/id/access/visitor-pages) saat service sedang dikerjakan. |
 
 ## Buka port
 
@@ -80,7 +80,7 @@ Jawaban lain dianggap terbuka, misalnya halaman masuk, pengalihan, atau "tidak d
   untuk jaringan sendiri, atau jaringanmu tidak mengizinkan server membuka alamat publiknya sendiri.
 </Note>
 
-Yang tidak dicek: domain dengan halaman perbaikan, domain wildcard (`*.example.com`), domain yang hanya mengalihkan,
+Yang tidak dicek: domain yang [sedang dirawat](/id/access/visitor-pages), domain wildcard (`*.example.com`), domain yang hanya mengalihkan,
 dan service yang mati atau sedang diperbarui. Zwarm juga tidak mengirim apa pun kalau server Zwarm sendiri yang
 kehilangan internet. Di log akses kamu, pengecekannya tercatat sebagai `Zwarm domain check`.
 
