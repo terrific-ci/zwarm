@@ -99,22 +99,27 @@ turned off after every app runs on the new one.
 If a server is unreachable, Zwarm keeps trying to go back for an hour. After that the page says the database
 and some apps may be on different passwords, with **Try again** for when the server is back.
 
-While a password is being changed, the database and its apps can't be edited, moved or deleted, and Zwarm
-can't be updated.
+While a password is being changed, the database and its apps can't be edited, moved, backed up, restored or
+deleted, and Zwarm can't be updated. It works the other way too: a change doesn't start while one of them is
+moving, being backed up or being restored. A scheduled [backup](/data/backups) waits and runs right after.
 
 ### The main account
 
 For `root`, `postgres` or the Redis `default` account you also see **Save it in the settings of …**:
 
-- **Redis** starts with the password from its settings, so this is ticked. Redis restarts once at the end, for
-  a few seconds.
+- **Redis, Valkey and Dragonfly** start with the password from their settings, so this is ticked. The database
+  restarts once at the end: a few seconds for Redis and Valkey, about ten for Dragonfly. Apps can't connect
+  during that restart.
 - **PostgreSQL, MySQL and MariaDB** only read it when the database is first created. You can skip it, unless
   the health check or a scheduled task uses it. Zwarm ticks it for you then.
 
-The main account of Zee3 is set in the service's own variables and can't be changed here.
+The main account of Zee3 is set in the service's own variables and can't be changed here. For its other
+accounts, a [backup destination](/data/backups) that uses the same key changes too.
 
 ### Good to know
 
+- If MySQL or MariaDB has its own password rules, such as a required symbol, it can refuse a generated password.
+  Nothing changes then. Type one that fits the rules.
 - If a person holds the password, you see the new one once, to pass on.
 - [Previews](/releases/previews) that use this database change too.
 - If you later [go back to earlier settings](/services/history), the app keeps the password that works today.

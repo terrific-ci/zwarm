@@ -101,23 +101,29 @@ Kalau ada server yang tidak bisa dihubungi, Zwarm terus mencoba mengembalikannya
 halamannya memberi tahu bahwa database dan sebagian app mungkin memakai password berbeda, dengan tombol **Coba
 lagi** untuk dipakai setelah servernya kembali.
 
-Selama password diganti, database dan app-nya tidak bisa diubah, dipindah, atau dihapus, dan Zwarm tidak bisa
-diperbarui.
+Selama password diganti, database dan app-nya tidak bisa diubah, dipindah, dicadangkan, dipulihkan, atau
+dihapus, dan Zwarm tidak bisa diperbarui. Sebaliknya juga begitu: penggantian tidak dimulai selama salah satunya
+sedang dipindah, dicadangkan, atau dipulihkan. [Cadangan](/id/data/backups) terjadwal menunggu, lalu berjalan
+sesudahnya.
 
 ### Akun utama
 
 Untuk `root`, `postgres`, atau akun `default` di Redis ada pilihan **Simpan juga di pengaturan …**:
 
-- **Redis** menyala dengan password dari pengaturannya, jadi pilihan ini sudah dicentang. Redis dimulai ulang
-  sekali di akhir, beberapa detik.
+- **Redis, Valkey, dan Dragonfly** menyala dengan password dari pengaturannya, jadi pilihan ini sudah dicentang.
+  Databasenya dimulai ulang sekali di akhir: beberapa detik untuk Redis dan Valkey, sekitar sepuluh detik untuk
+  Dragonfly. Selama itu app tidak bisa menyambung.
 - **PostgreSQL, MySQL, dan MariaDB** hanya membacanya saat database pertama kali dibuat. Boleh dilewati,
   kecuali kalau pemeriksaan kesehatan atau tugas terjadwal memakainya. Zwarm mencentangnya untukmu kalau
   begitu.
 
-Akun utama Zee3 diatur di variable service-nya sendiri dan tidak bisa diganti dari sini.
+Akun utama Zee3 diatur di variable service-nya sendiri dan tidak bisa diganti dari sini. Untuk akun lainnya,
+[tujuan cadangan](/id/data/backups) yang memakai kunci yang sama ikut diganti.
 
 ### Perlu diketahui
 
+- Kalau MySQL atau MariaDB punya aturan password sendiri, misalnya wajib memakai tanda baca, password buatan
+  Zwarm bisa ditolak. Tidak ada yang berubah saat itu. Isi sendiri password yang sesuai aturannya.
 - Kalau password dipegang seseorang, yang baru ditampilkan sekali untuk kamu teruskan.
 - [Pratinjau](/id/releases/previews) yang memakai database ini ikut diganti.
 - Kalau nanti kamu [kembali ke pengaturan sebelumnya](/id/services/history), app-nya tetap memakai password
