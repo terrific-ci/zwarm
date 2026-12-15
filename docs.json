@@ -79,6 +79,7 @@
                   "services/import",
                   "services/updates",
                   "services/secrets-and-variables",
+                  "services/scheduled-tasks",
                   "services/logs"
                 ]
               },
@@ -186,6 +187,7 @@
                   "id/services/import",
                   "id/services/updates",
                   "id/services/secrets-and-variables",
+                  "id/services/scheduled-tasks",
                   "id/services/logs"
                 ]
               },

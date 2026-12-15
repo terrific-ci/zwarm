@@ -1,0 +1,65 @@
+---
+title: "Tugas terjadwal"
+description: "Jalankan perintah di sebuah service tiap jam, tiap malam, atau di hari yang kamu pilih, lengkap dengan keluarannya dan kabar saat gagal."
+---
+
+Tugas menjalankan satu perintah di salah satu salinan service, dengan file, variabel, dan jaringan yang sama.
+Pakai untuk mengirim laporan tiap pagi atau membersihkan data lama tiap malam.
+
+## Tambah tugas
+
+Buka service, pilih **Tugas → Tambah tugas**, lalu isi:
+
+- **Perintah:** yang biasa kamu ketik di dalam container, misalnya `php artisan report:send`. Perintahnya
+  berjalan lewat `sh`, jadi `&&` dan `|` bisa dipakai. Image tanpa shell tidak bisa menjalankan tugas.
+- **Jadwal:** tiap beberapa menit, tiap jam, harian, atau mingguan di hari yang kamu pilih. **Cron** menerima
+  baris seperti `0 2 * * 1-5`. Dua giliran berikutnya tampil di bawahnya.
+- **Batas waktu:** bawaannya 1 jam. Kalau lebih lama, Zwarm menghentikan perintahnya beserta semua yang
+  dijalankannya.
+
+Jamnya mengikuti jam kamu, bukan jam server. Semua jadwal memakai satu jam: selisih waktu Pemilik atau Admin yang
+terakhir menyimpan jadwal atau pengaturan notifikasi. Kalau jam kamu berbeda, Zwarm memberi tahu. Perubahan jam musim
+panas tidak diikuti sendiri; simpan lagi satu tugas setelah jamnya berubah.
+
+Hanya service yang diurus Zwarm yang bisa punya tugas. [Impor](/id/services/import) dulu yang lain. Satu service
+paling banyak punya 50 tugas.
+
+## Lihat hasilnya
+
+Buka satu tugas untuk melihat 30 jalan terakhirnya: kapan mulai, berapa lama, di server mana, siapa yang
+memulai, dan keluarannya. Keluarannya muncul selagi tugas berjalan. Zwarm menyimpan 64 KB terakhir tiap jalan.
+
+| Hasil | Artinya |
+| --- | --- |
+| **Berhasil** | Perintahnya berakhir dengan kode 0 |
+| **Gagal** | Kode lain, melewati batas waktu, tidak ada salinan yang berjalan, atau hubungan ke server terputus |
+| **Dilewati** | Yang sebelumnya belum selesai, atau service sedang dimatikan |
+| **Terlewat** | Zwarm sendiri sedang mati pada jamnya. Tugasnya tidak dijalankan terlambat. |
+
+Tugas yang gagal tampil di halaman service dan di **Ringkasan** sampai berhasil lagi. Supaya juga dapat pesan,
+centang **Tugas terjadwal gagal** untuk sebuah [kanal](/id/notifications/channels). Keluarannya tidak pernah ikut
+di pesan, karena bisa memuat rahasia.
+
+## Jalankan, jeda, atau hapus
+
+- **Jalankan sekarang** langsung memulai tugas, juga saat dijeda.
+- **Jeda** menghentikan jadwalnya dan menyimpan riwayatnya.
+- **Hapus** menghentikan tugas kalau sedang berjalan, dan menghapus riwayatnya. Menghapus service ikut menghapus
+  tugasnya.
+
+Tugas yang masih berjalan tidak pernah dimulai dua kali.
+
+<Note>
+Pelihat bisa melihat tugas dan hasilnya, tetapi tidak perintah maupun keluarannya.
+</Note>
+
+## Yang perlu diketahui
+
+- Kalau versi baru service dipasang saat tugas berjalan, salinannya diganti dan tugasnya gagal. Atur waktu
+  update supaya tidak bertabrakan dengan tugas yang lama.
+- Kalau Zwarm dimulai ulang saat tugas berjalan, perintahnya dihentikan dan dicatat gagal.
+- Perintah yang menaruh sesuatu di latar dengan `&` lalu berakhir dianggap selesai. Yang ditinggalkannya tetap
+  berjalan.
+- Kalau tugas sering melewati batasnya, nyalakan **Ubah → Lanjutan → Rapikan proses yang tertinggal**. Tanpa itu,
+  sebagian image tetap mencantumkan proses yang sudah dihentikan (sebagai `defunct`) sampai service dimulai ulang.
+  Proses itu tidak memakai CPU atau memori.
