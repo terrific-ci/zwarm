@@ -1,0 +1,62 @@
+---
+title: "Scheduled tasks"
+description: "Run a command in a service every hour, every night or on the days you choose, with its output and a message when it fails."
+---
+
+A task runs a command in one copy of a service, with the same files, variables and network. Use it to send
+a report every morning or clean up old data every night.
+
+## Add a task
+
+Open a service, choose **Tasks → Add task**, and fill in:
+
+- **Command:** what you would type in the container, such as `php artisan report:send`. It runs through `sh`,
+  so `&&` and `|` work. An image without a shell can't run tasks.
+- **Schedule:** every few minutes, hourly, daily, or weekly on the days you choose. **Cron** takes a line such
+  as `0 2 * * 1-5`. The next two runs are shown below it.
+- **Time limit:** 1 hour by default. Zwarm stops the command and everything it started when it takes longer.
+
+Times follow your own clock, not the server's. All schedules share one clock: the time difference of the
+Owner or Admin who last saved a schedule or a notification setting. If yours is different, Zwarm says so. Daylight
+saving time is not followed by itself; save a task again after the clock changes.
+
+Only services managed by Zwarm can have tasks. [Import](/services/import) others first. A service can have up to 50.
+
+## See what happened
+
+Open a task to see its last 30 runs: when it started, how long it took, on which server, who started it, and
+its output. The output appears while the task runs. Zwarm keeps the last 64 KB of each run.
+
+| Result | Meaning |
+| --- | --- |
+| **Succeeded** | The command ended with code 0 |
+| **Failed** | Any other code, over the time limit, no running copy, or the connection to the server was lost |
+| **Skipped** | The previous run hadn't finished, or the service was turned off |
+| **Missed** | Zwarm itself was off at that time. The task is not run late. |
+
+A failed task shows on the service page and in **Overview** until it succeeds. To get a message too, tick
+**A scheduled task fails** for a [channel](/notifications/channels). The output is never in the message,
+because it may contain secrets. A failure during [quiet hours](/notifications/channels#keep-it-quiet) is sent when they
+end, which by default is 06:00.
+
+## Run, pause or delete
+
+- **Run now** starts the task right away, also when it's paused.
+- **Pause** stops the schedule and keeps the history.
+- **Delete** stops the task if it's running, and deletes its history. Deleting a service deletes its tasks.
+
+A run that is still going is never started a second time.
+
+<Note>
+Viewers can see tasks and their results, but not the command or the output.
+</Note>
+
+## Good to know
+
+- If a new version of the service is installed during a run, the copy is replaced and the run fails. Plan updates
+  around long tasks.
+- If Zwarm restarts during a run, the command is stopped and the run is marked as failed.
+- A command that puts something in the background with `&` and then ends counts as finished. What it left
+  behind keeps running.
+- If tasks often run over their limit, turn on **Edit → Advanced → Clean up leftover processes**. Without it, some
+  images keep stopped processes in their list (as `defunct`) until the service restarts. They use no CPU or memory.

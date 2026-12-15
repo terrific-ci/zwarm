@@ -34,6 +34,7 @@ Use `event` and `target` in your code. The text can change between versions.
 | `node.down` | A server disconnects |
 | `site.down` | A domain can't be opened. `target` is the domain. |
 | `release.failed` | An update fails |
+| `task.failed` | A scheduled task fails. `target` is the service and the task's number, such as `shop_checkout-api:12`. |
 | `release.ok` | An update succeeds |
 | `usage.high` | RAM, CPU or disk is nearly full |
 | `cert.failed` | A certificate fails to renew |

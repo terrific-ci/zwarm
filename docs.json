@@ -81,6 +81,7 @@
                   "services/resize",
                   "services/history",
                   "services/secrets-and-variables",
+                  "services/scheduled-tasks",
                   "services/logs"
                 ]
               },
@@ -190,6 +191,7 @@
                   "id/services/resize",
                   "id/services/history",
                   "id/services/secrets-and-variables",
+                  "id/services/scheduled-tasks",
                   "id/services/logs"
                 ]
               },
