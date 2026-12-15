@@ -99,8 +99,12 @@ Swarm moves services without data on its own. For a database or another service 
 
 Open **Edit → General → Delete service** and type its name. Every copy stops right away. Its settings,
 [history](/services/history) and [scheduled tasks](/services/scheduled-tasks) are deleted and can't be restored.
+So are the [account passwords](/data/accounts) Zwarm stored for a database, unless another service uses them. Copy the
+ones you still need first.
+
 Volumes are kept, so you can install it again with the same volume.
-A database's [backups](/data/backups#all-databases-at-once) are kept too.
+A database's [backups](/data/backups#all-databases-at-once) are kept too. A
+database can't be deleted while it's being backed up, restored or moved.
 
 ## Why some services stay at 1 copy
 
