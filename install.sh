@@ -174,11 +174,42 @@ update_docker() {
 
 # --- 2. Swarm ------------------------------------------------------------------
 
+# Server yang sudah ada di swarm ini, manager dulu. Satu baris per server: nama|peran|alamat|keadaan|id.
+members() {
+  # shellcheck disable=SC2046
+  docker node inspect $(docker node ls -q) --format '{{.Spec.Role}}|{{.Description.Hostname}}|{{.Status.Addr}}|{{if .ManagerStatus}}{{.ManagerStatus.Addr}}{{end}}|{{.Status.State}}|{{.Spec.Availability}}|{{.ID}}' |
+    sort | awk -F'|' '{ ip = $4; sub(/:[0-9]+$/, "", ip); if (ip == "") ip = $3; state = $5 == "ready" ? $6 : $5; print $2 "|" $1 "|" ip "|" state "|" $7 }'
+}
+
+show_members() {
+  self=$(docker info --format '{{.Swarm.NodeID}}')
+  members >"$TMP/members"
+  if [ "$(awk -F'|' -v n="$NODE" '$1 == n { c++ } END { print c + 0 }' "$TMP/members")" -gt 1 ]; then PIN="node.id == $self"; fi
+  MANAGERS=$(grep -c '^[^|]*|manager|' "$TMP/members" || true)
+  workers=$(grep -c '^[^|]*|worker|' "$TMP/members" || true)
+  OTHERS=$((MANAGERS + workers - 1))
+  [ "$OTHERS" -gt 0 ] || return 0
+  ok "Your swarm stays as it is. Managers: $MANAGERS, workers: $workers" "Swarm Anda tetap seperti semula. Manager: $MANAGERS, worker: $workers"
+  echo
+  awk -F'|' -v self="$self" -v here="$(t 'this server' 'server ini')" -v down="$(t 'not connected' 'tidak tersambung')" -v drain="$(t 'emptied' 'dikosongkan')" -v pause="$(t 'paused' 'dijeda')" -v more="$(t 'more' 'lainnya')" '
+    { name[NR] = $1; role[NR] = $2; ip[NR] = $3; note[NR] = $5 == self ? here : $4 == "active" ? "" : $4 == "drain" ? drain : $4 == "pause" ? pause : down; if (length($1) > w) w = length($1) }
+    END {
+      for (i = 1; i <= NR && i <= 30; i++) { l = sprintf("    %-" w "s  %-7s  %-15s  %s", name[i], role[i], ip[i], note[i]); sub(/ +$/, "", l); print l }
+      if (NR > 30) printf "    + %d %s\n", NR - 30, more
+    }' "$TMP/members"
+  if [ -n "$INSTALLED" ] || [ "$MANAGERS" -lt 2 ]; then return 0; fi
+  echo
+  say "Zwarm and its data will stay on $NODE. Install it only here, not on the other managers." "Zwarm dan datanya akan menetap di $NODE. Pasang hanya di sini, jangan di manager lain."
+  if [ "$MANAGERS" = 2 ]; then warn 'With 2 managers, the swarm cannot be changed when one is down. Use 3.' 'Dengan 2 manager, swarm tidak bisa diubah kalau salah satunya mati. Sebaiknya 3.'; fi
+}
+
 swarm_step() {
   title 'Swarm' 'Swarm'
   case $(docker info --format '{{.Swarm.LocalNodeState}} {{.Swarm.ControlAvailable}}' 2>/dev/null) in
     'active true') ;;
-    active*) fail 'this server is only a worker. Run the installer on a manager instead' 'server ini hanya pekerja (worker). Jalankan di server pengendali (manager)' ;;
+    active*)
+      at=$(docker info --format '{{range .Swarm.RemoteManagers}}{{.Addr}} {{end}}' 2>/dev/null | sed 's/:[0-9]* / /g; s/ *$//; s/ /, /g')
+      fail "this server is only a worker. Run the installer on a manager instead${at:+: $at}" "server ini hanya pekerja (worker). Jalankan di server pengendali (manager)${at:+: $at}" ;;
     locked*) fail 'the swarm is locked; unlock it with: docker swarm unlock' 'swarm terkunci; buka dengan: docker swarm unlock' ;;
     *)
       ip=${ZWARM_ADVERTISE_IP:-}
@@ -200,6 +231,8 @@ swarm_step() {
   NODE=$(docker node inspect self --format '{{.Description.Hostname}}')
   NODE_IP=$(docker info --format '{{.Swarm.NodeAddr}}')
   ok "Ready on $NODE ($NODE_IP)" "Siap di $NODE ($NODE_IP)"
+  PIN="node.hostname == $NODE"
+  show_members
 }
 
 # --- Yang sudah terpasang ------------------------------------------------------
@@ -547,7 +580,7 @@ YML
         order: stop-first
         failure_action: rollback
       placement:
-        constraints: ["node.hostname == $NODE"]
+        constraints: ["$PIN"]
       labels:
         zwarm.internal: "true"
 
@@ -657,6 +690,10 @@ finish() {
   fi
   if [ -n "${USERNAME:-}" ]; then printf '\n  %s: %s\n' "$(t 'Username' 'Username')" "$USERNAME"; fi
   echo
+  if [ -z "$INSTALLED" ] && [ "$OTHERS" -gt 0 ]; then
+    say "Your other servers already show up in Zwarm. To see their CPU, memory and disk too, open Servers → Add server and run its command once on each of them." "Server Anda yang lain sudah terlihat di Zwarm. Supaya CPU, memori, dan disknya juga terlihat, buka Server → Tambah server lalu jalankan perintahnya sekali di tiap server."
+    echo
+  fi
   # Pemasangan ulang: port ini mungkin sudah dibatasi oleh firewall Zwarm.
   if grep -q "^ *tcp dport $PORT drop" /etc/zwarm/firewall.nft 2>/dev/null; then return 0; fi
   if [ -n "$DOMAIN" ] && [ "$FIREWALL" != keep ]; then
