@@ -6,13 +6,22 @@ rss: true
 
 {/* Ditulis otomatis setiap Zwarm dirilis. Perubahan di sini akan tertimpa. */}
 
-Rilis terbaru adalah **v1.3.0**, terbit 16 Desember 2026. Kalau Zwarm sudah berjalan, perbarui lewat tombol di sidebar-nya. Image-nya:
+Rilis terbaru adalah **v1.3.1**, terbit 16 Desember 2026. Kalau Zwarm sudah berjalan, perbarui lewat tombol di sidebar-nya. Image-nya:
 
 ```bash
-docker pull terrificci/zwarm:1.3.0
+docker pull terrificci/zwarm:1.3.1
 ```
 
-<Update label="v1.3.0" description="16 Desember 2026" tags={["Terbaru"]}>
+<Update label="v1.3.1" description="16 Desember 2026" tags={["Terbaru"]}>
+
+
+### Diperbaiki
+
+- **Database di server yang kembali:** saat server yang terputus tersambung lagi, Docker bisa menjalankan salinan lama dan baru di data yang sama selama beberapa detik, dan baris tersimpan bisa hilang. Kini yang lama berhenti dulu. Server tempat Zwarm berjalan belum terlindungi.
+
+</Update>
+
+<Update label="v1.3.0" description="16 Desember 2026">
 
 
 ### Baru

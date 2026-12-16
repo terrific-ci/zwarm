@@ -6,13 +6,22 @@ rss: true
 
 {/* Written by the Zwarm release workflow on every release. Edits here are overwritten. */}
 
-The latest release is **v1.3.0**, released December 16, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
+The latest release is **v1.3.1**, released December 16, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
 
 ```bash
-docker pull terrificci/zwarm:1.3.0
+docker pull terrificci/zwarm:1.3.1
 ```
 
-<Update label="v1.3.0" description="December 16, 2026" tags={["Latest"]}>
+<Update label="v1.3.1" description="December 16, 2026" tags={["Latest"]}>
+
+
+### Fixed
+
+- **Databases on a server that comes back:** when a disconnected server returned, Docker could run the old and new copy of a database on the same data for a few seconds, and saved rows could be lost. Zwarm now lets the old copy stop first. This doesn't cover the server Zwarm runs on.
+
+</Update>
+
+<Update label="v1.3.0" description="December 16, 2026">
 
 
 ### New
