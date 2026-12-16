@@ -1,0 +1,78 @@
+---
+title: "Asisten AI (MCP)"
+description: "Biarkan Claude Code, Cursor, atau asisten lain mengurus swarm lewat Zwarm, dengan izinmu sendiri dan semua tindakannya tercatat."
+---
+
+Hubungkan asisten, lalu minta dengan kalimat biasa:
+
+- "Kenapa `shop_api` terus memulai ulang?"
+- "Server mana yang disknya paling cepat penuh, dan karena apa?"
+- "Cadangkan databasenya, lalu pasang PostgreSQL 17.7."
+
+Zwarm adalah server MCP di `/mcp` pada alamatnya sendiri, misalnya `https://zwarm.example.com/mcp`.
+
+## Hubungkan asisten
+
+1. Buka **Pengaturan → Asisten AI → Hubungkan asisten**.
+2. Beri nama, lalu pilih akses dan masa berlaku kuncinya.
+3. Masukkan password-mu, lalu pilih **Buat kunci**.
+4. Salin yang ditampilkan Zwarm. Kuncinya tidak ditampilkan lagi.
+
+| Asisten | Yang dilakukan |
+| --- | --- |
+| **Claude Code** | Jalankan perintahnya di terminal komputermu. Setelah itu `claude mcp list` menampilkan `zwarm` sudah terhubung. |
+| **Lainnya** | Tempel JSON-nya di pengaturan MCP asistenmu. |
+
+Asisten harus bisa membuka alamat Zwarm dari tempatnya berjalan, dan bisa diberi header. Asisten yang hanya bisa
+terhubung dengan cara masuk akun (OAuth), misalnya konektor di situs Claude, belum bisa dipakai.
+
+<Warning>
+  Kunci ini setara password untuk keperluan ini. Pakai HTTPS, dan jangan simpan kuncinya di repo.
+</Warning>
+
+## Yang bisa dilakukan
+
+| Akses | Yang bisa dilakukan asisten |
+| --- | --- |
+| **Hanya lihat** | Melihat server, service, log, kenapa service mati, riwayat pengaturan, domain, cadangan, dan pemakaian disk |
+| **Lihat dan ubah** | Juga memulai ulang, mengatur salinan, menyalakan, dan memasang service, mengganti versi, variable, dan pengaturan, menambah domain, mencadangkan database, memasang lagi pengaturan lama, dan merilis build terbaru dari git |
+
+Asisten tidak pernah mendapat lebih dari yang dibolehkan [role-mu](/id/team/users-and-roles). Asisten milik Pengelola
+service hanya melihat service pilihannya, dan hanya asisten milik Admin atau Pemilik yang bisa menambah domain. Pelihat
+hanya bisa membuat kunci yang hanya melihat. Kalau role-mu berubah, kuncinya langsung ikut.
+
+Asisten tidak bisa menghapus apa pun, memulihkan cadangan, membuka terminal server, atau menyentuh pengguna, password,
+dan keamanan. Kerjakan itu sendiri di Zwarm.
+
+<Note>
+  Log dan pengaturan yang dibaca asisten dikirim ke perusahaan yang menjalankannya. Zwarm menyembunyikan isi secret serta
+  menyamarkan password dan token di log, tetapi data lain di log, misalnya nama pelanggan, diteruskan apa adanya.
+</Note>
+
+## Yang menjaganya tetap aman
+
+- **Catatan dibaca dulu.** Kalau service punya [catatan](/id/services/overview#tinggalkan-catatan), asisten harus
+  menunjukkannya kepadamu sebelum melakukan hal yang bisa mengganggu service itu.
+- **Pemeriksaannya sama dengan di Zwarm.** Misalnya, database tetap satu salinan, dan PostgreSQL tidak bisa loncat ke
+  versi besar lain.
+- **Semuanya tercatat.** [Aktivitas](/id/team/users-and-roles#lihat-siapa-mengubah-apa) menampilkan yang diubahnya atas
+  namamu, beserta nama kuncinya, misalnya **lewat Claude Code**.
+
+Kebanyakan asisten juga bertanya sebelum memakai alat. Biarkan itu aktif untuk alat yang mengubah sesuatu.
+
+## Cabut kunci
+
+Pilih **Cabut** di **Pengaturan → Asisten AI**. Kuncinya langsung berhenti berlaku. Daftarnya menampilkan kapan tiap
+kunci terakhir dipakai.
+
+Pemilik dan Admin bisa mencabut kunci orang lain: buka **Pengguna** lalu pilih orangnya. Menonaktifkan atau menghapus
+pengguna mencabut semua kuncinya, begitu juga mereset password dengan **Keluarkan dari semua perangkat dan cabut kunci
+asisten AI** dicentang. Mengganti password sendiri tidak mencabutnya, jadi cabut sendiri kunci yang mungkin bocor.
+
+## Kalau tidak terhubung
+
+| Yang terlihat | Yang dilakukan |
+| --- | --- |
+| `401` | Kuncinya salah, habis masa berlakunya, atau sudah dicabut. Buat yang baru. |
+| Ada alat yang tidak muncul | Kuncinya hanya melihat, atau role-mu tidak membolehkannya. |
+| Tidak bisa dijangkau | Buka alamat Zwarm di browser pada komputer yang sama. Kalau terbuka, periksa apakah proxy-mu meneruskan `/mcp` dan header `Authorization`. |

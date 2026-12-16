@@ -1,0 +1,77 @@
+---
+title: "AI assistants (MCP)"
+description: "Let Claude Code, Cursor or another assistant look after your swarm through Zwarm, with your own access and a record of what it does."
+---
+
+Connect an assistant, then ask in your own words:
+
+- "Why does `shop_api` keep restarting?"
+- "Which server will run out of disk first, and what fills it?"
+- "Back up the database, then install PostgreSQL 17.7."
+
+Zwarm is an MCP server at `/mcp` on its own address, for example `https://zwarm.example.com/mcp`.
+
+## Connect an assistant
+
+1. Open **Settings → AI assistants → Connect an assistant**.
+2. Give it a name, and choose the access and how long the key is valid.
+3. Enter your password and choose **Create key**.
+4. Copy what Zwarm shows. The key isn't shown again.
+
+| Assistant | What to do |
+| --- | --- |
+| **Claude Code** | Run the command in your computer's terminal. `claude mcp list` then shows `zwarm` as connected. |
+| **Others** | Paste the JSON into the assistant's MCP settings. |
+
+The assistant must be able to open Zwarm's address from where it runs, and must let you set a header. Assistants that
+can only connect by signing in (OAuth), such as connectors on the Claude website, don't work yet.
+
+<Warning>
+  A key works like a password for this one purpose. Use HTTPS, and don't put the key in a repository.
+</Warning>
+
+## What it can do
+
+| Access | What the assistant can do |
+| --- | --- |
+| **View only** | See servers, services, logs, why a service stopped, settings history, domains, backups and disk use |
+| **View and change** | Also restart, scale, start and install services, change versions, variables and settings, add a domain, back up a database, put back earlier settings, and release the latest build from git |
+
+The assistant never gets more than [your role](/team/users-and-roles) allows. A Service manager's assistant only sees the
+chosen services, and only an Admin's or Owner's assistant can add a domain. Viewers can only create view only keys. If
+your role changes, the key follows right away.
+
+It can't delete anything, restore a backup, open the server terminal, or touch users, passwords and security. Do those
+in Zwarm yourself.
+
+<Note>
+  Logs and settings the assistant reads are sent to the company that runs it. Zwarm hides the values of secrets and masks
+  passwords and tokens in logs, but other data in your logs, such as customer names, is passed on as it is.
+</Note>
+
+## What keeps it safe
+
+- **Notes come first.** If a service has a [note](/services/overview#leave-a-note), the assistant has to show it to you
+  before it does anything that can interrupt the service.
+- **The same checks as in Zwarm.** A database stays at one copy, for example, and PostgreSQL can't jump to another major
+  version.
+- **Everything is recorded.** [Activity](/team/users-and-roles#see-who-changed-what) shows what it changed under your
+  name, with the name of the key, such as **through Claude Code**.
+
+Most assistants also ask you before they use a tool. Keep that on for tools that change something.
+
+## Revoke a key
+
+Choose **Revoke** in **Settings → AI assistants**. It stops working at once. The list shows when each key was last used.
+
+Owners and Admins can revoke someone else's key: open **Users** and pick the person. Turning off or deleting a user
+revokes all their keys, and so does resetting a password with **Sign out everywhere and revoke AI assistant keys**
+checked. Changing your own password doesn't, so revoke a key yourself if it may have leaked.
+
+## If it doesn't connect
+
+| What you see | What to do |
+| --- | --- |
+| `401` | The key is wrong, expired or revoked. Create a new one. |
+| A tool is missing | The key is view only, or your role doesn't allow it. |
+| It can't be reached | Open Zwarm's address in a browser on the same computer. If that works, check that your own proxy passes `/mcp` and the `Authorization` header on. |
