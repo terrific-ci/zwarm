@@ -38,6 +38,9 @@ The installer goes through these steps:
   <Step title="Docker">
     Installed if it's missing. If it's already there, you choose to keep it or update it. An update can
     restart running containers.
+
+    If the update fails, the installer stops and shows the error. It often comes from another apt source on
+    the server. Fix that source, or run the installer again and keep Docker as it is.
   </Step>
   <Step title="Swarm">
     Started if it isn't on yet. If the server has more than one IP address, pick the one your other servers

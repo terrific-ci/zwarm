@@ -37,6 +37,9 @@ Langkah pemasangnya:
   <Step title="Docker">
     Dipasang kalau belum ada. Kalau sudah ada, pilih dibiarkan atau diperbarui. Pembaruan bisa memulai ulang
     container yang berjalan.
+
+    Kalau pembaruan gagal, pemasang berhenti dan menampilkan errornya. Sering kali asalnya dari repo apt lain
+    di server itu. Perbaiki repo-nya, atau jalankan pemasang lagi dan biarkan Docker apa adanya.
   </Step>
   <Step title="Swarm">
     Dinyalakan kalau belum aktif. Kalau server punya lebih dari satu alamat IP, pilih yang bisa dihubungi server
