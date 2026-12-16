@@ -6,13 +6,36 @@ rss: true
 
 {/* Written by the Zwarm release workflow on every release. Edits here are overwritten. */}
 
-The latest release is **v1.2.0**, released December 16, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
+The latest release is **v1.3.0**, released December 16, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
 
 ```bash
-docker pull terrificci/zwarm:1.2.0
+docker pull terrificci/zwarm:1.3.0
 ```
 
-<Update label="v1.2.0" description="December 16, 2026" tags={["Latest"]}>
+<Update label="v1.3.0" description="December 16, 2026" tags={["Latest"]}>
+
+
+### New
+
+- **Know when a disk will fill up:** Storage now estimates when each server's disk will be full and shows what grows fastest, such as a service's data, images or logs. You get one notification about a week ahead.
+- **Why an app stopped:** when a copy fails, Zwarm reads its last log lines and exit code, then says the cause in plain words, such as "Can't reach toko-db", with the evidence and one button to fix it. Notifications include the cause, never log lines.
+- **Watch outside services:** Zwarm checks the payment, SMS, email and other services your apps depend on, and tells you when one fails or is slow. Find it under Network.
+- **Maintenance and error pages:** show visitors your own message while you work on a service, and your name and logo when it can't be opened. Needs DNZ Proxy.
+- **Gradual releases:** let a few visitors try a new version first. Zwarm compares its errors and speed with the old one, then moves everyone over or goes back on its own. For apps with a domain through DNZ Proxy.
+- **Change a database password everywhere:** one click changes it in the database and in every app that uses it. You see the plan first, and if anything fails, everything goes back to the old password.
+- **Quick search:** press Cmd+K or Ctrl+K on any page to jump to a service, server, domain or setting, or to start an action such as a restart. Small typos are fine, and it only shows what your role can open.
+
+### Fixed
+
+- **Network on a phone:** the page is readable on small screens, with no overlapping text or buttons.
+- **Release list:** what changed in each release is readable again on screens under 1440 pixels.
+- **Going back keeps your domain open:** putting earlier settings back no longer disconnects a service from DNZ Proxy for a few seconds.
+- **Releases wait their turn:** an automatic release now waits while the service is moving, instead of failing.
+- **Clearer failed update message:** it no longer says the old version keeps running when no copy is running.
+
+</Update>
+
+<Update label="v1.2.0" description="December 16, 2026">
 
 
 ### New
