@@ -56,6 +56,7 @@
                 "pages": [
                   "index",
                   "get-started/quickstart",
+                  "get-started/search",
                   "get-started/concepts"
                 ]
               },
@@ -83,7 +84,8 @@
                   "services/move",
                   "services/secrets-and-variables",
                   "services/scheduled-tasks",
-                  "services/logs"
+                  "services/logs",
+                  "services/why-it-stopped"
                 ]
               },
               {
@@ -115,8 +117,10 @@
                 "pages": [
                   "access/proxy",
                   "access/domains",
+                  "access/visitor-pages",
                   "access/certificates",
-                  "access/networks"
+                  "access/networks",
+                  "access/outside-services"
                 ]
               },
               {
@@ -124,6 +128,7 @@
                 "pages": [
                   "releases/connect",
                   "releases/automatic",
+                  "releases/gradual",
                   "releases/previews"
                 ]
               },
@@ -176,6 +181,7 @@
                 "pages": [
                   "id/index",
                   "id/get-started/quickstart",
+                  "id/get-started/search",
                   "id/get-started/concepts"
                 ]
               },
@@ -203,7 +209,8 @@
                   "id/services/move",
                   "id/services/secrets-and-variables",
                   "id/services/scheduled-tasks",
-                  "id/services/logs"
+                  "id/services/logs",
+                  "id/services/why-it-stopped"
                 ]
               },
               {
@@ -235,8 +242,10 @@
                 "pages": [
                   "id/access/proxy",
                   "id/access/domains",
+                  "id/access/visitor-pages",
                   "id/access/certificates",
-                  "id/access/networks"
+                  "id/access/networks",
+                  "id/access/outside-services"
                 ]
               },
               {
@@ -244,6 +253,7 @@
                 "pages": [
                   "id/releases/connect",
                   "id/releases/automatic",
+                  "id/releases/gradual",
                   "id/releases/previews"
                 ]
               },

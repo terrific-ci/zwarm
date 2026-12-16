@@ -43,6 +43,11 @@ mulai dari kosong.
 Kalau sejak itu service-nya [dipindah](/id/services/move) ke server lain, ia tetap di server itu dengan data yang
 ada di sana. Yang kembali hanya pengaturan lainnya.
 
+### Jaringan
+
+Service yang punya domain tetap tersambung ke jaringan DNZ Proxy, juga kalau pengaturan lamanya berasal dari sebelum
+sambungan itu dibuat. Domainnya tetap jalan.
+
 ## Secret dan nilai Global
 
 Nilai secret tidak pernah ditampilkan. Kamu hanya melihat bahwa isinya ditambah, diganti, atau dihapus. Saat
@@ -50,6 +55,9 @@ dikembalikan, nilai lamanya ikut kembali.
 
 Nilai dari **Global** terhubung lewat namanya. Saat dikembalikan, nama itu dihubungkan lagi dengan isi yang
 berlaku hari ini. Kalau namanya sudah tidak ada, Zwarm menyebut mana yang harus dibuat dulu.
+
+Kalau sejak saat itu password database sudah [diganti lewat Zwarm](/id/data/accounts#ganti-password), service-nya
+tetap memakai password yang berlaku hari ini.
 
 ## Yang disimpan
 

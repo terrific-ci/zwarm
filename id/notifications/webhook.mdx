@@ -10,7 +10,7 @@ Zwarm mengirim permintaan `POST` ke alamatmu untuk tiap notifikasi.
   "event": "service.down",
   "target": "shop_checkout-api",
   "title": "checkout-api berhenti",
-  "message": "Di wrk-02 sejak 07:00. 5 salinan lain tetap jalan.",
+  "message": "Di wrk-02 sejak 07:00. Sebabnya: tidak bisa menghubungi payments, yang sedang mati. 5 salinan lain tetap jalan.",
   "url": "https://zwarm.example.com/services/shop_checkout-api",
   "at": 1767225600
 }
@@ -33,10 +33,13 @@ Pakai `event` dan `target` di kode kamu. Teksnya bisa berubah antar versi.
 | `service.down` | Service gagal atau berhenti |
 | `node.down` | Server terputus |
 | `site.down` | Domain tidak bisa dibuka. `target` berisi domainnya. |
+| `site.care` | Service masih dirawat, atau sebentar lagi dibuka |
 | `release.failed` | Update gagal |
 | `task.failed` | Tugas terjadwal gagal. `target` berisi service dan nomor tugasnya, misalnya `shop_checkout-api:12`. |
+| `outside.down` | Layanan luar mati atau lambat. `target` berisi nomornya, misalnya `outside:3`, atau `outside:internet` kalau server Zwarm kemungkinan kehilangan internet. |
 | `release.ok` | Update berhasil |
 | `backup.failed` | Cadangan database gagal, atau terlambat |
+| `disk.filling` | Disk penuh sekitar seminggu lagi. `target` berisi nama server. |
 | `usage.high` | RAM, CPU, atau disk hampir penuh |
 | `cert.failed` | Sertifikat gagal diperpanjang |
 | `security.issue` | Ada masalah keamanan |

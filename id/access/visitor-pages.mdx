@@ -1,0 +1,100 @@
+---
+title: "Halaman perawatan dan galat"
+description: "Tampilkan pesanmu saat service sedang dikerjakan, serta nama dan logomu saat service tidak bisa dibuka."
+---
+
+Saat sebuah service tidak bisa dibuka, pengunjung melihat halaman rapi dengan nama dan logomu. Sebelum pekerjaan besar,
+kamu bisa menampilkan pesanmu sendiri.
+
+Butuh [DNZ Proxy](/id/access/proxy), karena halaman-halaman ini buatannya. Kalau kamu memakai proxy sendiri, halamannya
+berasal dari proxy itu.
+
+## Rawat sebuah service
+
+<Steps>
+  <Step title="Buka service-nya, lalu pilih Perawatan">
+    Kalau domainnya lebih dari satu, pilih yang mau ditutup.
+  </Step>
+  <Step title="Tulis judul dan pesannya">
+    Keduanya boleh kosong. Contoh di sebelahnya adalah halaman yang akan diterima pengunjung.
+  </Step>
+  <Step title="Pilih kapan dibuka lagi">
+    Setelah 30 menit, 1, 3, atau 12 jam, atau saat kamu membukanya sendiri.
+  </Step>
+  <Step title="Pilih Tampilkan halaman">
+    Pengunjung langsung melihatnya. Service-nya tetap berjalan.
+  </Step>
+</Steps>
+
+Kalau sudah selesai, pilih **Buka lagi** di halaman service. **Ubah** mengganti pesan atau waktunya.
+
+Untuk satu domain saja, lakukan hal yang sama di **Akses**.
+
+### Yang diterima pengunjung
+
+- Kalau ada waktunya, halaman menyebut kapan dibuka lagi dan memuat ulang sendiri.
+- Mesin pencari mendapat status 503, jadi tahu halamannya hanya pergi sementara. Kalau ada waktunya, jawabannya juga
+  membawa header `Retry-After`.
+- Aplikasi yang meminta JSON mendapat JSON:
+
+```json
+{
+  "error": "maintenance",
+  "status": 503,
+  "title": "Toko sedang diperbarui",
+  "message": "Silakan kembali sebentar lagi.",
+  "until": "2026-12-16 09:00:00 UTC"
+}
+```
+
+### Supaya tidak lupa
+
+Service, domainnya, dan **Ringkasan** menunjukkan bahwa service ini sedang dirawat. Kanal yang memilih **Perawatan lupa
+dimatikan** mendapat [notifikasi](/id/notifications/channels):
+
+- setelah 2 jam, lalu tiap hari, kalau kamu tidak memilih waktu;
+- 10 menit sebelum terbuka sendiri, kalau ditutup setengah jam atau lebih.
+
+Zwarm tidak mengabarkan domain yang sedang dirawat sebagai
+[domain yang tidak terbuka](/id/access/domains#apakah-domainnya-terbuka-untuk-pengunjung).
+
+<Note>
+  Saat kamu [memindahkan service beserta datanya](/id/services/move), Zwarm menampilkan halaman perawatan selama
+  service-nya berhenti, lalu membukanya lagi setelah selesai pindah.
+</Note>
+
+## Nama dan logomu
+
+Di **Akses → Halaman**, Pemilik dan Admin mengatur nama dan logo yang muncul di semua halaman ini, untuk semua domain.
+Di sana juga ada judul dan pesan yang terisi otomatis setiap kali seseorang mulai merawat service.
+
+Logonya boleh PNG, JPG, WebP, GIF, atau SVG, paling besar 48 KB. Gambar yang lebih besar dikecilkan otomatis. SVG yang
+berisi program atau memuat sesuatu dari alamat lain ditolak.
+
+<Note>
+  Nama dan logo disimpan di DNZ Proxy. Kalau kamu mengubahnya di sana, Zwarm menampilkan yang baru.
+</Note>
+
+## Saat service tidak bisa dibuka
+
+Halaman ini muncul sendiri, juga setelah kamu mematikan sebuah service:
+
+| Yang terjadi | Pengunjung melihat |
+| --- | --- |
+| Service dimatikan, atau tidak ada salinan yang berjalan | Service unavailable (503) |
+| Service baru saja berhenti | Bad gateway (502), paling lama 10 detik. Kalau salinannya dua atau lebih, paling lama 30 detik, dan halamannya bisa kosong sebentar. |
+| Service menerima kunjungan tetapi tidak pernah menjawab | Tidak ada. Browser terus menunggu, kecuali kamu mengatur batas waktu jawaban untuk tujuan domain itu di DNZ Proxy. Setelah itu: Gateway timeout (504). |
+
+Supaya tahu service-nya tidak ada, DNZ Proxy membuka sambungan ke port-nya tiap 10 detik. Tidak ada halaman yang
+diminta. Service dengan dua salinan atau lebih hanya diperiksa selama tidak ada satu pun yang berjalan. Kalau satu server
+hilang, DNZ Proxy memakai salinan di server lain, dan domainnya tetap terbuka.
+
+Kalimat di halaman ini tidak bisa diubah dari Zwarm, karena DNZ Proxy belum punya pengaturannya. Di halaman perawatan,
+judul dan pesannya milikmu. Sisanya, seperti "Expected back", berbahasa Inggris.
+
+## Kalau kamu sudah memakai halaman dari DNZ
+
+Zwarm tidak pernah mengubah atau menghapus halaman yang kamu buat di DNZ Proxy. Domain itu tidak bisa dirawat lewat
+Zwarm sampai halamannya kamu hapus di DNZ Proxy.
+
+Kalau halaman buatan Zwarm kamu hapus atau matikan di DNZ Proxy, Zwarm ikut mengakhiri perawatannya.

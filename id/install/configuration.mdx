@@ -60,7 +60,7 @@ sudo docker run -d --name zwarm-agent --restart always --privileged --pid host \
 | `ZWARM_BLOCK_GUESSES` | `yes` atau `no`: [blokir alamat yang menebak password SSH](/id/install/install#perlindungan-otomatis). |
 | `ZWARM_AUTO_UPDATE` | `yes` atau `no`: [pasang pembaruan keamanan tiap malam](/id/install/install#perlindungan-otomatis), dan restart kalau dibutuhkan. |
 | `ZWARM_USERNAME`, `ZWARM_PASSWORD` | Akun pertama. |
-| `ZWARM_IMAGE` | Image yang dijalankan. Bawaannya `terrificci/zwarm:latest`. Isi `terrificci/zwarm:1.2.0` untuk satu versi tertentu. |
+| `ZWARM_IMAGE` | Image yang dijalankan. Bawaannya `terrificci/zwarm:latest`. Isi `terrificci/zwarm:1.3.0` untuk satu versi tertentu. |
 
 Simpan di file yang hanya bisa dibaca olehmu:
 
@@ -111,6 +111,7 @@ Buka alamat ini kalau lalu lintas keluar dari server dibatasi:
 | `endoflife.date` | Versi baru database dan produk lain yang dikenal, sehari sekali |
 | `api.github.com` | Rilis baru Zwarm, setiap 6 jam |
 | `api.cloudflare.com` | Hanya kalau ada token Cloudflare |
+| [Layanan luar](/id/access/outside-services) yang kamu pantau | Hanya yang kamu tambahkan |
 | GitHub atau GitLab kamu | Hanya kalau ada akun yang terhubung |
 
 Pengecekan rilis Zwarm bisa dimatikan di **Pengaturan → Tentang Zwarm**.

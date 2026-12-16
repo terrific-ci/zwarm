@@ -1,0 +1,50 @@
+---
+title: "Quick search"
+description: "Press Cmd+K or Ctrl+K to jump to any service, server, domain or page, or to start an action."
+---
+
+Press <kbd>Cmd</kbd>+<kbd>K</kbd> on a Mac, or <kbd>Ctrl</kbd>+<kbd>K</kbd> elsewhere. You can also choose
+**Search** in the sidebar, or the magnifying glass at the top on a phone.
+
+Before you type, it shows services that need attention, the ones you opened last in this browser, and a few
+common actions.
+
+## What you can type
+
+| Type | You get |
+| --- | --- |
+| `checkout` | The service, with its logs, restart and other shortcuts below it |
+| `postgres backups` | The **Backups** tab of that service |
+| `restart storefront` | The restart question for that service |
+| `wrk-01` | The server |
+| `shop.example.com` | The domain, and a link that opens it |
+| `firewall` | The page in Zwarm |
+| `dark theme` | Switches right away |
+
+Word order doesn't matter, small typos are fine, and both English and Indonesian words work whichever language you
+use. You can also find networks, outside services, users, your settings, these docs, and secrets and variables by
+name. Values are never shown.
+
+## Actions still ask first
+
+An action that can interrupt a service or server only opens its usual question, with the
+[service note](/services/overview) if there is one. Nothing happens until you confirm. **Back up now** starts right
+away, because the service keeps running.
+
+## Keys
+
+| Key | What it does |
+| --- | --- |
+| <kbd>↑</kbd> <kbd>↓</kbd> | Choose a result |
+| <kbd>Enter</kbd> | Open it |
+| <kbd>Cmd</kbd>+<kbd>Enter</kbd> or <kbd>Ctrl</kbd>+<kbd>Enter</kbd> | Open a page in a new tab |
+| <kbd>Esc</kbd> | Close, back to where you were |
+
+The shortcut is off in the server terminal, the YAML editor and the query editor, where those keys already have a
+meaning, and while another window is open, so you don't lose what you typed there.
+
+## Who sees what
+
+Search only shows what your [role](/team/users-and-roles) can open. Service managers and Viewers with chosen services
+don't see the names of other services. Networks, outside services, users, and shared secrets and variables only
+show up for Owners and Admins.

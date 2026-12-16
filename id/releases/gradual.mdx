@@ -1,0 +1,103 @@
+---
+title: "Rilis bertahap"
+description: "Biarkan sebagian kecil pengunjung mencoba versi baru dulu. Zwarm kembali sendiri kalau galatnya lebih sering daripada versi lama."
+---
+
+Pada rilis bertahap, versi baru berjalan di samping versi lama dan hanya mendapat sebagian pengunjung. Kalau
+baik-baik saja, bagiannya ditambah sampai semua pengunjung pindah. Kalau tidak, semua pengunjung kembali ke versi
+lama, yang selama itu tidak pernah berhenti.
+
+Ini untuk app yang dibuka pengunjung di sebuah domain lewat [DNZ Proxy](/id/access/proxy).
+
+## Mulai
+
+<Steps>
+  <Step title="Buka service, lalu pilih Rilis">
+    Setelah itu pilih **Rilis sekarang**, atau **Rilis versi baru** kalau service-nya tidak terhubung ke repo.
+  </Step>
+  <Step title="Pilih Bertahap">
+    Zwarm memeriksa dulu apakah memorinya cukup untuk dua versi, dan menunjukkan berapa yang dibutuhkan.
+  </Step>
+  <Step title="Pilih kecepatannya">
+    | Kecepatan | Pengunjung di versi baru | Tiap langkah |
+    | --- | --- | --- |
+    | **Cepat** | 25%, 50%, semua | 5 menit |
+    | **Sedang** | 10%, 50%, semua | 10 menit |
+    | **Hati-hati** | 5%, 20%, 50%, semua | 30 menit |
+  </Step>
+</Steps>
+
+Supaya setiap rilis dari git memakai cara ini, nyalakan **Bertahap** di bawah **Rilis otomatis** di halaman yang
+sama.
+
+<Warning>
+  Selama rilis, kedua versi memakai database yang sama. Perubahan database harus cocok untuk versi lama dan baru.
+  Misalnya, tambahkan kolom barunya dulu, lalu hapus kolom lama di rilis berikutnya.
+</Warning>
+
+## Selama berjalan
+
+Halaman **Rilis** menunjukkan berapa persen pengunjung di tiap versi, berapa permintaan yang galat, secepat apa
+tiap versi menjawab, dan kapan langkah berikutnya. Halamannya boleh ditutup.
+
+- **Teruskan sekarang** langsung ke langkah berikutnya.
+- **Kembali ke …** mengembalikan semua pengunjung ke versi lama. Tidak ada yang perlu diunduh.
+
+Pengunjung yang mendapat versi baru tetap memakainya sampai rilis selesai. Caranya dengan cookie, jadi program yang
+tidak menyimpan cookie bisa mendapat versi mana pun di tiap permintaan.
+
+Service-nya tidak bisa diubah, dimulai ulang, atau dihapus sampai rilis selesai.
+
+## Kapan Zwarm kembali
+
+| Yang terlihat | Kapan |
+| --- | --- |
+| Versi baru lebih sering galat | Langsung, mulai dari 5 permintaan yang galat. Hanya selisih yang jelas yang dihitung: paling sedikit 2 poin persen di atas versi lama. |
+| Versi baru jauh lebih lambat | Di akhir langkah: dua kali lebih lambat, dan paling sedikit selisih 150 milidetik. |
+| Ada salinan yang mati atau health check-nya gagal | Langsung |
+| Versi baru belum siap dalam 15 menit | Sebelum ada pengunjung yang mendapatnya |
+
+Yang dihitung galat adalah permintaan yang dijawab 5xx atau tidak dijawab. Kedua versi dibandingkan di menit yang
+sama, jadi galat yang juga terjadi di versi lama tidak dianggap salah versi baru.
+
+Kembali butuh beberapa detik. Sampai saat itu, pengunjung di versi baru masih bisa melihat galatnya. Karena itu
+hanya sebagian kecil yang mendapatnya dulu.
+
+Sesudah itu halamannya menyebut apa yang salah, termasuk [kenapa salinannya mati](/id/services/why-it-stopped)
+kalau itu sebabnya. Kamu juga mendapat [notifikasi](/id/notifications/channels) **update gagal**.
+
+## Kalau pengunjungnya sedikit
+
+Zwarm membandingkan setelah tiap versi menjawab 50 permintaan di satu langkah. Kalau kurang, Zwarm tidak menebak.
+Halamannya menulis **Pengunjungnya terlalu sedikit untuk dinilai**, dan rilisnya menunggu di langkah itu sampai
+pengunjungnya cukup atau kamu memilih **Teruskan sekarang**.
+
+Begitu juga selama service [dirawat](/id/access/visitor-pages): tidak ada pengunjung yang sampai ke versi mana
+pun, jadi rilisnya menunggu sampai kamu membukanya lagi.
+
+## Kalau terputus di tengah
+
+Zwarm mencatat tiap langkah. Kalau Zwarm atau DNZ Proxy dimulai ulang di tengah rilis, pengunjung tetap di tempatnya
+dan rilisnya diteruskan. Kalau service-nya diubah atau dihapus di luar Zwarm, rilisnya berhenti.
+
+Kalau sementara itu pipeline menghasilkan versi yang lebih baru, versi yang sedang dicoba dikembalikan dan yang lebih
+baru dirilis.
+
+## Yang tidak bisa dirilis bertahap
+
+Pilihannya tidak ditawarkan, dan halamannya menyebut alasannya, kalau:
+
+- Service-nya menyimpan data atau punya volume. Dua versi akan menulis di tempat yang sama.
+- Service-nya membuka port langsung, atau berjalan satu di setiap server.
+- Tidak ada domainnya lewat DNZ Proxy.
+- Memori yang kosong tidak cukup untuk dua versi.
+- Versi yang sekarang sedang bermasalah, jadi tidak ada pembandingnya.
+
+## Yang perlu diketahui
+
+- **Cache domain.** Kalau [cache](/id/access/domains) domainnya menyala, halaman yang tersimpan bisa berasal dari
+  versi mana pun.
+- **Service lain** yang memanggil service ini lewat namanya tetap mendapat versi lama sampai akhir. Yang dibagi
+  hanya pengunjung di domainnya.
+- **Riwayat pengaturan dan daftar rilis** mencatat satu perubahan, bukan tiap langkah. Versi yang kembali ditulis
+  **Dikembalikan**.

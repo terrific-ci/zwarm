@@ -100,12 +100,18 @@ Zwarm menampilkan file ini dengan nama image kamu yang sudah terisi.
 | Aturan | Nyala | Mati |
 | --- | --- | --- |
 | **Rilis otomatis** | Dipasang setiap pipeline berhasil | Menunggu kamu menekan **Rilis sekarang** |
+| **Bertahap** | [Sebagian kecil pengunjung](/id/releases/gradual) mendapat versi baru dulu | Semua pengunjung mendapatnya sekaligus |
 | **Kembali sendiri jika gagal** | Versi sebelumnya dipasang lagi | Dijeda dan menunggu kamu |
+
+**Bertahap** hanya muncul untuk app yang punya domain lewat DNZ Proxy. Cara ini selalu kembali kalau versi barunya gagal.
 
 Rilis dianggap gagal kalau salinan baru belum siap setelah 15 menit.
 
 Kalau beberapa pipeline selesai berdekatan, hanya yang terbaru yang dipasang. Pipeline yang selesai sebelum repo
 dihubungkan tidak pernah dipasang sendiri.
+
+Selama service-nya [dipindah](/id/services/move) atau [password database-nya](/id/data/accounts#ganti-password)
+sedang diganti, rilisnya menunggu, lalu dipasang sesudahnya.
 
 [Catatan](/id/services/overview#tinggalkan-catatan) di service tidak menahan rilis otomatis. Untuk menahannya,
 matikan **Rilis otomatis**.
@@ -115,7 +121,8 @@ Pipeline dari pull request tidak pernah dirilis. Untuk mencobanya sebelum digabu
 ## Kalau ada yang gagal
 
 Buka rilisnya untuk melihat job yang gagal, lognya, dan kemungkinan penyebabnya. Dari sana kamu bisa menjalankan
-ulang job yang gagal, menghentikan pipeline, atau kembali ke versi sebelumnya.
+ulang job yang gagal, menghentikan pipeline, atau kembali ke versi sebelumnya. Kalau salinan barunya yang gagal, rilisnya juga
+menyebut [kenapa berhenti](/id/services/why-it-stopped).
 
 | Pesan | Yang perlu dilakukan |
 | --- | --- |

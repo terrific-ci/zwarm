@@ -1,0 +1,70 @@
+---
+title: "Kenapa berhenti"
+description: "Saat sebuah salinan gagal, Zwarm membaca buktinya lalu menyebut sebabnya dengan kata biasa."
+---
+
+Saat salinan sebuah service gagal, halamannya menyebut sebabnya, misalnya **Tidak bisa menghubungi toko-db** dengan
+keterangan *toko-db sedang mati*. Di bawahnya ada baris log yang menjadi buktinya, dan satu tombol yang paling
+berguna, misalnya **Buka toko-db**.
+
+Zwarm menemukannya sendiri dengan aturan yang ada di dalamnya. Log kamu tidak dikirim ke mana pun.
+
+## Di mana melihatnya
+
+- **Di halaman service**, paling atas, selama ada salinan yang gagal atau terus dimulai ulang. Setelah update yang
+  gagal, keterangannya tetap ada selama 24 jam, juga kalau versi lama sudah kembali.
+- **Di rilis yang gagal**, di atas log build-nya, selama Docker masih mencatat salinan yang gagal itu.
+- **Di [rilis bertahap](/id/releases/gradual) yang kembali**, di halaman **Rilis** service itu.
+- **Di notifikasi** tentang service yang berhenti atau update yang gagal, satu kalimat saja.
+
+## Yang diperiksa
+
+Cara salinannya berakhir, apakah memorinya habis, health check terakhir yang gagal, keterangan dari Docker, dan 80
+baris terakhir yang ditulis salinan itu. Baris dari salinan sebelumnya tidak ikut dihitung.
+
+## Sebab yang dikenali
+
+| Sebab | Yang bisa kamu lakukan |
+| --- | --- |
+| Tidak bisa menghubungi service atau alamat lain | Halamannya menyebut apakah service itu mati, bermasalah, beda jaringan, atau tidak ada. |
+| Mencari service lain di `localhost` | Pakai nama service-nya. `localhost` berarti salinan itu sendiri. |
+| Login ditolak, atau akunnya tidak punya izin | Cek passwordnya di [Secrets and Variables](/id/services/secrets-and-variables), atau [akun database-nya](/id/data/accounts). |
+| Database, tabel, atau kolom belum ada, atau migrasinya gagal | Buat dulu, atau jalankan migrasinya. |
+| Variable belum diisi | Isi dulu. Namanya disebut kalau lognya menyebutnya. |
+| Kehabisan memori, juga di dalam Node.js, Java, atau PHP | Pilih **Naikkan memori**. Lihat [Saran ukuran](/id/services/resize). |
+| Port sudah dipakai, atau tidak boleh dipakai | Ganti portnya. |
+| Disk penuh | Kosongkan sebagian lewat [Storage](/id/servers/storage). |
+| Tidak punya izin ke berkas atau folder | Cek siapa pemilik volumenya. |
+| Berkas, perintah, atau modul tidak ada di image | Perbaiki image-nya, atau kembali ke versi sebelumnya. |
+| Image untuk jenis prosesor lain | Bangun untuk `amd64` dan `arm64`. |
+| Sertifikat tidak dipercaya atau kedaluwarsa | Pasang penerbitnya di image, atau perpanjang. |
+| Image tidak bisa diambil | Cek nama, versi, dan login registry-nya. |
+| Health check gagal padahal appnya berjalan | Halamannya menampilkan jawaban pengecekannya. |
+| Selesai sendiri tanpa galat | Service harus terus berjalan. Jalankan perintahnya di depan, bukan di latar belakang. |
+
+Zwarm mengenali kalimat khas dari Node.js, Python, PHP dan Laravel, Java, Go, Ruby, .NET, PostgreSQL, MySQL, Redis,
+dan nginx.
+
+## Seberapa yakin
+
+- **Tanpa tanda:** buktinya menyebut langsung.
+- **Kemungkinan:** buktinya mengarah ke sana, tetapi bisa jadi sebab lain.
+- **Sebabnya belum diketahui:** Zwarm tidak menebak. Yang ditampilkan baris terakhir yang ditulis salinan itu.
+
+## Password di dalam log
+
+Baris ini bisa dilihat semua yang boleh membaca log service itu. Password, token, dan bagian login di alamat
+koneksi diganti dengan `•••`. Notifikasi tidak pernah memuat baris log, nama variable, atau alamat, hanya sebabnya
+dan nama service lain yang dimaksud.
+
+<Note>
+  Halaman [Log](/id/services/logs) menampilkan baris apa adanya. Jangan menulis password ke dalam log.
+</Note>
+
+## Kalau lognya tidak terbaca
+
+Log tersimpan di server tempat salinannya berjalan. Selama server itu terputus, atau kalau log service-nya
+[dikirim ke tempat lain](/id/services/logs#berapa-lama-log-disimpan), Zwarm hanya punya keterangan dari Docker, dan
+halamannya mengatakan begitu.
+
+Service yang gagal tiap beberapa detik dibaca lognya paling sering sekali dalam 30 detik.
