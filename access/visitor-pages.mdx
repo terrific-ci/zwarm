@@ -80,10 +80,12 @@ This page shows by itself, also right after you turn a service off:
 | What happened | Visitors see |
 | --- | --- |
 | The service is off, or no copy is running | Service unavailable (503) |
-| The service just stopped | Bad gateway (502), for up to 10 seconds |
+| The service just stopped | Bad gateway (502), for up to 10 seconds. With two or more copies, up to 30 seconds, and the page can be empty for a moment. |
 | The service accepts the visit but never answers | Nothing. The browser keeps waiting, unless you set a response timeout for the domain's upstream in DNZ Proxy. Then: Gateway timeout (504). |
 
 To know that a service is gone, DNZ Proxy opens a connection to its port every 10 seconds. It doesn't request a page.
+A service with two or more copies is only checked while none of them is running. If one server is lost, DNZ Proxy uses
+the copies on the others, and the domain stays open.
 
 Zwarm can't change the words on this page, because DNZ Proxy has no setting for them. On the maintenance page, the
 title and message are yours. The rest, such as "Expected back", is in English.

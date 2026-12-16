@@ -82,11 +82,12 @@ Halaman ini muncul sendiri, juga setelah kamu mematikan sebuah service:
 | Yang terjadi | Pengunjung melihat |
 | --- | --- |
 | Service dimatikan, atau tidak ada salinan yang berjalan | Service unavailable (503) |
-| Service baru saja berhenti | Bad gateway (502), paling lama 10 detik |
+| Service baru saja berhenti | Bad gateway (502), paling lama 10 detik. Kalau salinannya dua atau lebih, paling lama 30 detik, dan halamannya bisa kosong sebentar. |
 | Service menerima kunjungan tetapi tidak pernah menjawab | Tidak ada. Browser terus menunggu, kecuali kamu mengatur batas waktu jawaban untuk tujuan domain itu di DNZ Proxy. Setelah itu: Gateway timeout (504). |
 
 Supaya tahu service-nya tidak ada, DNZ Proxy membuka sambungan ke port-nya tiap 10 detik. Tidak ada halaman yang
-diminta.
+diminta. Service dengan dua salinan atau lebih hanya diperiksa selama tidak ada satu pun yang berjalan. Kalau satu server
+hilang, DNZ Proxy memakai salinan di server lain, dan domainnya tetap terbuka.
 
 Kalimat di halaman ini tidak bisa diubah dari Zwarm, karena DNZ Proxy belum punya pengaturannya. Di halaman perawatan,
 judul dan pesannya milikmu. Sisanya, seperti "Expected back", berbahasa Inggris.
