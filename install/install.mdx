@@ -48,7 +48,8 @@ The installer goes through these steps:
   </Step>
   <Step title="How you open Zwarm">
     Your own domain with HTTPS through [DNZ Proxy](/access/proxy), or port 8080 only. You can connect a
-    domain later, under **Access**.
+    domain later, under **Access**. Already running DNZ? The installer offers to
+    [use it](#use-a-dnz-you-already-have).
   </Step>
   <Step title="Close other ports">
     Choose whether only the ports you need [stay open](#close-other-ports).
@@ -99,6 +100,25 @@ missing and gives you a link with port 8080 to use until then.
   With your own certificate, other domains don't get automatic certificates yet. Open **Access → Proxy
   settings**, agree to the Let's Encrypt terms and save to turn them on.
 </Note>
+
+### Use a DNZ you already have
+
+If DNZ runs as a service in your swarm, the installer offers to open Zwarm through it. It installs no second proxy,
+and DNZ keeps ports 80 and 443.
+
+1. Sign in with a DNZ superadmin that has no two-factor sign-in. The installer tries it right away.
+2. Choose the certificate. Besides the two options above, you can point the domain here yourself and get a Let's
+   Encrypt certificate without a Cloudflare token.
+3. Pick the domain. A domain that DNZ already serves isn't overwritten. You pick another one.
+
+Zwarm joins the network DNZ is in. If DNZ is in no network yet, the installer asks before adding one, because that
+restarts DNZ and its sites are away for a few seconds.
+
+| DNZ runs | What to do |
+| --- | --- |
+| As a service, on this server | Choose it in the installer |
+| As a service, on another server | Finish with the port, add that server in Zwarm, then [connect it in Access](/access/proxy#use-a-dnz-you-already-have) |
+| As a normal container or with Compose | Finish with the port, then point a domain to `http://<server IP>:8080` in DNZ |
 
 ### Close other ports
 

@@ -47,7 +47,8 @@ Langkah pemasangnya:
   </Step>
   <Step title="Cara membuka Zwarm">
     Domain sendiri dengan HTTPS lewat [DNZ Proxy](/id/access/proxy), atau port 8080 saja. Domain bisa
-    disambungkan nanti di menu **Akses**.
+    disambungkan nanti di menu **Akses**. DNZ sudah berjalan? Pemasang menawarkan untuk
+    [memakainya](#pakai-dnz-yang-sudah-ada).
   </Step>
   <Step title="Tutup port lain">
     Pilih apakah hanya port yang dibutuhkan yang [tetap terbuka](#tutup-port-lain).
@@ -98,6 +99,25 @@ yang kurang dan memberi tautan dengan port 8080 untuk sementara.
   Dengan sertifikat sendiri, domain lain belum mendapat sertifikat otomatis. Untuk menyalakannya, buka **Akses →
   Atur proxy**, setujui ketentuan Let's Encrypt, lalu simpan.
 </Note>
+
+### Pakai DNZ yang sudah ada
+
+Kalau DNZ berjalan sebagai service di swarm kamu, pemasang menawarkan untuk membuka Zwarm lewat DNZ itu. Tidak ada
+proxy kedua yang dipasang, dan port 80 serta 443 tetap dipakai DNZ.
+
+1. Masuk dengan superadmin DNZ yang tanpa verifikasi dua langkah. Pemasang langsung mencobanya.
+2. Pilih sertifikatnya. Selain dua pilihan di atas, kamu bisa mengarahkan domainnya sendiri dan mendapat sertifikat
+   Let's Encrypt tanpa token Cloudflare.
+3. Pilih domainnya. Domain yang sudah diatur di DNZ tidak ditimpa. Kamu memilih domain lain.
+
+Zwarm masuk ke jaringan yang dipakai DNZ. Kalau DNZ belum punya jaringan, pemasang bertanya dulu sebelum
+menambahkannya, karena DNZ dimulai ulang dan situsnya mati beberapa detik.
+
+| DNZ berjalan | Yang dilakukan |
+| --- | --- |
+| Sebagai service, di server ini | Pilih di pemasang |
+| Sebagai service, di server lain | Selesaikan dulu lewat port, tambahkan server itu di Zwarm, lalu [sambungkan di Akses](/id/access/proxy#pakai-dnz-yang-sudah-ada) |
+| Sebagai container biasa atau lewat Compose | Selesaikan dulu lewat port, lalu di DNZ arahkan domain ke `http://<IP server>:8080` |
 
 ### Tutup port lain
 

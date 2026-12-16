@@ -48,11 +48,13 @@ sudo docker run -d --name zwarm-agent --restart always --privileged --pid host \
 | `ZWARM_ADVERTISE_IP` | The address your other servers reach this one at. |
 | `ZWARM_SWARM_NAME` | The name shown in Zwarm. Default: the name of the server. |
 | `ZWARM_PORT` | The port Zwarm opens. Default `8080`. |
-| `ZWARM_PROXY` | `dnz` for a domain through DNZ Proxy, or `none`. |
-| `ZWARM_CERT` | `letsencrypt` or `upload`. |
+| `ZWARM_PROXY` | `dnz` to install DNZ Proxy and use a domain, `existing` to use [the DNZ you already have](/install/install#use-a-dnz-you-already-have), or `none`. |
+| `ZWARM_DNZ_SERVICE` | For `existing`: the DNZ service. Only needed if there is more than one. |
+| `ZWARM_DNZ_USERNAME`, `ZWARM_DNZ_PASSWORD` | For `existing`: a DNZ superadmin without two-factor sign-in. |
+| `ZWARM_CERT` | `letsencrypt` or `upload`. With `existing` also `http`: Let's Encrypt without a Cloudflare token. |
 | `ZWARM_CLOUDFLARE_TOKEN` | For `letsencrypt`. Needs **Zone Read** and **DNS Edit**. |
 | `ZWARM_AGREE` | `yes` if you agree to the [Let's Encrypt terms](https://letsencrypt.org/repository/). |
-| `ZWARM_EMAIL` | For `letsencrypt`, optional. |
+| `ZWARM_EMAIL` | For `letsencrypt` and `http`, optional. |
 | `ZWARM_CERT_FILE`, `ZWARM_KEY_FILE` | For `upload`: PEM files on this server. |
 | `ZWARM_DOMAIN` | The full domain for Zwarm, such as `zwarm.example.com`. |
 | `ZWARM_PUBLIC_IP` | The address visitors reach this server at. |

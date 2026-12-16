@@ -24,7 +24,8 @@ shows the reason. Your data and account stay as they are.
 
 <AccordionGroup>
   <Accordion title="Ports 80 and 443 are already in use">
-    DNZ Proxy needs both. See what uses them:
+    DNZ Proxy needs both. If DNZ itself uses them, you can [use that DNZ](/install/install#use-a-dnz-you-already-have).
+    Otherwise see what uses them:
 
     ```bash
     sudo ss -ltnp '( sport = :80 or sport = :443 )'

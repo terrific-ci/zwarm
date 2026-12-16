@@ -24,7 +24,8 @@ Penyebabnya ditampilkan. Data dan akun kamu tetap.
 
 <AccordionGroup>
   <Accordion title="Port 80 dan 443 sudah dipakai">
-    DNZ Proxy butuh keduanya. Lihat apa yang memakainya:
+    DNZ Proxy butuh keduanya. Kalau yang memakainya DNZ, kamu bisa
+    [memakai DNZ itu](/id/install/install#pakai-dnz-yang-sudah-ada). Kalau bukan, lihat apa yang memakainya:
 
     ```bash
     sudo ss -ltnp '( sport = :80 or sport = :443 )'

@@ -48,11 +48,13 @@ sudo docker run -d --name zwarm-agent --restart always --privileged --pid host \
 | `ZWARM_ADVERTISE_IP` | Alamat server ini yang dihubungi server lain. |
 | `ZWARM_SWARM_NAME` | Nama yang tampil di Zwarm. Bawaannya nama server. |
 | `ZWARM_PORT` | Port yang dibuka Zwarm. Bawaannya `8080`. |
-| `ZWARM_PROXY` | `dnz` untuk domain lewat DNZ Proxy, atau `none`. |
-| `ZWARM_CERT` | `letsencrypt` atau `upload`. |
+| `ZWARM_PROXY` | `dnz` untuk memasang DNZ Proxy dan memakai domain, `existing` untuk memakai [DNZ yang sudah ada](/id/install/install#pakai-dnz-yang-sudah-ada), atau `none`. |
+| `ZWARM_DNZ_SERVICE` | Untuk `existing`: service DNZ-nya. Hanya perlu kalau lebih dari satu. |
+| `ZWARM_DNZ_USERNAME`, `ZWARM_DNZ_PASSWORD` | Untuk `existing`: superadmin DNZ tanpa verifikasi dua langkah. |
+| `ZWARM_CERT` | `letsencrypt` atau `upload`. Dengan `existing` juga `http`: Let's Encrypt tanpa token Cloudflare. |
 | `ZWARM_CLOUDFLARE_TOKEN` | Untuk `letsencrypt`. Butuh **Zone Read** dan **DNS Edit**. |
 | `ZWARM_AGREE` | `yes` kalau kamu menyetujui [ketentuan Let's Encrypt](https://letsencrypt.org/repository/). |
-| `ZWARM_EMAIL` | Untuk `letsencrypt`, boleh kosong. |
+| `ZWARM_EMAIL` | Untuk `letsencrypt` dan `http`, boleh kosong. |
 | `ZWARM_CERT_FILE`, `ZWARM_KEY_FILE` | Untuk `upload`: berkas PEM di server ini. |
 | `ZWARM_DOMAIN` | Domain lengkap untuk Zwarm, misalnya `zwarm.example.com`. |
 | `ZWARM_PUBLIC_IP` | Alamat server ini yang dituju pengunjung. |
