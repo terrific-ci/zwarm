@@ -19,6 +19,24 @@ sampai server kembali, karena datanya tidak ada di tempat lain.
 
 Pastikan server menyala dan port 7946 terbuka, lalu pilih **Cek sekarang**.
 
+### Saat server kembali
+
+Server yang terputus sering kali masih menyala. Tanpa pengaman, Docker menyalakan salinan baru sebuah database
+sebelum yang lama berhenti. Selama beberapa detik keduanya menulis ke data yang sama, dan baris yang sudah tersimpan
+bisa hilang.
+
+Zwarm mencegahnya. Server itu tidak menerima salinan baru sampai salinan lamanya berhenti, jadi database menyala
+beberapa detik lebih lambat. Semuanya berjalan sendiri. Selama itu, `docker node ls` menampilkan servernya sebagai
+`Pause`.
+
+Kalau Zwarm sedang mati saat server kembali, database di sana menunggu sampai Zwarm menyala lagi. Untuk membukanya
+tanpa Zwarm, jalankan `docker node update --availability active <server>` di server pengendali.
+
+<Warning>
+  Server tempat Zwarm berjalan tidak ikut terlindungi, karena Zwarm ikut terputus bersamanya. Kalau bisa, taruh
+  database penting di server lain.
+</Warning>
+
 ## Kosongkan server
 
 Lakukan ini sebelum mematikan atau memperbaiki server. Buka menu server, lalu pilih **Kosongkan server**.
