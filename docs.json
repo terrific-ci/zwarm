@@ -127,6 +127,7 @@
                 "pages": [
                   "releases/connect",
                   "releases/automatic",
+                  "releases/gradual",
                   "releases/previews"
                 ]
               },
@@ -250,6 +251,7 @@
                 "pages": [
                   "id/releases/connect",
                   "id/releases/automatic",
+                  "id/releases/gradual",
                   "id/releases/previews"
                 ]
               },
