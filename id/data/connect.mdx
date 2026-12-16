@@ -15,6 +15,69 @@ Kalau ingin mengisinya sendiri, salin alamatnya dan tambahkan ke
 [secret dan variable](/id/services/secrets-and-variables) service. Alamat yang disalin tidak berisi password.
 Password-nya ada di secret yang namanya tertulis di sebelahnya.
 
+### Nama variabel
+
+Kalau service belum punya sambungan ke database ini, Zwarm menambahkan variabel berikut:
+
+| Mesin | Variabel |
+| --- | --- |
+| PostgreSQL, MySQL, MariaDB | `DATABASE_URL` |
+| Redis, Valkey, Dragonfly | `REDIS_URL` |
+| Zee3 | `AWS_ENDPOINT_URL`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` |
+
+`DATABASE_URL` dan `REDIS_URL` berisi alamat lengkap, termasuk password. App-mu tinggal membacanya:
+
+```js
+const pool = new Pool({ connectionString: process.env.DATABASE_URL })
+```
+
+### Pakai nama sendiri
+
+Kalau service sudah punya variabel untuk database ini, Zwarm memakai nama yang sudah ada. Yang diganti hanya
+username dan password.
+
+**Satu alamat lengkap** boleh bernama apa saja. Zwarm mengenalinya dari nilainya, yang harus memuat alamat
+database dan username, misalnya `postgres://sementara:sementara@toko_postgres:5432/toko`.
+
+**Variabel terpisah** boleh berawalan apa saja, asal awalan ketiganya sama dan akhirannya salah satu dari ini:
+
+| Isi | Akhiran yang dikenali |
+| --- | --- |
+| Alamat | `HOST`, `HOSTNAME`, `SERVER`, `ADDRESS`, `ADDR`, `ENDPOINT`, `URL` |
+| Username | `USERNAME`, `USER`, `LOGIN`, `ACCESS_KEY_ID`, `ACCESS_KEY` |
+| Password | `PASSWORD`, `PASSWD`, `PASS`, `SECRET_ACCESS_KEY`, `SECRET_KEY` |
+
+Untuk menyiapkannya di app baru:
+
+<Steps>
+  <Step title="Tambahkan variabelnya di app">
+    Di tab **Secrets and Variables** milik app, tambahkan nama yang dibaca kodemu. Isi alamat database yang
+    benar, lalu isi sementara untuk username dan password:
+
+    ```env
+    DB_HOST=toko_postgres
+    DB_PORT=5432
+    DB_DATABASE=toko
+    DB_USERNAME=sementara
+    DB_PASSWORD=sementara
+    ```
+
+    Alamat dan nama database ada di tab **Ringkasan** database, pilihan **Di dalam swarm**.
+    Jangan pakai nama akun yang asli sebagai isi sementara. Zwarm akan menganggap app sudah tersambung dan
+    menyembunyikan tombol **Sambungkan**.
+  </Step>
+  <Step title="Terapkan">
+    Pilih **Terapkan**. App belum bisa masuk ke database sampai langkah berikutnya selesai.
+  </Step>
+  <Step title="Sambungkan">
+    Di tab **Akun database** milik database, pilih **Sambungkan** pada akunnya, lalu pilih app-nya. Zwarm
+    mengganti kedua isi sementara itu.
+  </Step>
+</Steps>
+
+Kalau muncul **Env service itu tidak bisa dibaca**, Zwarm menemukan alamatnya tetapi tidak menemukan username
+atau password-nya. Periksa akhiran di atas.
+
 ## Tiga jalan masuk
 
 | Alamat | Untuk | Yang terlihat dari luar |
