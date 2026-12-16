@@ -6,13 +6,42 @@ rss: true
 
 {/* Written by the Zwarm release workflow on every release. Edits here are overwritten. */}
 
-The latest release is **v1.1.0**, released December 15, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
+The latest release is **v1.2.0**, released December 16, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
 
 ```bash
-docker pull terrificci/zwarm:1.1.0
+docker pull terrificci/zwarm:1.2.0
 ```
 
-<Update label="v1.1.0" description="December 15, 2026" tags={["Latest"]}>
+<Update label="v1.2.0" description="December 16, 2026" tags={["Latest"]}>
+
+
+### New
+
+- **Domain checks:** Zwarm opens each domain every minute the way a visitor would, and tells you why when it can't be opened, even if the containers look healthy.
+- **Size suggestions:** Zwarm watches the highest memory and CPU use of every copy and suggests limits that fit, with a button to apply them. If a service ran out of memory, it suggests a higher limit right away.
+- **Settings history:** see who changed which setting of a service, also when it happened outside Zwarm, and put earlier settings back. You first see exactly what will change, and secret values stay hidden.
+- **Scheduled tasks:** run a command in a service every few minutes, hourly, daily or weekly. See the output of the last 30 runs, set a time limit, and get a message when a task fails.
+- **Previews for pull requests:** every pull or merge request of a connected service can get its own temporary address, updated on each push and removed when it closes. Off by default. Forks wait for your approval, and you choose which variables a preview receives.
+- **Look inside a database:** open tables, run read-only queries and find the slow ones in PostgreSQL, MySQL and MariaDB, from the new Data tab. The database itself enforces read-only.
+- **Move a service with its data:** move a database, cache or storage service to another server. Zwarm copies the data, checks that it is identical, then starts the service there. If anything fails, it runs on the old server again.
+- **Empty a server without losing the database:** when you empty a server, choose where its databases go. They move with their data first.
+- **Database backups:** PostgreSQL, MySQL and MariaDB can be backed up on a schedule to Zee3 or any S3 storage, with optional encryption. Restore into a new service or over the current data. Zwarm also makes a backup before it changes a database version.
+- **Notes on services:** leave a short note such as "don't restart during working hours". Everyone sees it on the service, and Zwarm can ask before anyone restarts, updates, or deletes it.
+- **Managers and workers in the installer:** installing on a swarm you already have lists every server with its role, and tells you which server Zwarm stays on.
+
+### Fixed
+
+- **Server memory:** signing in no longer leaves tens of MB behind in Zwarm, and many sign-ins at once no longer use up the RAM.
+- **Lighter in the browser:** dialogs no longer stay in the browser's memory after you close them.
+- **Failed copies on smaller screens:** the table of copies shows the reason again when a copy fails.
+- **Older agents:** moves, backups, queries and scheduled tasks say right away when a server's Zwarm agent is too old, instead of waiting for minutes.
+- **Deleting a service:** its database accounts, stored passwords and backup schedule are removed too. A database can't be deleted while it's being backed up.
+- **False alerts:** no more "disk has room again" after Zwarm restarts, or "update failed" after you turn a service off mid-update.
+- **Add server:** the command uses the Zwarm version that is running, even when it was installed with a fixed version.
+
+</Update>
+
+<Update label="v1.1.0" description="December 15, 2026">
 
 
 ### New

@@ -6,13 +6,42 @@ rss: true
 
 {/* Ditulis otomatis setiap Zwarm dirilis. Perubahan di sini akan tertimpa. */}
 
-Rilis terbaru adalah **v1.1.0**, terbit 15 Desember 2026. Kalau Zwarm sudah berjalan, perbarui lewat tombol di sidebar-nya. Image-nya:
+Rilis terbaru adalah **v1.2.0**, terbit 16 Desember 2026. Kalau Zwarm sudah berjalan, perbarui lewat tombol di sidebar-nya. Image-nya:
 
 ```bash
-docker pull terrificci/zwarm:1.1.0
+docker pull terrificci/zwarm:1.2.0
 ```
 
-<Update label="v1.1.0" description="15 Desember 2026" tags={["Terbaru"]}>
+<Update label="v1.2.0" description="16 Desember 2026" tags={["Terbaru"]}>
+
+
+### Baru
+
+- **Cek domain:** tiap menit Zwarm membuka semua domain seperti pengunjung, lalu mengabari beserta penyebabnya kalau tidak bisa dibuka, walau container-nya terlihat sehat.
+- **Saran ukuran:** Zwarm mengamati pemakaian memori dan CPU tertinggi tiap salinan, lalu menyarankan batas yang pas, lengkap dengan tombol untuk memasangnya. Service yang kehabisan memori langsung disarankan batas yang lebih besar.
+- **Riwayat pengaturan:** lihat siapa mengubah pengaturan apa di tiap service, juga yang diubah di luar Zwarm, lalu kembalikan pengaturan lama. Kamu melihat dulu persis apa yang akan berubah, dan nilai secret tetap tersembunyi.
+- **Tugas terjadwal:** jalankan perintah di sebuah service tiap beberapa menit, tiap jam, harian, atau mingguan. Lihat keluaran 30 jalan terakhir, atur batas waktunya, dan dapat kabar saat tugas gagal.
+- **Pratinjau per pull request:** setiap pull atau merge request dari service yang tersambung bisa punya alamat sementara sendiri, ikut tiap push dan hilang setelah ditutup. Bawaannya mati. Fork menunggu izinmu, dan kamu yang memilih variabel mana yang ikut.
+- **Lihat isi database:** buka tabel, jalankan query yang hanya membaca, dan temukan yang lambat di PostgreSQL, MySQL, dan MariaDB lewat tab Data yang baru. Databasenya sendiri yang menjaga supaya tidak ada yang berubah.
+- **Pindahkan service dan datanya:** pindahkan database, cache, atau storage ke server lain. Zwarm menyalin datanya, memastikan isinya sama persis, lalu menyalakannya di sana. Kalau ada yang gagal, service berjalan lagi di server lama.
+- **Kosongkan server tanpa mematikan database:** saat mengosongkan server, pilih tujuan untuk database-nya. Database dipindah dulu bersama datanya.
+- **Cadangan database:** PostgreSQL, MySQL, dan MariaDB bisa dicadangkan terjadwal ke Zee3 atau penyimpanan S3 lain, dengan enkripsi opsional. Pulihkan ke service baru atau gantikan isi yang sekarang. Zwarm juga mencadangkan sebelum versi database diganti.
+- **Catatan di service:** tinggalkan pesan singkat seperti "jangan direstart saat jam kerja". Semua orang melihatnya di service itu, dan Zwarm bisa bertanya dulu sebelum service-nya direstart, diperbarui, atau dihapus.
+- **Manager dan worker di pemasang:** saat dipasang di swarm yang sudah ada, pemasang menampilkan semua server beserta perannya, dan memberi tahu Zwarm menetap di server mana.
+
+### Diperbaiki
+
+- **Memori server:** login tidak lagi menyisakan puluhan MB memori di Zwarm, dan banyak login serentak tidak lagi menghabiskan RAM.
+- **Lebih ringan di browser:** dialog tidak lagi tertinggal di memori browser setelah ditutup.
+- **Salinan gagal di layar kecil:** tabel salinan kembali menampilkan penyebabnya saat ada salinan yang gagal.
+- **Agen versi lama:** pindah, cadangan, query, dan tugas terjadwal langsung memberi tahu kalau agen Zwarm di servernya terlalu lama, tanpa menunggu bermenit-menit.
+- **Hapus service:** akun database, password yang disimpan, dan jadwal cadangannya ikut dihapus. Database yang sedang dicadangkan tidak bisa dihapus.
+- **Kabar palsu:** tidak ada lagi kabar disk longgar setelah Zwarm dimulai ulang, atau update gagal setelah service dimatikan di tengah update.
+- **Tambah server:** perintahnya memakai versi Zwarm yang sedang berjalan, walau dulu dipasang dengan versi tertentu.
+
+</Update>
+
+<Update label="v1.1.0" description="15 Desember 2026">
 
 
 ### Baru
