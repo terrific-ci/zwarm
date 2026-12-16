@@ -1,0 +1,50 @@
+---
+title: "Pencarian cepat"
+description: "Tekan Cmd+K atau Ctrl+K untuk menuju service, server, domain, atau halaman apa pun, atau memulai tindakan."
+---
+
+Tekan <kbd>Cmd</kbd>+<kbd>K</kbd> di Mac, atau <kbd>Ctrl</kbd>+<kbd>K</kbd> di perangkat lain. Bisa juga lewat
+**Cari** di sidebar, atau kaca pembesar di bagian atas pada ponsel.
+
+Sebelum kamu mengetik, yang tampil adalah service yang perlu dicek, yang terakhir kamu buka di peramban ini, dan
+beberapa tindakan umum.
+
+## Yang bisa diketik
+
+| Ketik | Hasilnya |
+| --- | --- |
+| `checkout` | Service-nya, dengan log, mulai ulang, dan jalan pintas lain di bawahnya |
+| `postgres cadangan` | Tab **Cadangan** di service itu |
+| `mulai ulang storefront` | Pertanyaan mulai ulang untuk service itu |
+| `wrk-01` | Server itu |
+| `toko.example.com` | Domainnya, dan tautan untuk membukanya |
+| `firewall` | Halamannya di Zwarm |
+| `tema gelap` | Langsung berganti |
+
+Urutan kata bebas, salah ketik ringan tidak masalah, dan kata bahasa Indonesia maupun Inggris bisa dipakai apa pun
+bahasa yang kamu pilih. Jaringan, layanan luar, pengguna, pengaturanmu, dokumentasi ini, serta secret dan variable
+juga bisa dicari menurut namanya. Nilainya tidak pernah ditampilkan.
+
+## Tindakan tetap bertanya dulu
+
+Tindakan yang bisa mengganggu service atau server hanya membuka pertanyaan yang biasa, lengkap dengan
+[catatan service](/id/services/overview) kalau ada. Tidak ada yang berjalan sebelum kamu setuju. **Cadangkan
+sekarang** langsung dimulai, karena service-nya tetap berjalan.
+
+## Tombol
+
+| Tombol | Fungsinya |
+| --- | --- |
+| <kbd>↑</kbd> <kbd>↓</kbd> | Memilih hasil |
+| <kbd>Enter</kbd> | Membukanya |
+| <kbd>Cmd</kbd>+<kbd>Enter</kbd> atau <kbd>Ctrl</kbd>+<kbd>Enter</kbd> | Membuka halaman di tab baru |
+| <kbd>Esc</kbd> | Menutup, kembali ke tempat semula |
+
+Pintasannya tidak aktif di terminal server, editor YAML, dan editor query, karena di sana tombol itu sudah punya
+arti, juga selama jendela lain terbuka, supaya isianmu di sana tidak hilang.
+
+## Siapa melihat apa
+
+Pencarian hanya menampilkan yang boleh dibuka [role](/id/team/users-and-roles)-mu. Pengelola service dan Pelihat dengan
+service pilihan tidak melihat nama service lain. Jaringan, layanan luar, pengguna, serta secret dan variable bersama
+hanya muncul untuk Pemilik dan Admin.
