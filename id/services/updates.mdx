@@ -35,6 +35,9 @@ perlu ditangani. Baca log salinan yang gagal di halaman service, lalu pilih **La
 **Rilis terakhir** di halaman service berisi versi yang pernah dipakai. Pilih **Kembali ke …** untuk
 memasangnya lagi. Salinannya diganti satu per satu.
 
+Cara ini hanya mengganti versinya. Untuk mengembalikan memori, variable, domain, atau pengaturan lain, pakai
+[Riwayat pengaturan](/id/services/history).
+
 [Pembersihan disk](/id/servers/storage) menyisakan dua versi terakhir tiap image, jadi kamu selalu bisa kembali
 satu langkah.
 
@@ -57,7 +60,8 @@ Image yang tidak mencatat versinya, seperti Grafana, Prometheus, Kafka, dan Word
 `grafana/grafana:12.3.0`, bukan `latest`.
 
 Pilih patch-nya untuk melihat apa yang akan terjadi, termasuk service mana yang tidak bisa menghubunginya
-sementara waktu. Kalau versi baru tidak bisa menyala, versi lama dijalankan lagi.
+sementara waktu. Kalau versi baru tidak bisa menyala, versi lama dijalankan lagi. Kalau
+[cadangan](/id/data/backups) service itu menyala, Zwarm mencadangkannya dulu.
 
 <Warning>
   Versi utama PostgreSQL yang baru tidak bisa membaca data lama. Zwarm tidak memasangnya langsung. Pasang

@@ -1,0 +1,76 @@
+---
+title: "Settings history"
+description: "See who changed which setting of a service, compare it with now, and put earlier settings back."
+---
+
+Every time the settings of a service change, Zwarm keeps a copy. Open a service and choose **History** to
+see who changed what, newest first. Each save is one entry, in the same words as the edit form: *Memory
+limit 512 MB to 1 GB*, *Domain shop.example.com added*, *Variable LOG_LEVEL changed*.
+
+Changes made without Zwarm, such as `docker service update` on a server, are in the list too, marked
+**Outside Zwarm**. Zwarm notices them within about a minute, or right away when you open the page.
+Restarts aren't listed, because they change no setting.
+
+## Put earlier settings back
+
+1. Choose **Go back to here** next to an entry. You see every setting that differs from now, and what it
+   becomes.
+2. Check the list and choose **Put back**. Copies are replaced the way you set under
+   [Copies and updates](/services/updates). If only the number of copies changes, nothing restarts.
+
+Right after you save a change, **Undo** in the message at the bottom opens the same comparison with the
+settings from before.
+
+Putting settings back is recorded as a new entry, so you can undo it the same way. Zwarm runs the same
+checks as for a normal change: whether the copies fit, and whether the image, ports and domains are still
+available.
+
+### The version stays, unless you ask
+
+Going back changes settings, not the version. If the version was different then, tick **Go back to version …
+too** to include it. To change only the version, use [Latest releases](/services/updates#go-back).
+
+### Data volumes
+
+If the earlier settings used another volume, the service will read its data from a different place. Zwarm
+names both volumes and asks you to tick **I understand, switch the volume** first. The current volume isn't
+deleted. Zwarm also warns you if the earlier volume is no longer on any server, because the service would
+start empty.
+
+If you [moved the service](/services/move) to another server since then, it stays on that server with the data it
+has there. Only the other settings go back.
+
+## Secrets and Global values
+
+Secret values are never shown. You only see that one was added, changed or removed. Going back does bring
+the old value back.
+
+Values from **Global** are linked by name. Going back links the name again, with the value it has today. If
+that name no longer exists, Zwarm tells you which one to create first.
+
+## What is kept
+
+The last 100 changes of each service, for up to 180 days. The last 10 always stay. Earlier settings are
+stored encrypted.
+
+The list starts when you install or [import](/services/import) a service with this version of Zwarm. For
+services you already had, it starts with the settings they have after the update.
+
+<Warning>
+  Deleting a service deletes its history too.
+</Warning>
+
+## Who can use it
+
+Everyone who can see the service can read its history and compare. Owners, Admins and Service managers can
+put settings back. Some entries include **Other options**: settings made with Docker that the edit form
+doesn't have. Only Owners and Admins can put those back.
+
+## When it isn't possible
+
+| Message | What to do |
+| --- | --- |
+| **… is no longer in Global** | Create the value again under [Secrets and Variables](/services/secrets-and-variables). |
+| **The file … no longer exists** | A config or secret file was removed from Docker. Create it again with the same name. |
+| **Another service now uses the domain …** | Take the domain off the other service first. |
+| **This service was just changed somewhere else** | Load the latest settings, then check the list again. |

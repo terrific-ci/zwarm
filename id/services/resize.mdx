@@ -1,0 +1,68 @@
+---
+title: "Saran ukuran"
+description: "Zwarm mengamati pemakaian tiap service yang sebenarnya, lalu menyarankan batas memori dan CPU yang pas."
+---
+
+Batas yang terlalu kecil membuat service dihentikan. Batas yang terlalu besar menahan memori yang tidak bisa
+dipakai service lain. Zwarm mencatat pemakaian tertinggi tiap salinan, lalu menyarankan ukurannya setelah
+datanya cukup.
+
+## Di mana melihatnya
+
+- **Service:** pemberitahuan berisi semua service yang sebaiknya diubah ukurannya, dan berapa memori yang
+  dilepas. Pilih **Lihat** untuk daftarnya.
+- **Di halaman service:** satu saran beserta alasannya, misalnya "Tertinggi 310 MB dalam 7 hari, batasnya
+  2 GB".
+- **Ubah → Server dan sumber daya:** **Pakai 512 MB** di bawah isian memasukkan angka yang disarankan.
+
+Tidak ada yang ditampilkan kalau ukurannya sudah pas.
+
+## Ubah ukuran
+
+Pilih **Ubah ukuran**. Zwarm menampilkan angka lama dan barunya, dan apa yang akan terjadi:
+
+| Salinan | Yang terjadi |
+| --- | --- |
+| Beberapa | Dimulai ulang satu per satu, juga kalau biasanya service ini diupdate beberapa sekaligus. |
+| Satu | Service berhenti sebentar. |
+| Satu, dan diatur menyalakan salinan baru dulu | Salinan baru menyala dulu, baru yang lama berhenti. |
+
+Perubahannya tercatat di **Pengguna → Aktivitas**, dengan angka sebelum dan sesudahnya. Pemilik, Admin, dan
+Pengelola service untuk service-nya sendiri bisa mengubah ukuran. Service yang dibuat di luar Zwarm perlu
+[diimpor](/id/services/import) dulu.
+
+## Berapa lama diamati
+
+| Service | Perlu |
+| --- | --- |
+| Kebanyakan service | 3 hari |
+| Database, cache, dan service lain yang menyimpan data, juga Java | 7 hari, supaya pekerjaan mingguan ikut terlihat |
+
+Sebelum itu, halaman service memberi tahu berapa lama lagi. Zwarm melihat paling lama 15 hari ke belakang. Menaikkan batas memori, mengurangi salinan, atau berganti ke
+image lain memulai hitungannya dari awal. Versi baru dari image yang sama tidak.
+
+Kehabisan memori tidak perlu menunggu: begitu Zwarm melihatnya, batas yang lebih besar langsung disarankan.
+
+## Yang disarankan
+
+- **Batas memori:** pemakaian tertinggi satu salinan ditambah kelonggaran, lebih banyak kalau pemakaiannya
+  sering melonjak. Diturunkan hanya kalau bedanya memang terasa.
+- **Memori disediakan:** mendekati pemakaian biasanya, dan tidak pernah lebih dari batasnya.
+- **Batas CPU:** dinaikkan kalau service sering tertahan. Tidak pernah diturunkan, karena batas CPU yang tidak
+  terpakai tidak mengambil apa pun dari service lain.
+
+Sarannya tidak pernah lebih dari yang muat di satu server. Kalau service butuh lebih dari itu, Zwarm
+memberitahukannya.
+
+<Note>
+  Pemakaian dibaca tiap 10 detik. Lonjakan yang lebih singkat bisa terlewat, karena itu selalu ada kelonggaran.
+</Note>
+
+## Database dan cache
+
+PostgreSQL, MySQL, Redis, Kafka, dan sejenisnya mengatur ukuran cache dari memori yang didapat. Zwarm
+berhati-hati dengan service seperti ini: batasnya diturunkan paling banyak setengah tiap kali, dan tidak
+pernah di bawah kebutuhan terkecil produknya.
+
+Ukuran cache yang ditulis di variable atau perintahnya, seperti `-Xmx` atau `shared_buffers`, dihormati.
+Ukuran yang ditulis di file config tidak terbaca Zwarm. Periksa itu sebelum menurunkan batasnya.

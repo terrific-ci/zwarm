@@ -23,10 +23,16 @@ Check that the server is on and that port 7946 is open, then choose **Check now*
 
 Do this before you turn a server off or repair it. Open the server's menu and choose **Empty server**.
 
-Zwarm first shows what will happen: which copies move and where to, which wait for room, and which
-databases go down because their data is only there. Data stays on the server and isn't deleted.
+Zwarm first shows what will happen: which copies move and where to, and which wait for room.
+
+Databases and other services that store data get a choice of server. Pick one, and Zwarm
+[moves the service with its data](/services/move) before emptying the server. Pick **Keep here, offline**,
+and the service is down until the server is back to work. If a move fails, the server isn't emptied.
 
 **Put back to work** lets the server take services again. Copies that moved stay where they are.
+
+If a service on the server has a [note](/services/overview#leave-a-note), Zwarm shows it before you empty,
+restart or remove the server.
 
 ## Restart a server
 
@@ -44,7 +50,7 @@ Zwarm stops you when removing a server would do damage:
 
 - It is the only manager, or too few managers would be left.
 - Zwarm itself runs on it.
-- A database has its only data there.
+- A database has its only data there. [Move it](/services/move) first.
 
 <Warning>
   If the server is off when you remove it, run `docker swarm leave` on it when it comes back.

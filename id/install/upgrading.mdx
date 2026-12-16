@@ -17,6 +17,9 @@ Setelah itu Zwarm:
 
 Service kamu tetap berjalan selama itu.
 
+Update belum bisa dimulai selama masih ada service yang sedang dipindah, atau database yang sedang dicadangkan atau
+dipulihkan.
+
 Kalau versi baru tidak bisa menyala, versi lama dinyalakan lagi dengan cadangannya.
 
 <Note>
@@ -32,7 +35,7 @@ Kalau kamu lebih suka memakai perintah, [cadangkan](#cadangkan-zwarm) dulu, lalu
 sudo docker service update --image terrificci/zwarm:latest zwarm_server
 ```
 
-Untuk satu versi tertentu, pakai nomornya, misalnya `terrificci/zwarm:1.1.0`.
+Untuk satu versi tertentu, pakai nomornya, misalnya `terrificci/zwarm:1.2.0`.
 
 <Warning>
   Memasang lewat pemasang? Jangan jalankan `zwarm.yml` di atasnya. Kunci ke servernya, port, dan domainnya akan
@@ -60,8 +63,8 @@ sudo docker service scale zwarm_server=1
 
 Service kamu tidak terpengaruh selama Zwarm mati.
 
-Yang dicadangkan hanya Zwarm. Data service kamu, misalnya isi database, tidak ikut. Cadangkan dengan alat
-masing-masing.
+Yang dicadangkan hanya Zwarm. Data service kamu, misalnya isi database, tidak ikut. Caranya
+ada di [Cadangkan database](/id/data/backups).
 
 ## Pulihkan
 

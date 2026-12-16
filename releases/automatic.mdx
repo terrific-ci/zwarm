@@ -107,6 +107,11 @@ A release fails if the new copies aren't ready after 15 minutes.
 If several pipelines finish close together, only the newest is installed. Pipelines that finished before
 you connected the repo are never installed by themselves.
 
+A [note](/services/overview#leave-a-note) on the service doesn't hold back automatic releases. To hold them back,
+turn off **Release automatically**.
+
+Pipelines of pull requests are never released. To try one before you merge, turn on [previews](/releases/previews).
+
 ## When something fails
 
 Open the release to see the job that failed, its log and the likely cause. From there you can re-run the

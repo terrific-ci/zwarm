@@ -1,0 +1,112 @@
+---
+title: "Restore a backup"
+description: "Restore a database into a new service or over the current one, in a new Zwarm, or by hand with psql and mysql."
+---
+
+Open the database service, then **Backups**, and choose **Restore** next to the backup you want. Only Owners
+and Admins can restore or download backups.
+
+## Into a new service
+
+This is the default. Zwarm creates a new service with the same image and settings, and fills it. The current
+one isn't touched, so you can check the data first.
+
+Passwords of the database's accounts are the ones from the moment of the backup. The main account
+(`postgres` or `root`, for example) keeps the password the original service has now.
+
+## Over the current data
+
+Choose **Replace what … holds** and type the service's name. Then Zwarm:
+
+1. Makes a fresh backup of what is there now.
+2. Reads the backup you chose from start to end, to be sure it is complete.
+3. Keeps apps out of the database, and replaces the data.
+
+Databases that aren't in the backup stay, and accounts keep the passwords they have now. If something goes wrong
+halfway, Zwarm puts the fresh backup back.
+
+When it's done, Zwarm compares databases, tables and accounts with the backup and shows what it found.
+In PostgreSQL, an account that got its access after the backup was made loses it, because access belongs to the
+tables that were replaced. Zwarm names those accounts, so you can set their access again.
+
+<Note>
+  TimescaleDB and PostGIS need an image with the same extension, so restore into the image the backup came
+  from.
+</Note>
+
+## In a new Zwarm
+
+Backups don't depend on the Zwarm that made them. Next to each one is a small file that describes it.
+
+1. Install Zwarm, then choose **Storage → Where backups are kept → Add a place**.
+2. Enter the same address, bucket and folder. Zwarm lists every backup it finds there.
+3. If they are encrypted, choose **Restore** on one, then **Enter the key**.
+
+## Restore without Zwarm
+
+A backup is a plain SQL file, compressed with gzip. Download it with the button next to it, or straight from
+your bucket:
+
+```text
+<folder>/zwarm-backups/<service>/20261215T190000Z-k3vd9x.sql.gz
+<folder>/zwarm-backups/<service>/20261215T190000Z-k3vd9x.sql.gz.json
+```
+
+The `.json` file says which database, image, size and SHA-256 belong to it.
+
+<Steps>
+  <Step title="Open an encrypted backup">
+    Skip this if the name doesn't end in `.age`. Install [age](https://github.com/FiloSottile/age), put the
+    key you saved in `key.txt`, then run:
+
+    ```bash
+    age -d -i key.txt -o backup.sql.gz backup.sql.gz.age
+    ```
+  </Step>
+  <Step title="Start an empty database">
+    Use the image from the `.json` file. For PostgreSQL:
+
+    ```bash
+    docker run -d --name restored -e POSTGRES_PASSWORD='<password>' postgres:17
+    ```
+
+    For MySQL:
+
+    ```bash
+    docker run -d --name restored -e MYSQL_ROOT_PASSWORD='<password>' mysql:8.4
+    ```
+
+    For MariaDB:
+
+    ```bash
+    docker run -d --name restored -e MARIADB_ROOT_PASSWORD='<password>' mariadb:11.4
+    ```
+
+    If the original used another main account, such as `POSTGRES_USER=app`, set the same one here.
+  </Step>
+  <Step title="Load the backup">
+    Wait until the database is ready. For PostgreSQL, with your main account after `-U`:
+
+    ```bash
+    gunzip -c backup.sql.gz | docker exec -i restored psql -X -q -o /dev/null -v ON_ERROR_STOP=1 -U postgres -d template1
+    ```
+
+    For MySQL:
+
+    ```bash
+    gunzip -c backup.sql.gz | docker exec -i restored sh -c 'mysql --binary-mode --default-character-set=utf8mb4 -u root -p"$MYSQL_ROOT_PASSWORD"'
+    ```
+
+    For MariaDB:
+
+    ```bash
+    gunzip -c backup.sql.gz | docker exec -i restored sh -c 'mariadb --binary-mode --default-character-set=utf8mb4 -u root -p"$MARIADB_ROOT_PASSWORD"'
+    ```
+  </Step>
+</Steps>
+
+The commands stop at the first error. To keep the data, add a volume to `docker run`.
+
+<Warning>
+  Loading a backup replaces the databases in it. Never point these commands at a database you still need.
+</Warning>

@@ -61,7 +61,7 @@ shows the reason. Your data and account stay as they are.
     there.
   </Accordion>
   <Accordion title="“This server is only a worker”">
-    Zwarm runs on a manager. Run the installer there.
+    Zwarm runs on a manager. Run the installer on one of the addresses in the message.
   </Accordion>
 </AccordionGroup>
 
@@ -76,6 +76,11 @@ shows the reason. Your data and account stay as they are.
     The agent isn't running, or can't reach Zwarm. Check its log. If it uses the wrong address, open
     Zwarm at an address the server can reach and run a new [add-server command](/servers/add).
   </Accordion>
+  <Accordion title="“The Zwarm agent on this server is an older version”">
+    The server was disconnected when Zwarm was updated, so it kept its old agent. Moves, queries, backups and
+    scheduled tasks need the new one. Run a new [add-server command](/servers/add) on that server. Its services
+    keep running.
+  </Accordion>
   <Accordion title="A server joins, then drops">
     Open `7946/tcp` and `7946/udp` on both servers. Services that can't reach each other across servers
     usually need `4789/udp`.
@@ -88,12 +93,14 @@ shows the reason. Your data and account stay as they are.
     ```
   </Accordion>
   <Accordion title="Copies are waiting for room">
-    No server has enough free memory for the amount each copy reserves. Lower **Memory per copy**, remove
+    No server has enough free memory for the amount each copy reserves. Check **Services** for
+    [services that reserve too much](/services/resize), lower **Memory per copy**, remove
     copies elsewhere, or [add a server](/servers/add).
   </Accordion>
   <Accordion title="“Out of memory”">
-    The service went over its memory limit and was stopped. Raise **Memory limit** under **Edit → Servers
-    and resources**. That page shows the highest use in the last 7 days.
+    The service went over its memory limit and was stopped. Its page suggests a higher limit: choose
+    **Resize**. You can also raise **Memory limit** yourself under **Edit → Servers and resources**. See
+    [Size suggestions](/services/resize).
   </Accordion>
   <Accordion title="One service can't reach another">
     Open **Network** and use **Check another connection**. It tries the address from every server the

@@ -54,6 +54,36 @@ server.
 Database punya cara sendiri untuk dibuka, dengan daftar IP yang boleh masuk. Lihat
 [Sambungkan ke database](/id/data/connect).
 
+## Apakah domainnya terbuka untuk pengunjung?
+
+Service bisa berjalan normal sementara domainnya tidak terbuka. Tiap menit Zwarm membuka semua domain dari service yang
+berjalan, seperti yang dilakukan pengunjung. Ini juga berlaku kalau kamu memakai proxy sendiri. Hasilnya ada di
+halaman service.
+
+Setelah dua kali gagal berturut-turut, domainnya muncul di daftar yang perlu ditangani di **Ringkasan**, dan kamu
+mendapat [notifikasi](/id/notifications/channels) beserta penyebabnya. Kanal yang memilih **Kembali normal** mendapat
+satu kabar lagi saat domainnya terbuka.
+
+| Penyebab | Yang perlu diperiksa |
+| --- | --- |
+| Alamatnya tidak ditemukan di DNS | Catatan DNS-nya terhapus, atau masa sewa domainnya habis. |
+| HTTPS-nya bermasalah | Sertifikatnya habis, untuk nama lain, atau bukan dari penerbit tepercaya. |
+| Sambungannya ditolak | Proxy tidak berjalan, atau domainnya mengarah ke server lain. |
+| Servernya tidak bisa dihubungi | Jaringan antara Zwarm dan alamat itu. |
+| Tidak menjawab dalam 15 detik | Firewall, atau service yang terlalu sibuk. |
+| Jawabannya galat 502 | Proxy tidak bisa mencapai service-nya, atau service-nya sendiri gagal. Begitu juga angka lain mulai dari 500. |
+
+Jawaban lain dianggap terbuka, misalnya halaman masuk, pengalihan, atau "tidak ditemukan".
+
+<Note>
+  Domain yang belum pernah terbuka dari server Zwarm hanya diberi petunjuk di halaman service. Mungkin domainnya memang
+  untuk jaringan sendiri, atau jaringanmu tidak mengizinkan server membuka alamat publiknya sendiri.
+</Note>
+
+Yang tidak dicek: domain dengan halaman perbaikan, domain wildcard (`*.example.com`), domain yang hanya mengalihkan,
+dan service yang mati atau sedang diperbarui. Zwarm juga tidak mengirim apa pun kalau server Zwarm sendiri yang
+kehilangan internet. Di log akses kamu, pengecekannya tercatat sebagai `Zwarm domain check`.
+
 ## Domain belum aktif?
 
 | Status | Yang perlu dilakukan |

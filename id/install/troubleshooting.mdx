@@ -62,7 +62,7 @@ Penyebabnya ditampilkan. Data dan akun kamu tetap.
     semua** di sana.
   </Accordion>
   <Accordion title="“Server ini hanya pekerja (worker)”">
-    Zwarm berjalan di pengendali. Jalankan pemasang di sana.
+    Zwarm berjalan di pengendali. Jalankan pemasang di salah satu alamat yang disebut di pesannya.
   </Accordion>
 </AccordionGroup>
 
@@ -78,6 +78,11 @@ Penyebabnya ditampilkan. Data dan akun kamu tetap.
     Zwarm di alamat yang bisa dihubungi server, lalu jalankan
     [perintah tambah server](/id/servers/add) yang baru.
   </Accordion>
+  <Accordion title="“Agen Zwarm di server ini masih versi lama”">
+    Server itu terputus saat Zwarm diperbarui, jadi agennya masih yang lama. Memindahkan service, query, cadangan, dan
+    tugas terjadwal membutuhkan yang baru. Jalankan [perintah tambah server](/id/servers/add) yang baru di server itu.
+    Service di sana tetap berjalan.
+  </Accordion>
   <Accordion title="Server tersambung lalu terputus">
     Buka `7946/tcp` dan `7946/udp` di kedua server. Kalau service di server berbeda tidak bisa saling
     menghubungi, biasanya `4789/udp` yang belum dibuka.
@@ -90,12 +95,14 @@ Penyebabnya ditampilkan. Data dan akun kamu tetap.
     ```
   </Accordion>
   <Accordion title="Salinan belum dapat tempat">
-    Tidak ada server dengan sisa memori sebesar yang disediakan untuk tiap salinan. Turunkan **Memori per
+    Tidak ada server dengan sisa memori sebesar yang disediakan untuk tiap salinan. Cek di **Service**
+    apakah ada [yang menyediakan terlalu banyak](/id/services/resize), turunkan **Memori per
     salinan**, kurangi salinan lain, atau [tambah server](/id/servers/add).
   </Accordion>
   <Accordion title="“Kehabisan memori”">
-    Service melewati batas memorinya lalu dihentikan. Naikkan **Batas memori** di **Ubah → Server dan sumber
-    daya**. Halaman itu menampilkan pemakaian tertinggi dalam 7 hari terakhir.
+    Service melewati batas memorinya lalu dihentikan. Halamannya menyarankan batas yang lebih besar: pilih
+    **Ubah ukuran**. Kamu juga bisa menaikkan sendiri **Batas memori** di **Ubah → Server dan sumber daya**.
+    Lihat [Saran ukuran](/id/services/resize).
   </Accordion>
   <Accordion title="Satu service tidak bisa menghubungi service lain">
     Buka **Jaringan**, lalu pakai **Cek sambungan lain**. Zwarm mencoba alamatnya dari semua server tempat

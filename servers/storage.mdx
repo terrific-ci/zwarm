@@ -22,8 +22,18 @@ Clean one server, a group of servers or all of them. Pick what goes:
 | Logs older than 7 days | Newer logs. Deleted logs can't be read again. |
 
 <Note>
-  Volumes are never deleted here, even when no service uses them.
+  This clean-up never deletes volumes, even when no service uses them.
 </Note>
+
+## Database backups
+
+The same page shows which databases are [backed up](/data/backups), and where the backups are kept.
+
+## Old data of moved services
+
+After you [move a service](/services/move), its old data stays on the old server. It's listed at the bottom
+of **Storage**, with the service it came from and the server it runs on now. Choose **Delete old data** when
+you no longer need it.
 
 ## Automatic cleanup
 

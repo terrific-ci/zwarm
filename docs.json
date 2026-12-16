@@ -78,7 +78,11 @@
                   "services/compose",
                   "services/import",
                   "services/updates",
+                  "services/resize",
+                  "services/history",
+                  "services/move",
                   "services/secrets-and-variables",
+                  "services/scheduled-tasks",
                   "services/logs"
                 ]
               },
@@ -86,7 +90,15 @@
                 "group": "Database accounts",
                 "pages": [
                   "data/accounts",
+                  "data/query",
                   "data/connect"
+                ]
+              },
+              {
+                "group": "Database backups",
+                "pages": [
+                  "data/backups",
+                  "data/restore"
                 ]
               },
               {
@@ -111,7 +123,8 @@
                 "group": "Releases from git",
                 "pages": [
                   "releases/connect",
-                  "releases/automatic"
+                  "releases/automatic",
+                  "releases/previews"
                 ]
               },
               {
@@ -185,7 +198,11 @@
                   "id/services/compose",
                   "id/services/import",
                   "id/services/updates",
+                  "id/services/resize",
+                  "id/services/history",
+                  "id/services/move",
                   "id/services/secrets-and-variables",
+                  "id/services/scheduled-tasks",
                   "id/services/logs"
                 ]
               },
@@ -193,7 +210,15 @@
                 "group": "Akun database",
                 "pages": [
                   "id/data/accounts",
+                  "id/data/query",
                   "id/data/connect"
+                ]
+              },
+              {
+                "group": "Cadangan database",
+                "pages": [
+                  "id/data/backups",
+                  "id/data/restore"
                 ]
               },
               {
@@ -218,7 +243,8 @@
                 "group": "Rilis dari git",
                 "pages": [
                   "id/releases/connect",
-                  "id/releases/automatic"
+                  "id/releases/automatic",
+                  "id/releases/previews"
                 ]
               },
               {

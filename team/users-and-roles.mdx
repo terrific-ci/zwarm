@@ -16,9 +16,16 @@ affecting the rest.
 | --- | --- | --- | --- | --- |
 | View status and logs | Yes | Yes | Chosen services | Chosen services |
 | Install, update and scale services | Yes | Yes | Chosen services | No |
+| Write [notes](/services/overview#leave-a-note) on services | Yes | Yes | Chosen services | No |
+| Add and run [scheduled tasks](/services/scheduled-tasks), and read their output | Yes | Yes | Chosen services | No |
 | Replace secrets and variables | Yes | Yes | Chosen services | No |
+| Turn on [previews](/releases/previews) and allow code from forks | Yes | Yes | Chosen services | No |
+| [Look inside databases](/data/query) | Yes | Yes | Chosen services | No |
+| See database backups and start one | Yes | Yes | Chosen services | See only |
+| Set up, restore, download and delete backups | Yes | Yes | No | No |
 | Domains, certificates, proxy, integrations | Yes | Yes | No | No |
 | Add, remove and secure servers | Yes | Yes | No | No |
+| Move a service with its data to another server | Yes | Yes | No | No |
 | Use server folders and kernel permissions | Yes | Yes | No | No |
 | Invite and manage users | Yes | Yes, not Owners | No | No |
 | Appoint Owners | Yes | No | No | No |
@@ -47,4 +54,9 @@ There must always be at least one active Owner.
 ## See who changed what
 
 The **Activity** tab lists every change with the time, the person and the service. Filter it by user, or
-search for an action. Things Zwarm did by itself are marked **Automatic**.
+search for an action. Owners and Admins see everyone's entries, others only their own. Things Zwarm did by itself
+are marked **Automatic**.
+
+Queries run on the [Data](/data/query) tab are listed with their text, which can contain personal data.
+
+For the exact settings before and after, open [History](/services/history) on the service page.

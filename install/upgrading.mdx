@@ -17,6 +17,9 @@ Zwarm then:
 
 Your services keep running the whole time.
 
+The update can't start while a service is being moved, or while a database is being backed up or
+restored.
+
 If the new version doesn't start, the old one comes back with the backup.
 
 <Note>
@@ -32,7 +35,7 @@ If you'd rather use the command line, [back up](#back-up-zwarm) first, then run 
 sudo docker service update --image terrificci/zwarm:latest zwarm_server
 ```
 
-For one exact version, use its number, such as `terrificci/zwarm:1.1.0`.
+For one exact version, use its number, such as `terrificci/zwarm:1.2.0`.
 
 <Warning>
   Did you use the installer? Don't deploy `zwarm.yml` over it. That drops the server Zwarm is pinned to, its
@@ -60,8 +63,8 @@ sudo docker service scale zwarm_server=1
 
 Your services aren't affected while Zwarm is stopped.
 
-This backs up Zwarm only. It doesn't include the data of your services, such as your databases. Back
-those up with their own tools.
+This backs up Zwarm only. It doesn't include the data of your services, such as your databases.
+[Back up a database](/data/backups) covers those.
 
 ## Restore
 
