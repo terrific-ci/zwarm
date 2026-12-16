@@ -137,7 +137,7 @@ docker_step() {
     fi
     say 'Installing Docker (a few minutes)…' 'Memasang Docker (beberapa menit)…'
     curl -fsSL https://get.docker.com -o "$TMP/docker.sh" || fail 'could not download get.docker.com' 'get.docker.com tidak bisa diunduh'
-    sh "$TMP/docker.sh" >"$TMP/docker.log" 2>&1 </dev/null || { tail -n 20 "$TMP/docker.log" >&2; fail 'Docker could not be installed; its last lines are above' 'Docker gagal dipasang; pesan terakhirnya ada di atas'; }
+    LC_ALL=C sh "$TMP/docker.sh" >"$TMP/docker.log" 2>&1 </dev/null || { reason "$TMP/docker.log" >&2; fail 'Docker could not be installed; the reason is above' 'Docker gagal dipasang; penyebabnya ada di atas'; }
     if have systemctl; then systemctl enable --now docker >/dev/null 2>&1 || true; fi
   else
     version=$(docker version --format '{{.Server.Version}}' 2>/dev/null) || fail 'Docker is installed but not running; start it with: systemctl start docker' 'Docker terpasang tapi tidak berjalan; nyalakan dengan: systemctl start docker'
@@ -154,6 +154,17 @@ docker_step() {
   ok "Docker $version" "Docker $version"
 }
 
+# 20 baris terakhir log, tanpa peringatan repo ganda dari apt, yang bisa puluhan baris dan menutupi error aslinya.
+# Error yang muncul lebih awal dari itu ikut ditampilkan di depan.
+reason() {
+  awk '/ is configured multiple times in / { next }
+    { l[++n] = $0 }
+    END { s = n > 20 ? n - 19 : 1
+      for (i = 1; i <= n; i++) if (i >= s || l[i] ~ /^(E|Err|Error|ERROR):/) print l[i] }' "$1"
+}
+
+update_failed() { fail 'Docker could not be updated; the reason is above. To go on without updating, run this again and keep Docker as it is' 'Docker gagal diperbarui; penyebabnya ada di atas. Untuk lanjut tanpa memperbarui, jalankan lagi dan biarkan Docker apa adanya'; }
+
 update_docker() {
   say 'Updating Docker…' 'Memperbarui Docker…'
   if have apt-get; then
@@ -162,9 +173,9 @@ update_docker() {
       if dpkg-query -W -f='${Status}' "$p" 2>/dev/null | grep -q 'ok installed'; then set -- "$@" "$p"; fi
     done
     [ $# -gt 0 ] || { warn 'Docker was not installed with apt; skipped' 'Docker tidak dipasang lewat apt; dilewati'; return; }
-    { apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --only-upgrade "$@"; } >"$TMP/docker.log" 2>&1 </dev/null || { tail -n 20 "$TMP/docker.log" >&2; fail 'the update failed' 'pembaruan gagal'; }
+    { LC_ALL=C apt-get update && LC_ALL=C DEBIAN_FRONTEND=noninteractive apt-get install -y --only-upgrade "$@"; } >"$TMP/docker.log" 2>&1 </dev/null || { reason "$TMP/docker.log" >&2; update_failed; }
   elif have dnf; then
-    dnf upgrade -y docker-ce docker-ce-cli containerd.io >"$TMP/docker.log" 2>&1 </dev/null || { tail -n 20 "$TMP/docker.log" >&2; fail 'the update failed' 'pembaruan gagal'; }
+    LC_ALL=C dnf upgrade -y docker-ce docker-ce-cli containerd.io >"$TMP/docker.log" 2>&1 </dev/null || { reason "$TMP/docker.log" >&2; update_failed; }
   else
     warn 'cannot update Docker on this system; skipped' 'Docker di sistem ini tidak bisa diperbarui dari sini; dilewati'; return
   fi
