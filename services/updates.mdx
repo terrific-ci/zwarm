@@ -68,6 +68,9 @@ Choose the patch to see what happens, including which services can't reach it in
 version doesn't start, the old one runs again. If the service has [backups](/data/backups) turned on, Zwarm
 makes one first.
 
+While it installs, the window shows each step, the one that is running, and how long it has taken so far. You
+can close it. The install keeps going, and Zwarm tells you when it's done.
+
 <Warning>
   A new major version of PostgreSQL can't read the old data. Zwarm doesn't install it directly. Install
   the new version as a new service, then move the data over.
