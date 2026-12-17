@@ -73,6 +73,7 @@
                 "group": "Services",
                 "pages": [
                   "services/overview",
+                  "services/dashboard",
                   "services/install",
                   "services/engines",
                   "services/edit",
@@ -201,6 +202,7 @@
                 "group": "Service",
                 "pages": [
                   "id/services/overview",
+                  "id/services/dashboard",
                   "id/services/install",
                   "id/services/engines",
                   "id/services/edit",

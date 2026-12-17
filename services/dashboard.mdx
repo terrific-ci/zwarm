@@ -1,0 +1,22 @@
+---
+title: "Dashboard"
+description: "Every number you check most on one page: swarm usage, the heaviest services, servers and what needs attention."
+---
+
+**Dashboard** in the sidebar gathers what you usually look up across several pages. Everyone can open it, and
+it only shows the services your role can see. The numbers update as Zwarm reads the swarm.
+
+## On the page
+
+| Part | Shows |
+| --- | --- |
+| CPU, RAM, Network, Disk | Usage of the whole swarm, with the last hour as a small chart. CPU is the average across servers. |
+| Needs attention | The same problems as the [overview map](/services/overview#the-overview-map), each with a button to fix it. |
+| Patches available | Services with a [newer patch](/services/updates), and versions that are no longer supported. |
+| Heaviest | The five services using the most CPU, RAM, network or data, with the most requests and the slowest answers. |
+| Servers | CPU, RAM, disk and network of each server, the busiest first, and how many copies run there. |
+| Busiest domains | Domains with the most requests per second. |
+
+Each number in **Heaviest** comes with what it means: CPU and RAM against the service's own limit, network as
+how much goes out, response time against what is usual for that service. It turns orange above 85% of the limit,
+or when answers are 50% slower than usual. Choose a service to open its page.
