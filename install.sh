@@ -36,7 +36,8 @@ VOLUME=zwarm_data
 AGENT=zwarm-agent
 NETWORK=dnz-apps
 TERMS=https://letsencrypt.org/repository/
-TOKENS=https://dash.cloudflare.com/profile/api-tokens
+# Formulir token Cloudflare yang nama dan izinnya sudah terisi: Zone Read dan DNS Edit.
+TOKENS='https://dash.cloudflare.com/profile/api-tokens?permissionGroupKeys=%5B%7B%22key%22%3A%22zone%22%2C%22type%22%3A%22read%22%7D%2C%7B%22key%22%3A%22dns%22%2C%22type%22%3A%22edit%22%7D%5D&accountId=%2A&zoneId=all&name=Zwarm'
 L=en TTY='' HIDDEN='' TMP=''
 
 # Rahasia dari environment dipindah ke variabel biasa, supaya tidak diwarisi perintah lain.
@@ -601,7 +602,7 @@ domain_free() {
 cloudflare_step() {
   UPLOAD=''
   if [ -z "$TOKEN" ]; then
-    say 'Create a token with the permissions Zone Read and DNS Edit:' 'Buat token dengan izin Zone Read dan DNS Edit:'
+    say 'Create the token here. The permissions are already filled in (Zone Read and DNS Edit):' 'Buat tokennya di sini. Izinnya sudah terisi (Zone Read dan DNS Edit):'
     printf '  %s%s%s\n' "$C" "$TOKENS" "$N"
   fi
   given=$TOKEN
