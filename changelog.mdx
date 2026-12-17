@@ -6,13 +6,29 @@ rss: true
 
 {/* Written by the Zwarm release workflow on every release. Edits here are overwritten. */}
 
-The latest release is **v1.4.1**, released December 17, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
+The latest release is **v1.5.0**, released December 17, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
 
 ```bash
-docker pull terrificci/zwarm:1.4.1
+docker pull terrificci/zwarm:1.5.0
 ```
 
-<Update label="v1.4.1" description="December 17, 2026" tags={["Latest"]}>
+<Update label="v1.5.0" description="December 17, 2026" tags={["Latest"]}>
+
+
+### New
+
+- **Automatic copies:** Zwarm adds copies of a service when they use too much CPU and removes them after 5 quiet minutes, between a minimum and maximum you choose. Turn it on from the service's page. Not for services that store data on their server.
+- **New sign-in page:** the Zwarm logo stands on a moving floor behind the form. Invite and reset links look the same.
+- **Installing a version is easier to follow:** you see the old and new version, the step that is running, and how long it has taken. Updating Zwarm, encrypting a network and getting a certificate show their steps the same way.
+- **Pages show their shape while loading,** instead of an empty page or "Loading".
+
+### Fixed
+
+- Your profile now stays at the bottom of the sidebar, even on a short screen.
+
+</Update>
+
+<Update label="v1.4.1" description="December 17, 2026">
 
 
 ### New
