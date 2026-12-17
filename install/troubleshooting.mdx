@@ -38,8 +38,8 @@ shows the reason. Your data and account stay as they are.
     The installer asks for another port. Without a terminal, set `ZWARM_PORT`, such as `8090`.
   </Accordion>
   <Accordion title="“Cloudflare refused this token”">
-    Copy the whole token again, or create a new one with the **Zone Read** and **DNS Edit** permissions. If the
-    token *cannot see any domain*, give it access to the zone of your domain.
+    Copy the whole token again, or [create a new one](https://dash.cloudflare.com/profile/api-tokens?permissionGroupKeys=%5B%7B%22key%22%3A%22zone%22%2C%22type%22%3A%22read%22%7D%2C%7B%22key%22%3A%22dns%22%2C%22type%22%3A%22edit%22%7D%5D&accountId=%2A&zoneId=all&name=Zwarm)
+    with the **Zone Read** and **DNS Edit** permissions. If the token *cannot see any domain*, give it access to the zone of your domain.
   </Accordion>
   <Accordion title="“The domain is already in use”">
     The name already has a record in Cloudflare that points somewhere else. Pick another subdomain, or remove the record

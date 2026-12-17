@@ -78,9 +78,12 @@ Choose where the HTTPS certificate comes from:
 
 | | Let's Encrypt | Your own certificate |
 | --- | --- | --- |
-| You need | Your domain on Cloudflare, and a [token](https://dash.cloudflare.com/profile/api-tokens) with the **Zone Read** and **DNS Edit** permissions | A certificate file with its full chain and a private key without a password, both PEM, on this server |
+| You need | Your domain on Cloudflare, and a [token](https://dash.cloudflare.com/profile/api-tokens?permissionGroupKeys=%5B%7B%22key%22%3A%22zone%22%2C%22type%22%3A%22read%22%7D%2C%7B%22key%22%3A%22dns%22%2C%22type%22%3A%22edit%22%7D%5D&accountId=%2A&zoneId=all&name=Zwarm) with the **Zone Read** and **DNS Edit** permissions | A certificate file with its full chain and a private key without a password, both PEM, on this server |
 | DNS record | Written for you | You point the domain to this server |
 | Renewal | Automatic | You upload a new one before it expires |
+
+The token link opens Cloudflare with the name and permissions filled in. Select **Continue to summary**, create the
+token, then paste it into the installer. To limit it to one domain, change **All zones** first.
 
 Check the IP address visitors reach this server at, then pick the domain and a subdomain, such as
 `zwarm.example.com`. With Let's Encrypt you also agree to its terms. The email address is optional.

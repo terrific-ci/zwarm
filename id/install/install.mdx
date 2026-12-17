@@ -77,9 +77,12 @@ Pilih asal sertifikat HTTPS-nya:
 
 | | Let's Encrypt | Sertifikat sendiri |
 | --- | --- | --- |
-| Yang dibutuhkan | Domain di Cloudflare, dan [token](https://dash.cloudflare.com/profile/api-tokens) dengan izin **Zone Read** dan **DNS Edit** | Berkas sertifikat lengkap dengan rantainya dan kunci privat tanpa password, keduanya PEM, di server ini |
+| Yang dibutuhkan | Domain di Cloudflare, dan [token](https://dash.cloudflare.com/profile/api-tokens?permissionGroupKeys=%5B%7B%22key%22%3A%22zone%22%2C%22type%22%3A%22read%22%7D%2C%7B%22key%22%3A%22dns%22%2C%22type%22%3A%22edit%22%7D%5D&accountId=%2A&zoneId=all&name=Zwarm) dengan izin **Zone Read** dan **DNS Edit** | Berkas sertifikat lengkap dengan rantainya dan kunci privat tanpa password, keduanya PEM, di server ini |
 | Catatan DNS | Dituliskan untukmu | Kamu arahkan sendiri domainnya ke server ini |
 | Perpanjangan | Otomatis | Kamu unggah yang baru sebelum berakhir |
+
+Link token itu membuka Cloudflare dengan nama dan izin yang sudah terisi. Pilih **Continue to summary**, buat
+tokennya, lalu tempel di pemasang. Untuk membatasinya ke satu domain, ubah dulu **All zones**.
 
 Periksa alamat IP yang dituju pengunjung, lalu pilih domain dan subdomainnya, misalnya `zwarm.example.com`. Untuk
 Let's Encrypt, kamu juga perlu menyetujui ketentuannya. Alamat email boleh kosong.

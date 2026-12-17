@@ -52,7 +52,7 @@ sudo docker run -d --name zwarm-agent --restart always --privileged --pid host \
 | `ZWARM_DNZ_SERVICE` | For `existing`: the DNZ service. Only needed if there is more than one. |
 | `ZWARM_DNZ_USERNAME`, `ZWARM_DNZ_PASSWORD` | For `existing`: a DNZ superadmin without two-factor sign-in. |
 | `ZWARM_CERT` | `letsencrypt` or `upload`. With `existing` also `http`: Let's Encrypt without a Cloudflare token. |
-| `ZWARM_CLOUDFLARE_TOKEN` | For `letsencrypt`. Needs **Zone Read** and **DNS Edit**. |
+| `ZWARM_CLOUDFLARE_TOKEN` | For `letsencrypt`. Needs **Zone Read** and **DNS Edit**. [Create one](https://dash.cloudflare.com/profile/api-tokens?permissionGroupKeys=%5B%7B%22key%22%3A%22zone%22%2C%22type%22%3A%22read%22%7D%2C%7B%22key%22%3A%22dns%22%2C%22type%22%3A%22edit%22%7D%5D&accountId=%2A&zoneId=all&name=Zwarm). |
 | `ZWARM_AGREE` | `yes` if you agree to the [Let's Encrypt terms](https://letsencrypt.org/repository/). |
 | `ZWARM_EMAIL` | For `letsencrypt` and `http`, optional. |
 | `ZWARM_CERT_FILE`, `ZWARM_KEY_FILE` | For `upload`: PEM files on this server. |
