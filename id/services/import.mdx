@@ -33,3 +33,9 @@ melihatnya, tetapi belum bisa mengubahnya. Impor supaya bisa diubah, diperbarui,
   menolak mengosongkannya supaya datanya aman.
 - **Proxy yang sudah ada** tetap berjalan. Lihat [Proxy](/id/access/proxy) untuk menyambungkan DNZ yang sudah
   kamu punya.
+- **Garis di peta Ringkasan** dibaca dari alamat di variable tiap service, misalnya `DB_HOST=postgres` atau
+  `postgres://…@postgres:5432`. Nama dari stack lain ikut dihitung kalau kedua service berbagi jaringan dan nama itu
+  alias di sana, seperti yang dibuat `docker stack deploy`. Alamat yang hanya ada di Docker secret atau berkas tidak
+  bisa dibaca, jadi garisnya tidak muncul.
+- **Domain** tidak dibaca dari proxy-mu. Selama service belum punya domain di Zwarm, tidak ada garis dari proxy
+  dan tidak ada gambar halaman depannya.
