@@ -11,8 +11,9 @@
 #   ZWARM_ADVERTISE_IP       address other servers reach this one at
 #   ZWARM_SWARM_NAME         name shown in Zwarm (default: this server's name)
 #   ZWARM_PORT               port Zwarm opens (default: 8080)
-#   ZWARM_PROXY              dnz or none
-#   ZWARM_CERT               letsencrypt or upload
+#   ZWARM_PROXY              dnz: install DNZ Proxy; existing: use the DNZ that already runs here; none: port only
+#   ZWARM_DNZ_SERVICE, ZWARM_DNZ_USERNAME, ZWARM_DNZ_PASSWORD    for existing: its service, and a superadmin in it
+#   ZWARM_CERT               letsencrypt or upload; with existing also http: Let's Encrypt without a Cloudflare token
 #   ZWARM_CLOUDFLARE_TOKEN   for letsencrypt; needs Zone Read and DNS Edit
 #   ZWARM_AGREE              yes: you agree to the Let's Encrypt terms
 #   ZWARM_EMAIL              for letsencrypt, optional
@@ -39,8 +40,8 @@ TOKENS=https://dash.cloudflare.com/profile/api-tokens
 L=en TTY='' HIDDEN='' TMP=''
 
 # Rahasia dari environment dipindah ke variabel biasa, supaya tidak diwarisi perintah lain.
-PASSWORD=${ZWARM_PASSWORD:-} TOKEN=${ZWARM_CLOUDFLARE_TOKEN:-}
-unset ZWARM_PASSWORD ZWARM_CLOUDFLARE_TOKEN
+PASSWORD=${ZWARM_PASSWORD:-} TOKEN=${ZWARM_CLOUDFLARE_TOKEN:-} DNZ_PASS=${ZWARM_DNZ_PASSWORD:-}
+unset ZWARM_PASSWORD ZWARM_CLOUDFLARE_TOKEN ZWARM_DNZ_PASSWORD
 
 if [ -t 1 ]; then B=$(printf '\033[1m') C=$(printf '\033[34m') D=$(printf '\033[2m') R=$(printf '\033[31m') Y=$(printf '\033[33m') N=$(printf '\033[0m'); else B='' C='' D='' R='' Y='' N=''; fi
 
@@ -265,6 +266,14 @@ explain() {
     bad_certificate) t 'the certificate or key is not a PEM file' 'sertifikat atau kuncinya bukan berkas PEM' ;;
     bad_swarm_name) t 'the swarm name may have 1 to 40 characters' 'nama swarm harus 1 sampai 40 karakter' ;;
     letsencrypt_terms) t "the Let's Encrypt terms must be accepted" "ketentuan Let's Encrypt harus disetujui" ;;
+    dnz_login) t 'DNZ rejected this username or password' 'DNZ menolak username atau password ini' ;;
+    dnz_locked) t 'too many failed sign-ins to DNZ; wait a few minutes' 'terlalu sering gagal masuk ke DNZ; tunggu beberapa menit' ;;
+    dnz_two_factor) t 'this account asks for a second code; use a DNZ superadmin without one' 'akun ini meminta kode kedua; pakai superadmin DNZ yang tanpa kode' ;;
+    dnz_password_change) t 'DNZ wants a new password for this account; sign in to DNZ once first' 'DNZ meminta password baru untuk akun ini; masuk ke DNZ dulu sekali' ;;
+    dnz_not_admin) t 'this account is not a superadmin in DNZ' 'akun ini bukan superadmin di DNZ' ;;
+    dnz_no_proxy) t 'this DNZ has no active DNZ Proxy yet' 'DNZ ini belum punya DNZ Proxy yang aktif' ;;
+    dnz_not_ready) t 'DNZ does not answer' 'DNZ tidak menjawab' ;;
+    route_exists) t 'DNZ already serves this domain; choose another, or remove it in DNZ' 'domain ini sudah diatur di DNZ; pilih yang lain, atau hapus dulu di DNZ' ;;
     *) cat "$TMP/error" ;;
   esac
 }
@@ -276,7 +285,9 @@ read_state() {
   UPLOAD=$(sed -n 's/^upload=//p' "$TMP/state")
   AGENT_TOKEN=$(sed -n 's/^token=//p' "$TMP/state")
   DNS=$(sed -n 's/^dns=//p' "$TMP/state")
+  EXISTING=$(sed -n 's/^existing=//p' "$TMP/state")
   PROBLEM=$(sed -n 's/^problem=//p' "$TMP/state")
+  if [ "$PROBLEM" = route_exists ]; then echo "$PROBLEM" >"$TMP/error"; PROBLEM=$(explain); fi
   rm -f "$TMP/state"
 }
 
@@ -297,31 +308,148 @@ port_step() {
   done
 }
 
+# Service DNZ di swarm ini, kecuali yang dipasang Zwarm. "dnz" yang punya API, "dnz-proxy" hanya penerima pengunjung.
+dnz_services() {
+  docker service ls --format '{{.Name}} {{.Image}}' | awk -v want="terrificci/$1" '
+    { i = $2; sub(/@.*/, "", i); sub(/:[^:\/]*$/, "", i); n = length(i) - length(want); if (i == want || (n > 0 && substr(i, n) == "/" want)) print $1 }' |
+    while read -r s; do
+      case $(docker service inspect -f '{{index .Spec.Labels "zwarm.dnz"}}|{{.Spec.TaskTemplate.ContainerSpec.Command}}' "$s") in
+        '|'*/dnz-proxy*) [ "$1" != dnz-proxy ] || echo "$s" ;;
+        '|'*) echo "$s" ;;
+      esac
+    done
+}
+
+# Container service ini di server ini.
+copy_of() { docker ps -q --filter "label=com.docker.swarm.service.name=$1" | head -n 1; }
+
+opens_web() { docker service inspect -f '{{if .Spec.EndpointSpec}}{{range .Spec.EndpointSpec.Ports}}{{println .PublishedPort}}{{end}}{{end}}' "$1" | grep -qxE '80|443'; }
+
+# Yang menerima pengunjung untuk DNZ ini: DNZ itu sendiri, atau service dnz-proxy. Sama dengan `proxy_service` di Zwarm.
+dnz_edge() {
+  EDGE=$1
+  opens_web "$1" || for e in $(dnz_services dnz-proxy); do if opens_web "$e"; then EDGE=$e; break; fi; done
+}
+
+# Mengisi DNZ_ALL dengan service DNZ yang bisa dipakai dari server ini, atau DNZ_NOTE kalau ada tapi tidak bisa.
+find_dnz() {
+  DNZ_ALL='' DNZ_NOTE=''
+  for s in $(dnz_services dnz); do
+    dnz_edge "$s"
+    if [ -n "$(copy_of "$s")" ] && [ -n "$(copy_of "$EDGE")" ]; then DNZ_ALL="${DNZ_ALL:+$DNZ_ALL }$s"; continue; fi
+    at=$(docker service ps -f desired-state=running --format '{{.Node}}' "$s" | sort -u | paste -sd, - | sed 's/,/, /g')
+    DNZ_NOTE=$(t "DNZ ($s) does not run on this server${at:+, but on $at}. Finish with the port, add that server in Zwarm, then choose Access → Proxy settings → Use an existing one." "DNZ ($s) tidak berjalan di server ini${at:+, tapi di $at}. Selesaikan dulu lewat port, tambahkan server itu di Zwarm, lalu pilih Akses → Atur proxy → Pakai yang sudah ada.")
+  done
+  if [ -n "$DNZ_ALL" ] || [ -n "$DNZ_NOTE" ]; then return 0; fi
+  # Container biasa atau Compose: Zwarm hanya mengatur DNZ yang menjadi service swarm.
+  if docker ps --format '{{.Image}}|{{.Label "com.docker.swarm.service.name"}}' | grep -qE '(^|/)terrificci/dnz(-proxy)?(:[^|]*)?(@[^|]*)?\|$'; then
+    DNZ_NOTE=$(t "DNZ runs here, but not as a swarm service, so Zwarm cannot manage it. Finish with the port, then point a domain to http://$NODE_IP:$PORT in DNZ." "DNZ berjalan di sini, tapi bukan sebagai service swarm, jadi Zwarm tidak bisa mengaturnya. Selesaikan dulu lewat port, lalu di DNZ arahkan domain ke http://$NODE_IP:$PORT.")
+  fi
+}
+
+# Jaringan tempat Zwarm bertemu DNZ; pilihannya sama dengan `sync::network` di Zwarm. Kosong kalau belum ada.
+dnz_network() {
+  dnz_edge "$1"
+  NETWORK='' JOIN=''
+  for n in $(docker service inspect -f '{{range .Spec.TaskTemplate.Networks}}{{println .Target}}{{end}}' "$EDGE"); do
+    case $(docker network inspect -f '{{.Driver}} {{.Name}}' "$n" 2>/dev/null) in
+      'overlay dnz-apps'*) NETWORK=$(docker network inspect -f '{{.Name}}' "$n"); return 0 ;;
+      'overlay '*) [ -n "$NETWORK" ] || NETWORK=$(docker network inspect -f '{{.Name}}' "$n") ;;
+      *) fail "$EDGE uses the server's own network, so it cannot reach services by name. Choose the port, then point a domain to http://$NODE_IP:$PORT in DNZ" "$EDGE memakai jaringan server langsung, jadi tidak bisa menghubungi service lewat namanya. Pilih port, lalu di DNZ arahkan domain ke http://$NODE_IP:$PORT" ;;
+    esac
+  done
+  if [ -n "$NETWORK" ]; then return 0; fi
+  NETWORK=dnz-apps JOIN=1
+  join="docker service update --network-add $NETWORK $EDGE"
+  docker network inspect "$NETWORK" >/dev/null 2>&1 || join="docker network create -d overlay --attachable $NETWORK && $join"
+  [ -n "$TTY" ] || fail "$EDGE is in no network yet. Adding one restarts it; do that first: $join" "$EDGE belum masuk jaringan mana pun. Menambahkannya memulai ulang $EDGE; lakukan dulu: $join"
+  warn "$EDGE is in no network yet. Zwarm adds one, which restarts it: its sites are away for a few seconds." "$EDGE belum masuk jaringan mana pun. Zwarm menambahkannya, dan $EDGE dimulai ulang: situsnya mati beberapa detik."
+  ask ZWARM_PROXY 'Continue? (y/n)' 'Lanjut? (y/t)' y
+  case $A in y|Y|yes|ya) ;; *) fail 'nothing was changed; run this again and choose the port' 'tidak ada yang diubah; jalankan lagi dan pilih port' ;; esac
+}
+
+# Bertanya ke API DNZ dari jaringan container-nya sendiri, jadi portnya tidak perlu terbuka.
+ask_dnz() { printf 'username=%s\npassword=%s\ndomain=%s\n' "$DNZ_USER" "$DNZ_PASS" "${1:-}" | docker run --rm -i --network "container:$(copy_of "$EXISTING")" --label zwarm.internal=true "$IMAGE" setup dnz >/dev/null 2>"$TMP/error"; }
+
+existing_step() {
+  EXISTING=${ZWARM_DNZ_SERVICE:-}
+  # shellcheck disable=SC2086
+  set -- $DNZ_ALL
+  if [ -z "$EXISTING" ]; then
+    EXISTING=$1
+    if [ $# -gt 1 ]; then
+      say 'Which DNZ?' 'DNZ yang mana?'
+      choose ZWARM_DNZ_SERVICE 1 "$@"
+      shift $((A - 1)); EXISTING=$1
+    fi
+  fi
+  case " $DNZ_ALL " in *" $EXISTING "*) ;; *) fail "$EXISTING is not a DNZ service on this server" "$EXISTING bukan service DNZ di server ini" ;; esac
+  dnz_network "$EXISTING"
+  DNZ_USER=${ZWARM_DNZ_USERNAME:-} given=$DNZ_PASS
+  say "Sign in to DNZ ($EXISTING) with a superadmin account. Zwarm keeps it encrypted." "Masuk ke DNZ ($EXISTING) dengan akun superadmin. Zwarm menyimpannya terenkripsi."
+  while :; do
+    [ -n "$DNZ_USER" ] || { ask ZWARM_DNZ_USERNAME 'DNZ username' 'Username DNZ' admin; DNZ_USER=$A; }
+    [ -n "$DNZ_PASS" ] || { ask_hidden ZWARM_DNZ_PASSWORD 'DNZ password' 'Password DNZ'; DNZ_PASS=$A; }
+    if ask_dnz; then break; fi
+    [ -z "$given" ] || fail "$(explain)" "$(explain)"
+    warn "$(explain)" "$(explain)"; DNZ_USER=${ZWARM_DNZ_USERNAME:-} DNZ_PASS=''
+  done
+  ok "Signed in to $EXISTING" "Masuk ke $EXISTING"
+}
+
+# Domain yang sudah diatur di DNZ tidak ditimpa.
+route_free() {
+  if [ "$PROXY" != existing ] || ask_dnz "$DOMAIN"; then return 0; fi
+  [ -z "${ZWARM_DOMAIN:-}" ] || fail "$(explain)" "$(explain)"
+  warn "$(explain)" "$(explain)"; return 1
+}
+
 proxy_step() {
   title 'How will you open Zwarm?' 'Lewat apa Zwarm dibuka?'
   choice=${ZWARM_PROXY:-}
+  find_dnz
   if [ -z "$choice" ]; then
-    choose ZWARM_PROXY 1 "$(t 'Your own domain with HTTPS, through DNZ Proxy' 'Domain sendiri dengan HTTPS, lewat DNZ Proxy')" "$(t "Port $PORT only, no domain" "Port $PORT saja, tanpa domain")"
-    if [ "$A" = 1 ]; then choice=dnz; else choice=none; fi
+    if [ -n "$DNZ_ALL" ]; then
+      first=existing
+      choose ZWARM_PROXY 1 "$(t 'Your own domain with HTTPS, through the DNZ that already runs here' 'Domain sendiri dengan HTTPS, lewat DNZ yang sudah berjalan di sini')" "$(t "Port $PORT only, no domain" "Port $PORT saja, tanpa domain")"
+    else
+      first=dnz
+      choose ZWARM_PROXY 1 "$(t 'Your own domain with HTTPS, through DNZ Proxy' 'Domain sendiri dengan HTTPS, lewat DNZ Proxy')" "$(t "Port $PORT only, no domain" "Port $PORT saja, tanpa domain")"
+    fi
+    if [ "$A" = 1 ]; then choice=$first; else choice=none; fi
   fi
   PROXY=own
   case $choice in
-    dnz) ;;
+    dnz) ports_free || return 0 ;;
+    existing)
+      [ -n "$DNZ_ALL" ] || fail "${DNZ_NOTE:-$(t 'no DNZ service was found in this swarm' 'tidak ada service DNZ di swarm ini')}" "${DNZ_NOTE:-$(t 'no DNZ service was found in this swarm' 'tidak ada service DNZ di swarm ini')}"
+      existing_step ;;
     none|own) return 0 ;;
-    *) fail 'ZWARM_PROXY is dnz or none' 'ZWARM_PROXY diisi dnz atau none' ;;
+    *) fail 'ZWARM_PROXY is dnz, existing or none' 'ZWARM_PROXY diisi dnz, existing, atau none' ;;
   esac
+  PROXY=$choice
+  address_step
+}
+
+# DNZ Proxy yang baru butuh kedua port ini. Gagal berarti lanjut lewat port saja.
+ports_free() {
   used=''
   if busy 80; then used=80; fi
   if busy 443; then used="${used:+$used, }443"; fi
   if [ -n "$used" ]; then
-    [ -z "${ZWARM_PROXY:-}" ] || fail "DNZ Proxy needs ports 80 and 443; in use: $used" "DNZ Proxy butuh port 80 dan 443; yang sudah dipakai: $used"
+    if [ -n "${ZWARM_PROXY:-}" ]; then
+      [ -z "$DNZ_ALL" ] || fail "DNZ already runs here ($DNZ_ALL); set ZWARM_PROXY=existing to use it" "DNZ sudah berjalan di sini ($DNZ_ALL); isi ZWARM_PROXY=existing untuk memakainya"
+      fail "DNZ Proxy needs ports 80 and 443; in use: $used" "DNZ Proxy butuh port 80 dan 443; yang sudah dipakai: $used"
+    fi
+    [ -z "$DNZ_NOTE" ] || warn "$DNZ_NOTE" "$DNZ_NOTE"
     warn "DNZ Proxy needs ports 80 and 443, but in use already: $used" "DNZ Proxy butuh port 80 dan 443, tapi sudah dipakai: $used"
     ask ZWARM_PROXY "Continue with port $PORT only? (y/n)" "Lanjut lewat port $PORT saja? (y/t)" y
-    case $A in y|Y|yes|ya) say 'You can connect a domain later in Zwarm, under Access.' 'Domain bisa disambungkan nanti di Zwarm, menu Akses.'; return 0 ;; esac
+    case $A in y|Y|yes|ya) say 'You can connect a domain later in Zwarm, under Access.' 'Domain bisa disambungkan nanti di Zwarm, menu Akses.'; return 1 ;; esac
     fail 'free ports 80 and 443, then run this again' 'kosongkan port 80 dan 443, lalu jalankan lagi'
   fi
-  PROXY=dnz
+}
 
+address_step() {
   # Lebih dulu dari domain, untuk mengecek apakah domainnya sudah dipakai server lain.
   ip=${ZWARM_PUBLIC_IP:-}
   if [ -z "$ip" ]; then
@@ -340,12 +468,16 @@ proxy_step() {
   title 'HTTPS certificate' 'Sertifikat HTTPS'
   choice=${ZWARM_CERT:-}
   if [ -z "$choice" ]; then
-    choose ZWARM_CERT 1 "$(t "Free and automatic, from Let's Encrypt (domain on Cloudflare)" "Gratis dan otomatis, dari Let's Encrypt (domain di Cloudflare)")" "$(t 'I have my own certificate files' 'Saya punya berkas sertifikat sendiri')"
-    if [ "$A" = 1 ]; then choice=letsencrypt; else choice=upload; fi
+    set -- "$(t "Free and automatic, from Let's Encrypt (domain on Cloudflare)" "Gratis dan otomatis, dari Let's Encrypt (domain di Cloudflare)")" "$(t 'I have my own certificate files' 'Saya punya berkas sertifikat sendiri')"
+    [ "$PROXY" != existing ] || set -- "$@" "$(t "Free and automatic, but I point the domain here myself" 'Gratis dan otomatis, tapi domainnya saya arahkan sendiri')"
+    choose ZWARM_CERT 1 "$@"
+    case $A in 1) choice=letsencrypt ;; 2) choice=upload ;; *) choice=http ;; esac
   fi
-  case $choice in
-    letsencrypt) cloudflare_step ;;
-    upload) upload_step ;;
+  CERT=$choice
+  case $PROXY:$choice in
+    *:letsencrypt) cloudflare_step ;;
+    *:upload) upload_step ;;
+    existing:http) pointed_step ;;
     *) fail 'ZWARM_CERT is letsencrypt or upload' 'ZWARM_CERT diisi letsencrypt atau upload' ;;
   esac
 }
@@ -376,7 +508,7 @@ firewall_step() {
   fi
   if [ -z "${ZWARM_FIREWALL:-}" ]; then
     title 'Close other ports?' 'Tutup port lain?'
-    if [ "$PROXY" = dnz ]; then
+    if [ "$PROXY" != own ]; then
       say "Only HTTP (80), HTTPS (443) and SSH ($ssh) stay open." "Hanya HTTP (80), HTTPS (443), dan SSH ($ssh) yang tetap terbuka."
     else
       say "Only HTTP (80), HTTPS (443), SSH ($ssh) and Zwarm ($PORT) stay open." "Hanya HTTP (80), HTTPS (443), SSH ($ssh), dan Zwarm ($PORT) yang tetap terbuka."
@@ -479,7 +611,19 @@ cloudflare_step() {
     [ -z "$given" ] || fail "$(explain)" "$(explain)"
     warn "$(explain)" "$(explain)"
   done
-  until pick_domain "$(cat "$TMP/zones")" && domain_free; do :; done
+  until pick_domain "$(cat "$TMP/zones")" && domain_free && route_free; do :; done
+  terms_step
+}
+
+# Tanpa token: DNZ membuktikan domainnya lewat port 80, jadi alamatnya harus sudah mengarah ke sini.
+pointed_step() {
+  UPLOAD='' TOKEN=''
+  until pick_domain '' && route_free; do :; done
+  say "Point $DOMAIN to $PUBLIC_IP at your DNS provider. The certificate follows by itself." "Arahkan $DOMAIN ke $PUBLIC_IP di penyedia DNS Anda. Sertifikatnya menyusul sendiri."
+  terms_step
+}
+
+terms_step() {
   EMAIL=${ZWARM_EMAIL:-}
   if [ -z "$EMAIL" ] && [ -n "$TTY" ] && [ -z "${ZWARM_AGREE:-}" ]; then
     ask ZWARM_EMAIL 'Email for certificate notices (may be empty)' 'Email untuk kabar sertifikat (boleh kosong)'; EMAIL=$A
@@ -520,6 +664,7 @@ upload_step() {
     *'does match'*) ;;
     *) fail "the certificate does not cover $DOMAIN" "sertifikat ini tidak berlaku untuk $DOMAIN" ;;
   esac
+  route_free || fail 'run this again and choose another domain' 'jalankan lagi dan pilih domain lain'
 }
 
 # --- 4. Akun pertama -----------------------------------------------------------
@@ -546,7 +691,8 @@ account_step() {
 save_answers() {
   {
     printf 'username=%s\npassword=%s\nswarm=%s\nproxy=%s\nfirewall=%s\nblock=%s\nupdates=%s\noffset=%s\n' "$USERNAME" "$PASSWORD" "${ZWARM_SWARM_NAME:-$(printf '%s' "$NODE" | cut -c1-40)}" "$PROXY" "$FIREWALL" "$BLOCK" "$UPDATES" "$(offset)"
-    if [ "$PROXY" = dnz ]; then
+    if [ "$PROXY" = existing ]; then printf 'dnz_service=%s\ndnz_username=%s\ndnz_password=%s\n' "$EXISTING" "$DNZ_USER" "$DNZ_PASS"; fi
+    if [ "$PROXY" != own ]; then
       printf 'server=%s\nip=%s\ndomain=%s\n' "$NODE" "$PUBLIC_IP" "$DOMAIN"
       if [ "$UPLOAD" = 1 ]; then
         printf 'cert=%s\nkey=%s\n' "$(base64 <"$CERT_FILE" | tr -d '\n')" "$(base64 <"$KEY_FILE" | tr -d '\n')"
@@ -557,7 +703,7 @@ save_answers() {
   } | zwarm apply >"$TMP/state" 2>"$TMP/error" || fail "$(explain)" "$(explain)"
   AGENT_TOKEN=$(sed -n 's/^token=//p' "$TMP/state")
   rm -f "$TMP/state"
-  PASSWORD='' TOKEN=''
+  PASSWORD='' TOKEN='' DNZ_PASS=''
 }
 
 # --- 5. Zwarm dan agennya --------------------------------------------------------
@@ -608,6 +754,10 @@ start_zwarm() {
   if [ -n "$DOMAIN" ] && ! docker network inspect "$NETWORK" >/dev/null 2>&1; then
     docker network create -d overlay --attachable --opt encrypted=true --label zwarm.managed=true "$NETWORK" >/dev/null
   fi
+  if [ -n "$JOIN" ]; then
+    say "Adding $EDGE to the network $NETWORK…" "Memasukkan $EDGE ke jaringan $NETWORK…"
+    docker service update -q --network-add "$NETWORK" "$EDGE" >"$TMP/stack.log" 2>&1 || { cat "$TMP/stack.log" >&2; fail "$EDGE could not be added to the network" "$EDGE gagal dimasukkan ke jaringan"; }
+  fi
   stack_file >"$TMP/zwarm.yml"
   docker stack deploy -c "$TMP/zwarm.yml" "$STACK" >"$TMP/stack.log" 2>&1 || { cat "$TMP/stack.log" >&2; fail 'Zwarm could not be started' 'Zwarm gagal dijalankan'; }
   i=0
@@ -653,8 +803,10 @@ finish() {
   state=ready
   if [ -n "$DOMAIN" ]; then
     say 'Preparing the domain and its certificate (up to 4 minutes)…' 'Menyiapkan domain dan sertifikatnya (paling lama 4 menit)…'
-    i=0 state=cert
-    while [ $i -lt 48 ]; do
+    i=0 state=cert most=48
+    # Sertifikatnya baru bisa terbit setelah domainnya mengarah ke sini.
+    if [ "${CERT:-}" = http ] && ! getent ahosts "$DOMAIN" 2>/dev/null | grep -qF "$PUBLIC_IP "; then most=6; fi
+    while [ $i -lt $most ]; do
       # Sertifikat milik sendiri bisa berasal dari CA kantor yang tidak dikenal server ini.
       if secure "${UPLOAD:+insecure}" 127.0.0.1; then state=dns; break; fi
       i=$((i + 1)); sleep 5
@@ -676,7 +828,7 @@ finish() {
   echo
   if [ -n "$DOMAIN" ]; then
     printf '  %s%shttps://%s%s\n' "$B" "$C" "$DOMAIN" "$N"
-    if [ $state = dns ] && [ -n "$UPLOAD" ]; then
+    if [ $state = dns ] && { [ -n "$UPLOAD" ] || [ "$DNS" = outside ]; }; then
       echo
       say "Point $DOMAIN to this server's address at your DNS provider${PUBLIC_IP:+: $PUBLIC_IP}." "Arahkan $DOMAIN ke alamat server ini di penyedia DNS Anda${PUBLIC_IP:+: $PUBLIC_IP}."
     elif [ $state = dns ] && [ "$DNS" = taken ]; then
@@ -687,6 +839,7 @@ finish() {
       say 'The address is still spreading. Try again in a few minutes.' 'Alamatnya masih menyebar. Coba lagi beberapa menit lagi.'
     elif [ $state = cert ]; then
       echo
+      if [ "$DNS" = outside ]; then say "Point $DOMAIN to this server's address at your DNS provider${PUBLIC_IP:+: $PUBLIC_IP}." "Arahkan $DOMAIN ke alamat server ini di penyedia DNS Anda${PUBLIC_IP:+: $PUBLIC_IP}."; fi
       if [ -n "$PROBLEM" ]; then printf '  %s %s\n\n' "$(t 'Reason:' 'Penyebab:')" "$PROBLEM"; fi
       say 'Zwarm keeps trying. Run this installer again to check.' 'Zwarm terus mencoba. Jalankan pemasang ini lagi untuk mengeceknya.'
       say 'Until then, use:' 'Sementara itu, pakai:'
@@ -735,7 +888,7 @@ main() {
 
   INSTALLED=''
   if have docker && docker service inspect "$SERVICE" >/dev/null 2>&1; then INSTALLED=1; fi
-  DOMAIN='' UPLOAD='' USERNAME='' PUBLIC_IP='' PROXY=own EMAIL='' AGREE='' FIREWALL=keep
+  DOMAIN='' UPLOAD='' USERNAME='' PUBLIC_IP='' PROXY=own EMAIL='' AGREE='' FIREWALL=keep EXISTING='' JOIN='' CERT=''
   docker_step
   swarm_step
 
@@ -761,6 +914,7 @@ main() {
   port_step
   if [ "$ACCOUNT" = yes ]; then
     ok 'Data of an earlier Zwarm was found and will be used' 'Data Zwarm sebelumnya ditemukan dan akan dipakai'
+    if [ -n "$EXISTING" ] && [ -n "$DOMAIN" ] && docker service inspect "$EXISTING" >/dev/null 2>&1; then dnz_network "$EXISTING"; fi
   else
     proxy_step
     firewall_step

@@ -6,13 +6,27 @@ rss: true
 
 {/* Ditulis otomatis setiap Zwarm dirilis. Perubahan di sini akan tertimpa. */}
 
-Rilis terbaru adalah **v1.3.2**, terbit 16 Desember 2026. Kalau Zwarm sudah berjalan, perbarui lewat tombol di sidebar-nya. Image-nya:
+Rilis terbaru adalah **v1.4.0**, terbit 17 Desember 2026. Kalau Zwarm sudah berjalan, perbarui lewat tombol di sidebar-nya. Image-nya:
 
 ```bash
-docker pull terrificci/zwarm:1.3.2
+docker pull terrificci/zwarm:1.4.0
 ```
 
-<Update label="v1.3.2" description="16 Desember 2026" tags={["Terbaru"]}>
+<Update label="v1.4.0" description="17 Desember 2026" tags={["Terbaru"]}>
+
+
+### Baru
+
+- **Asisten AI:** hubungkan Claude Code, Cursor, dan lainnya lewat MCP, lalu tanyakan kenapa service mati atau minta memasang versi baru. Izinnya mengikuti akunmu, bisa hanya melihat, tidak bisa menghapus, dan perubahannya tercatat di Aktivitas. Ada di Pengaturan.
+- **Pemasang, DNZ yang sudah ada:** kalau DNZ sudah berjalan di swarm, pemasang mengenalinya dan bisa membuka Zwarm di domainmu sendiri lewat DNZ itu. Port 80 dan 443 tetap dipakai DNZ. Domain yang sudah diatur di DNZ tidak pernah ditimpa.
+
+### Diperbaiki
+
+- **DNZ dengan proxy terpisah:** kalau DNZ milikmu berjalan terpisah dari service `dnz-proxy`-nya, Zwarm kini menyambungkan service ke proxy yang dituju pengunjung, jadi domainnya terbuka.
+
+</Update>
+
+<Update label="v1.3.2" description="16 Desember 2026">
 
 
 ### Diperbaiki

@@ -6,13 +6,27 @@ rss: true
 
 {/* Written by the Zwarm release workflow on every release. Edits here are overwritten. */}
 
-The latest release is **v1.3.2**, released December 16, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
+The latest release is **v1.4.0**, released December 17, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
 
 ```bash
-docker pull terrificci/zwarm:1.3.2
+docker pull terrificci/zwarm:1.4.0
 ```
 
-<Update label="v1.3.2" description="December 16, 2026" tags={["Latest"]}>
+<Update label="v1.4.0" description="December 17, 2026" tags={["Latest"]}>
+
+
+### New
+
+- **AI assistants:** connect Claude Code, Cursor and others over MCP, then ask why a service stopped or have a new version installed. They work with your access, can be limited to viewing, can't delete anything, and their changes show in Activity. Find it in Settings.
+- **Installer, DNZ you already have:** if DNZ already runs in your swarm, the installer finds it and can open Zwarm on your own domain through it. Ports 80 and 443 stay with DNZ. Domains already set up in DNZ are never overwritten.
+
+### Fixed
+
+- **DNZ with separate proxy nodes:** if your own DNZ runs apart from its `dnz-proxy` service, Zwarm now connects services to the proxy that visitors reach, so their domains open.
+
+</Update>
+
+<Update label="v1.3.2" description="December 16, 2026">
 
 
 ### Fixed
