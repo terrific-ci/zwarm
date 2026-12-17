@@ -84,6 +84,7 @@
                   "services/history",
                   "services/move",
                   "services/secrets-and-variables",
+                  "services/registries",
                   "services/scheduled-tasks",
                   "services/logs",
                   "services/why-it-stopped"
@@ -211,6 +212,7 @@
                   "id/services/history",
                   "id/services/move",
                   "id/services/secrets-and-variables",
+                  "id/services/registries",
                   "id/services/scheduled-tasks",
                   "id/services/logs",
                   "id/services/why-it-stopped"

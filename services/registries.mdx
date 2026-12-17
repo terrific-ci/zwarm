@@ -1,0 +1,55 @@
+---
+title: "Registry"
+description: "Register the registries your images come from, with a login Zwarm uses to pull images and check for new versions."
+---
+
+**Registry** in the sidebar lists where your images come from. Owners and Admins can open it.
+
+The login you save is used on every server, each time Zwarm:
+
+- pulls an image to install, release, move or restart a service,
+- checks whether a [new version or patch](/services/updates) is out,
+- reads the versions offered when you [install a service](/services/install#your-own-images).
+
+## What the page shows
+
+- **Registered:** each registry with its login, whether it accepts that login right now, and the services that
+  pull from it. The login is tried again every time you open the page.
+- **In use, not registered:** registries your services already pull from without a login, such as Docker Hub.
+  Choose **Register** to add a login with the address filled in. Public images work without one, but a Docker Hub
+  login raises its download limit.
+
+## Add a registry
+
+Choose **Add registry**. You can add more than one, and each works on every server.
+
+1. Enter the registry address, such as `registry.example.com` or `10.0.0.5:5000`.
+2. Choose **With password** and fill in the login, or **No password** if the registry is open to anyone who
+   can reach it.
+3. Choose **Test** to try it, then **Save**.
+
+Zwarm only saves a registry that answers and accepts the login. The password is stored encrypted. When you
+change it, services installed or imported in Zwarm get the new login without restarting.
+
+## Registries without HTTPS
+
+If the registry doesn't use HTTPS, Zwarm says so and asks for your permission first. Once you allow it, Zwarm
+adds the address to `insecure-registries` in `/etc/docker/daemon.json` on every server, including servers you
+add later. Other settings in that file stay, and no container restarts. Removing the registry in Zwarm takes the
+address out again.
+
+<Warning>
+  Without HTTPS, images and passwords travel unencrypted. Only use this on your own network.
+</Warning>
+
+If Docker on a server doesn't accept the change, Zwarm puts the old settings back and names that server. This
+happens when Docker there is started with its own `--insecure-registry` option. Add the address to that option
+yourself.
+
+A registry with a self-signed certificate isn't accepted. Give it a trusted certificate.
+
+## Next
+
+<Card title="Automatic releases" icon="code-branch" href="/releases/automatic">
+  Install a new version after every successful build.
+</Card>

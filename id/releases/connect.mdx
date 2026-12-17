@@ -47,36 +47,4 @@ tidak bisa menghubunginya, Zwarm mengecek sendiri setiap menit.
 
 ## Registry sendiri
 
-Tambahkan Docker registry di **Integrasi → Registry**. Boleh lebih dari satu, dan semuanya berlaku di semua
-server.
-
-1. Isi alamat registry, misalnya `registry.example.com` atau `10.0.0.5:5000`.
-2. Pilih **Dengan password** lalu isi login-nya, atau **Tanpa password** kalau registry-nya terbuka untuk siapa
-   pun yang bisa menghubunginya.
-3. Pilih **Tes** untuk mencobanya, lalu **Simpan**.
-
-Zwarm hanya menyimpan registry yang menjawab dan menerima login-nya. Password-nya disimpan terenkripsi. Kalau
-kamu menggantinya, service yang dipasang atau diimpor di Zwarm mendapat login baru tanpa dimulai ulang.
-
-### Registry tanpa HTTPS
-
-Kalau registry-nya tidak memakai HTTPS, Zwarm memberi tahu dan meminta izinmu dulu. Setelah diizinkan, Zwarm
-menambahkan alamatnya ke `insecure-registries` di `/etc/docker/daemon.json` di semua server, termasuk server yang
-ditambahkan nanti. Pengaturan lain di berkas itu tetap, dan tidak ada container yang dimulai ulang. Kalau
-registry-nya dihapus dari Zwarm, alamatnya ikut dikeluarkan.
-
-<Warning>
-  Tanpa HTTPS, image dan password dikirim tanpa enkripsi. Pakai hanya di jaringan sendiri.
-</Warning>
-
-Kalau Docker di suatu server tidak menerima perubahannya, Zwarm mengembalikan pengaturan lama dan menyebut
-server itu. Ini terjadi kalau Docker di sana dijalankan dengan opsi `--insecure-registry` sendiri. Tambahkan
-alamatnya ke opsi itu.
-
-Registry dengan sertifikat buatan sendiri tidak diterima. Pakai sertifikat yang tepercaya.
-
-## Berikutnya
-
-<Card title="Rilis otomatis" icon="code-branch" href="/id/releases/automatic">
-  Pasang versi baru setiap kali build berhasil.
-</Card>
+Registry sekarang punya menu sendiri. Lihat [Registry](/id/services/registries).
