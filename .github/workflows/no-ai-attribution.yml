@@ -43,7 +43,13 @@ jobs:
           for f in CLAUDE.md AGENTS.md GEMINI.md .claude .cursor .codex .github/copilot-instructions.md; do
             if [ -e "$f" ]; then echo "::error::$f must not be in this repository"; bad=1; fi
           done
-          if git grep -nIiwE 'claude|anthropic|openai|chatgpt|copilot|gemini|codex' -- . ':!.githooks/forbidden-lines.regex' ':!.github/workflows/no-ai-attribution.yml' ':!.gitignore'; then
+          # These pages name assistants as apps that connect to Zwarm over MCP, not as authors.
+          pages=(
+            ':!index.mdx' ':!id/index.mdx'
+            ':!changelog.mdx' ':!id/changelog.mdx'
+            ':!team/ai-assistants.mdx' ':!id/team/ai-assistants.mdx'
+          )
+          if git grep -nIiwE 'claude|anthropic|openai|chatgpt|copilot|gemini|codex' -- . "${pages[@]}" ':!.githooks/forbidden-lines.regex' ':!.github/workflows/no-ai-attribution.yml' ':!.gitignore'; then
             echo "::error::the content mentions an AI assistant"
             bad=1
           fi
