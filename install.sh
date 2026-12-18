@@ -445,7 +445,7 @@ ports_free() {
     [ -z "$DNZ_NOTE" ] || warn "$DNZ_NOTE" "$DNZ_NOTE"
     warn "DNZ Proxy needs ports 80 and 443, but in use already: $used" "DNZ Proxy butuh port 80 dan 443, tapi sudah dipakai: $used"
     ask ZWARM_PROXY "Continue with port $PORT only? (y/n)" "Lanjut lewat port $PORT saja? (y/t)" y
-    case $A in y|Y|yes|ya) say 'You can connect a domain later in Zwarm, under Access.' 'Domain bisa disambungkan nanti di Zwarm, menu Akses.'; return 1 ;; esac
+    case $A in y|Y|yes|ya) say 'You can add a domain later: turn on DNZ Proxy in Access, then go to Settings → About Zwarm.' 'Domain bisa ditambah nanti: nyalakan DNZ Proxy di Akses, lalu buka Pengaturan → Tentang Zwarm.'; return 1 ;; esac
     fail 'free ports 80 and 443, then run this again' 'kosongkan port 80 dan 443, lalu jalankan lagi'
   fi
 }
