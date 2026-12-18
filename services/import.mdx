@@ -30,7 +30,7 @@ Leaving a [note](/services/overview#leave-a-note) works without importing.
 ## Domains from DNZ Proxy
 
 Zwarm reads the routes in DNZ Proxy and works out which service each one leads to: by its name, its network
-alias, or a port it publishes. A domain you keep becomes the service's domain in Zwarm. It gets a line from the
+alias, its `hostname`, or a port it publishes. A domain you keep becomes the service's domain in Zwarm. It gets a line from the
 proxy on the overview map, the domain shows on its card, and a Web App gets a picture of its home page.
 
 Routes made outside Zwarm stay as they are. Zwarm doesn't send its own route for that domain, doesn't change
@@ -51,8 +51,10 @@ choose **Use 2 domains**, or however many you ticked. Nothing restarts.
 - **Your existing proxy** keeps running. See [Proxy](/access/proxy) to connect DNZ you already have.
 - **Lines on the overview map** come from addresses in each service's variables, such as
   `DB_HOST=postgres` or `postgres://…@postgres:5432`. A name from another stack counts when both services share a
-  network where that name is an alias, as `docker stack deploy` sets up. Addresses kept only in Docker secrets or
-  files can't be read, so those lines don't appear.
+  network where that name is an alias, as `docker stack deploy` sets up. A service's `hostname` from the stack
+  file counts too, such as `postgresql://…@db.example.local:5432` for a database with
+  `hostname: db.example.local`, unless it uses a template like `{{.Task.Slot}}`. Addresses kept only in Docker
+  secrets or files can't be read, so those lines don't appear.
 - **Domains** are read only from DNZ Proxy. With another proxy, add the domain in
   [Access](/access/domains) or under **Edit → Address and ports**. Until a service has a domain, a DNZ Proxy
   route or an open port, it has no line from the proxy. A picture of its home page needs a domain or open port

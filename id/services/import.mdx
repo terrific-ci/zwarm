@@ -31,7 +31,7 @@ melihatnya, tetapi belum bisa mengubahnya. Impor supaya bisa diubah, diperbarui,
 ## Domain dari DNZ Proxy
 
 Zwarm membaca rute di DNZ Proxy dan mencari service yang dituju tiap rute: lewat namanya, alias jaringannya,
-atau port yang dibukanya. Domain yang kamu pilih menjadi domain service itu di Zwarm. Peta Ringkasan menggambar
+`hostname`-nya, atau port yang dibukanya. Domain yang kamu pilih menjadi domain service itu di Zwarm. Peta Ringkasan menggambar
 garis dari proxy ke sana, domainnya tampil di kartu, dan Web App mendapat gambar halaman depannya.
 
 Rute yang dibuat di luar Zwarm dibiarkan seperti adanya. Zwarm tidak mengirim rute sendiri untuk domain itu,
@@ -53,8 +53,10 @@ yang kamu mau, lalu pilih **Pakai 2 domain**, sesuai jumlah yang dicentang. Tida
   kamu punya.
 - **Garis di peta Ringkasan** dibaca dari alamat di variable tiap service, misalnya `DB_HOST=postgres` atau
   `postgres://…@postgres:5432`. Nama dari stack lain ikut dihitung kalau kedua service berbagi jaringan dan nama itu
-  alias di sana, seperti yang dibuat `docker stack deploy`. Alamat yang hanya ada di Docker secret atau berkas tidak
-  bisa dibaca, jadi garisnya tidak muncul.
+  alias di sana, seperti yang dibuat `docker stack deploy`. `hostname` service dari stack file juga dihitung,
+  misalnya `postgresql://…@db.contoh.local:5432` untuk database dengan `hostname: db.contoh.local`, kecuali
+  memakai templat seperti `{{.Task.Slot}}`. Alamat yang hanya ada di Docker secret atau berkas tidak bisa dibaca,
+  jadi garisnya tidak muncul.
 - **Domain** hanya dibaca dari DNZ Proxy. Kalau memakai proxy lain, tambahkan domainnya di
   [Akses](/id/access/domains) atau di **Ubah → Alamat dan port**. Selama service belum punya domain, rute di DNZ
   Proxy, atau port yang dibuka, tidak ada garis dari proxy. Gambar halaman depannya butuh domain atau port yang
