@@ -6,13 +6,32 @@ rss: true
 
 {/* Written by the Zwarm release workflow on every release. Edits here are overwritten. */}
 
-The latest release is **v1.5.0**, released December 17, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
+The latest release is **v1.6.0**, released December 18, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
 
 ```bash
-docker pull terrificci/zwarm:1.5.0
+docker pull terrificci/zwarm:1.6.0
 ```
 
-<Update label="v1.5.0" description="December 17, 2026" tags={["Latest"]}>
+<Update label="v1.6.0" description="December 18, 2026" tags={["Latest"]}>
+
+
+### New
+
+- **Card menu on Services:** right-click a service's card, or press and hold it, to open it, edit it, read its logs or view its group's stack.yaml.
+- **View stack.yaml:** see every service in a group as one Compose file, ready to copy or download. Secrets stay hidden.
+- **Registry menu:** registries now have their own page in the sidebar. See each one's login status and which services pull from it, and register the ones your services already use without a login, such as Docker Hub.
+- **Dashboard:** a new menu with the numbers you check most on one page: swarm CPU, RAM, network and disk, the five services using the most CPU, RAM, network or data, the busiest and slowest services, every server, patches available and what needs attention.
+- **Copy schedule:** choose times when a service's number of copies changes, such as 10 copies from 08:00 on working days and 2 from 16:00. With automatic copies on, the schedule sets the least. Find it on the service's page.
+
+### Fixed
+
+- The overview map now draws a line to a service in another stack when it's reached by its network alias, such as `DB_HOST=postgres`. Imported services often work this way.
+- **Domains from DNZ Proxy when importing:** routes already in DNZ Proxy become the domain of the service they lead to, also for services imported before. Routes made outside Zwarm show as **Outside Zwarm** in Access and are never changed or deleted.
+- A Web App without a domain or open port now says why it has no picture yet, with a way to set an address.
+
+</Update>
+
+<Update label="v1.5.0" description="December 17, 2026">
 
 
 ### New

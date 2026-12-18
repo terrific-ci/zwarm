@@ -6,13 +6,32 @@ rss: true
 
 {/* Ditulis otomatis setiap Zwarm dirilis. Perubahan di sini akan tertimpa. */}
 
-Rilis terbaru adalah **v1.5.0**, terbit 17 Desember 2026. Kalau Zwarm sudah berjalan, perbarui lewat tombol di sidebar-nya. Image-nya:
+Rilis terbaru adalah **v1.6.0**, terbit 18 Desember 2026. Kalau Zwarm sudah berjalan, perbarui lewat tombol di sidebar-nya. Image-nya:
 
 ```bash
-docker pull terrificci/zwarm:1.5.0
+docker pull terrificci/zwarm:1.6.0
 ```
 
-<Update label="v1.5.0" description="17 Desember 2026" tags={["Terbaru"]}>
+<Update label="v1.6.0" description="18 Desember 2026" tags={["Terbaru"]}>
+
+
+### Baru
+
+- **Menu di kartu Service:** klik kanan kartu service, atau tekan lama, untuk membukanya, mengubahnya, membaca log-nya, atau melihat stack.yaml grupnya.
+- **Lihat stack.yaml:** semua service dalam satu grup tampil sebagai satu berkas Compose, siap disalin atau diunduh. Secret tetap tersembunyi.
+- **Menu Registry:** registry kini punya halaman sendiri di sidebar. Terlihat status login tiap registry dan service yang mengambil image darinya, dan registry yang sudah dipakai service tanpa login, misalnya Docker Hub, bisa langsung didaftarkan.
+- **Dashboard:** menu baru berisi angka yang paling sering dicek dalam satu halaman: CPU, RAM, jaringan, dan disk swarm, lima service dengan CPU, RAM, jaringan, atau data terbesar, service tersibuk dan paling lambat, semua server, patch yang tersedia, dan yang perlu ditangani.
+- **Jadwal salinan:** pilih jam saat jumlah salinan service berganti, misalnya 10 salinan mulai 08.00 di hari kerja dan 2 mulai 16.00. Kalau salinan otomatis menyala, jadwal mengatur jumlah paling sedikitnya. Ada di halaman service.
+
+### Diperbaiki
+
+- Peta Ringkasan kini menggambar garis ke service di stack lain yang dihubungi lewat alias jaringannya, misalnya `DB_HOST=postgres`. Service hasil impor sering begini.
+- **Domain dari DNZ Proxy saat mengimpor:** rute yang sudah ada di DNZ Proxy menjadi domain service yang dituju, juga untuk service yang diimpor sebelumnya. Rute buatan luar Zwarm bertanda **Di luar Zwarm** di Akses dan tidak pernah diubah atau dihapus.
+- Web App tanpa domain atau port yang dibuka kini menjelaskan kenapa belum ada gambarnya, dengan jalan untuk mengatur alamatnya.
+
+</Update>
+
+<Update label="v1.5.0" description="17 Desember 2026">
 
 
 ### Baru
