@@ -1,0 +1,66 @@
+---
+title: "Copy schedule"
+description: "Run more copies of a service during busy hours and fewer at night, at times you choose."
+---
+
+Pick the times when the number of copies changes, for example 10 copies from 08:00 and 2 copies from 16:00. From each
+time, the service runs that many copies until the next one.
+
+## Set it up
+
+1. Open the service. Under **Copy schedule**, choose **Turn on**.
+2. For each row, choose **From**, the **Days** and the number of **Copies**. **Add a time** adds another row, up to 12.
+3. Choose **Turn on**.
+
+The schedule applies right away: the window shows how many copies run now. The service page shows the times, which one
+is running now, and the next change.
+
+| Days | |
+| --- | --- |
+| **Every day** | Every day of the week. |
+| **Monday to Friday** | Working days. On Saturday and Sunday this row doesn't run, so the time before it stays. |
+| **Saturday and Sunday**, or one day | Only on those days. |
+
+Two rows can't have the same time on the same day. Owners, Admins, and Service managers for their own services can
+change the schedule.
+
+## Times
+
+Times follow Zwarm's clock, the same one [scheduled tasks](/services/scheduled-tasks#add-a-task) use. If your device
+uses another time zone, the window tells you.
+
+If Zwarm was off at one of the times, it catches up when it starts again.
+
+## Changing copies in between
+
+You can still change the number of copies on the service page or in **Edit**. Your number stays until the next time in
+the schedule.
+
+A service you turned off stays off. Turning it on brings back the earlier number, not the one in the schedule.
+
+## With automatic copies
+
+If [automatic copies](/services/autoscale) are on too, the schedule sets **At least**. Zwarm still adds copies when the
+service is busy, up to **At most**:
+
+- At 08:00 with 10 copies, the service goes to at least 10 right away.
+- At 16:00 with 2 copies, copies are removed once the service has been quiet for 5 minutes, not at once.
+- A time that asks for more than **At most** uses **At most**. Raise it under **Automatic copies**.
+
+## When the servers are full
+
+If not all copies fit, Zwarm starts the ones that do. The service page says how many the schedule asked for and how
+many fit. Add a server, or [reserve less memory](/services/resize) per copy.
+
+## Which services can use it
+
+The same services as automatic copies: not databases and other services that stay at 1 copy, not services that write
+to a folder on their server, not services with one copy on each server, and not services that aren't
+[imported](/services/import) yet. See [Which services can use it](/services/autoscale#which-services-can-use-it).
+
+## Good to know
+
+- [Settings history](/services/history) doesn't list changes to the number of copies while the schedule is on. The
+  service page shows the last ones.
+- **Change → Turn off** removes the schedule. The copies that are running now stay.
+- Nothing changes while the service is being updated, moved or restored. Zwarm applies the time once that's over.

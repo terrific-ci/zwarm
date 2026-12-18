@@ -1,0 +1,67 @@
+---
+title: "Jadwal salinan"
+description: "Jalankan lebih banyak salinan service di jam ramai dan lebih sedikit di malam hari, di jam yang kamu pilih."
+---
+
+Pilih jam-jam saat jumlah salinan berganti, misalnya 10 salinan mulai jam 08.00 dan 2 salinan mulai jam 16.00. Mulai
+tiap jam itu, service berjalan dengan sekian salinan sampai jam berikutnya.
+
+## Atur jadwalnya
+
+1. Buka service-nya. Di **Jadwal salinan**, pilih **Nyalakan**.
+2. Di tiap baris, pilih **Mulai**, **Hari**, dan jumlah **Salinan**. **Tambah jam** menambah baris lagi, paling banyak 12.
+3. Pilih **Nyalakan**.
+
+Jadwalnya langsung berlaku: jendelanya menunjukkan berapa salinan yang berjalan sekarang. Halaman service menampilkan
+jam-jamnya, yang sedang berlaku, dan perubahan berikutnya.
+
+| Hari | |
+| --- | --- |
+| **Setiap hari** | Semua hari dalam seminggu. |
+| **Senin sampai Jumat** | Hari kerja. Di hari Sabtu dan Minggu baris ini tidak berjalan, jadi jam sebelumnya tetap berlaku. |
+| **Sabtu dan Minggu**, atau satu hari | Hanya di hari itu. |
+
+Dua baris tidak boleh punya jam yang sama di hari yang sama. Pemilik, Admin, dan Pengelola service untuk service-nya
+sendiri bisa mengubah jadwal.
+
+## Jam
+
+Jamnya mengikuti jam Zwarm, sama dengan [tugas terjadwal](/id/services/scheduled-tasks#tambah-tugas). Kalau
+perangkatmu memakai zona waktu lain, jendelanya memberi tahu.
+
+Kalau Zwarm sedang mati pada salah satu jamnya, Zwarm menyusulnya begitu menyala lagi.
+
+## Mengubah salinan di antaranya
+
+Jumlah salinan tetap bisa diubah di halaman service atau di **Ubah**. Jumlahmu bertahan sampai jam berikutnya di
+jadwal.
+
+Service yang kamu matikan tetap mati. Menyalakannya mengembalikan jumlah sebelumnya, bukan jumlah dari jadwal.
+
+## Bersama salinan otomatis
+
+Kalau [salinan otomatis](/id/services/autoscale) juga menyala, jadwal mengatur **Paling sedikit**. Zwarm tetap menambah
+salinan saat service sibuk, sampai **Paling banyak**:
+
+- Jam 08.00 dengan 10 salinan: service langsung menjadi paling sedikit 10.
+- Jam 16.00 dengan 2 salinan: salinan dikurangi setelah service sepi 5 menit, tidak sekaligus.
+- Jam yang meminta lebih dari **Paling banyak** memakai **Paling banyak**. Naikkan di **Salinan otomatis**.
+
+## Kalau server penuh
+
+Kalau tidak semua salinan muat, Zwarm menyalakan yang muat saja. Halaman service menyebut berapa yang diminta jadwal dan
+berapa yang muat. Tambah server, atau [sediakan memori lebih sedikit](/id/services/resize) per salinan.
+
+## Service yang bisa memakainya
+
+Sama dengan salinan otomatis: bukan database dan service lain yang cukup 1 salinan, bukan service yang menulis ke folder
+di servernya, bukan service dengan satu salinan di tiap server, dan bukan service yang belum
+[diimpor](/id/services/import). Lihat [Service yang bisa memakainya](/id/services/autoscale#service-yang-bisa-memakainya).
+
+## Yang perlu diketahui
+
+- [Riwayat pengaturan](/id/services/history) tidak memuat perubahan jumlah salinan selama jadwal menyala. Yang terakhir
+  terlihat di halaman service.
+- **Atur → Matikan** menghapus jadwalnya. Salinan yang sedang berjalan tetap ada.
+- Tidak ada yang berubah selama service diupdate, dipindah, atau dipulihkan. Zwarm menjalankan jamnya setelah itu
+  selesai.
