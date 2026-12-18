@@ -1,76 +1,76 @@
 ---
-title: "Salinan otomatis"
-description: "Zwarm menambah salinan service saat ramai dan menguranginya saat sepi, dalam batas yang kamu pilih."
+title: "Replika otomatis"
+description: "Zwarm menambah replika service saat ramai dan menguranginya saat sepi, dalam batas yang kamu pilih."
 ---
 
-Zwarm mengamati berapa CPU yang dipakai tiap salinan sebuah service. Kalau terlalu sibuk, salinannya ditambah. Kalau
-sudah cukup lama sepi, salinannya dikurangi lagi.
+Zwarm mengamati berapa CPU yang dipakai tiap replika sebuah service. Kalau terlalu sibuk, replikanya ditambah. Kalau
+sudah cukup lama sepi, replikanya dikurangi lagi.
 
 ## Nyalakan
 
-1. Buka service-nya. Di **Salinan otomatis**, pilih **Nyalakan**.
+1. Buka service-nya. Di **Replika otomatis**, pilih **Nyalakan**.
 2. Isi **Paling sedikit** dan **Paling banyak**. Zwarm tidak pernah melewati keduanya.
-3. Pilih kapan harus **tambah salinan**:
+3. Pilih kapan harus **tambah replika**:
 
-| Pilihan | CPU tiap salinan | Cocok untuk |
+| Pilihan | CPU tiap replika | Cocok untuk |
 | --- | --- | --- |
 | **Lebih awal** | 50% | Pengunjung yang tiba-tiba ramai. Memakai lebih banyak memori. |
 | **Seimbang** | 70% | Kebanyakan service. |
 | **Lebih hemat** | 85% | Pekerjaan di belakang layar yang boleh sedikit lebih lama. |
 
-100% adalah batas CPU satu salinan. Tanpa batas CPU, hitungannya satu inti penuh.
+100% adalah batas CPU satu replika. Tanpa batas CPU, hitungannya satu inti penuh.
 
-Jendelanya juga menunjukkan apakah salinan sebanyak itu muat di servermu, dan berapa memori yang disediakan semuanya.
+Jendelanya juga menunjukkan apakah replika sebanyak itu muat di servermu, dan berapa memori yang disediakan semuanya.
 Batas yang baru langsung berlaku. Pemilik, Admin, dan Pengelola service untuk service-nya sendiri bisa mengubahnya.
 
-## Kapan salinan ditambah atau dikurangi
+## Kapan replika ditambah atau dikurangi
 
 | | Kapan | Berapa sekaligus |
 | --- | --- | --- |
 | **Ditambah** | Rata-rata semenit terakhir lebih dari sepersepuluh di atas pilihanmu | Paling banyak dua kali lipat |
-| **Dikurangi** | Salinan yang lebih sedikit sudah cukup selama 5 menit berturut-turut | Paling banyak separuh |
+| **Dikurangi** | Replika yang lebih sedikit sudah cukup selama 5 menit berturut-turut | Paling banyak separuh |
 
-Setelah tiap perubahan Zwarm menunggu semenit, supaya salinan baru sempat ikut bekerja. CPU yang dipakai salinan selama
+Setelah tiap perubahan Zwarm menunggu semenit, supaya replika baru sempat ikut bekerja. CPU yang dipakai replika selama
 menyala tidak dihitung.
 
-Tidak ada yang berubah selama service diupdate, dipindah, dipulihkan, atau dirilis bertahap, atau selama salinannya
-terus berhenti. Setelah selesai, Zwarm melanjutkannya dan mengamati 5 menit lagi sebelum mengurangi salinan. Service
+Tidak ada yang berubah selama service diupdate, dipindah, dipulihkan, atau dirilis bertahap, atau selama replikanya
+terus berhenti. Setelah selesai, Zwarm melanjutkannya dan mengamati 5 menit lagi sebelum mengurangi replika. Service
 yang kamu matikan tetap mati.
 
 ## Yang ditunjukkan halaman service
 
-Di samping CPU tiap salinan dan pilihanmu, halamannya menyebut keadaannya, dengan perubahan terakhir di bawahnya.
+Di samping CPU tiap replika dan pilihanmu, halamannya menyebut keadaannya, dengan perubahan terakhir di bawahnya.
 
 | Yang terlihat | Yang perlu dilakukan |
 | --- | --- |
 | **Jumlahnya sesuai beban** | Tidak ada. |
-| **Menambah salinan** | Tidak ada. Salinan barunya sedang menyala. |
-| **6 salinan belum cukup** | Service sudah di batas terbanyak dan masih terlalu sibuk. Naikkan **Paling banyak**. |
-| **Butuh salinan lagi, tetapi server penuh** | Tambah server, atau [sediakan memori lebih sedikit](/id/services/resize) per salinan. |
+| **Menambah replika** | Tidak ada. Replika barunya sedang menyala. |
+| **6 replika belum cukup** | Service sudah di batas terbanyak dan masih terlalu sibuk. Naikkan **Paling banyak**. |
+| **Butuh replika lagi, tetapi server penuh** | Tambah server, atau [sediakan memori lebih sedikit](/id/services/resize) per replika. |
 | **Pemakaian CPU tidak terbaca** | Periksa di **Server** apakah server tempatnya berjalan tersambung. |
 | **Menunggu** | Tunggu update-nya selesai, atau perbaiki masalah yang disebut di halaman itu. |
 
 ## Service yang bisa memakainya
 
-Service yang jumlah salinannya ditentukan sendiri dan tidak menyimpan data di servernya. Pilihan ini tidak muncul untuk:
+Service yang jumlah replikanya ditentukan sendiri dan tidak menyimpan data di servernya. Pilihan ini tidak muncul untuk:
 
-- Database, cache, dan service lain yang [cukup 1 salinan](/id/services/overview#kenapa-ada-service-yang-cukup-1-salinan).
-- Service yang menulis ke volume atau folder di servernya. Salinan di server lain akan mulai dengan folder kosong.
+- Database, cache, dan service lain yang [cukup 1 replika](/id/services/overview#kenapa-ada-service-yang-cukup-1-replika).
+- Service yang menulis ke volume atau folder di servernya. Replika di server lain akan mulai dengan folder kosong.
   Pakai penyimpanan jaringan (NFS) atau object storage untuk berkas itu.
-- Service dengan satu salinan di tiap server, dan job.
+- Service dengan satu replika di tiap server, dan job.
 - Service yang belum [diimpor](/id/services/import).
 
 <Note>
   Yang dihitung hanya CPU. Service yang lebih banyak menunggu database atau service lain tetap rendah CPU-nya walaupun
-  lambat, jadi salinannya tidak ditambah. Salinan yang lebih banyak juga tidak membuat database yang sibuk jadi lebih cepat.
+  lambat, jadi replikanya tidak ditambah. Replika yang lebih banyak juga tidak membuat database yang sibuk jadi lebih cepat.
 </Note>
 
 ## Selama menyala
 
-- Jumlah salinan dikunci di halaman service dan di **Ubah**. Ubah batasnya saja.
-- Untuk mematikan service, pilih dulu **Atur → Matikan** di **Salinan otomatis**, lalu ubah salinannya menjadi 0.
-- [Riwayat pengaturan](/id/services/history) tidak memuat perubahan jumlah salinan yang dibuat Zwarm. Yang terakhir
+- Jumlah replika dikunci di halaman service dan di **Ubah**. Ubah batasnya saja.
+- Untuk mematikan service, pilih dulu **Atur → Matikan** di **Replika otomatis**, lalu ubah replikanya menjadi 0.
+- [Riwayat pengaturan](/id/services/history) tidak memuat perubahan jumlah replika yang dibuat Zwarm. Yang terakhir
   terlihat di halaman service.
-- Kalau dimatikan, salinan yang sedang berjalan tetap ada.
-- [Jadwal salinan](/id/services/copy-schedule) bisa mengubah **Paling sedikit** di jam tertentu, misalnya lebih banyak
-  salinan di jam kerja.
+- Kalau dimatikan, replika yang sedang berjalan tetap ada.
+- [Jadwal replika](/id/services/copy-schedule) bisa mengubah **Paling sedikit** di jam tertentu, misalnya lebih banyak
+  replika di jam kerja.

@@ -4,10 +4,10 @@ description: "Lihat semua service di swarm, apakah sehat, berapa pemakaiannya, d
 ---
 
 Service adalah satu hal yang berjalan: situs, API, atau database. Halaman **Service** mengelompokkannya
-menurut jenis, lengkap dengan logo asli produknya, versi, salinan, dan status online.
+menurut jenis, lengkap dengan logo asli produknya, versi, replika, dan status online.
 
 <Frame>
-  <img src="/images/services.png" alt="Halaman Service: kartu tiap service dengan versi, salinan, pemakaian, dan kesehatannya" />
+  <img src="/images/services.png" alt="Halaman Service: kartu tiap service dengan versi, replika, pemakaian, dan kesehatannya" />
 </Frame>
 
 ## Jenis
@@ -17,7 +17,7 @@ menurut jenis, lengkap dengan logo asli produknya, versi, salinan, dan status on
 | Web App | Situs yang dibuka orang di browser. Halaman depannya ditampilkan sebagai gambar setelah punya domain atau port yang dibuka. |
 | REST API | Dipanggil service lain atau lewat domain. |
 | Worker | Bekerja di belakang layar. Tidak menerima sambungan. |
-| Database, Caching, Object Storage, Message Queue | Menyimpan data. Dikunci di 1 salinan. |
+| Database, Caching, Object Storage, Message Queue | Menyimpan data. Dikunci di 1 replika. |
 | Proxy | Menerima pengunjung. Hanya boleh ada satu. |
 | Lainnya | Selain itu semua. |
 
@@ -41,19 +41,19 @@ service itu.
 
 **Ringkasan** menunjukkan jalur sebuah permintaan: domain, proxy, service, database. Klik satu kartu untuk
 melihat rinciannya. Masalah tampil paling atas, dengan penyebab dan tombol untuk memperbaikinya. Pindah dari
-**Alur** ke **Penempatan** untuk melihat salinan mana berjalan di server mana.
+**Alur** ke **Penempatan** untuk melihat replika mana berjalan di server mana.
 
 ## Di dalam satu service
 
 <Frame>
-  <img src="/images/service.png" alt="Halaman satu service dengan pemakaian sekarang, salinan per server, health check, dan rilis" />
+  <img src="/images/service.png" alt="Halaman satu service dengan pemakaian sekarang, replika per server, health check, dan rilis" />
 </Frame>
 
-- **Kenapa berhenti:** sebabnya dengan kata biasa kalau ada salinan yang gagal, dan [apa yang bisa dilakukan](/id/services/why-it-stopped).
+- **Kenapa berhenti:** sebabnya dengan kata biasa kalau ada replika yang gagal, dan [apa yang bisa dilakukan](/id/services/why-it-stopped).
 - **Kondisi sekarang:** permintaan, waktu jawab, CPU, memori, dan jaringan, dibandingkan dengan yang biasa
   untuk service ini.
 - **Ukuran:** [batas memori atau CPU yang lebih pas](/id/services/resize), kalau ada.
-- **Salinan:** tempat tiap salinan berjalan, versinya, dan cara berhentinya kalau gagal.
+- **Replika:** tempat tiap replika berjalan, versinya, dan cara berhentinya kalau gagal.
 - **Service yang dipanggil:** service lain yang dibutuhkannya, dan apakah bisa dihubungi.
 - **Layanan luar:** apakah [layanan di internet](/id/access/outside-services) yang dipakainya menjawab.
 - **Health check:** hasil pengecekan terakhir.
@@ -79,11 +79,11 @@ Nyalakan **Tanya dulu sebelum mengganggu service ini** supaya catatannya muncul,
 setiap tindakan yang mengganggu service:
 
 - Memulai ulang, melanjutkan update yang dijeda, memasang versi atau patch, atau kembali ke versi sebelumnya.
-- Menerapkan pengaturan, secret, atau variable yang memulai ulang salinannya, atau mengubah jaringannya.
-- Mengurangi salinan, atau menghapus service.
+- Menerapkan pengaturan, secret, atau variable yang memulai ulang replikanya, atau mengubah jaringannya.
+- Mengurangi replika, atau menghapus service.
 - Mengosongkan, memulai ulang, memperbarui, atau mengeluarkan server tempatnya berjalan.
 
-Melihat-lihat, membaca log, menambah salinan, dan menyalakan service yang mati tidak pernah ditanya.
+Melihat-lihat, membaca log, menambah replika, dan menyalakan service yang mati tidak pernah ditanya.
 
 <Warning>
   Catatan hanya memberi tahu, bukan mengunci. Siapa pun yang role-nya boleh tetap bisa melanjutkan setelah
@@ -99,8 +99,8 @@ saat service dihapus.
 
 ## Matikan service
 
-Ubah salinannya menjadi 0. Pengaturan dan datanya tetap ada, dan **Nyalakan** menjalankannya lagi.
-Kalau salinannya [otomatis](/id/services/autoscale#selama-menyala), matikan itu dulu.
+Ubah replikanya menjadi 0. Pengaturan dan datanya tetap ada, dan **Nyalakan** menjalankannya lagi.
+Kalau replikanya [otomatis](/id/services/autoscale#selama-menyala), matikan itu dulu.
 
 ## Pindahkan service
 
@@ -109,7 +109,7 @@ Service tanpa data dipindah sendiri oleh Swarm. Untuk database atau service lain
 
 ## Hapus service
 
-Buka **Ubah → Umum → Hapus service**, lalu ketik namanya. Semua salinan langsung berhenti. Pengaturan,
+Buka **Ubah → Umum → Hapus service**, lalu ketik namanya. Semua replika langsung berhenti. Pengaturan,
 [riwayat](/id/services/history), dan [tugas terjadwalnya](/id/services/scheduled-tasks) ikut dihapus dan tidak bisa
 dikembalikan. Begitu juga [password akun](/id/data/accounts) database yang disimpan Zwarm, kecuali yang dipakai service
 lain. Salin dulu yang masih kamu perlukan.
@@ -118,7 +118,7 @@ Volumenya tetap ada, jadi kamu bisa memasangnya lagi dengan volume yang sama.
 [Cadangan](/id/data/backups#semua-database-sekaligus) databasenya juga tetap disimpan.
 Database yang sedang dicadangkan, dipulihkan, atau dipindah belum bisa dihapus.
 
-## Kenapa ada service yang cukup 1 salinan
+## Kenapa ada service yang cukup 1 replika
 
-Tiap salinan database menyimpan datanya sendiri. Dengan dua salinan, isinya lama-lama berbeda dan data bisa
-rusak. Karena itu Zwarm menguncinya di 1 salinan. Kalau kurang kuat, tambah CPU dan memorinya.
+Tiap replika database menyimpan datanya sendiri. Dengan dua replika, isinya lama-lama berbeda dan data bisa
+rusak. Karena itu Zwarm menguncinya di 1 replika. Kalau kurang kuat, tambah CPU dan memorinya.

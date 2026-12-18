@@ -1,32 +1,32 @@
 ---
 title: "Why it stopped"
-description: "When a copy fails, Zwarm reads the evidence and tells you the cause in plain words."
+description: "When a replica fails, Zwarm reads the evidence and tells you the cause in plain words."
 ---
 
-When a copy of a service fails, its page says why, such as **Can't reach toko-db** followed by *toko-db is
+When a replica of a service fails, its page says why, such as **Can't reach toko-db** followed by *toko-db is
 turned off*. Below it are the log lines that show it, and one button that helps most, such as **Open toko-db**.
 
 Zwarm works this out itself, from rules built into it. Your logs aren't sent anywhere.
 
 ## Where you see it
 
-- **On the service's page**, at the top, while a copy fails or keeps restarting. After a failed update it stays
+- **On the service's page**, at the top, while a replica fails or keeps restarting. After a failed update it stays
   for 24 hours, also when the old version is already back.
-- **In a release that failed**, above the build log, as long as Docker still remembers the failed copy.
+- **In a release that failed**, above the build log, as long as Docker still remembers the failed replica.
 - **In a [gradual release](/releases/gradual) that went back**, on the service's **Releases** page.
 - **In notifications** about a service that stopped or an update that failed, as one sentence.
 
 ## What it looks at
 
-How the copy ended, whether the server ran out of memory for it, its last failed health check, what Docker said,
-and the last 80 lines that copy wrote. Lines from earlier copies don't count.
+How the replica ended, whether the server ran out of memory for it, its last failed health check, what Docker said,
+and the last 80 lines that replica wrote. Lines from earlier replicas don't count.
 
 ## Causes it knows
 
 | Cause | What you can do |
 | --- | --- |
 | Can't reach another service or address | The page says whether that service is off, failing, on another network, or doesn't exist. |
-| It looks for another service at `localhost` | Use the name of the service instead. `localhost` is the copy itself. |
+| It looks for another service at `localhost` | Use the name of the service instead. `localhost` is the replica itself. |
 | Refused sign-in, or an account without permission | Check the password in [Secrets and Variables](/services/secrets-and-variables), or the [database account](/data/accounts). |
 | A database, table or column that doesn't exist, or a failed migration | Create it, or run the migration. |
 | A variable that isn't set | Fill it in. Zwarm names it when the log does. |
@@ -48,7 +48,7 @@ nginx.
 
 - **No label:** the evidence says it directly.
 - **Likely:** the evidence points to it, but something else is possible.
-- **The cause isn't known:** Zwarm doesn't guess. It shows the last lines the copy wrote.
+- **The cause isn't known:** Zwarm doesn't guess. It shows the last lines the replica wrote.
 
 ## Passwords in logs
 
@@ -62,7 +62,7 @@ cause and the name of the other service.
 
 ## When the logs can't be read
 
-Logs stay on the server where the copy ran. While that server is disconnected, or when the service sends its logs
+Logs stay on the server where the replica ran. While that server is disconnected, or when the service sends its logs
 [somewhere else](/services/logs#how-long-logs-are-kept), Zwarm only has what Docker reported, and says so.
 
 A service that fails every few seconds is read at most once every 30 seconds.

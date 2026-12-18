@@ -1,6 +1,6 @@
 ---
 title: "Rilis otomatis"
-description: "Zwarm menunggu pipeline kamu, menemukan image hasilnya, lalu mengganti salinan satu per satu."
+description: "Zwarm menunggu pipeline kamu, menemukan image hasilnya, lalu mengganti replika satu per satu."
 ---
 
 Pipeline kamu yang membangun dan menguji. Kalau berhasil, Zwarm memasang hasilnya. Zwarm tidak pernah membangun
@@ -13,7 +13,7 @@ image sendiri.
   <Step title="Pipeline berhasil">
     Zwarm mencari image yang dibuat dari commit itu, paling lama 1 jam.
   </Step>
-  <Step title="Salinan diganti satu per satu">
+  <Step title="Replika diganti satu per satu">
     Versi lama tetap melayani sampai yang baru siap. Hasilnya ditandai di commit.
   </Step>
 </Steps>
@@ -105,7 +105,7 @@ Zwarm menampilkan file ini dengan nama image kamu yang sudah terisi.
 
 **Bertahap** hanya muncul untuk app yang punya domain lewat DNZ Proxy. Cara ini selalu kembali kalau versi barunya gagal.
 
-Rilis dianggap gagal kalau salinan baru belum siap setelah 15 menit.
+Rilis dianggap gagal kalau replika baru belum siap setelah 15 menit.
 
 Kalau beberapa pipeline selesai berdekatan, hanya yang terbaru yang dipasang. Pipeline yang selesai sebelum repo
 dihubungkan tidak pernah dipasang sendiri.
@@ -121,11 +121,11 @@ Pipeline dari pull request tidak pernah dirilis. Untuk mencobanya sebelum digabu
 ## Kalau ada yang gagal
 
 Buka rilisnya untuk melihat job yang gagal, lognya, dan kemungkinan penyebabnya. Dari sana kamu bisa menjalankan
-ulang job yang gagal, menghentikan pipeline, atau kembali ke versi sebelumnya. Kalau salinan barunya yang gagal, rilisnya juga
+ulang job yang gagal, menghentikan pipeline, atau kembali ke versi sebelumnya. Kalau replika barunya yang gagal, rilisnya juga
 menyebut [kenapa berhenti](/id/services/why-it-stopped).
 
 | Pesan | Yang perlu dilakukan |
 | --- | --- |
 | Image untuk commit ini tidak ada di registry | Periksa cara image diberi tag, dan [login registry](/id/services/registries). |
-| Salinan baru belum siap setelah 15 menit | Baca [log](/id/services/logs) service dan health check-nya. |
+| Replika baru belum siap setelah 15 menit | Baca [log](/id/services/logs) service dan health check-nya. |
 | Pipeline gagal | Perbaiki lalu push lagi, atau jalankan ulang. Versi lama tetap berjalan. |

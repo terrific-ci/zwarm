@@ -12,7 +12,7 @@ service to see what it can and can't reach.
 
 ## Change who can reach whom
 
-Choose a service, then **Change networks**. Its copies restart one by one.
+Choose a service, then **Change networks**. Its replicas restart one by one.
 
 Keep databases off networks they don't need to be on. Services with a domain stay on the proxy's network,
 otherwise visitors can't reach them.
@@ -36,7 +36,7 @@ To keep an eye on an address on the internet, such as a payment API, see [Outsid
 Turn this on if your servers talk over a network you don't trust.
 
 Docker can only encrypt a network when it is created. So Zwarm makes a new network, moves the services one
-by one, then deletes the old one. Addresses and domains stay the same. Services with a single copy stop
+by one, then deletes the old one. Addresses and domains stay the same. Services with a single replica stop
 briefly.
 
 <Note>

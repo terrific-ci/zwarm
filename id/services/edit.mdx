@@ -12,7 +12,7 @@ update berjalan. Tidak ada yang terjadi sebelum kamu memilih **Terapkan**.
 
 ## Umum
 
-Image dan versinya, jumlah salinan, memori per salinan, siapa yang bisa membuka, serta secret dan variable.
+Image dan versinya, jumlah replika, memori per replika, siapa yang bisa membuka, serta secret dan variable.
 
 ## Volume
 
@@ -20,11 +20,11 @@ Image dan versinya, jumlah salinan, memori per salinan, siapa yang bisa membuka,
 | --- | --- |
 | Volume Docker | Data milik satu service. Tetap ada walau service dihapus. |
 | Folder server | Folder di server, misalnya `/srv/data`. Zwarm memeriksa apakah folder itu ada di tiap server dan bisa membuatkannya. Khusus Pemilik dan Admin. |
-| NFS | Folder bersama di jaringan. Semua salinan melihat file yang sama. |
+| NFS | Folder bersama di jaringan. Semua replika melihat file yang sama. |
 | Memori sementara | Cepat, dan hilang saat service berhenti. |
 
 <Warning>
-  Volume Docker biasa terpisah di tiap server. Kalau service berjalan di beberapa server dan semua salinan
+  Volume Docker biasa terpisah di tiap server. Kalau service berjalan di beberapa server dan semua replika
   harus melihat file yang sama, pakai NFS.
 </Warning>
 
@@ -32,17 +32,17 @@ Image dan versinya, jumlah salinan, memori per salinan, siapa yang bisa membuka,
 
 - **Siapa yang bisa memanggil:** hanya service lain, lewat domain, atau lewat port.
 - **Nama lain:** nama tambahan yang bisa dipakai service lain untuk menghubunginya.
-- **Dibuka di:** *Semua server* meneruskan pengunjung ke salinan yang berjalan, di server mana pun. *Hanya
-  server yang menjalankan service* meneruskannya langsung ke salinan di server itu.
+- **Dibuka di:** *Semua server* meneruskan pengunjung ke replika yang berjalan, di server mana pun. *Hanya
+  server yang menjalankan service* meneruskannya langsung ke replika di server itu.
 
-## Salinan dan update
+## Replika dan update
 
-Berapa salinan yang berjalan, dan bagaimana versi baru menggantikan yang lama. Lihat
+Berapa replika yang berjalan, dan bagaimana versi baru menggantikan yang lama. Lihat
 [Update](/id/services/updates).
 
 ## Server dan sumber daya
 
-- **Memori disediakan** selalu tersedia untuk service ini. Swarm tidak menaruh salinan di server yang sisa
+- **Memori disediakan** selalu tersedia untuk service ini. Swarm tidak menaruh replika di server yang sisa
   memorinya kurang.
 - **Batas memori:** service dimulai ulang kalau melewatinya.
 - **CPU disediakan dan batasnya**, batas jumlah proses, dan GPU.
@@ -60,7 +60,7 @@ isian memasukkan [ukuran yang disarankan Zwarm](/id/services/resize).
 | Perintah | Perintahnya selesai tanpa error. |
 | Tidak ada | Prosesnya berjalan. |
 
-**Coba sekarang** menjalankan pengecekan di salinan yang sedang berjalan sebelum kamu menyimpannya. Pakai
+**Coba sekarang** menjalankan pengecekan di replika yang sedang berjalan sebelum kamu menyimpannya. Pakai
 **Waktu persiapan** untuk service yang lama menyala. Kegagalan selama waktu itu tidak dihitung.
 
 ## Lanjutan

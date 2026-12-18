@@ -32,7 +32,7 @@ Zwarm berjalan di dalam swarm yang diaturnya: satu server Zwarm, dan satu agen k
 
 <AccordionGroup>
   <Accordion title="Menjalankan service" icon="layer-group">
-    Pasang kode sendiri, database siap pakai, atau template. Ubah, tambah salinan sendiri,
+    Pasang kode sendiri, database siap pakai, atau template. Ubah, tambah replika sendiri,
     [otomatis](/id/services/autoscale), atau [terjadwal](/id/services/copy-schedule), mulai ulang, dan kembali ke versi sebelumnya. Editor Compose tersedia kalau dibutuhkan. Lihat
     [Service](/id/services/overview).
   </Accordion>
@@ -72,8 +72,8 @@ Zwarm berjalan di dalam swarm yang diaturnya: satu server Zwarm, dan satu agen k
 
 ## Pengaman bawaan
 
-- **Database tetap satu salinan.** Zwarm mengunci jumlah salinan service yang menyimpan data, karena
-  salinan kedua akan berisi data yang berbeda.
+- **Database tetap satu replika.** Zwarm mengunci jumlah replika service yang menyimpan data, karena
+  replika kedua akan berisi data yang berbeda.
 - **Akun app tidak bisa menghapus.** Akun database untuk app bisa membaca dan menulis, dan hanya bisa
   menghapus di tabel yang kamu centang.
 - **Perubahan firewall dan SSH kembali sendiri** kalau tidak dikonfirmasi tepat waktu, jadi kamu tidak

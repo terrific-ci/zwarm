@@ -10,20 +10,20 @@ itu.
   <img src="/images/logs.png" alt="Halaman Log dengan saringan service, server, tingkat, dan waktu" />
 </Frame>
 
-Saring menurut grup, service, salinan, server, tingkat (info, peringatan, error), dan waktu, dari 15 menit
+Saring menurut grup, service, replika, server, tingkat (info, peringatan, error), dan waktu, dari 15 menit
 sampai 7 hari terakhir. Pencarian mencari di dalam pesannya. Docker tidak menyimpan tingkat log, jadi Zwarm
 menentukannya dari isi tiap baris.
 
 - **Ikuti yang terbaru** menampilkan baris baru begitu masuk. Berhenti saat kamu menggulir ke atas.
-- **Klik satu baris** untuk melihat salinan dan versinya, dan apakah salinan itu berhenti setelahnya.
+- **Klik satu baris** untuk melihat replika dan versinya, dan apakah replika itu berhenti setelahnya.
 - **Unduh** menyimpan yang sedang tampil.
 
-Saat sebuah salinan gagal, halaman service memilihkan baris yang penting dan menyebut
+Saat sebuah replika gagal, halaman service memilihkan baris yang penting dan menyebut
 [kenapa berhenti](/id/services/why-it-stopped).
 
 ## Berapa lama log disimpan
 
-Docker menyimpan log di server tempat salinannya berjalan. Zwarm membacanya dari sana dan tidak menyimpan
+Docker menyimpan log di server tempat replikanya berjalan. Zwarm membacanya dari sana dan tidak menyimpan
 salinan sendiri. Artinya:
 
 - Log di server yang terputus muncul lagi setelah server itu tersambung.

@@ -1,29 +1,29 @@
 ---
-title: "Copies, updates and going back"
-description: "Scale a service, install a new version, choose how copies are replaced and return to an earlier version."
+title: "Replicas, updates and going back"
+description: "Scale a service, install a new version, choose how replicas are replaced and return to an earlier version."
 ---
 
-## Change the number of copies
+## Change the number of replicas
 
-Use **Copies** on the service page. Zwarm shows how many more fit on your servers. Services that store
-data are locked at 1 copy.
+Use **Replicas** on the service page. Zwarm shows how many more fit on your servers. Services that store
+data are locked at 1 replica.
 
-To have Zwarm add and remove copies as the load changes, turn on [automatic copies](/services/autoscale). To change
-them at set times, such as more during working hours, use a [copy schedule](/services/copy-schedule).
+To have Zwarm add and remove replicas as the load changes, turn on [automatic replicas](/services/autoscale). To change
+them at set times, such as more during working hours, use a [replica schedule](/services/copy-schedule).
 
 ## Install a new version
 
-Change **Version** in **Edit**, or let a [pipeline release it](/releases/automatic). Copies are replaced
-the way you set under **Edit → Copies and updates**:
+Change **Version** in **Edit**, or let a [pipeline release it](/releases/automatic). Replicas are replaced
+the way you set under **Edit → Replicas and updates**:
 
 | Setting | New services start with | What it does |
 | --- | --- | --- |
-| Replaced at a time | 1 | More is faster, with fewer copies left to serve. |
-| Delay | 10 seconds | The wait between copies. |
-| Watched for | 30 seconds | How long a new copy must keep running to count. |
+| Replaced at a time | 1 | More is faster, with fewer replicas left to serve. |
+| Delay | 10 seconds | The wait between replicas. |
+| Watched for | 30 seconds | How long a new replica must keep running to count. |
 | Order | Stop the old one first | *Start the new one first* doesn't cut visitors off, but needs more memory. |
 | If it fails | Go back to the old version | Or pause, or continue. |
-| Allowed to fail | 0% | The share of copies that may fail. |
+| Allowed to fail | 0% | The share of replicas that may fail. |
 
 The page tells you in plain words what will happen, and about how long it takes.
 
@@ -32,7 +32,7 @@ To let a few visitors try the new version first, use a [gradual release](/releas
 
 ## When an update pauses
 
-If **If it fails** is set to *Pause the update*, the old copies keep serving and the service shows up
+If **If it fails** is set to *Pause the update*, the old replicas keep serving and the service shows up
 under what needs attention. The service page says [why the new version failed](/services/why-it-stopped). Then
 choose **Resume update** or **Go back**.
 
@@ -41,7 +41,7 @@ With *Go back to the old version*, the page still explains what went wrong for 2
 ## Go back
 
 **Latest releases** on the service page lists earlier versions. Choose **Go back to …** to install one
-again. Copies are replaced one by one.
+again. Replicas are replaced one by one.
 
 This only changes the version. To put back memory, variables, domains or other settings, use
 [Settings history](/services/history).
@@ -81,5 +81,5 @@ can close it. The install keeps going, and Zwarm tells you when it's done.
 
 ## Restart
 
-**Restart** replaces copies one at a time, so visitors aren't cut off. *All at once* is faster, with a few
+**Restart** replaces replicas one at a time, so visitors aren't cut off. *All at once* is faster, with a few
 seconds offline.

@@ -12,7 +12,7 @@ run. Nothing happens until you choose **Apply**.
 
 ## General
 
-The image and version, the number of copies, memory per copy, who can open the service, and its secrets
+The image and version, the number of replicas, memory per replica, who can open the service, and its secrets
 and variables.
 
 ## Volumes
@@ -21,11 +21,11 @@ and variables.
 | --- | --- |
 | Docker volume | Data of one service. Kept even if the service is deleted. |
 | Server folder | A folder on the server, such as `/srv/data`. Zwarm checks that it exists on each server and can create it. Owners and Admins only. |
-| NFS | A shared folder on the network. Every copy sees the same files. |
+| NFS | A shared folder on the network. Every replica sees the same files. |
 | Temporary memory | Fast, and gone when the service stops. |
 
 <Warning>
-  A normal Docker volume is separate on each server. If a service runs on several servers and every copy
+  A normal Docker volume is separate on each server. If a service runs on several servers and every replica
   must see the same files, use NFS.
 </Warning>
 
@@ -33,16 +33,16 @@ and variables.
 
 - **Who can call it:** other services only, through a domain, or through a port.
 - **Other names:** extra names other services can use to reach it.
-- **Open on:** *All servers* sends visitors to a running copy, whichever server it's on. *Only servers
-  running the service* sends them straight to the copy on that server.
+- **Open on:** *All servers* sends visitors to a running replica, whichever server it's on. *Only servers
+  running the service* sends them straight to the replica on that server.
 
-## Copies and updates
+## Replicas and updates
 
-How many copies run, and how new versions replace old ones. See [Updates](/services/updates).
+How many replicas run, and how new versions replace old ones. See [Updates](/services/updates).
 
 ## Servers and resources
 
-- **Memory reserved** is always available to the service. Swarm won't place a copy on a server without
+- **Memory reserved** is always available to the service. Swarm won't place a replica on a server without
   that much room.
 - **Memory limit:** the service is restarted if it goes over.
 - **CPU reserved and limit**, a process limit, and GPUs.
@@ -60,7 +60,7 @@ fills in the [size Zwarm suggests](/services/resize).
 | Command | The command finishes without an error. |
 | None | The process is running. |
 
-**Try it now** runs the check in a running copy before you save it. Use **Warm-up time** for services that
+**Try it now** runs the check in a running replica before you save it. Use **Warm-up time** for services that
 start slowly. Failures don't count during that time.
 
 ## Advanced

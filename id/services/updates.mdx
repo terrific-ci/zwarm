@@ -1,29 +1,29 @@
 ---
-title: "Salinan, update, dan kembali"
-description: "Atur jumlah salinan, pasang versi baru, tentukan cara menggantinya, dan kembali ke versi sebelumnya."
+title: "Replika, update, dan kembali"
+description: "Atur jumlah replika, pasang versi baru, tentukan cara menggantinya, dan kembali ke versi sebelumnya."
 ---
 
-## Ubah jumlah salinan
+## Ubah jumlah replika
 
-Pakai **Salinan** di halaman service. Zwarm menunjukkan berapa lagi yang masih muat di server. Service yang
-menyimpan data dikunci di 1 salinan.
+Pakai **Replika** di halaman service. Zwarm menunjukkan berapa lagi yang masih muat di server. Service yang
+menyimpan data dikunci di 1 replika.
 
-Supaya Zwarm menambah dan mengurangi salinan mengikuti beban, nyalakan [salinan otomatis](/id/services/autoscale). Untuk
-mengubahnya di jam tertentu, misalnya lebih banyak di jam kerja, pakai [jadwal salinan](/id/services/copy-schedule).
+Supaya Zwarm menambah dan mengurangi replika mengikuti beban, nyalakan [replika otomatis](/id/services/autoscale). Untuk
+mengubahnya di jam tertentu, misalnya lebih banyak di jam kerja, pakai [jadwal replika](/id/services/copy-schedule).
 
 ## Pasang versi baru
 
-Ganti **Versi** di **Ubah**, atau biarkan [pipeline merilisnya](/id/releases/automatic). Salinan diganti
-mengikuti pengaturan di **Ubah → Salinan dan update**:
+Ganti **Versi** di **Ubah**, atau biarkan [pipeline merilisnya](/id/releases/automatic). Replika diganti
+mengikuti pengaturan di **Ubah → Replika dan update**:
 
 | Pengaturan | Awalnya | Kegunaan |
 | --- | --- | --- |
 | Diganti sekaligus | 1 | Makin banyak makin cepat, tetapi makin sedikit yang melayani. |
-| Jeda | 10 detik | Waktu tunggu antar salinan. |
-| Dipantau selama | 30 detik | Berapa lama salinan baru harus berjalan supaya dianggap berhasil. |
+| Jeda | 10 detik | Waktu tunggu antar replika. |
+| Dipantau selama | 30 detik | Berapa lama replika baru harus berjalan supaya dianggap berhasil. |
 | Urutan | Matikan yang lama dulu | *Nyalakan yang baru dulu* tidak memutus pengunjung, tetapi butuh memori lebih. |
 | Jika gagal | Kembali ke versi lama | Atau jeda, atau lanjutkan. |
-| Boleh gagal | 0% | Bagian salinan yang boleh gagal. |
+| Boleh gagal | 0% | Bagian replika yang boleh gagal. |
 
 Halaman itu menjelaskan apa yang akan terjadi, dan kira-kira berapa lama.
 
@@ -32,7 +32,7 @@ Supaya sebagian kecil pengunjung mencoba versi baru dulu, pakai [rilis bertahap]
 
 ## Kalau update dijeda
 
-Jika **Jika gagal** diisi *Jeda update*, salinan lama tetap melayani dan service-nya muncul di daftar yang
+Jika **Jika gagal** diisi *Jeda update*, replika lama tetap melayani dan service-nya muncul di daftar yang
 perlu ditangani. Halaman service menyebut [kenapa versi barunya gagal](/id/services/why-it-stopped). Setelah itu
 pilih **Lanjutkan update** atau **Kembali**.
 
@@ -41,7 +41,7 @@ Kalau diisi *Kembali ke versi lama*, halamannya tetap menerangkan apa yang salah
 ## Kembali ke versi sebelumnya
 
 **Rilis terakhir** di halaman service berisi versi yang pernah dipakai. Pilih **Kembali ke …** untuk
-memasangnya lagi. Salinannya diganti satu per satu.
+memasangnya lagi. Replikanya diganti satu per satu.
 
 Cara ini hanya mengganti versinya. Untuk mengembalikan memori, variable, domain, atau pengaturan lain, pakai
 [Riwayat pengaturan](/id/services/history).
@@ -81,5 +81,5 @@ itu boleh ditutup. Pemasangan tetap berjalan, dan Zwarm memberi tahu kalau sudah
 
 ## Mulai ulang
 
-**Mulai ulang** mengganti salinan satu per satu, jadi pengunjung tidak terputus. *Semua sekaligus* lebih
+**Mulai ulang** mengganti replika satu per satu, jadi pengunjung tidak terputus. *Semua sekaligus* lebih
 cepat, tetapi terputus beberapa detik.

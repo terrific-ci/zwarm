@@ -41,7 +41,7 @@ accounts** tab.
     Zwarm says which.
   </Step>
   <Step title="Choose who uses it">
-    Pick a service and Zwarm puts the new account in its secrets and variables. Its copies restart one by
+    Pick a service and Zwarm puts the new account in its secrets and variables. Its replicas restart one by
     one. You can also leave this for later.
   </Step>
   <Step title="Set a time limit, if you want">
@@ -70,7 +70,7 @@ it. You see the plan first:
 
 - **Which apps change**, and where each one keeps the password: a separate variable, inside a connection
   address, a value from **Global**, or a secret file.
-- **How long each app is down**, or that its copies go one by one and it stays online.
+- **How long each app is down**, or that its replicas go one by one and it stays online.
 - **What you need to change yourself.** Zwarm lists apps that seem to use this database but whose password it
   can't find, services it doesn't manage, and passwords written in a config file, a start command or a
   scheduled task.
@@ -87,7 +87,7 @@ Press **Change it now** and follow the steps on the page. You can close it, the 
 | MySQL 8.0.14 or later, MariaDB 10.4 or later, Redis, Valkey, Dragonfly, Zee3 | Keep working. The old and new password both work until every app has switched. |
 | PostgreSQL, older MySQL and MariaDB | Refused for a few seconds, until the apps have restarted. These know only one password at a time, so all apps switch together. Open connections keep working until their app restarts. |
 
-Each app restarts once, so an app with one copy is down for a moment on any engine. With two or more copies,
+Each app restarts once, so an app with one replica is down for a moment on any engine. With two or more replicas,
 they go in turn.
 
 ### If something fails

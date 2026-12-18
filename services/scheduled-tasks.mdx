@@ -3,7 +3,7 @@ title: "Scheduled tasks"
 description: "Run a command in a service every hour, every night or on the days you choose, with its output and a message when it fails."
 ---
 
-A task runs a command in one copy of a service, with the same files, variables and network. Use it to send
+A task runs a command in one replica of a service, with the same files, variables and network. Use it to send
 a report every morning or clean up old data every night.
 
 ## Add a task
@@ -30,7 +30,7 @@ its output. The output appears while the task runs. Zwarm keeps the last 64 KB o
 | Result | Meaning |
 | --- | --- |
 | **Succeeded** | The command ended with code 0 |
-| **Failed** | Any other code, over the time limit, no running copy, or the connection to the server was lost |
+| **Failed** | Any other code, over the time limit, no running replica, or the connection to the server was lost |
 | **Skipped** | The previous run hadn't finished, or the service was turned off |
 | **Missed** | Zwarm itself was off at that time. The task is not run late. |
 
@@ -53,7 +53,7 @@ Viewers can see tasks and their results, but not the command or the output.
 
 ## Good to know
 
-- If a new version of the service is installed during a run, the copy is replaced and the run fails. Plan updates
+- If a new version of the service is installed during a run, the replica is replaced and the run fails. Plan updates
   around long tasks.
 - If Zwarm restarts during a run, the command is stopped and the run is marked as failed.
 - A command that puts something in the background with `&` and then ends counts as finished. What it left

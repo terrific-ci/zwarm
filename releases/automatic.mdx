@@ -1,6 +1,6 @@
 ---
 title: "Automatic releases"
-description: "Zwarm waits for your pipeline, finds the image it built, and replaces copies one by one."
+description: "Zwarm waits for your pipeline, finds the image it built, and replaces replicas one by one."
 ---
 
 Your pipeline builds and tests. When it succeeds, Zwarm installs the result. Zwarm never builds images
@@ -13,7 +13,7 @@ itself.
   <Step title="The pipeline succeeds">
     Zwarm looks for the image that was built from that commit, for up to 1 hour.
   </Step>
-  <Step title="Copies are replaced one by one">
+  <Step title="Replicas are replaced one by one">
     The old version keeps serving until the new one is ready. The result is marked on the commit.
   </Step>
 </Steps>
@@ -105,7 +105,7 @@ Zwarm shows this file with your own image name filled in.
 
 **Gradually** only appears for apps with a domain through DNZ Proxy. It always goes back if the new version fails.
 
-A release fails if the new copies aren't ready after 15 minutes.
+A release fails if the new replicas aren't ready after 15 minutes.
 
 If several pipelines finish close together, only the newest is installed. Pipelines that finished before
 you connected the repo are never installed by themselves.
@@ -121,11 +121,11 @@ Pipelines of pull requests are never released. To try one before you merge, turn
 ## When something fails
 
 Open the release to see the job that failed, its log and the likely cause. From there you can re-run the
-failed jobs, stop the pipeline, or go back to an earlier version. If the new copies failed, the release also says
+failed jobs, stop the pipeline, or go back to an earlier version. If the new replicas failed, the release also says
 [why they stopped](/services/why-it-stopped).
 
 | Message | What to do |
 | --- | --- |
 | There's no image for this commit in the registry | Check how the image is tagged, and the [registry login](/services/registries). |
-| The new copies weren't ready after 15 minutes | Read the service's [logs](/services/logs) and its health check. |
+| The new replicas weren't ready after 15 minutes | Read the service's [logs](/services/logs) and its health check. |
 | Pipeline failed | Fix it and push again, or re-run it. The old version keeps running. |

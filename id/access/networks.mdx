@@ -12,7 +12,7 @@ peta. Klik satu service untuk melihat apa yang bisa dan tidak bisa dihubunginya.
 
 ## Ubah siapa bisa menghubungi siapa
 
-Pilih satu service, lalu **Ubah jaringan**. Salinannya dimulai ulang bergantian.
+Pilih satu service, lalu **Ubah jaringan**. Replikanya dimulai ulang bergantian.
 
 Jangan taruh database di jaringan yang tidak membutuhkannya. Service yang punya domain tetap berada di jaringan
 proxy, karena tanpa itu pengunjung tidak bisa mencapainya.
@@ -37,7 +37,7 @@ Nyalakan kalau server kamu saling berbicara lewat jaringan yang tidak kamu perca
 
 Docker hanya bisa mengenkripsi jaringan saat jaringan itu dibuat. Karena itu Zwarm membuat jaringan baru,
 memindahkan service satu per satu, lalu menghapus yang lama. Alamat dan domain tetap sama. Service yang hanya
-punya satu salinan berhenti sebentar.
+punya satu replika berhenti sebentar.
 
 <Note>
   Enkripsi memakai protokol ESP antar server. Buka protokol itu kalau ada firewall di antaranya. Pemakaian CPU

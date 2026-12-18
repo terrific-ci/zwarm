@@ -41,7 +41,7 @@ database**.
     menyebutkannya.
   </Step>
   <Step title="Pilih siapa yang memakai">
-    Pilih satu service, lalu Zwarm memasukkan akun barunya ke secret dan variable service itu. Salinannya
+    Pilih satu service, lalu Zwarm memasukkan akun barunya ke secret dan variable service itu. Replikanya
     dimulai ulang satu per satu. Bisa juga nanti.
   </Step>
   <Step title="Batasi waktunya, kalau perlu">
@@ -70,7 +70,7 @@ Rencananya tampil dulu:
 
 - **App mana yang berganti**, dan di mana password-nya tersimpan: variable terpisah, di dalam alamat koneksi,
   nilai dari **Global**, atau file secret.
-- **Berapa lama tiap app berhenti**, atau bahwa salinannya bergantian sehingga tetap online.
+- **Berapa lama tiap app berhenti**, atau bahwa replikanya bergantian sehingga tetap online.
 - **Yang harus kamu ganti sendiri.** Zwarm menyebut app yang tampaknya memakai database ini tetapi
   password-nya tidak ditemukan, service yang belum diurus Zwarm, dan password yang tertulis di file config,
   perintah mulai, atau tugas terjadwal.
@@ -88,8 +88,8 @@ berjalan.
 | MySQL 8.0.14 ke atas, MariaDB 10.4 ke atas, Redis, Valkey, Dragonfly, Zee3 | Tetap jalan. Password lama dan baru sama-sama berlaku sampai semua app berganti. |
 | PostgreSQL, MySQL dan MariaDB yang lebih lama | Ditolak beberapa detik, sampai app-nya selesai dimulai ulang. Mesin ini hanya mengenal satu password, jadi semua app berganti bersamaan. Sambungan yang sudah terbuka tetap jalan sampai app-nya dimulai ulang. |
 
-Tiap app dimulai ulang sekali, jadi app dengan satu salinan berhenti sebentar di mesin apa pun. Kalau
-salinannya dua atau lebih, salinannya bergantian.
+Tiap app dimulai ulang sekali, jadi app dengan satu replika berhenti sebentar di mesin apa pun. Kalau
+replikanya dua atau lebih, replikanya bergantian.
 
 ### Kalau ada yang gagal
 

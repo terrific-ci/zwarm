@@ -4,10 +4,10 @@ description: "See every service in the swarm, whether it is healthy, how much it
 ---
 
 A service is one thing that runs: a site, an API, a database. **Services** lists them by type, with the
-real logo of each product, its version, its copies and whether it is online.
+real logo of each product, its version, its replicas and whether it is online.
 
 <Frame>
-  <img src="/images/services.png" alt="The Services page: cards for each service with version, copies, usage and health" />
+  <img src="/images/services.png" alt="The Services page: cards for each service with version, replicas, usage and health" />
 </Frame>
 
 ## Types
@@ -17,7 +17,7 @@ real logo of each product, its version, its copies and whether it is online.
 | Web App | A site people open in a browser. Gets a picture of its home page once it has a domain or an open port. |
 | REST API | Called by other services or through a domain. |
 | Worker | Works in the background. Takes no connections. |
-| Database, Caching, Object Storage, Message Queue | Services that store data. Locked at 1 copy. |
+| Database, Caching, Object Storage, Message Queue | Services that store data. Locked at 1 replica. |
 | Proxy | Receives visitors. Only one can be installed. |
 | Other | Everything else. |
 
@@ -40,19 +40,19 @@ Right-click a service's card, or press and hold it on a touch screen, for **Open
 
 **Overview** shows how a request travels: domain, proxy, service, database. Click a card for its details.
 Problems are listed on top, with the cause and a button to fix them. Switch from **Flow** to
-**Placement** to see which copy runs on which server.
+**Placement** to see which replica runs on which server.
 
 ## Inside a service
 
 <Frame>
-  <img src="/images/service.png" alt="A service page with current usage, copies per server, health check and releases" />
+  <img src="/images/service.png" alt="A service page with current usage, replicas per server, health check and releases" />
 </Frame>
 
-- **Why it stopped:** the cause in plain words when a copy fails, and [what to do about it](/services/why-it-stopped).
+- **Why it stopped:** the cause in plain words when a replica fails, and [what to do about it](/services/why-it-stopped).
 - **Right now:** requests, response time, CPU, memory and network, compared with what is normal for this
   service.
 - **Size:** a [memory or CPU limit that fits better](/services/resize), when there is one.
-- **Copies:** where each copy runs, its version, and how it ended if it failed.
+- **Replicas:** where each replica runs, its version, and how it ended if it failed.
 - **Calls:** the services it depends on, and whether they can be reached.
 - **Outside services:** whether the [services on the internet](/access/outside-services) it uses are answering.
 - **Health check:** the result of the latest checks.
@@ -77,11 +77,11 @@ Turn on **Ask before disturbing this service** to show the note, with a question
 disturbs the service:
 
 - Restart it, resume a paused update, install a version or a patch, or go back to an earlier one.
-- Apply settings, secrets or variables that restart its copies, or change its networks.
-- Run fewer copies, or delete the service.
+- Apply settings, secrets or variables that restart its replicas, or change its networks.
+- Run fewer replicas, or delete the service.
 - Empty, restart, update or remove a server it runs on.
 
-Looking around, reading logs, adding copies and turning on a stopped service never ask.
+Looking around, reading logs, adding replicas and turning on a stopped service never ask.
 
 <Warning>
   A note informs people. It isn't a lock. Anyone with the right role can continue after reading it, and
@@ -96,8 +96,8 @@ deleted.
 
 ## Turn off a service
 
-Set its copies to 0. Its settings and data are kept, and **Turn on** starts it again. If its
-copies are [automatic](/services/autoscale#while-its-on), turn that off first.
+Set its replicas to 0. Its settings and data are kept, and **Turn on** starts it again. If its
+replicas are [automatic](/services/autoscale#while-its-on), turn that off first.
 
 ## Move a service
 
@@ -106,7 +106,7 @@ Swarm moves services without data on its own. For a database or another service 
 
 ## Delete a service
 
-Open **Edit → General → Delete service** and type its name. Every copy stops right away. Its settings,
+Open **Edit → General → Delete service** and type its name. Every replica stops right away. Its settings,
 [history](/services/history) and [scheduled tasks](/services/scheduled-tasks) are deleted and can't be restored.
 So are the [account passwords](/data/accounts) Zwarm stored for a database, unless another service uses them. Copy the
 ones you still need first.
@@ -115,7 +115,7 @@ Volumes are kept, so you can install it again with the same volume.
 A database's [backups](/data/backups#all-databases-at-once) are kept too. A
 database can't be deleted while it's being backed up, restored or moved.
 
-## Why some services stay at 1 copy
+## Why some services stay at 1 replica
 
-Each copy of a database keeps its own data. With two copies, their contents drift apart and data can be
-damaged. Zwarm locks these services at 1 copy. If one needs more power, give it more CPU and memory.
+Each replica of a database keeps its own data. With two replicas, their contents drift apart and data can be
+damaged. Zwarm locks these services at 1 replica. If one needs more power, give it more CPU and memory.

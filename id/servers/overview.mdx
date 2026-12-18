@@ -21,11 +21,11 @@ Pastikan server menyala dan port 7946 terbuka, lalu pilih **Cek sekarang**.
 
 ### Saat server kembali
 
-Server yang terputus sering kali masih menyala. Tanpa pengaman, Docker menyalakan salinan baru sebuah database
+Server yang terputus sering kali masih menyala. Tanpa pengaman, Docker menyalakan replika baru sebuah database
 sebelum yang lama berhenti. Selama beberapa detik keduanya menulis ke data yang sama, dan baris yang sudah tersimpan
 bisa hilang.
 
-Zwarm mencegahnya. Server itu tidak menerima salinan baru sampai salinan lamanya berhenti, jadi database menyala
+Zwarm mencegahnya. Server itu tidak menerima replika baru sampai replika lamanya berhenti, jadi database menyala
 beberapa detik lebih lambat. Semuanya berjalan sendiri. Selama itu, `docker node ls` menampilkan servernya sebagai
 `Pause`.
 
@@ -41,7 +41,7 @@ tanpa Zwarm, jalankan `docker node update --availability active <server>` di ser
 
 Lakukan ini sebelum mematikan atau memperbaiki server. Buka menu server, lalu pilih **Kosongkan server**.
 
-Zwarm menunjukkan dulu apa yang akan terjadi: salinan mana yang pindah dan ke mana, dan mana yang menunggu
+Zwarm menunjukkan dulu apa yang akan terjadi: replika mana yang pindah dan ke mana, dan mana yang menunggu
 tempat.
 
 Untuk database dan service lain yang menyimpan data, kamu bisa memilih server tujuannya. Zwarm
@@ -49,7 +49,7 @@ Untuk database dan service lain yang menyimpan data, kamu bisa memilih server tu
 sini, mati**, service itu mati sampai server aktif lagi. Kalau ada yang gagal dipindah, server tidak jadi
 dikosongkan.
 
-**Aktifkan lagi** membuat server menerima service lagi. Salinan yang sudah pindah tetap di tempat barunya.
+**Aktifkan lagi** membuat server menerima service lagi. Replika yang sudah pindah tetap di tempat barunya.
 
 Kalau ada service di server itu yang punya [catatan](/id/services/overview#tinggalkan-catatan), Zwarm menampilkannya
 sebelum server dikosongkan, dimulai ulang, atau dikeluarkan.

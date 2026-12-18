@@ -71,8 +71,8 @@ It runs inside the swarm it manages: one Zwarm server, and a small agent on ever
 
 ## Built-in guardrails
 
-- **Databases stay at one copy.** Zwarm locks the copy count of services that store data, because a
-  second copy would hold different data.
+- **Databases stay at one replica.** Zwarm locks the replica count of services that store data, because a
+  second replica would hold different data.
 - **App accounts can't delete.** A database account made for an app reads and writes, and deletes only
   in the tables you tick.
 - **Firewall and SSH changes go back by themselves** if you don't confirm them in time, so you can't

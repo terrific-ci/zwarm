@@ -53,7 +53,7 @@ You can't change, restart or delete the service until the release ends.
 | --- | --- |
 | The new version fails more often | At once, from 5 failed requests. Only a clear difference counts: at least 2 percentage points more than the old version. |
 | The new version is much slower | At the end of a step: twice as slow, and at least 150 milliseconds more. |
-| A copy stops or its health check fails | At once |
+| A replica stops or its health check fails | At once |
 | The new version isn't ready within 15 minutes | Before any visitor gets it |
 
 A failed request is one that got a 5xx answer or no answer. Both versions are compared over the same minutes, so
@@ -62,7 +62,7 @@ errors that the old version has too don't count against the new one.
 Going back takes a few seconds. Until then, visitors on the new version can still see its errors. That's why only a
 few get it first.
 
-The page then says what went wrong, with the reason [the copy stopped](/services/why-it-stopped) if it did. You
+The page then says what went wrong, with the reason [the replica stopped](/services/why-it-stopped) if it did. You
 also get the **update fails** [notification](/notifications/channels).
 
 ## Few visitors

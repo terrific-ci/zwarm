@@ -1,9 +1,9 @@
 ---
 title: "Kenapa berhenti"
-description: "Saat sebuah salinan gagal, Zwarm membaca buktinya lalu menyebut sebabnya dengan kata biasa."
+description: "Saat sebuah replika gagal, Zwarm membaca buktinya lalu menyebut sebabnya dengan kata biasa."
 ---
 
-Saat salinan sebuah service gagal, halamannya menyebut sebabnya, misalnya **Tidak bisa menghubungi toko-db** dengan
+Saat replika sebuah service gagal, halamannya menyebut sebabnya, misalnya **Tidak bisa menghubungi toko-db** dengan
 keterangan *toko-db sedang mati*. Di bawahnya ada baris log yang menjadi buktinya, dan satu tombol yang paling
 berguna, misalnya **Buka toko-db**.
 
@@ -11,23 +11,23 @@ Zwarm menemukannya sendiri dengan aturan yang ada di dalamnya. Log kamu tidak di
 
 ## Di mana melihatnya
 
-- **Di halaman service**, paling atas, selama ada salinan yang gagal atau terus dimulai ulang. Setelah update yang
+- **Di halaman service**, paling atas, selama ada replika yang gagal atau terus dimulai ulang. Setelah update yang
   gagal, keterangannya tetap ada selama 24 jam, juga kalau versi lama sudah kembali.
-- **Di rilis yang gagal**, di atas log build-nya, selama Docker masih mencatat salinan yang gagal itu.
+- **Di rilis yang gagal**, di atas log build-nya, selama Docker masih mencatat replika yang gagal itu.
 - **Di [rilis bertahap](/id/releases/gradual) yang kembali**, di halaman **Rilis** service itu.
 - **Di notifikasi** tentang service yang berhenti atau update yang gagal, satu kalimat saja.
 
 ## Yang diperiksa
 
-Cara salinannya berakhir, apakah memorinya habis, health check terakhir yang gagal, keterangan dari Docker, dan 80
-baris terakhir yang ditulis salinan itu. Baris dari salinan sebelumnya tidak ikut dihitung.
+Cara replikanya berakhir, apakah memorinya habis, health check terakhir yang gagal, keterangan dari Docker, dan 80
+baris terakhir yang ditulis replika itu. Baris dari replika sebelumnya tidak ikut dihitung.
 
 ## Sebab yang dikenali
 
 | Sebab | Yang bisa kamu lakukan |
 | --- | --- |
 | Tidak bisa menghubungi service atau alamat lain | Halamannya menyebut apakah service itu mati, bermasalah, beda jaringan, atau tidak ada. |
-| Mencari service lain di `localhost` | Pakai nama service-nya. `localhost` berarti salinan itu sendiri. |
+| Mencari service lain di `localhost` | Pakai nama service-nya. `localhost` berarti replika itu sendiri. |
 | Login ditolak, atau akunnya tidak punya izin | Cek passwordnya di [Secrets and Variables](/id/services/secrets-and-variables), atau [akun database-nya](/id/data/accounts). |
 | Database, tabel, atau kolom belum ada, atau migrasinya gagal | Buat dulu, atau jalankan migrasinya. |
 | Variable belum diisi | Isi dulu. Namanya disebut kalau lognya menyebutnya. |
@@ -49,7 +49,7 @@ dan nginx.
 
 - **Tanpa tanda:** buktinya menyebut langsung.
 - **Kemungkinan:** buktinya mengarah ke sana, tetapi bisa jadi sebab lain.
-- **Sebabnya belum diketahui:** Zwarm tidak menebak. Yang ditampilkan baris terakhir yang ditulis salinan itu.
+- **Sebabnya belum diketahui:** Zwarm tidak menebak. Yang ditampilkan baris terakhir yang ditulis replika itu.
 
 ## Password di dalam log
 
@@ -63,7 +63,7 @@ dan nama service lain yang dimaksud.
 
 ## Kalau lognya tidak terbaca
 
-Log tersimpan di server tempat salinannya berjalan. Selama server itu terputus, atau kalau log service-nya
+Log tersimpan di server tempat replikanya berjalan. Selama server itu terputus, atau kalau log service-nya
 [dikirim ke tempat lain](/id/services/logs#berapa-lama-log-disimpan), Zwarm hanya punya keterangan dari Docker, dan
 halamannya mengatakan begitu.
 

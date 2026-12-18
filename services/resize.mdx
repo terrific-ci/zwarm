@@ -4,7 +4,7 @@ description: "Zwarm watches what each service really uses and suggests memory an
 ---
 
 A limit that is too low gets a service stopped. One that is too high keeps memory that no other service can
-use. Zwarm keeps the highest use of every copy and suggests a size once it has seen enough.
+use. Zwarm keeps the highest use of every replica and suggests a size once it has seen enough.
 
 ## Where you see it
 
@@ -20,11 +20,11 @@ Nothing is shown when the current size already fits.
 
 Choose **Resize**. Zwarm shows the old and new numbers, and what will happen:
 
-| Copies | What happens |
+| Replicas | What happens |
 | --- | --- |
 | Several | They restart one by one, also when the service normally updates several at once. |
 | One | The service stops briefly. |
-| One, set to start the new copy first | The new copy starts before the old one stops. |
+| One, set to start the new replica first | The new replica starts before the old one stops. |
 
 The change is listed under **Users → Activity**, with the numbers before and after. Owners, Admins, and
 Service managers for their own services can resize. [Import](/services/import) a service made outside Zwarm
@@ -37,16 +37,16 @@ first.
 | Most services | 3 days |
 | Databases, caches and other services that store data, and Java | 7 days, so weekly jobs are included |
 
-Until then, the service's page says how much longer it takes. Zwarm looks back up to 15 days. Raising the memory limit, running fewer copies, or switching to another image
+Until then, the service's page says how much longer it takes. Zwarm looks back up to 15 days. Raising the memory limit, running fewer replicas, or switching to another image
 starts the count again. A new version of the same image doesn't.
 
 Running out of memory doesn't wait: the next time Zwarm sees it, it suggests a higher limit.
 
 ## What it suggests
 
-- **Memory limit:** the highest use of one copy plus room to spare, more if its use is spiky. Lowered only
+- **Memory limit:** the highest use of one replica plus room to spare, more if its use is spiky. Lowered only
   when that makes a real difference.
-- **Memory reserved:** close to what a copy normally uses, never more than its limit.
+- **Memory reserved:** close to what a replica normally uses, never more than its limit.
 - **CPU limit:** raised when the service is often held back. Never lowered, because an unused CPU limit takes
   nothing away from other services.
 

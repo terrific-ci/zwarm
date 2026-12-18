@@ -3,7 +3,7 @@ title: "Tugas terjadwal"
 description: "Jalankan perintah di sebuah service tiap jam, tiap malam, atau di hari yang kamu pilih, lengkap dengan keluarannya dan kabar saat gagal."
 ---
 
-Tugas menjalankan satu perintah di salah satu salinan service, dengan file, variabel, dan jaringan yang sama.
+Tugas menjalankan satu perintah di salah satu replika service, dengan file, variabel, dan jaringan yang sama.
 Pakai untuk mengirim laporan tiap pagi atau membersihkan data lama tiap malam.
 
 ## Tambah tugas
@@ -32,7 +32,7 @@ memulai, dan keluarannya. Keluarannya muncul selagi tugas berjalan. Zwarm menyim
 | Hasil | Artinya |
 | --- | --- |
 | **Berhasil** | Perintahnya berakhir dengan kode 0 |
-| **Gagal** | Kode lain, melewati batas waktu, tidak ada salinan yang berjalan, atau hubungan ke server terputus |
+| **Gagal** | Kode lain, melewati batas waktu, tidak ada replika yang berjalan, atau hubungan ke server terputus |
 | **Dilewati** | Yang sebelumnya belum selesai, atau service sedang dimatikan |
 | **Terlewat** | Zwarm sendiri sedang mati pada jamnya. Tugasnya tidak dijalankan terlambat. |
 
@@ -56,7 +56,7 @@ Pelihat bisa melihat tugas dan hasilnya, tetapi tidak perintah maupun keluaranny
 
 ## Yang perlu diketahui
 
-- Kalau versi baru service dipasang saat tugas berjalan, salinannya diganti dan tugasnya gagal. Atur waktu
+- Kalau versi baru service dipasang saat tugas berjalan, replikanya diganti dan tugasnya gagal. Atur waktu
   update supaya tidak bertabrakan dengan tugas yang lama.
 - Kalau Zwarm dimulai ulang saat tugas berjalan, perintahnya dihentikan dan dicatat gagal.
 - Perintah yang menaruh sesuatu di latar dengan `&` lalu berakhir dianggap selesai. Yang ditinggalkannya tetap

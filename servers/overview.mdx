@@ -21,10 +21,10 @@ Check that the server is on and that port 7946 is open, then choose **Check now*
 
 ### When it comes back
 
-A disconnected server often keeps running. Without protection, Docker would start the new copy of a database before
+A disconnected server often keeps running. Without protection, Docker would start the new replica of a database before
 the old one has stopped. For a few seconds both would write to the same data, and saved rows can be lost.
 
-Zwarm prevents this. The server takes no new copies until its old ones have stopped, so a database starts a few
+Zwarm prevents this. The server takes no new replicas until its old ones have stopped, so a database starts a few
 seconds later. This happens by itself. Until then, `docker node ls` shows the server as `Pause`.
 
 If Zwarm is off when the server comes back, its databases wait until Zwarm runs again. To open the server without
@@ -39,13 +39,13 @@ Zwarm, run `docker node update --availability active <server>` on a manager.
 
 Do this before you turn a server off or repair it. Open the server's menu and choose **Empty server**.
 
-Zwarm first shows what will happen: which copies move and where to, and which wait for room.
+Zwarm first shows what will happen: which replicas move and where to, and which wait for room.
 
 Databases and other services that store data get a choice of server. Pick one, and Zwarm
 [moves the service with its data](/services/move) before emptying the server. Pick **Keep here, offline**,
 and the service is down until the server is back to work. If a move fails, the server isn't emptied.
 
-**Put back to work** lets the server take services again. Copies that moved stay where they are.
+**Put back to work** lets the server take services again. Replicas that moved stay where they are.
 
 If a service on the server has a [note](/services/overview#leave-a-note), Zwarm shows it before you empty,
 restart or remove the server.

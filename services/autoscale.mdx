@@ -1,75 +1,75 @@
 ---
-title: "Automatic copies"
-description: "Let Zwarm add copies of a service when it's busy and remove them when it's quiet, within limits you choose."
+title: "Automatic replicas"
+description: "Let Zwarm add replicas of a service when it's busy and remove them when it's quiet, within limits you choose."
 ---
 
-Zwarm watches how much CPU each copy of a service uses. When they are too busy it adds copies, and when it has been
+Zwarm watches how much CPU each replica of a service uses. When they are too busy it adds replicas, and when it has been
 quiet for a while it removes them again.
 
 ## Turn it on
 
-1. Open the service. Under **Automatic copies**, choose **Turn on**.
+1. Open the service. Under **Automatic replicas**, choose **Turn on**.
 2. Set **At least** and **At most**. Zwarm never goes below or above these.
-3. Choose when to **add copies**:
+3. Choose when to **add replicas**:
 
-| Choice | CPU per copy | Good for |
+| Choice | CPU per replica | Good for |
 | --- | --- | --- |
 | **Early** | 50% | Traffic that rises suddenly. Uses more memory. |
 | **Balanced** | 70% | Most services. |
 | **Late** | 85% | Background work that may take a little longer. |
 
-100% is the CPU limit of one copy. Without a CPU limit, it is one full core.
+100% is the CPU limit of one replica. Without a CPU limit, it is one full core.
 
-The window also shows whether that many copies fit on your servers, and how much memory they reserve together. A new
+The window also shows whether that many replicas fit on your servers, and how much memory they reserve together. A new
 range applies right away. Owners, Admins, and Service managers for their own services can change it.
 
-## When copies are added or removed
+## When replicas are added or removed
 
 | | When | How much at once |
 | --- | --- | --- |
 | **Added** | The average of the last minute is more than a tenth above your choice | Up to twice as many |
-| **Removed** | Fewer copies were enough for 5 minutes in a row | At most half |
+| **Removed** | Fewer replicas were enough for 5 minutes in a row | At most half |
 
-After each change Zwarm waits a minute, so new copies can start helping. CPU used while a copy starts doesn't count.
+After each change Zwarm waits a minute, so new replicas can start helping. CPU used while a replica starts doesn't count.
 
-Nothing changes while the service is being updated, moved, restored or released gradually, or while its copies keep
-stopping. Zwarm continues once that's over, and watches for another 5 minutes before it removes copies. A service you
+Nothing changes while the service is being updated, moved, restored or released gradually, or while its replicas keep
+stopping. Zwarm continues once that's over, and watches for another 5 minutes before it removes replicas. A service you
 turned off stays off.
 
 ## What the service page tells you
 
-Next to the CPU per copy and your choice, the page says how it's going, with the latest changes below it.
+Next to the CPU per replica and your choice, the page says how it's going, with the latest changes below it.
 
 | What you see | What to do |
 | --- | --- |
 | **The number fits the load** | Nothing. |
-| **Adding copies** | Nothing. New copies are starting. |
-| **6 copies aren't enough** | The service is at your maximum and still too busy. Raise **At most**. |
-| **Needs more copies, but the servers are full** | Add a server, or [reserve less memory](/services/resize) per copy. |
+| **Adding replicas** | Nothing. New replicas are starting. |
+| **6 replicas aren't enough** | The service is at your maximum and still too busy. Raise **At most**. |
+| **Needs more replicas, but the servers are full** | Add a server, or [reserve less memory](/services/resize) per replica. |
 | **CPU use isn't being reported** | Check under **Servers** that the servers it runs on are connected. |
 | **On hold** | Wait for the update to finish, or fix the problem shown on the page. |
 
 ## Which services can use it
 
-Services that run a chosen number of copies and don't keep data on their server. It isn't offered for:
+Services that run a chosen number of replicas and don't keep data on their server. It isn't offered for:
 
-- Databases, caches and other services that [stay at 1 copy](/services/overview#why-some-services-stay-at-1-copy).
-- Services that write to a volume or folder on their server. A copy on another server would start with an empty one.
+- Databases, caches and other services that [stay at 1 replica](/services/overview#why-some-services-stay-at-1-replica).
+- Services that write to a volume or folder on their server. A replica on another server would start with an empty one.
   Use network storage (NFS) or object storage for those files.
-- Services with one copy on each server, and jobs.
+- Services with one replica on each server, and jobs.
 - Services that aren't [imported](/services/import) yet.
 
 <Note>
   Only CPU counts. A service that mostly waits for a database or another service stays low on CPU even when it's slow,
-  so more copies aren't added. More copies also can't make a busy database faster.
+  so more replicas aren't added. More replicas also can't make a busy database faster.
 </Note>
 
 ## While it's on
 
-- The number of copies is locked on the service page and in **Edit**. Change the range instead.
-- To turn off the service, first choose **Change → Turn off** under **Automatic copies**, then set its copies to 0.
-- [Settings history](/services/history) doesn't list the changes Zwarm makes to the number of copies. The service page
+- The number of replicas is locked on the service page and in **Edit**. Change the range instead.
+- To turn off the service, first choose **Change → Turn off** under **Automatic replicas**, then set its replicas to 0.
+- [Settings history](/services/history) doesn't list the changes Zwarm makes to the number of replicas. The service page
   shows the last ones.
-- Turning it off keeps the copies that are running now.
-- A [copy schedule](/services/copy-schedule) can change **At least** at set times, for example more copies during
+- Turning it off keeps the replicas that are running now.
+- A [replica schedule](/services/copy-schedule) can change **At least** at set times, for example more replicas during
   working hours.

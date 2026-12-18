@@ -9,19 +9,19 @@ description: "Read and search the logs of every service in one place, and follow
   <img src="/images/logs.png" alt="The Logs page with filters for service, server, level and time" />
 </Frame>
 
-Filter by group, service, copy, server, level (info, warning, error) and time, from the last 15 minutes to
+Filter by group, service, replica, server, level (info, warning, error) and time, from the last 15 minutes to
 the last 7 days. Search looks in the message. Docker doesn't store a level, so Zwarm works it out from the
 text of each line.
 
 - **Follow latest** shows new lines as they arrive. It stops when you scroll up.
-- **Click a line** for its copy and version, and whether the copy stopped afterwards.
+- **Click a line** for its replica and version, and whether the replica stopped afterwards.
 - **Download** saves what you see.
 
-When a copy fails, the service page picks out the lines that matter and says [why it stopped](/services/why-it-stopped).
+When a replica fails, the service page picks out the lines that matter and says [why it stopped](/services/why-it-stopped).
 
 ## How long logs are kept
 
-Docker keeps the logs on the server where a copy ran. Zwarm reads them from there and doesn't store its
+Docker keeps the logs on the server where a replica ran. Zwarm reads them from there and doesn't store its
 own copy. That means:
 
 - Logs of a disconnected server come back once it reconnects.
