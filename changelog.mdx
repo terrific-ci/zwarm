@@ -6,13 +6,23 @@ rss: true
 
 {/* Written by the Zwarm release workflow on every release. Edits here are overwritten. */}
 
-The latest release is **v1.10.0**, released December 18, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
+The latest release is **v1.10.1**, released December 18, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
 
 ```bash
-docker pull terrificci/zwarm:1.10.0
+docker pull terrificci/zwarm:1.10.1
 ```
 
-<Update label="v1.10.0" description="December 18, 2026" tags={["Latest"]}>
+<Update label="v1.10.1" description="December 18, 2026" tags={["Latest"]}>
+
+
+### Fixed
+
+- The overview map now also connects services through the `hostname` set in a stack file, such as `postgresql://…@db.example.local:5432` for a database with `hostname: db.example.local`. DNZ Proxy routes that lead to such a hostname now appear on the map too.
+- A gradual release no longer lets other services reach the new version through the service's `hostname`. Until the release ends, they keep getting the old version.
+
+</Update>
+
+<Update label="v1.10.0" description="December 18, 2026">
 
 
 ### New
