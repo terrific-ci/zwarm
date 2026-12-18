@@ -19,10 +19,28 @@ melihatnya, tetapi belum bisa mengubahnya. Impor supaya bisa diubah, diperbarui,
     Nilai yang terlihat seperti password sudah dicentang. Nilai yang dicentang disembunyikan di Zwarm mulai
     sekarang.
   </Step>
+  <Step title="Periksa domainnya">
+    Kalau kamu memakai [DNZ Proxy](/id/access/proxy), domain yang rutenya menuju sebuah service tampil di
+    bawahnya dan sudah dicentang. Lepas centangnya kalau domain itu tidak mau dibawa ke Zwarm.
+  </Step>
   <Step title="Impor">
     Zwarm hanya menambahkan label ke service. Container-nya tetap berjalan.
   </Step>
 </Steps>
+
+## Domain dari DNZ Proxy
+
+Zwarm membaca rute di DNZ Proxy dan mencari service yang dituju tiap rute: lewat namanya, alias jaringannya,
+atau port yang dibukanya. Domain yang kamu pilih menjadi domain service itu di Zwarm. Peta Ringkasan menggambar
+garis dari proxy ke sana, domainnya tampil di kartu, dan Web App mendapat gambar halaman depannya.
+
+Rute yang dibuat di luar Zwarm dibiarkan seperti adanya. Zwarm tidak mengirim rute sendiri untuk domain itu,
+tidak mengubah HTTPS atau pilihan lainnya, dan tidak menghapus rutenya, juga saat domainnya dilepas dari
+service. Di [Akses](/id/access/domains#rute-yang-dibuat-di-luar-zwarm), domain ini bertanda **Di luar Zwarm**.
+
+Service yang sudah diimpor sebelumnya juga bisa mendapat domainnya di sini. Buka lagi **Impor service yang
+sudah berjalan**: rute yang menuju service yang sudah diurus Zwarm ada di **Domain dari DNZ Proxy**. Centang
+yang kamu mau, lalu pilih **Pakai 2 domain**, sesuai jumlah yang dicentang. Tidak ada yang dimulai ulang.
 
 ## Yang perlu diketahui
 
@@ -37,5 +55,6 @@ melihatnya, tetapi belum bisa mengubahnya. Impor supaya bisa diubah, diperbarui,
   `postgres://…@postgres:5432`. Nama dari stack lain ikut dihitung kalau kedua service berbagi jaringan dan nama itu
   alias di sana, seperti yang dibuat `docker stack deploy`. Alamat yang hanya ada di Docker secret atau berkas tidak
   bisa dibaca, jadi garisnya tidak muncul.
-- **Domain** tidak dibaca dari proxy-mu. Selama service belum punya domain di Zwarm, tidak ada garis dari proxy
-  dan tidak ada gambar halaman depannya.
+- **Domain** hanya dibaca dari DNZ Proxy. Kalau memakai proxy lain, tambahkan domainnya di
+  [Akses](/id/access/domains) atau di **Ubah → Alamat dan port**. Selama service belum punya domain atau port yang
+  dibuka di Zwarm, tidak ada garis dari proxy dan tidak ada gambar halaman depannya.

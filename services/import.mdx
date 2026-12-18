@@ -18,10 +18,28 @@ Leaving a [note](/services/overview#leave-a-note) works without importing.
   <Step title="Check the secrets">
     Values that look like passwords are already ticked. Ticked values are hidden in Zwarm from now on.
   </Step>
+  <Step title="Check the domains">
+    If you use [DNZ Proxy](/access/proxy), the domains whose routes lead to a service are listed under it,
+    already ticked. Untick one to leave it out of Zwarm.
+  </Step>
   <Step title="Import">
     Zwarm only adds labels to the service. Containers keep running as they are.
   </Step>
 </Steps>
+
+## Domains from DNZ Proxy
+
+Zwarm reads the routes in DNZ Proxy and works out which service each one leads to: by its name, its network
+alias, or a port it publishes. A domain you keep becomes the service's domain in Zwarm. It gets a line from the
+proxy on the overview map, the domain shows on its card, and a Web App gets a picture of its home page.
+
+Routes made outside Zwarm stay as they are. Zwarm doesn't send its own route for that domain, doesn't change
+HTTPS or other options, and doesn't delete the route, even when you remove the domain from the service. In
+[Access](/access/domains#routes-made-outside-zwarm) these domains are marked **Outside Zwarm**.
+
+Services you imported before also get their domains here. Open **Import running services** again: routes that
+lead to a service Zwarm already manages are under **Domains from DNZ Proxy**. Tick the ones you want and
+choose **Use 2 domains**, or however many you ticked. Nothing restarts.
 
 ## Good to know
 
@@ -35,5 +53,6 @@ Leaving a [note](/services/overview#leave-a-note) works without importing.
   `DB_HOST=postgres` or `postgres://…@postgres:5432`. A name from another stack counts when both services share a
   network where that name is an alias, as `docker stack deploy` sets up. Addresses kept only in Docker secrets or
   files can't be read, so those lines don't appear.
-- **Domains** aren't read from your proxy. Until a service has a domain in Zwarm, it has no line from the proxy
-  and no picture of its home page.
+- **Domains** are read only from DNZ Proxy. With another proxy, add the domain in
+  [Access](/access/domains) or under **Edit → Address and ports**. Until a service has a domain or an open port in
+  Zwarm, it has no line from the proxy and no picture of its home page.
