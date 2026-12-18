@@ -54,8 +54,24 @@ If you delete the route in DNZ, the mark goes away and Zwarm makes its own route
 
 ## Zwarm's own address
 
-If you open Zwarm through a domain, you can change it in **Settings → About Zwarm**, under **Zwarm address**.
-This needs [DNZ Proxy](/access/proxy) and the Owner or Admin role.
+Add or change Zwarm's domain in **Settings → About Zwarm**, under **Zwarm address**. This needs
+[DNZ Proxy](/access/proxy) and the Owner or Admin role.
+
+### Add a domain to Zwarm
+
+If Zwarm was installed with port 8080 only, choose **Add domain** and type the name. Zwarm joins the DNZ Proxy
+network and restarts once, usually in under a minute. Port 8080 keeps working. The certificate is ready a few
+minutes after the domain points to your servers, then sign in at the new address.
+
+Without DNZ Proxy, the row says so. Choose **Open Access** to turn it on first.
+
+<Note>
+  If you deploy Zwarm yourself with `zwarm.yml`, add the DNZ Proxy network (usually `dnz-apps`) to it.
+  Otherwise the next deploy takes Zwarm off that network and the domain stops working. The installer and
+  Zwarm's own updates keep it.
+</Note>
+
+### Change the domain
 
 <Steps>
   <Step title="Type the new domain">
@@ -77,7 +93,6 @@ keep using the old one, and the old address shows how many still do. Reconnect t
 [integrations](/releases/connect) from the new address before you remove it.
 
 Changing the address opens port 8080 again until someone signs in at the new one, so you can't get locked out.
-It only works if Zwarm was installed with a domain.
 
 ## Publish a port
 

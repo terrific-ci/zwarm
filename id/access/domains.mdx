@@ -54,8 +54,24 @@ Kalau rutenya dihapus di DNZ, tandanya hilang dan Zwarm membuat rutenya sendiri 
 
 ## Alamat Zwarm sendiri
 
-Kalau Zwarm dibuka lewat domain, domainnya bisa diganti di **Pengaturan → Tentang Zwarm**, bagian
-**Alamat Zwarm**. Butuh [DNZ Proxy](/id/access/proxy) dan role Pemilik atau Admin.
+Domain Zwarm ditambah atau diganti di **Pengaturan → Tentang Zwarm**, bagian **Alamat Zwarm**. Butuh
+[DNZ Proxy](/id/access/proxy) dan role Pemilik atau Admin.
+
+### Tambah domain untuk Zwarm
+
+Kalau Zwarm dipasang dengan port 8080 saja, pilih **Tambah domain** lalu ketik namanya. Zwarm masuk ke jaringan
+DNZ Proxy dan menyala ulang sekali, biasanya kurang dari semenit. Port 8080 tetap bisa dipakai. Sertifikatnya siap
+beberapa menit setelah domain mengarah ke server kamu, lalu masuk di alamat baru.
+
+Tanpa DNZ Proxy, barisnya memberi tahu hal itu. Pilih **Buka Akses** untuk menyalakannya dulu.
+
+<Note>
+  Kalau kamu memasang Zwarm sendiri dengan `zwarm.yml`, tambahkan jaringan DNZ Proxy (biasanya `dnz-apps`) di
+  berkas itu. Kalau tidak, deploy berikutnya melepas Zwarm dari jaringan itu dan domainnya berhenti jalan.
+  Pemasang dan update Zwarm sendiri tetap menyimpannya.
+</Note>
+
+### Ganti domain
 
 <Steps>
   <Step title="Ketik domain baru">
@@ -76,7 +92,6 @@ tetap memakai alamat lama, dan alamat lama menunjukkan berapa yang masih memakai
 [integrasinya](/id/releases/connect) dari alamat baru sebelum melepasnya.
 
 Mengganti alamat membuka port 8080 lagi sampai ada yang masuk di alamat baru, jadi kamu tidak terkunci di luar.
-Hanya bisa kalau Zwarm dipasang dengan domain.
 
 ## Buka port
 
