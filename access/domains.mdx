@@ -52,6 +52,33 @@ changes or deletes it, so these options don't show for it. Change them in DNZ it
 
 If you delete the route in DNZ, the mark goes away and Zwarm makes its own route for the domain.
 
+## Zwarm's own address
+
+If you open Zwarm through a domain, you can change it in **Settings → About Zwarm**, under **Zwarm address**.
+This needs [DNZ Proxy](/access/proxy) and the Owner or Admin role.
+
+<Steps>
+  <Step title="Type the new domain">
+    Choose **Change** and type the name, such as `panel.example.com`. Zwarm tells you whether it's on your
+    Cloudflare account or which IPs to point it to.
+  </Step>
+  <Step title="Sign in at the new address">
+    The certificate is ready a few minutes after the domain points to your servers. Sign in again at the new
+    address.
+  </Step>
+  <Step title="Remove the old address">
+    The old address keeps opening Zwarm until you choose **Remove** next to it. Its route, certificate and the DNS
+    record Zwarm made are then deleted.
+  </Step>
+</Steps>
+
+Links in [notification messages](/notifications/channels) move to the new address. GitHub and GitLab webhooks
+keep using the old one, and the old address shows how many still do. Reconnect those
+[integrations](/releases/connect) from the new address before you remove it.
+
+Changing the address opens port 8080 again until someone signs in at the new one, so you can't get locked out.
+It only works if Zwarm was installed with a domain.
+
 ## Publish a port
 
 Use this when your own proxy needs to reach a service, or when a service doesn't speak HTTP.

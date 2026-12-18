@@ -52,6 +52,32 @@ atas tidak tampil untuknya. Ubah langsung di DNZ.
 
 Kalau rutenya dihapus di DNZ, tandanya hilang dan Zwarm membuat rutenya sendiri untuk domain itu.
 
+## Alamat Zwarm sendiri
+
+Kalau Zwarm dibuka lewat domain, domainnya bisa diganti di **Pengaturan → Tentang Zwarm**, bagian
+**Alamat Zwarm**. Butuh [DNZ Proxy](/id/access/proxy) dan role Pemilik atau Admin.
+
+<Steps>
+  <Step title="Ketik domain baru">
+    Pilih **Ganti** lalu ketik namanya, misalnya `panel.contoh.com`. Zwarm memberi tahu apakah domain itu ada di
+    Cloudflare kamu, atau ke IP mana harus diarahkan.
+  </Step>
+  <Step title="Masuk di alamat baru">
+    Sertifikatnya siap beberapa menit setelah domain mengarah ke server kamu. Masuk lagi di alamat baru.
+  </Step>
+  <Step title="Lepas alamat lama">
+    Alamat lama tetap membuka Zwarm sampai kamu memilih **Lepas** di sampingnya. Rute, sertifikat, dan catatan DNS
+    buatan Zwarm untuknya lalu dihapus.
+  </Step>
+</Steps>
+
+Tautan di [pesan notifikasi](/id/notifications/channels) ikut pindah ke alamat baru. Webhook GitHub dan GitLab
+tetap memakai alamat lama, dan alamat lama menunjukkan berapa yang masih memakainya. Sambungkan ulang
+[integrasinya](/id/releases/connect) dari alamat baru sebelum melepasnya.
+
+Mengganti alamat membuka port 8080 lagi sampai ada yang masuk di alamat baru, jadi kamu tidak terkunci di luar.
+Hanya bisa kalau Zwarm dipasang dengan domain.
+
 ## Buka port
 
 Pakai ini kalau proxy kamu perlu mencapai sebuah service, atau kalau service-nya tidak memakai HTTP.
