@@ -47,6 +47,8 @@ How many replicas run, and how new versions replace old ones. See [Updates](/ser
 - **Memory limit:** the service is restarted if it goes over.
 - **CPU reserved and limit**, a process limit, and GPUs.
 - **Runs on:** all servers, chosen servers, or servers with certain labels.
+- **Replica spread:** at most so many replicas per server, and spreading them evenly across zones or other
+  server labels. See [Replica spread](/services/placement).
 
 The page shows the highest use in the last days, so you can pick limits that fit. **Use** below a field
 fills in the [size Zwarm suggests](/services/resize).

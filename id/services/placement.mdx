@@ -1,0 +1,73 @@
+---
+title: "Sebaran replika"
+description: "Pilih server yang boleh dipakai sebuah service, dan pisahkan replikanya supaya satu server atau zona mati tidak membawa semuanya."
+---
+
+Swarm sudah menyebar replika ke beberapa server. Tiga aturan ini membuat kamu bisa menentukan lebih jauh, tanpa menulis
+YAML. Buka service-nya, pilih **Edit**, lalu **Server dan sumber daya**.
+
+| Aturan | Letaknya | Dipakai untuk |
+| --- | --- | --- |
+| Hanya server tertentu | **Dijalankan di** | Service yang butuh SSD, GPU, atau server di satu tempat. |
+| Paling banyak sekian per server | **Sebaran replika**, **Maksimal per server** | Supaya satu server tidak memegang semua replika. |
+| Sebar rata menurut label | **Sebaran replika**, **Sebar rata menurut** | Membagi replika ke beberapa zona atau rak. |
+
+## Beri label server
+
+Aturan label butuh server yang berlabel, misalnya `zona=a` atau `ssd=true`. Di **Servers**, buka menu sebuah server lalu
+pilih **Atur label**. Ketik `nama=nilai` lalu tekan Enter. Nama saja, misalnya `ssd`, berarti `ssd=true`.
+
+Labelnya tampil di sebelah peran server di kartunya. Admin dan Pemilik bisa mengubahnya.
+
+<Warning>
+  Kalau kamu mencabut label yang dibutuhkan sebuah service, replikanya di server itu berhenti lalu dijalankan di server
+  lain yang masih cocok. Jendelanya menyebut service-service itu sebelum kamu menyimpan.
+</Warning>
+
+## Dijalankan di
+
+- **Semua server:** server mana pun yang masih muat.
+- **Server tertentu:** centang server yang boleh dipakai.
+- **Berdasarkan label:** hanya server yang punya semua label yang kamu tulis. Halamannya menyebut server yang cocok.
+  Kalau tidak ada, replikanya menunggu.
+
+`!=` juga bisa, misalnya `zona!=c` untuk semua server di luar zona c.
+
+## Sebaran replika
+
+**Maksimal per server** adalah batas mutlak. Dengan 2 per server di 3 server, hanya 6 replika yang muat, sisanya
+menunggu. Panel di kanan menyebutnya sebelum kamu menyimpan.
+
+**Sebar rata menurut** membagi replika rata ke tiap nilai sebuah label. Dengan `zona`, 4 replika di zona a dan b
+menjadi 2 dan 2, berapa pun jumlah server di tiap zona. Server tanpa label itu dihitung satu kelompok tersendiri.
+**Server**, pilihan bawaannya, menyebar per server.
+
+Dua pilihan ini hanya muncul untuk *Jumlah tertentu*, bukan untuk *Satu di tiap server* atau *Sekali jalan*.
+
+## Database dan service lain yang menyimpan data
+
+Service ini tetap 1 replika, jadi tidak ada yang perlu disebar. **Dijalankan di** tetap berlaku: kunci database ke
+server ber-SSD, atau ke satu zona.
+
+## Saat replika menunggu
+
+Kalau tidak ada server yang memenuhi aturannya, halaman service menyebut sebabnya, dengan tombol yang membantu:
+
+| Tulisannya | Yang bisa dilakukan |
+| --- | --- |
+| Tidak ada server berlabel `zona=b` | Beri labelnya di **Servers**, atau ubah aturannya. |
+| Server `wrk-02` sedang tidak bisa dipakai | Server itu terputus atau sedang dikosongkan. Pilih server lain. |
+| Server yang dipilih sedang tidak bisa dipakai | Pilih server lain. |
+| Semua server yang boleh sudah penuh | Naikkan **Maksimal per server**, kurangi replika, atau tambah server. |
+| Tidak ada server yang muat | Kurangi memori yang disediakan, atau tambah server. |
+
+Lihat [Kenapa berhenti](/id/services/why-it-stopped).
+
+## Mengosongkan server dan memindahkan data
+
+[Kosongkan server](/id/servers/overview#kosongkan-server) mengikuti aturan yang sama. Replika hanya pindah ke server
+yang boleh dipakainya. Kalau tidak ada lagi, rencananya menyebut **Tidak ada server yang cocok**, atau bahwa server lain
+sudah sampai batasnya.
+
+[Pindahkan beserta datanya](/id/services/move) hanya menawarkan server yang diizinkan aturannya. Server di luar yang
+dipilih, atau yang tidak punya label yang diwajibkan, menyebut kenapa tidak bisa dipilih.

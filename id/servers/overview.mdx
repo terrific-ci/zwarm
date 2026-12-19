@@ -12,6 +12,12 @@ Grafiknya mencakup 1 jam terakhir.
 
 **IO delay** adalah waktu yang dihabiskan CPU untuk menunggu disk. Makin tinggi, makin lama service menunggu.
 
+## Label
+
+Label seperti `zona=a` atau `ssd=true` membuat service hanya berjalan di server tertentu, atau menyebar replikanya ke
+beberapa zona. Buka menu server lalu pilih **Atur label**. Labelnya tampil di sebelah peran server. Lihat
+[Sebaran replika](/id/services/placement).
+
 ## Kalau server terputus
 
 Swarm memindahkan service-nya ke server lain kalau muat. Service yang datanya ada di server itu berhenti
@@ -42,7 +48,7 @@ tanpa Zwarm, jalankan `docker node update --availability active <server>` di ser
 Lakukan ini sebelum mematikan atau memperbaiki server. Buka menu server, lalu pilih **Kosongkan server**.
 
 Zwarm menunjukkan dulu apa yang akan terjadi: replika mana yang pindah dan ke mana, dan mana yang menunggu
-tempat.
+tempat. Replika hanya pindah ke server yang diizinkan [aturan penempatannya](/id/services/placement).
 
 Untuk database dan service lain yang menyimpan data, kamu bisa memilih server tujuannya. Zwarm
 [memindahkan service dan datanya](/id/services/move) dulu, baru mengosongkan server. Kalau kamu memilih **Tetap di

@@ -1,0 +1,72 @@
+---
+title: "Replica spread"
+description: "Choose which servers a service may use, and keep its replicas apart so one server or zone going down never takes them all."
+---
+
+Swarm already spreads replicas across servers. Three rules let you decide more, without writing YAML. Open the
+service, choose **Edit**, then **Servers and resources**.
+
+| Rule | Where | Use it for |
+| --- | --- | --- |
+| Only certain servers | **Runs on** | A service that needs an SSD, a GPU, or a server in one place. |
+| At most so many per server | **Replica spread**, **Most per server** | Keeping one server from holding every replica. |
+| Spread evenly by a label | **Replica spread**, **Spread evenly by** | Splitting replicas across zones or racks. |
+
+## Label your servers
+
+The label rules need servers with labels, such as `zone=a` or `ssd=true`. On **Servers**, open a server's menu and
+choose **Edit labels**. Type `name=value` and press Enter. A name alone, such as `ssd`, means `ssd=true`.
+
+The labels show next to the server's role on its card. Admins and Owners can change them.
+
+<Warning>
+  If you remove a label that a service needs, its replicas on that server stop and start on another server that
+  still matches. The window names those services before you save.
+</Warning>
+
+## Runs on
+
+- **All servers:** any server with room.
+- **Chosen servers:** tick the servers it may use.
+- **By label:** only servers that have every label you list. The page names the servers that match. Without any,
+  the replicas wait.
+
+`!=` also works, such as `zone!=c` for every server outside zone c.
+
+## Replica spread
+
+**Most per server** is a hard limit. With 2 per server on 3 servers, only 6 replicas fit, and the rest wait. The
+panel on the right says so before you save.
+
+**Spread evenly by** splits replicas evenly across the values of a label. With `zone` set, 4 replicas on zones a and
+b become 2 and 2, however many servers each zone has. Servers without that label count as one more group.
+**Server**, the default, spreads them per server.
+
+These two choices only show for a set number of replicas, not for *One on each server* or *Run once*.
+
+## Databases and other services that store data
+
+They keep exactly 1 replica, so there is nothing to spread. **Runs on** still applies: pin a database to a server
+with an SSD, or to one zone.
+
+## When replicas wait
+
+If no server meets the rules, the service page says why, with a button that helps:
+
+| It says | What you can do |
+| --- | --- |
+| No server has the label `zone=b` | Add the label under **Servers**, or change the rule. |
+| Server `wrk-02` can't take it right now | That server is disconnected or being emptied. Choose another one. |
+| The chosen servers can't take it right now | Choose another server. |
+| Every allowed server is full | Raise **Most per server**, lower the replicas, or add a server. |
+| No server has enough room | Reserve less memory, or add a server. |
+
+See [Why it stopped](/services/why-it-stopped).
+
+## Emptying a server and moving data
+
+[Empty server](/servers/overview#empty-a-server) follows the same rules. A replica only goes to a server it may use.
+If none is left, the plan says **No matching server**, or that the other servers already hold their limit.
+
+[Move with its data](/services/move) only offers servers the rules allow. A server outside the chosen ones, or
+without a required label, shows why it can't be picked.
