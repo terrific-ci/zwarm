@@ -117,7 +117,7 @@
                 ]
               },
               {
-                "group": "Access and network",
+                "group": "Domain, SSL and network",
                 "pages": [
                   "access/proxy",
                   "access/domains",
@@ -247,7 +247,7 @@
                 ]
               },
               {
-                "group": "Akses dan jaringan",
+                "group": "Domain, SSL, dan jaringan",
                 "pages": [
                   "id/access/proxy",
                   "id/access/domains",

@@ -36,7 +36,7 @@ garis dari proxy ke sana, domainnya tampil di kartu, dan Web App mendapat gambar
 
 Rute yang dibuat di luar Zwarm dibiarkan seperti adanya. Zwarm tidak mengirim rute sendiri untuk domain itu,
 tidak mengubah HTTPS atau pilihan lainnya, dan tidak menghapus rutenya, juga saat domainnya dilepas dari
-service. Di [Akses](/id/access/domains#rute-yang-dibuat-di-luar-zwarm), domain ini bertanda **Di luar Zwarm**.
+service. Di [Domain & SSL](/id/access/domains#rute-yang-dibuat-di-luar-zwarm), domain ini bertanda **Di luar Zwarm**.
 
 Service yang sudah diimpor mendapat domainnya sendiri. Dalam sekitar semenit, rute DNZ Proxy yang menuju
 service itu menjadi domainnya: tampil di kartu service, mendapat gambar halaman depan, dan dicek seperti domain
@@ -60,6 +60,6 @@ lain. Tidak ada yang dimulai ulang, dan rutenya dibiarkan seperti adanya. Domain
   memakai templat seperti `{{.Task.Slot}}`. Alamat yang hanya ada di Docker secret atau berkas tidak bisa dibaca,
   jadi garisnya tidak muncul.
 - **Domain** hanya dibaca dari DNZ Proxy. Kalau memakai proxy lain, tambahkan domainnya di
-  [Akses](/id/access/domains) atau di **Ubah → Alamat dan port**. Selama service belum punya domain, rute di DNZ
+  [Domain & SSL](/id/access/domains) atau di **Ubah → Alamat dan port**. Selama service belum punya domain, rute di DNZ
   Proxy, atau port yang dibuka, tidak ada garis dari proxy. Gambar halaman depannya butuh domain atau port yang
   dibuka di Zwarm.

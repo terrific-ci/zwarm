@@ -3,10 +3,10 @@ title: "Domains and ports"
 description: "Connect a domain to a service, with HTTPS, caching, attack filtering, a password or a maintenance page."
 ---
 
-**Access** lists every domain, where it goes, and whether its DNS and certificate are ready.
+**Domain & SSL** lists every domain, where it goes, and whether its DNS and certificate are ready.
 
 <Frame>
-  <img src="/images/access.png" alt="The Access page with domains, the service each one opens, and the open ports" />
+  <img src="/images/access.png" alt="The Domain & SSL page with domains, the service each one opens, and the open ports" />
 </Frame>
 
 ## Add a domain
@@ -63,7 +63,7 @@ If Zwarm was installed with port 8080 only, choose **Add domain** and type the n
 network and restarts once, usually in under a minute. Port 8080 keeps working. The certificate is ready a few
 minutes after the domain points to your servers, then sign in at the new address.
 
-Without DNZ Proxy, the row says so. Choose **Open Access** to turn it on first.
+Without DNZ Proxy, the row says so. Choose **Open Domain & SSL** to turn it on first.
 
 <Note>
   If you deploy Zwarm yourself with `zwarm.yml`, add the DNZ Proxy network (usually `dnz-apps`) to it.

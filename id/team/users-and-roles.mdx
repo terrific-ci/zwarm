@@ -59,10 +59,24 @@ Harus selalu ada minimal satu Pemilik yang aktif.
 
 ## Lihat siapa mengubah apa
 
-Tab **Aktivitas** mencatat semua perubahan, lengkap dengan waktu, orang, dan service-nya. Saring menurut pengguna,
-atau cari tindakannya. Pemilik dan Admin melihat catatan semua orang, yang lain hanya catatannya sendiri. Yang
-dikerjakan Zwarm sendiri ditandai **Otomatis**, dan yang dikerjakan [asisten AI](/id/team/ai-assistants) untuk
-seseorang juga menyebut nama asistennya.
+Tab **Aktivitas** mencatat semua perubahan, lengkap dengan waktu, orang, tipe, dan service-nya. Saring menurut
+pengguna atau tipe, atau cari tindakannya. Pemilik dan Admin melihat catatan semua orang, yang lain hanya catatannya
+sendiri. Yang dikerjakan Zwarm sendiri ditandai **Otomatis**, dan yang dikerjakan
+[asisten AI](/id/team/ai-assistants) untuk seseorang juga menyebut nama asistennya.
+
+| Tipe | Isinya |
+| --- | --- |
+| Versi dan rilis | Update Zwarm, ganti versi dan patch service, rilis dari GitHub atau GitLab, rilis bertahap. |
+| Service | Membuat, mengubah, memulai ulang, mengatur replika, dan menghapus service, tugas terjadwal, dan pratinjau. |
+| Data dan cadangan | Cadangan dan pemulihan, akun database, query, storage. |
+| Jaringan dan domain | Domain, sertifikat, DNZ Proxy, port, jaringan, dan layanan luar. |
+| Keamanan | Pemeriksaan dan perbaikan keamanan, aturan firewall, dan sesi terminal server. |
+| Server | Menambah, memulai ulang, dan melepas server. |
+| Pengguna | Masuk, undangan, role, dan akses. |
+| Pengaturan | Integrasi, registry, notifikasi, nilai Global, dan cara Zwarm mengecek update. |
+
+Setiap update Zwarm tercatat di **Versi dan rilis**, juga yang tidak lewat tombol **Update**, misalnya menjalankan
+`install.sh` lagi. Yang seperti itu ditandai **Otomatis** dan dicatat saat versi barunya pertama kali menyala.
 
 Query yang dijalankan di tab [Data](/id/data/query) tercatat beserta teksnya, yang bisa memuat data pribadi.
 

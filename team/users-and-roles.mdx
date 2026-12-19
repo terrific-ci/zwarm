@@ -57,9 +57,25 @@ There must always be at least one active Owner.
 
 ## See who changed what
 
-The **Activity** tab lists every change with the time, the person and the service. Filter it by user, or
-search for an action. Owners and Admins see everyone's entries, others only their own. Things Zwarm did by itself
-are marked **Automatic**, and what an [AI assistant](/team/ai-assistants) did for someone also names the assistant.
+The **Activity** tab lists every change with the time, the person, its type and the service. Filter it by user
+or by type, or search for an action. Owners and Admins see everyone's entries, others only their own. Things Zwarm
+did by itself are marked **Automatic**, and what an [AI assistant](/team/ai-assistants) did for someone also names
+the assistant.
+
+| Type | What it covers |
+| --- | --- |
+| Versions and releases | Zwarm updates, version changes and patches of services, releases from GitHub or GitLab, gradual releases. |
+| Services | Creating, changing, restarting, scaling and deleting services, scheduled tasks and previews. |
+| Data and backups | Backups and restores, database accounts, queries, storage. |
+| Network and domains | Domains, certificates, DNZ Proxy, ports, networks and outside services. |
+| Security | Security checks and fixes, firewall rules and server terminal sessions. |
+| Servers | Adding, restarting and removing servers. |
+| Users | Sign-ins, invitations, roles and access. |
+| Settings | Integrations, registries, notifications, Global values and how Zwarm checks for updates. |
+
+Every Zwarm update is listed under **Versions and releases**, also one that didn't go through the **Update**
+button, such as running `install.sh` again. That one is marked **Automatic** and recorded the first time the new
+version starts.
 
 Queries run on the [Data](/data/query) tab are listed with their text, which can contain personal data.
 

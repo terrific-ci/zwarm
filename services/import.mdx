@@ -35,7 +35,7 @@ proxy on the overview map, the domain shows on its card, and a Web App gets a pi
 
 Routes made outside Zwarm stay as they are. Zwarm doesn't send its own route for that domain, doesn't change
 HTTPS or other options, and doesn't delete the route, even when you remove the domain from the service. In
-[Access](/access/domains#routes-made-outside-zwarm) these domains are marked **Outside Zwarm**.
+[Domain & SSL](/access/domains#routes-made-outside-zwarm) these domains are marked **Outside Zwarm**.
 
 Services you already imported get their domains by themselves. Within about a minute, a DNZ Proxy route that
 leads to one of them becomes its domain: it shows on the service's card, gets its home page picture and is
@@ -58,6 +58,6 @@ service under **Edit** stays removed, unless its route is deleted in DNZ and mad
   `hostname: db.example.local`, unless it uses a template like `{{.Task.Slot}}`. Addresses kept only in Docker
   secrets or files can't be read, so those lines don't appear.
 - **Domains** are read only from DNZ Proxy. With another proxy, add the domain in
-  [Access](/access/domains) or under **Edit → Address and ports**. Until a service has a domain, a DNZ Proxy
+  [Domain & SSL](/access/domains) or under **Edit → Address and ports**. Until a service has a domain, a DNZ Proxy
   route or an open port, it has no line from the proxy. A picture of its home page needs a domain or open port
   in Zwarm.
