@@ -1,6 +1,6 @@
 ---
 title: "Server"
-description: "Lihat pemakaian tiap server, lalu kosongkan, mulai ulang, atau keluarkan server tanpa menghentikan service."
+description: "Lihat pemakaian tiap server dan apa yang berhenti kalau server itu mati. Kosongkan, mulai ulang, rawat, atau keluarkan server tanpa menghentikan service."
 ---
 
 **Server** menampilkan pengendali dan pekerja, dengan CPU, memori, disk, jaringan, dan isi masing-masing.
@@ -17,6 +17,27 @@ Grafiknya mencakup 1 jam terakhir.
 Label seperti `zona=a` atau `ssd=true` membuat service hanya berjalan di server tertentu, atau menyebar replikanya ke
 beberapa zona. Buka menu server lalu pilih **Atur label**. Labelnya tampil di sebelah peran server. Lihat
 [Sebaran replika](/id/services/placement).
+
+## Kalau server mati
+
+Tiap kartu menyebut dalam satu baris apa yang terjadi kalau server itu berhenti sekarang, misalnya
+**Kalau mati · 2 service berhenti**. Klik baris itu untuk rinciannya. Daftar yang sama muncul saat kamu mengklik
+server di [peta Ringkasan](/id/services/overview#peta-di-ringkasan), dan sebelum server dimulai ulang, dikosongkan,
+dirawat, atau dikeluarkan.
+
+| Yang tampil | Artinya |
+| --- | --- |
+| **2 service berhenti sampai wrk-02 kembali** | Datanya hanya ada di server ini, atau tidak ada server lain yang punya tempat atau diizinkan [aturan penempatannya](/id/services/placement). |
+| **1 domain berhenti** | Domain milik service yang berhenti. |
+| **15 GB data hanya ada di sini** | Database dan service satu replika lain menyimpan datanya di server ini. |
+| **Swarm tidak bisa diubah** | Server pengendali yang tersisa terlalu sedikit. App tetap berjalan, tapi rilis dan pemindahan menunggu server ini kembali. |
+| **Semua 12 domain berhenti** | Pengunjung hanya masuk lewat server ini ([DNZ Proxy](/id/access/proxy)). Kalau server pintu masuknya lebih dari satu, Zwarm mengarahkan domainnya ke yang masih hidup. |
+| **Zwarm sendiri berjalan di sini** | Halaman Zwarm tidak bisa dibuka sampai server ini kembali. App tetap berjalan. |
+| **1 service berhenti sebentar** | Semua replikanya ada di sini. Service itu dinyalakan lagi di server lain. |
+| **4 service tetap berjalan di server lain** | Replikanya ada juga di tempat lain, untuk sementara lebih sedikit. |
+
+Service diurutkan menurut [prioritas](/id/services/priority), yang paling penting di atas. Yang dihitung hanya
+service yang boleh kamu lihat.
 
 ## Kalau server terputus
 
@@ -94,7 +115,8 @@ Terputusnya server, service yang pindah atau tertahan, dan kapan server itu kemb
 
 ## Kosongkan server
 
-Lakukan ini sebelum mematikan atau memperbaiki server. Buka menu server, lalu pilih **Kosongkan server**.
+Lakukan ini sebelum mematikan server untuk seterusnya. Untuk memperbaikinya, pakai [Perawatan](#perawatan): kabar
+tentang server itu juga ditahan. Buka menu server, lalu pilih **Kosongkan server**.
 
 Zwarm menunjukkan dulu apa yang akan terjadi: replika mana yang pindah dan ke mana, dan mana yang menunggu
 tempat. Replika hanya pindah ke server yang diizinkan [aturan penempatannya](/id/services/placement). Replika service
@@ -110,10 +132,34 @@ dikosongkan.
 Kalau ada service di server itu yang punya [catatan](/id/services/overview#tinggalkan-catatan), Zwarm menampilkannya
 sebelum server dikosongkan, dimulai ulang, atau dikeluarkan.
 
+## Perawatan
+
+Pakai ini sebelum mengganti disk, meng-upgrade sistem, atau pekerjaan lain yang membuat server tidak bisa dipakai
+untuk sementara. Buka menu server, lalu pilih **Siapkan untuk perawatan**.
+
+Zwarm memindahkan replikanya dengan cara yang sama seperti [Kosongkan server](#kosongkan-server), dengan pilihan
+yang sama untuk database. Tulis yang dikerjakan, misalnya **Ganti disk**, lalu pilih **Mulai perawatan**.
+
+Selama server dirawat:
+
+- Kartunya dan peta Ringkasan menyebut **Sedang dirawat**, kapan dimulai, siapa yang memulai, dan apa yang
+  dikerjakan. Di peta, garis tepinya biru putus-putus, bukan merah.
+- Kabar tentang server itu ditahan: server terputus, disk, RAM, atau CPU-nya penuh, dan service yang berhenti karena
+  datanya ada di sana. Service yang masih berjalan di server lain tetap dikabarkan seperti biasa.
+- Masalah itu tidak tampil di daftar masalah dan tidak membuka [insiden](/id/services/incidents). Mulai dan
+  selesainya perawatan dicatat di **Pengguna → Aktivitas**.
+- Server boleh dimulai ulang atau dimatikan. Saat kembali, server tetap kosong.
+
+Pilih **Selesai dirawat** setelah server tersambung dan siap. Server menerima pekerjaan lagi dan kabarnya berjalan
+lagi. Service dengan dua replika atau lebih disebar lagi bergiliran, tanpa berhenti. Service dengan satu replika
+tetap di tempatnya, karena memindahkannya berarti berhenti sebentar.
+
+**Aktifkan lagi** pada server yang sedang dirawat sama dengan **Selesai dirawat**.
+
 ## Mulai ulang server
 
 **Mulai ulang server** memindahkan service-nya dulu, baru memulai ulang. Prosesnya sekitar 2 menit. Service
-yang datanya ada di server ini mati selama itu.
+yang datanya ada di server ini mati selama itu. Zwarm menunjukkan dulu apa yang berhenti kalau server ini mati.
 
 ## Keluarkan server
 

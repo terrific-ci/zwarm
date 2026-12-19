@@ -53,6 +53,9 @@ in the table.
 **Emergencies only** sends services that stop, servers that disconnect, domains that can't be opened or that
 moved to a backup server, and critical security problems.
 
+Alerts about a server [under maintenance](/servers/overview#maintenance) wait until the maintenance is finished: the
+server disconnecting, its disk, RAM or CPU filling up, and services that stop because their data is on it.
+
 For a service that stopped or an update that failed, the message includes [the cause](/services/why-it-stopped) when
 Zwarm knows it. Log lines, variable names and addresses are never sent. When several services stop at once, the
 merged message lists only their names.

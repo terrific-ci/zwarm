@@ -1,6 +1,6 @@
 ---
 title: "Servers"
-description: "See what each server uses, and empty, restart or remove one without stopping your services."
+description: "See what each server uses and what stops if it goes down. Empty, restart, maintain or remove one without stopping your services."
 ---
 
 **Servers** shows managers and workers, with CPU, memory, disk, network and what runs on each. Charts
@@ -17,6 +17,25 @@ cover the last hour.
 Labels such as `zone=a` or `ssd=true` let a service run only on certain servers, or spread its replicas across zones.
 Open a server's menu and choose **Edit labels**. They show next to the server's role. See
 [Replica spread](/services/placement).
+
+## If a server goes down
+
+Each card says in one line what would happen if that server stopped right now, for example
+**If it goes down · 2 apps stop**. Click it for the details. You see the same list when you click a server on the
+[overview map](/services/overview#the-overview-map), and before you restart, empty, maintain or remove a server.
+
+| What you see | What it means |
+| --- | --- |
+| **2 apps stop until wrk-02 is back** | Their data is only on this server, or no other server has room or is allowed by their [placement](/services/placement). |
+| **1 domain stops** | A domain of an app that stops. |
+| **15 GB of data lives only here** | Databases and other single-replica services keep their data on this server. |
+| **The swarm can't be changed** | Too few control servers would be left. Apps keep running, but releases and moves wait until the server is back. |
+| **All 12 domains stop** | Visitors only enter through this server ([DNZ Proxy](/access/proxy)). With more entry servers, Zwarm points the domains at the ones still running. |
+| **Zwarm itself runs here** | Zwarm's pages can't be opened until the server is back. Apps keep running. |
+| **1 app stops for a moment** | All its replicas are here. It starts again on another server. |
+| **4 apps keep running on other servers** | They have replicas elsewhere, with fewer for a while. |
+
+Apps are listed by [priority](/services/priority), the most important first. Only apps you can see are counted.
 
 ## If a server disconnects
 
@@ -91,7 +110,8 @@ The disconnection, the services that moved or were held back, and when the serve
 
 ## Empty a server
 
-Do this before you turn a server off or repair it. Open the server's menu and choose **Empty server**.
+Do this before you turn a server off for good. To repair it, use [Maintenance](#maintenance) instead: it also holds
+the server's alerts. Open the server's menu and choose **Empty server**.
 
 Zwarm first shows what will happen: which replicas move and where to, and which wait for room. Replicas only go to
 servers their [placement rules](/services/placement) allow. Replicas of [important](/services/priority) services that
@@ -106,10 +126,34 @@ and the service is down until the server is back to work. If a move fails, the s
 If a service on the server has a [note](/services/overview#leave-a-note), Zwarm shows it before you empty,
 restart or remove the server.
 
+## Maintenance
+
+Use this before you replace a disk, upgrade the system, or do anything else that takes a server away for a while.
+Open the server's menu and choose **Prepare for maintenance**.
+
+Zwarm moves the replicas away the same way as [Empty a server](#empty-a-server), with the same choice for databases.
+Write what's being done, for example **Replacing a disk**, then choose **Start maintenance**.
+
+While a server is under maintenance:
+
+- Its card and the overview map say **Under maintenance**, with when it started, who started it and what's being done.
+  On the map it has a dashed blue border instead of a red one.
+- Alerts about it wait: the server going offline, its disk, RAM or CPU filling up, and apps that stop because their
+  data is on it. Apps that still run on other servers are reported as usual.
+- Those problems don't show in the issues list and don't open an [incident](/services/incidents). Starting and
+  finishing are written in **Users → Activity**.
+- You can restart it or turn it off. It stays empty when it comes back.
+
+Choose **Finish maintenance** once the server is connected and ready. It takes work again and its alerts resume.
+Apps with two or more replicas spread back one replica at a time, without stopping. Apps with one replica stay where
+they are, because moving them would stop them for a moment.
+
+**Put back to work** on a server under maintenance does the same as **Finish maintenance**.
+
 ## Restart a server
 
 **Restart server** moves its services first, then restarts it. This takes about 2 minutes. Services that
-keep data on this server are down in the meantime.
+keep data on this server are down in the meantime. Zwarm shows first what stops if the server goes down.
 
 ## Remove a server
 
