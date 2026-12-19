@@ -41,6 +41,16 @@ notification follows when a disk is over 90% full.
   services.
 </Note>
 
+## Logs
+
+The **Logs** block shows how much disk the logs take on each server, and which services they come from, biggest
+growth first. Each service shows its size, how fast it grows per day, the servers its logs are on, and its
+[log limit](/services/logs#log-limit). The service that grows fastest, at least 100 MB a day, is marked **Growing
+fastest**. Choose **Set a limit** next to a service to stop it filling the disk.
+
+Growth needs about a day of data, so a new service only shows its size at first. Only services you can see are
+listed.
+
 ## Clean up
 
 Clean one server, a group of servers or all of them. Pick what goes:

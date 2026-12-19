@@ -17,6 +17,19 @@ text of each line.
 - **Click a line** for its replica and version, and whether the replica stopped afterwards.
 - **Download** saves what you see.
 
+## Share a few lines
+
+On a service's **Logs** tab, click the time of a line to pick it. Hold Shift and click the time of another line to
+pick everything in between. Choose **Copy link** and send it to a colleague. On the **Logs** page, click a line and
+choose **Copy link** to share that line.
+
+The link opens a **Log excerpt** page with the picked lines marked, plus 30 seconds before and after. It shows at most
+one day and 5,000 lines. Whoever opens it sees only what they may see: their role and [projects](/team/projects)
+decide, not yours. Someone who can't see that service is told so and sees no lines.
+
+The link holds the time, not the lines. If Docker has dropped those logs since, because of a [log limit](#log-limit)
+or because the replicas were replaced, the page says there is nothing left.
+
 When a replica fails, the service page picks out the lines that matter and says [why it stopped](/services/why-it-stopped).
 
 A line that shows a password or token gets a key mark, and a note above the log says how many there are. See
@@ -37,6 +50,28 @@ own copy. That means:
   it.
 - If you send a service's logs somewhere else (**Edit → Advanced → Send logs to**), they may not be
   readable here.
+
+## Log limit
+
+Without a limit, Docker keeps every line, and a busy service can fill the disk. Choose **Set a limit** at the top of
+a service's **Logs** tab, or next to the service under [Storage → Logs](/servers/storage#logs), and pick how much
+each replica may keep:
+
+| Limit | For |
+| --- | --- |
+| 30 MB | Quiet apps, or apps that send their logs elsewhere |
+| 150 MB | Most apps |
+| 300 MB | Busy apps whose logs you read often |
+| 1 GB | Only if the disk has plenty of room |
+| No limit | Logs are never dropped |
+
+When the limit is reached, the oldest lines are dropped. The dialog shows what the limit means for all replicas
+together. Saving restarts the replicas one at a time. Owners, Admins and Service managers for their own services can
+change it, and it is listed under **Users → Activity**.
+
+<Note>
+  A service that sends its logs somewhere else has no limit here; that place decides how long logs are kept.
+</Note>
 
 ## Terminal access
 

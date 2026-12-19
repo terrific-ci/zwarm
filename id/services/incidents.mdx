@@ -7,7 +7,8 @@ Insiden adalah satu gangguan, dari saat ada yang rusak sampai berjalan lagi. Zwa
 
 - sebuah service berhenti,
 - sebuah domain [tidak bisa dibuka](/id/access/domains#apakah-domainnya-terbuka-untuk-pengunjung), atau
-- sebuah server [terputus](/id/servers/overview#kalau-server-terputus), kecuali sedang [dirawat](/id/servers/overview#perawatan).
+- sebuah server [terputus](/id/servers/overview#kalau-server-terputus), kecuali sedang [dirawat](/id/servers/overview#perawatan), atau
+- memori sebuah service terus naik, untuk service yang menyalakan [Mulai ulang saat memori bocor](/id/services/memory-leak).
 
 Masalah yang satu sebab menjadi satu insiden. Kalau server terputus dan lima service di atasnya berhenti, yang muncul
 satu insiden, bukan enam.
@@ -43,6 +44,8 @@ Lalu gangguannya sendiri:
 - **Domain yang tidak bisa dibuka,** dan sebabnya: tidak ada di DNS, HTTPS bermasalah, tidak menjawab, atau kode
   galat.
 - **Server yang terputus,** dan service mana yang pindah sementara ke server lain atau tertahan.
+- **Memori yang terus naik,** dengan replikanya, pemakaian dan batasnya, serta mulai ulang satu replika demi satu
+  dengan memori sebelum dan sesudahnya. Lihat [Mulai ulang saat memori bocor](/id/services/memory-leak).
 - **Domain yang pindah** ke server cadangan karena semua server pintu masuk terputus, dan kapan kembali. Lihat
   [Domain pindah sendiri](/id/access/proxy#domain-pindah-sendiri).
 - **Yang terjadi selama gangguan:** update yang gagal atau berhasil, server yang kehabisan disk, RAM, atau CPU, dan

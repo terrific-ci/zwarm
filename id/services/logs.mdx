@@ -18,6 +18,20 @@ menentukannya dari isi tiap baris.
 - **Klik satu baris** untuk melihat replika dan versinya, dan apakah replika itu berhenti setelahnya.
 - **Unduh** menyimpan yang sedang tampil.
 
+## Bagikan beberapa baris
+
+Di tab **Log** sebuah service, klik jam sebuah baris untuk memilihnya. Tahan Shift dan klik jam baris lain untuk
+memilih semua di antaranya. Pilih **Salin tautan** dan kirim ke rekanmu. Di halaman **Log**, klik sebuah baris lalu
+pilih **Salin tautan** untuk membagikan baris itu.
+
+Tautannya membuka halaman **Potongan log** dengan baris yang dipilih ditandai, ditambah 30 detik sebelum dan
+sesudahnya. Paling banyak satu hari dan 5.000 baris. Yang membukanya hanya melihat yang boleh ia lihat: role dan
+[proyeknya](/id/team/projects) yang menentukan, bukan milikmu. Orang yang tidak bisa melihat service itu diberi tahu
+dan tidak melihat barisnya.
+
+Tautannya menyimpan waktu, bukan barisnya. Kalau Docker sudah membuang log saat itu, karena [batas log](#batas-log)
+atau karena replikanya sudah diganti, halamannya bilang tidak ada yang tersisa.
+
 Saat sebuah replika gagal, halaman service memilihkan baris yang penting dan menyebut
 [kenapa berhenti](/id/services/why-it-stopped).
 
@@ -39,6 +53,29 @@ salinan sendiri. Artinya:
   memilihnya.
 - Kalau log sebuah service dikirim ke tempat lain (**Ubah → Lanjutan → Simpan log ke**), bisa jadi tidak
   terbaca di sini.
+
+## Batas log
+
+Tanpa batas, Docker menyimpan setiap baris, dan service yang ramai bisa memenuhi disk. Pilih **Atur batas** di atas
+tab **Log** sebuah service, atau di sebelah service itu di [Storage → Log](/id/servers/storage#log), lalu pilih
+berapa yang boleh disimpan tiap replika:
+
+| Batas | Untuk |
+| --- | --- |
+| 30 MB | App yang sepi, atau yang mengirim lognya ke tempat lain |
+| 150 MB | Kebanyakan app |
+| 300 MB | App yang ramai dan sering diperiksa lognya |
+| 1 GB | Hanya kalau disknya lega |
+| Tanpa batas | Log tidak pernah dibuang |
+
+Kalau batasnya tercapai, baris terlama dibuang. Dialognya menunjukkan arti batas itu untuk semua replika sekaligus.
+Menyimpannya memulai ulang replika satu per satu. Pemilik, Admin, dan Pengelola app untuk service miliknya bisa
+mengubahnya, dan tercatat di **Pengguna → Aktivitas**.
+
+<Note>
+  Service yang mengirim lognya ke tempat lain tidak punya batas di sini; tempat itu yang menentukan berapa lama log
+  disimpan.
+</Note>
 
 ## Akses terminal
 

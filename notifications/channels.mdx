@@ -41,7 +41,7 @@ in the table.
 | A database backup doesn't work | It failed three times, or there hasn't been a good one for longer than the schedule allows |
 | A disk will be full within days | It is [about a week](/servers/storage#when-disks-fill-up) from full, and stays that way for an hour |
 | An outside service fails or is slow | Two checks in a row fail, or three are slow. See [outside services](/access/outside-services). |
-| RAM, CPU or disk nearly full | CPU or RAM is over 90% for 5 minutes, or a disk is over 90%. Also when a service [gives way](/services/priority) to an important one, and when it's back. |
+| RAM, CPU or disk nearly full | CPU or RAM is over 90% for 5 minutes, or a disk is over 90%. Also when a service [gives way](/services/priority) to an important one, and when it's back, and when a service's [memory keeps rising](/services/memory-leak). |
 | Something unusual | A service's CPU, traffic or errors stay [far from usual](#something-unusual) for 10 minutes |
 | A certificate fails to renew | Also 14 days before an uploaded one expires, 30 days before a [domain registration ends](/access/checks#expiry), and 14 days before a certificate outside DNZ Proxy expires |
 | Security problems | The hourly check finds something new |
@@ -84,6 +84,9 @@ summary** ticked in the table, and covers the last 7 days:
   operating system support has ended or ends soon. See [Server health](/servers/health).
 - **The heaviest services** by average CPU and RAM, with their share of all services and the change from the week
   before.
+- **Logs** that grow by more than 100 MB a day, the two fastest. See [Log limit](/services/logs#log-limit).
+- **Server sizes:** servers that need to be bigger or could be smaller, with an example size. See
+  [Server sizes](/servers/overview#server-sizes).
 
 Choose **Preview** to read what it would say now. Uptime is counted from the day you update to this version, so the
 first summary may cover fewer days.

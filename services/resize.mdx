@@ -26,6 +26,12 @@ Choose **Resize**. Zwarm shows the old and new numbers, and what will happen:
 | One | The service stops briefly. |
 | One, set to start the new replica first | The new replica starts before the old one stops. |
 
+Before you confirm, Zwarm [checks for room](/releases/checks#room-before-a-release): whether the servers can run the old
+and new size side by side. If not, choose **Replace one at a time** or **Try anyway**, as for a release.
+
+A suggestion that would go over its [project's](/team/projects) CPU or memory limit says by how much, and **Resize**
+stays off until the project has room. Smaller suggestions always fit.
+
 The change is listed under **Users → Activity**, with the numbers before and after. Owners, Admins, and
 Service managers for their own services can resize. [Import](/services/import) a service made outside Zwarm
 first.

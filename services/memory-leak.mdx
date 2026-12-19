@@ -1,0 +1,50 @@
+---
+title: "Restart on memory leak"
+description: "When an app's memory keeps rising and nears its limit, Zwarm restarts its replicas one at a time, without downtime, and tells you."
+---
+
+Some apps never give memory back. Their use climbs for hours until they hit the limit and get stopped. **Restart on
+memory leak** restarts them before that happens, one replica at a time, so visitors don't notice. It buys you time;
+the leak itself still needs a fix in the app.
+
+It is off for every service. Turn it on under **Restart on memory leak** on the right of a service's page. Owners,
+Admins and Service managers for their own services can turn it on or off. [Import](/services/import) a service made
+outside Zwarm first.
+
+## When Zwarm restarts
+
+Zwarm keeps the lowest memory use of each replica every 10 minutes, without file cache, so short spikes don't count.
+A replica is leaking when all of these hold:
+
+- Its use has risen for at least 3 hours, and no hour was clearly lower than the one before.
+- It grew by at least 32 MB, and at least 5% of its limit.
+- It is at 85% of its limit, or will reach the limit within 2 hours at this pace.
+
+The limit is the service's memory limit per replica, or the server's memory if the service has none.
+
+Then the service's replicas restart one at a time. The new replica starts before the old one stops, except for
+services that keep data on their server, which stop first. The panel shows **Restarting one at a time**, and
+afterwards how much memory the replica used before and after.
+
+## When it holds back
+
+Zwarm doesn't restart, and only tells you, when:
+
+- the service already restarted 4 times in the last 24 hours. Restarting more often hides a problem that needs a
+  look.
+- a [gradual release](/releases/gradual) or a move is running, or a backup is being restored.
+- an update of the service is already in progress. It tries again once that is done.
+
+## What you hear and see
+
+- **Notifications:** channels with **RAM, CPU or disk nearly full** get a message such as *api restarted because
+  its memory kept rising*, with the replica, its use, its limit and how fast it grows. Another message follows when
+  memory stops climbing. See [Notifications](/notifications/channels).
+- **Incidents:** a leak opens an [incident](/services/incidents). Its timeline shows the rising memory and the
+  restart, with memory before and after, and it closes when memory no longer rises.
+- **Activity:** each restart and each time someone turns the feature on or off is listed under **Users →
+  Activity**.
+
+<Note>
+  Zwarm starts watching when you turn it on, so the first restart can come 3 hours later at the earliest.
+</Note>

@@ -1,0 +1,50 @@
+---
+title: "Mulai ulang saat memori bocor"
+description: "Kalau memori sebuah app terus naik dan mendekati batasnya, Zwarm memulai ulang replikanya satu per satu, tanpa berhenti, lalu memberi tahumu."
+---
+
+Sebagian app tidak pernah melepas memorinya. Pemakaiannya naik berjam-jam sampai menyentuh batas, lalu app-nya
+dihentikan. **Mulai ulang saat memori bocor** memulai ulang app seperti itu sebelum terjadi, satu replika demi satu,
+jadi pengunjung tidak merasakannya. Ini memberimu waktu; kebocorannya tetap perlu diperbaiki di app.
+
+Fitur ini mati untuk semua service. Nyalakan di **Mulai ulang saat memori bocor** di sisi kanan halaman service.
+Pemilik, Admin, dan Pengelola app untuk service miliknya bisa menyalakan atau mematikannya.
+[Impor](/id/services/import) dulu service yang dibuat di luar Zwarm.
+
+## Kapan Zwarm memulai ulang
+
+Zwarm menyimpan pemakaian memori terendah tiap replika setiap 10 menit, tanpa cache berkas, jadi lonjakan sesaat
+tidak dihitung. Sebuah replika dianggap bocor kalau semua ini terpenuhi:
+
+- Pemakaiannya naik paling sedikit 3 jam, dan tidak ada jam yang jelas lebih rendah dari jam sebelumnya.
+- Naiknya paling sedikit 32 MB, dan paling sedikit 5% dari batasnya.
+- Sudah 85% dari batasnya, atau akan sampai di batas dalam 2 jam dengan laju ini.
+
+Batasnya adalah batas memori service per replika, atau memori servernya kalau service tidak punya batas.
+
+Lalu replika service dimulai ulang satu per satu. Replika baru menyala sebelum yang lama berhenti, kecuali service
+yang menyimpan data di servernya, yang berhenti dulu. Panelnya menulis **Sedang dimulai ulang satu per satu**, dan
+sesudahnya berapa memori replika itu sebelum dan sesudah.
+
+## Kapan ditahan
+
+Zwarm tidak memulai ulang, dan hanya memberi tahu, kalau:
+
+- service itu sudah dimulai ulang 4 kali dalam 24 jam terakhir. Memulai ulang lebih sering menyembunyikan masalah
+  yang perlu diperiksa.
+- [rilis bertahap](/id/releases/gradual) atau pemindahan sedang berjalan, atau cadangan sedang dipulihkan.
+- service sedang diperbarui. Zwarm mencoba lagi setelah selesai.
+
+## Yang kamu dengar dan lihat
+
+- **Notifikasi:** kanal dengan **RAM, CPU, atau disk hampir penuh** mendapat pesan seperti *api dimulai ulang karena memorinya terus naik*,
+  dengan replikanya, pemakaiannya, batasnya, dan seberapa cepat naiknya. Pesan berikutnya datang saat memorinya
+  tidak naik terus lagi. Lihat [Notifikasi](/id/notifications/channels).
+- **Insiden:** kebocoran membuka [insiden](/id/services/incidents). Kronologinya menunjukkan memori yang naik dan
+  mulai ulangnya, dengan memori sebelum dan sesudah, dan insidennya selesai saat memori tidak naik lagi.
+- **Aktivitas:** setiap mulai ulang, dan setiap kali seseorang menyalakan atau mematikan fitur ini, tercatat di
+  **Pengguna → Aktivitas**.
+
+<Note>
+  Zwarm mulai mengamati saat kamu menyalakannya, jadi mulai ulang pertama paling cepat 3 jam kemudian.
+</Note>

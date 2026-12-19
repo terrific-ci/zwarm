@@ -16,6 +16,23 @@ The **Server health** card above the servers says whether the network between se
 operating system need a look. See [Server health](/servers/health). While Docker is being updated, the server's card
 says **Updating Docker**.
 
+## Server sizes
+
+Below the servers, **Server sizes** says whether a server is too full or too empty, with an example size to move to
+and why. Zwarm keeps the highest CPU and memory use of each server every half hour for 30 days, and needs a week
+before it advises.
+
+| What you see | When |
+| --- | --- |
+| **wrk-01 needs to be bigger** | Memory in use is usually above 85%, CPU above 80%, or services reserved more than 90% of its memory, so new replicas struggle to find room. |
+| **wrk-02 could be smaller** | Memory usually below 40% and never above 60%, CPU below 30%, and less than half its memory reserved. |
+| **All servers fit** | Neither. |
+
+The example, such as **For example 4 cores and 8 GB, now 2 cores and 4 GB**, follows common VPS plans and leaves room
+for spikes and for what services reserved. A manager is never advised below 2 GB. Change the size at your server
+provider; Zwarm picks up the new size on its own. The [weekly summary](/notifications/channels#weekly-summary) names
+the same servers.
+
 ## Labels
 
 Labels such as `zone=a` or `ssd=true` let a service run only on certain servers, or spread its replicas across zones.

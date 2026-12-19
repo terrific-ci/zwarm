@@ -16,6 +16,23 @@ Kartu **Kesehatan server** di atas daftar server menyebut apakah jaringan antar 
 operasinya perlu dilihat. Lihat [Kesehatan server](/id/servers/health). Selama Docker diperbarui, kartu servernya
 bertuliskan **Memperbarui Docker**.
 
+## Ukuran server
+
+Di bawah daftar server, **Ukuran server** menyebut apakah sebuah server terlalu penuh atau terlalu lega, dengan contoh
+ukuran tujuan dan alasannya. Zwarm menyimpan pemakaian CPU dan memori tertinggi tiap server setiap setengah jam
+selama 30 hari, dan butuh seminggu sebelum memberi saran.
+
+| Yang tampil | Kapan |
+| --- | --- |
+| **wrk-01 perlu lebih besar** | Memori terpakai biasanya di atas 85%, CPU di atas 80%, atau service sudah memesan lebih dari 90% memorinya, jadi replika baru sulit dapat tempat. |
+| **wrk-02 bisa lebih kecil** | Memori biasanya di bawah 40% dan tidak pernah di atas 60%, CPU di bawah 30%, dan yang dipesan kurang dari separuh memorinya. |
+| **Semua server pas** | Bukan keduanya. |
+
+Contohnya, misalnya **Misalnya 4 inti dan 8 GB, sekarang 2 inti dan 4 GB**, mengikuti paket VPS yang umum dan
+menyisakan ruang untuk lonjakan dan yang sudah dipesan service. Pengelola tidak disarankan di bawah 2 GB. Ganti
+ukurannya di penyedia server; Zwarm membaca ukuran barunya sendiri. [Ringkasan mingguan](/id/notifications/channels#ringkasan-mingguan)
+menyebut server yang sama.
+
 ## Label
 
 Label seperti `zona=a` atau `ssd=true` membuat service hanya berjalan di server tertentu, atau menyebar replikanya ke
