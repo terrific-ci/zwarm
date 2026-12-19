@@ -1,0 +1,86 @@
+---
+title: "Prioritas"
+description: "Service penting tetap berjalan saat server penuh atau ada yang terputus, karena service yang kurang penting mengalah sementara."
+---
+
+Saat server penuh, atau ada server yang terputus dan replikanya butuh tempat baru, Docker Swarm hanya membiarkan replika
+yang tidak muat menunggu. Ia tidak pernah membuatkan tempat. Dengan prioritas, Zwarm yang melakukannya: service yang
+boleh mengalah dikurangi sampai yang penting berjalan, lalu dikembalikan begitu ruangnya ada lagi.
+
+## Pilih prioritas
+
+Buka service-nya. Di **Prioritas**, pilih **Ubah**.
+
+| Prioritas | Yang terjadi |
+| --- | --- |
+| **Penting** | Mendapat tempat lebih dulu. Kalau replikanya menunggu tempat, service yang boleh mengalah dikurangi untuknya. |
+| **Biasa** | Bawaan. Tidak didahulukan, tidak dikurangi. |
+| **Boleh mengalah** | Dikurangi sementara kalau service penting butuh tempat. |
+
+Semua service **Biasa** sampai kamu mengubahnya, jadi tidak ada yang berubah sebelum kamu memilih. Pemilik, Admin, dan
+Pengelola service untuk service-nya sendiri bisa mengubahnya. Pilihan ini tidak ada untuk service yang belum
+[diimpor](/id/services/import), dan **Boleh mengalah** tidak ada untuk service dengan satu replika di tiap server.
+
+## Jamin memori untuk service penting
+
+Docker baru tahu sebuah service kekurangan tempat kalau ada memori atau CPU yang dijamin untuknya. Tanpa jaminan,
+replikanya tetap ditaruh di server yang penuh dan bisa kehabisan memori di sana, dan tidak ada yang menunggu, jadi tidak
+ada yang bisa dikerjakan Zwarm.
+
+Saat kamu menjadikan service **Penting** dan belum ada yang dijamin untuknya, jendelanya menawarkan jaminan memori tiap
+replika, dari pemakaiannya sekarang. Kamu juga bisa mengaturnya sendiri lewat [saran ukuran](/id/services/resize).
+
+Begitu juga sebaliknya: service yang boleh mengalah hanya memberi ruang kalau ada memori atau CPU yang dijamin untuknya.
+Kotak **Prioritas**-nya menyebut kalau belum ada.
+
+## Cara Zwarm membuat tempat
+
+1. Replika service penting menunggu tempat selama 30 detik.
+2. Zwarm mengurangi service yang boleh mengalah, di server yang boleh dipakai replika itu, sampai muat:
+   - mula-mula sampai tinggal 1 replika masing-masing,
+   - lalu menghentikan service sepenuhnya,
+   - [database atau service lain yang menyimpan data](/id/services/overview#kenapa-ada-service-yang-cukup-1-replika)
+     paling akhir, dan hanya kalau kamu mengizinkannya.
+3. Zwarm menunggu 30 detik, supaya Docker sempat menyalakan replika yang menunggu, lalu memeriksa lagi.
+
+Docker yang memilih replika mana yang berhenti, jadi kadang yang berhenti lebih dulu justru replika di server lain.
+Zwarm lalu mengambil satu lagi di putaran berikutnya, dan mengembalikan kelebihannya nanti.
+
+Service yang sedang diupdate, dipindah, dipulihkan, atau dirilis bertahap, atau yang replikanya terus berhenti,
+dibiarkan.
+
+## Database dan service lain yang menyimpan data
+
+Service ini berjalan dengan 1 replika, jadi tidak bisa dikurangi, hanya dihentikan. Selama dihentikan, yang memakainya
+ikut terganggu. Karena itu **Boleh mengalah** memintamu mencentang **Boleh dihentikan sementara** untuknya. Tanpa itu,
+Zwarm tidak pernah menyentuhnya.
+
+## Kapan service dikembalikan
+
+Setelah 2 menit tidak ada replika penting yang menunggu, Zwarm mengembalikan replika sebanyak yang muat, dari yang paling
+lama mengalah. Service kembali penuh begitu ada tempat untuk semua replikanya, misalnya saat server yang terputus
+tersambung lagi.
+
+Selama service penting masih menunggu, tidak ada yang dikembalikan.
+
+Kalau kamu mengubah sendiri jumlah replika service yang sedang mengalah, Zwarm menyerahkannya kepadamu dan tidak
+mengambilnya lagi selama 30 menit. Saat kamu mengubah service dari **Boleh mengalah** ke prioritas lain, replikanya
+langsung dikembalikan, walau setelah itu harus menunggu tempat.
+
+## Yang terlihat
+
+- **Di service penting:** berapa memori yang dijamin tiap replika, berapa replika yang menunggu tempat, dan service mana
+  yang sedang memberi tempat untuknya. Kalau tidak ada lagi yang bisa mengalah, itu juga disebut: tambah server, atau
+  jadikan service lain Boleh mengalah.
+- **Di service yang mengalah:** di bagian atas halaman, misalnya *Dikurangi ke 2 dari 4 replika untuk memberi tempat ke
+  checkout*, dengan tautan ke sana.
+- **Di Aktivitas:** setiap perubahan, berapa replika dan untuk service apa. Yang membuatnya Zwarm, bukan orang.
+- **Di notifikasi:** pesan saat service dikurangi atau dihentikan, dan saat kembali seperti semula. Keduanya termasuk
+  **RAM, CPU, atau disk hampir penuh** di [pengaturan kanal](/id/notifications/channels).
+
+## Bersama fitur lain
+
+- [Replika otomatis](/id/services/autoscale) dan [jadwal replika](/id/services/copy-schedule) menunggu selama service
+  mengalah, lalu melanjutkan setelah ia kembali.
+- [Kosongkan server](/id/servers/overview#kosongkan-server): replika yang tidak muat di server lain menunggu tempat, dan
+  yang penting mendapatkannya lebih dulu.

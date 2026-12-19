@@ -1,0 +1,83 @@
+---
+title: "Priority"
+description: "Keep important services running when servers are full or one disconnects, by letting less important ones give way for a while."
+---
+
+When a server is full, or one disconnects and its replicas need a new home, Docker Swarm only lets the replicas that
+don't fit wait. It never makes room for them. With a priority, Zwarm does: it cuts back services that can give way until
+the important one runs, and brings them back once there is room again.
+
+## Choose a priority
+
+Open the service. Under **Priority**, choose **Change**.
+
+| Priority | What happens |
+| --- | --- |
+| **Important** | Gets room first. If its replicas wait for room, services that can give way are cut back for it. |
+| **Normal** | The default. Not put first, never cut back. |
+| **Can give way** | Cut back for a while when an important service needs room. |
+
+Every service is **Normal** until you change it, so nothing changes until you choose. Owners, Admins, and Service
+managers for their own services can change it. It isn't offered for services that aren't [imported](/services/import)
+yet, and **Can give way** isn't offered for services with one replica on each server.
+
+## Reserve memory for important services
+
+Docker only knows a service lacks room if it has memory or CPU reserved. Without a reservation, its replicas are placed
+on a full server anyway and may run out of memory there, and nothing waits, so there is nothing for Zwarm to do.
+
+When you make a service **Important** and it has nothing reserved, the window offers to reserve memory per replica,
+from what it uses now. You can also set it yourself with [size suggestions](/services/resize).
+
+The same goes the other way: a service that can give way only frees room if it has memory or CPU reserved. Its
+**Priority** box says so when it has none.
+
+## How Zwarm makes room
+
+1. A replica of an important service waits for room for 30 seconds.
+2. Zwarm cuts back services that can give way, on the servers that replica may use, until it fits:
+   - first down to 1 replica each,
+   - then it pauses services completely,
+   - a [database or other service that stores data](/services/overview#why-some-services-stay-at-1-replica) last,
+     and only if you allowed it.
+3. It waits 30 seconds, so Docker can start the waiting replica, and checks again.
+
+Docker chooses which replica stops, so sometimes one from another server stops first. Zwarm then takes one more in the
+next round, and gives back the extra one later.
+
+Services being updated, moved, restored or released gradually, or whose replicas keep stopping, are left alone.
+
+## Databases and other services that store data
+
+They run 1 replica, so they can't be cut back, only paused. Anything using them is affected while they are paused.
+That's why **Can give way** asks you to tick **It may be paused for a while** for them. Without it, Zwarm never touches
+them.
+
+## When services come back
+
+Once no important replica has waited for 2 minutes, Zwarm gives back as many replicas as fit, oldest first. A service
+comes back fully when there is room for all its replicas, for example when a disconnected server returns.
+
+While an important service still waits, nothing is given back.
+
+If you change the number of replicas of a service yourself while it is giving way, Zwarm leaves it to you and doesn't
+take it again for 30 minutes. When you change a service from **Can give way** to another priority, its replicas come
+back right away, even if they then have to wait for room.
+
+## What you see
+
+- **On the important service:** how much memory each replica has reserved, how many replicas wait for room, and which
+  services are making room for it now. If nothing else can give way, it says so: add a server, or let another service
+  give way.
+- **On a service that gives way:** at the top of the page, for example *Cut to 2 of 4 replicas to make room for
+  checkout*, with a link to it.
+- **In Activity:** each change, with how many replicas and for which service. Zwarm made them, not a person.
+- **In notifications:** a message when a service is cut back or paused, and when it's back to normal. They belong to
+  **RAM, CPU or disk nearly full** in [channel settings](/notifications/channels).
+
+## Together with other features
+
+- [Automatic replicas](/services/autoscale) and [replica schedules](/services/copy-schedule) wait while a service
+  gives way, and continue once it's back.
+- [Empty server](/servers/overview#empty-a-server): replicas that don't fit on the other servers wait for room, and
+  important ones get it first.

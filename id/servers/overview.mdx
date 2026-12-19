@@ -48,7 +48,8 @@ tanpa Zwarm, jalankan `docker node update --availability active <server>` di ser
 Lakukan ini sebelum mematikan atau memperbaiki server. Buka menu server, lalu pilih **Kosongkan server**.
 
 Zwarm menunjukkan dulu apa yang akan terjadi: replika mana yang pindah dan ke mana, dan mana yang menunggu
-tempat. Replika hanya pindah ke server yang diizinkan [aturan penempatannya](/id/services/placement).
+tempat. Replika hanya pindah ke server yang diizinkan [aturan penempatannya](/id/services/placement). Replika service
+[penting](/id/services/priority) yang menunggu mendapat tempat dari service yang boleh mengalah.
 
 Untuk database dan service lain yang menyimpan data, kamu bisa memilih server tujuannya. Zwarm
 [memindahkan service dan datanya](/id/services/move) dulu, baru mengosongkan server. Kalau kamu memilih **Tetap di

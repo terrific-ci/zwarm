@@ -46,7 +46,8 @@ Zwarm, run `docker node update --availability active <server>` on a manager.
 Do this before you turn a server off or repair it. Open the server's menu and choose **Empty server**.
 
 Zwarm first shows what will happen: which replicas move and where to, and which wait for room. Replicas only go to
-servers their [placement rules](/services/placement) allow.
+servers their [placement rules](/services/placement) allow. Replicas of [important](/services/priority) services that
+wait get room from services that can give way.
 
 Databases and other services that store data get a choice of server. Pick one, and Zwarm
 [moves the service with its data](/services/move) before emptying the server. Pick **Keep here, offline**,

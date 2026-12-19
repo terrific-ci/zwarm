@@ -32,8 +32,8 @@ range applies right away. Owners, Admins, and Service managers for their own ser
 
 After each change Zwarm waits a minute, so new replicas can start helping. CPU used while a replica starts doesn't count.
 
-Nothing changes while the service is being updated, moved, restored or released gradually, or while its replicas keep
-stopping. Zwarm continues once that's over, and watches for another 5 minutes before it removes replicas. A service you
+Nothing changes while the service is being updated, moved, restored or released gradually, while its replicas keep
+stopping, or while it [gives way](/services/priority) to an important service. Zwarm continues once that's over, and watches for another 5 minutes before it removes replicas. A service you
 turned off stays off.
 
 ## What the service page tells you
