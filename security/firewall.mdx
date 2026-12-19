@@ -29,6 +29,19 @@ it's back.
 **Close all** closes everything that has no reason to be open. Ports 80 and 443, SSH, and the ports
 servers need for each other stay open.
 
+## Databases open to the internet
+
+When Postgres, MySQL, Redis, MongoDB or another database can be reached by anyone without going through DNZ,
+**Security** shows it as critical. **Review** opens **Databases open to the internet**, with for each port:
+
+- **Used by**: apps in the swarm that use the database. They keep working, because they reach it over the
+  network between services.
+- **Connected from outside**: addresses outside the swarm connected right now. They will be cut off.
+
+**Close** lets only servers in this swarm reach those ports, the same as **Other servers** above. It doesn't need
+confirming, because it can't lock you out of Zwarm or SSH. A port opened on purpose through a service's
+[Open it from outside](/data/connect#open-it-from-outside) is changed from that service's page instead.
+
 ## You can't lock yourself out
 
 After a change, Zwarm asks **Can you still open everything?** If you don't confirm within 2 minutes, the old

@@ -17,6 +17,7 @@ Almost everything is set in the web interface. These options are for how Zwarm i
 | `ZWARM_AGENT_TOKEN` | `--agent-token` | Generated and stored | The token agents sign in with. |
 | `ZWARM_IMAGE` | `--image` | `terrificci/zwarm` | The image Zwarm and its agents run. Set it when you use a mirror. |
 | `ZWARM_OPEN_ACCESS` | `--open-access` | Off | `1` lets every address open Zwarm, whatever [Access to Zwarm](/security/access) says. For when you're locked out. Remove it again afterwards. |
+| `ZWARM_NTP` | | `pool.ntp.org:123` | Time server for checking Zwarm's own clock on [Server health](/servers/health#clocks). `off` skips it. |
 | `RUST_LOG` | | `zwarm=info,warn` | How much Zwarm writes to its log. |
 
 ## Agent

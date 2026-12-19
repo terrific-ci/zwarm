@@ -33,7 +33,7 @@ per satu di tabel.
 | Kejadian | Dikirim saat |
 | --- | --- |
 | Service gagal atau berhenti | Belum pulih setelah 20 detik, atau terus dimulai ulang |
-| Server terputus | Belum kembali setelah 20 detik. Pesannya menyebut service yang pindah sementara dan yang tertahan. Juga saat domain [pindah ke server cadangan](/id/access/proxy#domain-pindah-sendiri), dan saat kembali. |
+| Server terputus | Belum kembali setelah 20 detik. Pesannya menyebut service yang pindah sementara dan yang tertahan. Juga saat domain [pindah ke server cadangan](/id/access/proxy#domain-pindah-sendiri), dan saat kembali. Juga untuk [kesehatan server](/id/servers/health): jalur antar server lambat, tertutup, atau putus di dua pemeriksaan berturut-turut, jam meleset 2 detik atau lebih, atau sistem operasi server sudah tidak didukung atau berakhir dalam 180 hari. |
 | Domain tidak bisa dibuka | Dua pengecekan berturut-turut gagal. Lihat [cara domain dicek](/id/access/domains#apakah-domainnya-terbuka-untuk-pengunjung). Juga untuk [halaman yang wajib jalan](/id/releases/checks#halaman-yang-wajib-jalan). |
 | Perawatan lupa dimatikan | [Perawatan](/id/access/visitor-pages) tanpa waktu selesai sudah 2 jam, lalu tiap hari. Kalau ada waktunya: 10 menit sebelum dibuka lagi. |
 | Update gagal | Termasuk saat service [memburuk setelah rilis](/id/releases/checks#cek-setelah-rilis), satu langkah [rilis berurutan](/id/releases/planned) gagal, [langkah sebelum mulai](/id/services/before-start) gagal, token git ditolak atau hampir habis, registry menolak login Zwarm atau token-nya hampir habis, [image versi baru jauh lebih besar atau lebih lambat siap](/id/releases/image-checks), service tidak jadi pindah, atau [naik versi database](/id/data/upgrade) gagal |
@@ -79,6 +79,8 @@ Nyalakan **Ringkasan mingguan**, lalu pilih hari dan jamnya. Satu pesan dikirim 
 - **Patch tertunda**: service yang punya versi baru, versi yang dukungannya habis dalam 90 hari atau sudah habis,
   server dengan pembaruan sistem, dan image yang celahnya sudah bisa ditambal.
 - **Disk** yang akan penuh, dan kira-kira kapan.
+- **Server** yang jamnya meleset atau sinkron waktunya mati, Docker-nya tertinggal atau punya versi baru, atau
+  dukungan sistem operasinya sudah atau segera berakhir. Lihat [Kesehatan server](/id/servers/health).
 - **Service paling boros** menurut rata-rata CPU dan RAM, dengan bagiannya dari semua service dan perubahannya dari
   minggu sebelumnya.
 

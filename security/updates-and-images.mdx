@@ -10,11 +10,12 @@ description: "Install security updates one server at a time, and scan images for
 - **One server at a time.** Workers go first, the lead manager last.
 - **Restart only if needed.** Services move to other servers first. A server whose data can't move isn't
   restarted.
-- **Docker isn't updated.** That would stop every service on the server, so do it yourself when it suits
-  you.
+- **Docker isn't updated here.** Update it one server at a time from [Server health](/servers/health#docker),
+  which empties the server first.
 
 To have this done around 03:00 every night, turn on **Install updates every night**. The nightly
-run doesn't wait for a [note](/services/overview#leave-a-note) on a service.
+run doesn't wait for a [note](/services/overview#leave-a-note) on a service. The same switch is on
+[Server health](/servers/health#automatic-security-updates). It is off by default.
 
 ## Images
 

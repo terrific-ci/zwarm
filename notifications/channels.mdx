@@ -33,7 +33,7 @@ in the table.
 | Event | Sent when |
 | --- | --- |
 | A service fails or stops | It stays down for 20 seconds, or keeps restarting |
-| A server disconnects | It stays away for 20 seconds. The message names the services that moved for now and those held back. Also when domains [move to a backup server](/access/proxy#domains-move-on-their-own), and when they move back. |
+| A server disconnects | It stays away for 20 seconds. The message names the services that moved for now and those held back. Also when domains [move to a backup server](/access/proxy#domains-move-on-their-own), and when they move back. Also for [server health](/servers/health): a path between servers is slow, closed or down two checks in a row, a clock is 2 seconds off or more, or a server's operating system is no longer supported or ends within 180 days. |
 | A domain can't be opened | Two checks in a row fail. See [how domains are checked](/access/domains#is-the-domain-open-for-visitors). Also for a [page that must work](/releases/checks#pages-that-must-work). |
 | Maintenance left on | [Maintenance](/access/visitor-pages) has been on for 2 hours without an end time, then every day. With an end time: 10 minutes before it opens. |
 | An update fails | Also when a service [gets worse after a release](/releases/checks#check-after-a-release), a step of a [release in order](/releases/planned) fails, a [step before start](/services/before-start) fails, a git token is refused or about to expire, a registry turns down Zwarm's login or its token ends soon, a new version's [image is much bigger or slower to be ready](/releases/image-checks), a service could not be moved, or a [database upgrade](/data/upgrade) fails |
@@ -80,6 +80,8 @@ summary** ticked in the table, and covers the last 7 days:
 - **Pending patches**: services with a new version, versions whose support ends within 90 days or has ended,
   servers with system updates, and images with holes that can already be fixed.
 - **Disks** that will be full, and roughly when.
+- **Servers** whose clock is off or time sync is off, whose Docker is behind or has a newer version, or whose
+  operating system support has ended or ends soon. See [Server health](/servers/health).
 - **The heaviest services** by average CPU and RAM, with their share of all services and the change from the week
   before.
 

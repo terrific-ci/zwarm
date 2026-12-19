@@ -47,6 +47,7 @@ Use `event` and `target` in your code. The text can change between versions.
 | `domain.moved` | Every entry server is down and DNS now points to a [backup server](/access/proxy#domains-move-on-their-own). `target` is `dns`. |
 | `domain.expiring` | A [domain registration or a certificate](/access/checks#expiry) is about to expire. `target` is the domain, or `cert:` and the name for a certificate. |
 | `security.issue` | A security problem was found |
+| `server.health` | Something on [Server health](/servers/health) needs a look. `target` is the kind and where, such as `link-down:wrk-01 → wrk-02`, `link-ports:…`, `link-slow:…`, `clock:wrk-02`, `zwarm-clock:Zwarm`, `os-ended:wrk-02` or `os-ending:wrk-01`. |
 | `patch.available` | A patch is available |
 | `version.ending` | A version's support ends within 90 days, or has ended. Sent once per version. |
 | `major.ready`, `major.ok`, `major.failed` | A [database upgrade](/data/upgrade) is ready to switch, is done, or failed |

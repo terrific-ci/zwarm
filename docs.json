@@ -119,6 +119,7 @@
                 "group": "Servers",
                 "pages": [
                   "servers/overview",
+                  "servers/health",
                   "servers/add",
                   "servers/terminal",
                   "servers/storage"
@@ -264,6 +265,7 @@
                 "group": "Server",
                 "pages": [
                   "id/servers/overview",
+                  "id/servers/health",
                   "id/servers/add",
                   "id/servers/terminal",
                   "id/servers/storage"

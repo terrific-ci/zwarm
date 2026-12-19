@@ -1,0 +1,90 @@
+---
+title: "Server health"
+description: "Paths between servers, clocks, Docker and operating system versions, checked every 5 minutes, with a fix for each."
+---
+
+**Servers → Server health** checks what keeps a swarm working but is easy to miss: the network between servers,
+their clocks, and the versions of Docker and the operating system. A card at the top of **Servers** says whether
+anything needs a look.
+
+Problems are listed first, worst first, with a button to fix the ones Zwarm can fix. Zwarm measures every 5
+minutes, or when you choose **Check now**.
+
+Only people who can see the whole swarm see this page. Owners and admins can use its buttons.
+
+## Network between servers
+
+Each server measures the path to every other server through its agent:
+
+- **Round trip** and **lost packets**, with 5 pings.
+- **Swarm ports**: TCP 2377 to managers and TCP 7946 to every server. UDP 7946 is read from the other server's
+  firewall.
+- **The network between services**: a ping from Swarm's own network on one server to the other, over UDP 4789.
+
+| What you see | What it means |
+| --- | --- |
+| **Fine** | The path works as usual. |
+| **Slow** | 20% or more of the packets are lost, or the round trip is three times what is usual for that path and at least 20 ms more. |
+| **Ports closed** | A Swarm port can't be reached. Services on the two servers may not reach each other. |
+| **Down** | Nothing comes back and no Swarm port answers. |
+
+Each pair of servers is shown once, with the worse of the two directions. Paths that are fine are folded into one
+line; choose **Show** to see them. What is usual is learned per path, so a far-away server isn't called slow.
+
+A path is [reported](/notifications/channels) when it is still slow, closed or down at the next check, so a short
+blip stays quiet.
+
+## Clocks
+
+Zwarm compares each server's clock with its own, and its own with internet time (NTP).
+
+- **2 seconds** off: logs get out of order. Shown as important.
+- **30 seconds** off: [verification codes](/team/sign-in#verification-codes) and tokens stop working. Shown as urgent.
+- **Time sync is off**: the clock will drift with nothing to correct it. Shown as a suggestion.
+
+**Turn on time sync** asks first, then uses chrony, ntp or systemd-timesyncd if one is on the server. If none is,
+it installs one from the server's packages. The clock may jump once. Services keep running.
+
+Zwarm reads internet time from `pool.ntp.org`. Set [`ZWARM_NTP`](/install/configuration#server) to use your own
+time server, or `off` to skip it.
+
+## Docker
+
+Each server shows its Docker version. It's marked when it is older than the newest Docker in the swarm, or when
+its packages offer a newer one.
+
+**Update** works like a restart, one server at a time:
+
+1. **Empty the server.** Services move to other servers first. Those whose data is only here stop for a moment,
+   and the dialog names them.
+2. **Update Docker** from the packages the server already uses (apt or dnf). Docker stops briefly and the agent
+   reconnects.
+3. **Fill it again.** The server is used again, as it was before.
+
+The server Zwarm runs on can't be updated from here, because Zwarm would stop with it. Update it from the
+[terminal](/servers/terminal) when it suits you.
+
+## Operating system
+
+Each server shows its operating system, read from `/etc/os-release`, and how long it is supported, from
+[endoflife.date](https://endoflife.date).
+
+- **No longer supported** is shown as important: it gets no more security updates.
+- **Ends within 180 days** is shown as a suggestion.
+- **Suggested: move to 24.04** names the next version that is supported for longer. Ubuntu suggests only LTS
+  versions.
+
+**Upgrade guide** takes you through the same steps as a Docker update:
+
+1. **Empty the server**, as in [Empty a server](/servers/overview#empty-a-server).
+2. **Upgrade from the terminal.** For Ubuntu the command is `sudo do-release-upgrade`, one LTS at a time. For
+   other systems, follow their official guide.
+3. **Turn on and check.** The server takes services again, and Zwarm reads the new version.
+
+<Warning>An operating system upgrade can't be undone. Take a snapshot at your server provider first.</Warning>
+
+## Automatic security updates
+
+The switch at the bottom is the same as **Install updates every night** under
+[Security](/security/updates-and-images#server-updates): around 03:00, one server at a time, and a server that
+needs a restart is emptied first. It is off by default.

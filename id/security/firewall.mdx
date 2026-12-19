@@ -29,6 +29,19 @@ setelah tersambung.
 **Tutup semua** menutup semua port yang tidak perlu terbuka. Port 80 dan 443, SSH, dan port yang dibutuhkan antar
 server tetap terbuka.
 
+## Database terbuka ke internet
+
+Kalau Postgres, MySQL, Redis, MongoDB, atau database lain bisa dihubungi siapa saja tanpa lewat DNZ, **Keamanan**
+menandainya darurat. **Tinjau** membuka **Database terbuka ke internet**, dengan untuk tiap port:
+
+- **Dipakai**: app di swarm yang memakai database itu. Tetap jalan, karena menghubunginya lewat jaringan antar
+  service.
+- **Tersambung dari luar**: alamat di luar swarm yang sedang tersambung. Akan terputus.
+
+**Tutup** membuat port itu hanya bisa dihubungi server di swarm ini, sama dengan **Sesama server** di atas. Tidak
+perlu dikonfirmasi, karena tidak bisa mengunci kamu dari Zwarm atau SSH. Port yang sengaja dibuka lewat
+[Buka dari luar](/id/data/connect#buka-dari-luar) di sebuah service diubah dari halaman service itu.
+
 ## Kamu tidak akan terkunci
 
 Setelah perubahan, Zwarm bertanya **Semuanya masih bisa dibuka?** Kalau tidak dikonfirmasi dalam 2 menit, aturan

@@ -11,11 +11,12 @@ description: "Pasang pembaruan keamanan satu server satu kali, dan pindai celah 
 - **Satu server dulu.** Pekerja lebih dulu, pengendali utama terakhir.
 - **Restart hanya kalau dibutuhkan.** Isinya dipindah dulu ke server lain. Server yang datanya tidak bisa
   dipindah tidak direstart.
-- **Docker tidak ikut diperbarui.** Memperbaruinya menghentikan semua service di server itu, jadi lakukan sendiri
-  di waktu yang cocok.
+- **Docker tidak diperbarui di sini.** Perbarui satu server per giliran dari
+  [Kesehatan server](/id/servers/health#docker), yang mengosongkan servernya dulu.
 
 Supaya dikerjakan setiap malam sekitar pukul 03.00, nyalakan **Pasang pembaruan tiap malam**. Pembaruan malam
-tidak menunggu [catatan](/id/services/overview#tinggalkan-catatan) di service.
+tidak menunggu [catatan](/id/services/overview#tinggalkan-catatan) di service. Saklar yang sama ada di
+[Kesehatan server](/id/servers/health#pembaruan-keamanan-otomatis). Bawaannya mati.
 
 ## Image
 

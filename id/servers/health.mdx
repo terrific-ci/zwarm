@@ -1,0 +1,89 @@
+---
+title: "Kesehatan server"
+description: "Jalur antar server, jam, versi Docker, dan versi sistem operasi, diperiksa tiap 5 menit, dengan perbaikan untuk masing-masing."
+---
+
+**Server → Kesehatan server** memeriksa hal yang membuat swarm tetap berjalan tetapi mudah terlewat: jaringan antar
+server, jam tiap server, serta versi Docker dan sistem operasinya. Kartu di atas halaman **Server** menyebut apakah
+ada yang perlu dilihat.
+
+Masalah ditampilkan paling atas, yang terparah dulu, dengan tombol untuk yang bisa dibereskan Zwarm. Zwarm mengukur
+tiap 5 menit, atau saat kamu memilih **Periksa sekarang**.
+
+Halaman ini hanya untuk yang bisa melihat seluruh swarm. Tombolnya untuk Pemilik dan Admin.
+
+## Jaringan antar server
+
+Tiap server mengukur jalur ke server lain lewat agennya:
+
+- **Waktu pulang-pergi** dan **paket hilang**, dari 5 ping.
+- **Port Swarm**: TCP 2377 ke pengendali dan TCP 7946 ke semua server. UDP 7946 dibaca dari firewall server
+  tujuan.
+- **Jaringan antar service**: ping dari jaringan Swarm di satu server ke server lain, lewat UDP 4789.
+
+| Yang terlihat | Artinya |
+| --- | --- |
+| **Lancar** | Jalurnya seperti biasa. |
+| **Melambat** | 20% paket atau lebih hilang, atau waktu pulang-pergi tiga kali lipat dari biasanya untuk jalur itu dan paling sedikit 20 ms lebih lama. |
+| **Port tertutup** | Ada port Swarm yang tidak bisa dihubungi. Service di kedua server bisa tidak saling terhubung. |
+| **Putus** | Tidak ada yang kembali dan tidak ada port Swarm yang menjawab. |
+
+Tiap pasang server ditampilkan sekali, dengan arah yang lebih buruk. Jalur yang lancar diringkas jadi satu baris;
+pilih **Tampilkan** untuk melihatnya. Ukuran biasa dipelajari per jalur, jadi server yang jauh tidak dianggap lambat.
+
+Jalur [dikabarkan](/id/notifications/channels) kalau masih lambat, tertutup, atau putus di pemeriksaan berikutnya,
+jadi gangguan sesaat tidak membuat ramai.
+
+## Jam
+
+Zwarm membandingkan jam tiap server dengan jamnya sendiri, dan jamnya sendiri dengan waktu internet (NTP).
+
+- Meleset **2 detik**: urutan log kacau. Ditandai penting.
+- Meleset **30 detik**: [kode verifikasi](/id/team/sign-in#kode-verifikasi) dan token tidak berlaku. Ditandai darurat.
+- **Sinkron waktu mati**: jamnya akan bergeser tanpa ada yang membetulkan. Ditandai saran.
+
+**Nyalakan sinkron waktu** bertanya dulu, lalu memakai chrony, ntp, atau systemd-timesyncd yang sudah ada di server.
+Kalau belum ada, satu dipasang dari sumber paket server. Jamnya bisa melompat sekali. Service tetap berjalan.
+
+Zwarm membaca waktu internet dari `pool.ntp.org`. Isi [`ZWARM_NTP`](/id/install/configuration#server) untuk memakai
+server waktu sendiri, atau `off` untuk melewatinya.
+
+## Docker
+
+Tiap server menampilkan versi Docker-nya. Diberi tanda kalau lebih tua dari Docker terbaru di swarm, atau kalau
+sumber paketnya menawarkan versi yang lebih baru.
+
+**Perbarui** bekerja seperti restart, satu server per giliran:
+
+1. **Kosongkan server.** Service pindah ke server lain dulu. Yang datanya hanya di server ini berhenti sebentar,
+   dan dialognya menyebut namanya.
+2. **Perbarui Docker** dari sumber paket yang sudah dipakai server (apt atau dnf). Docker berhenti sebentar dan
+   agen tersambung lagi.
+3. **Isi lagi.** Servernya dipakai lagi seperti sebelumnya.
+
+Server tempat Zwarm berjalan tidak bisa diperbarui dari sini, karena Zwarm ikut berhenti. Perbarui dari
+[terminal](/id/servers/terminal) di waktu yang cocok.
+
+## Sistem operasi
+
+Tiap server menampilkan sistem operasinya, dibaca dari `/etc/os-release`, dan berapa lama masih didukung, dari
+[endoflife.date](https://endoflife.date).
+
+- **Tidak didukung lagi** ditandai penting: tidak ada lagi pembaruan keamanan.
+- **Berakhir dalam 180 hari** ditandai saran.
+- **Saran: naik ke 24.04** menyebut versi berikutnya yang didukung lebih lama. Untuk Ubuntu hanya versi LTS.
+
+**Panduan naik versi** mengantar lewat langkah yang sama dengan pembaruan Docker:
+
+1. **Kosongkan server**, seperti di [Kosongkan server](/id/servers/overview#kosongkan-server).
+2. **Naik versi dari terminal.** Untuk Ubuntu perintahnya `sudo do-release-upgrade`, satu LTS per kali. Untuk sistem
+   lain, ikuti panduan resminya.
+3. **Aktifkan dan periksa.** Servernya menerima service lagi, dan Zwarm membaca versi barunya.
+
+<Warning>Naik versi sistem operasi tidak bisa dibatalkan. Ambil snapshot di penyedia server dulu.</Warning>
+
+## Pembaruan keamanan otomatis
+
+Saklar di bagian bawah sama dengan **Pasang pembaruan tiap malam** di
+[Keamanan](/id/security/updates-and-images#pembaruan-server): sekitar pukul 03.00, satu server per giliran, dan
+server yang perlu restart dikosongkan dulu. Bawaannya mati.

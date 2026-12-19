@@ -12,6 +12,10 @@ cover the last hour.
 
 **IO delay** is the time the CPU spends waiting for the disk. The higher it is, the longer services wait.
 
+The **Server health** card above the servers says whether the network between servers, their clocks, Docker or
+operating system need a look. See [Server health](/servers/health). While Docker is being updated, the server's card
+says **Updating Docker**.
+
 ## Labels
 
 Labels such as `zone=a` or `ssd=true` let a service run only on certain servers, or spread its replicas across zones.
