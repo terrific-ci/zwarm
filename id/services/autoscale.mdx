@@ -1,16 +1,28 @@
 ---
 title: "Replika otomatis"
-description: "Zwarm menambah replika service saat ramai dan menguranginya saat sepi, dalam batas yang kamu pilih."
+description: "Zwarm menambah replika service saat ramai dan menguranginya saat sepi, mengikuti CPU, permintaan, waktu jawab, atau antrean Redis."
 ---
 
-Zwarm mengamati berapa CPU yang dipakai tiap replika sebuah service. Kalau terlalu sibuk, replikanya ditambah. Kalau
-sudah cukup lama sepi, replikanya dikurangi lagi.
+Zwarm mengamati seberapa sibuk sebuah service: CPU-nya, permintaan yang masuk, seberapa cepat ia menjawab, atau
+pekerjaan yang menunggu di antrean Redis. Kalau terlalu sibuk, replikanya ditambah. Kalau sudah cukup lama sepi,
+replikanya dikurangi lagi.
 
 ## Nyalakan
 
 1. Buka service-nya. Di **Replika otomatis**, pilih **Nyalakan**.
 2. Isi **Paling sedikit** dan **Paling banyak**. Zwarm tidak pernah melewati keduanya.
-3. Pilih kapan harus **tambah replika**:
+3. Di **Ikuti**, pilih apa yang diamati Zwarm, lalu isi tujuannya.
+
+| Ikuti | Zwarm menambah replika saat | Cocok untuk |
+| --- | --- | --- |
+| **CPU** | Replikanya bekerja lebih keras dari pilihanmu | Kebanyakan service |
+| **Permintaan per detik** | Tiap replika menerima lebih dari **Tiap replika melayani** | Situs dan API yang punya domain |
+| **Waktu jawab** | 95% permintaan lebih lama dari **Jaga waktu jawab di bawah** | Service yang menunggu service lain |
+| **Antrean** | Pekerjaan yang menunggu lebih dari **Tiap replika menangani** dikali jumlah replika | Worker yang mengambil pekerjaan dari Redis |
+
+### CPU
+
+Pilih kapan harus **tambah replika**:
 
 | Pilihan | CPU tiap replika | Cocok untuk |
 | --- | --- | --- |
@@ -20,6 +32,26 @@ sudah cukup lama sepi, replikanya dikurangi lagi.
 
 100% adalah batas CPU satu replika. Tanpa batas CPU, hitungannya satu inti penuh.
 
+### Permintaan per detik dan waktu jawab
+
+Keduanya dibaca dari [DNZ Proxy](/id/access/proxy), untuk semua domain yang menuju service itu. Pilihannya muncul
+setelah service punya domain yang dilayani DNZ Proxy. Kalau belum, jendelanya menyebut apa yang kurang.
+
+- **Permintaan per detik** menghitung permintaan yang dijawab service. Permintaan yang diblokir DNZ Proxy atau dijawab
+  dari cache-nya tidak dihitung. Dengan 30 per replika dan 180 permintaan per detik, Zwarm menuju 6 replika.
+- **Waktu jawab** adalah lama 95% permintaan, selama dua menit terakhir. Kalau pengunjungnya sedikit, kurang dari satu
+  permintaan tiap dua detik, waktu jawab tidak dihitung: satu permintaan lambat tidak perlu menambah replika.
+
+### Antrean
+
+Pilih service Redis, Valkey, atau Dragonfly yang dikelola Zwarm, **Nama key** tempat pekerjaanmu menunggu, dan
+**Database**-nya (0 sampai 15). Key itu boleh list, sorted set, atau stream. Untuk stream dengan consumer group, Zwarm
+menghitung pekerjaan yang belum dibaca atau belum di-ack di grup yang paling sibuk. Contohnya, di BullMQ key-nya
+`bull:<antrean>:wait`.
+
+Zwarm membaca antreannya tiap 30 detik dan memeriksa key-nya saat kamu menyimpan. Key yang belum ada dihitung sebagai
+antrean kosong.
+
 Jendelanya juga menunjukkan apakah replika sebanyak itu muat di servermu, dan berapa memori yang disediakan semuanya.
 Batas yang baru langsung berlaku. Pemilik, Admin, dan Pengelola service untuk service-nya sendiri bisa mengubahnya.
 
@@ -27,10 +59,10 @@ Batas yang baru langsung berlaku. Pemilik, Admin, dan Pengelola service untuk se
 
 | | Kapan | Berapa sekaligus |
 | --- | --- | --- |
-| **Ditambah** | Rata-rata semenit terakhir lebih dari sepersepuluh di atas pilihanmu | Paling banyak dua kali lipat |
+| **Ditambah** | Rata-rata semenit terakhir lebih dari sepersepuluh di atas tujuanmu | Paling banyak dua kali lipat |
 | **Dikurangi** | Replika yang lebih sedikit sudah cukup selama 5 menit berturut-turut | Paling banyak separuh |
 
-Setelah tiap perubahan Zwarm menunggu semenit, supaya replika baru sempat ikut bekerja. CPU yang dipakai replika selama
+Aturannya sama apa pun yang diikuti. Setelah tiap perubahan Zwarm menunggu semenit, supaya replika baru sempat ikut bekerja. CPU yang dipakai replika selama
 menyala tidak dihitung.
 
 Tidak ada yang berubah selama service diupdate, dipindah, dipulihkan, atau dirilis bertahap, selama replikanya terus
@@ -39,7 +71,9 @@ yang kamu matikan tetap mati.
 
 ## Yang ditunjukkan halaman service
 
-Di samping CPU tiap replika dan pilihanmu, halamannya menyebut keadaannya, dengan perubahan terakhir di bawahnya.
+Halamannya menunjukkan apa yang sedang diikuti, misalnya **180 permintaan/dtk** di samping **tujuan 30 per replika**,
+dan keadaannya. Di bawahnya ada perubahan terakhir beserta alasannya, seperti **4 ke 6 replika** karena
+**180 permintaan/dtk**.
 
 | Yang terlihat | Yang perlu dilakukan |
 | --- | --- |
@@ -49,7 +83,11 @@ Di samping CPU tiap replika dan pilihanmu, halamannya menyebut keadaannya, denga
 | **Butuh replika lagi, tetapi server penuh** | Tambah server, atau [sediakan memori lebih sedikit](/id/services/resize) per replika. |
 | **Butuh replika lagi, tetapi batas proyek sudah habis** | Naikkan batas [proyek](/id/team/projects)-nya, atau kurangi batas CPU atau RAM per replika. |
 | **Pemakaian CPU tidak terbaca** | Periksa di **Server** apakah server tempatnya berjalan tersambung. |
+| **Permintaan tidak terbaca** atau **Waktu jawab tidak terbaca** | Periksa apakah DNZ Proxy berjalan dan service-nya masih punya domain. |
+| **Antrean tidak terbaca** | Periksa apakah service Redis-nya berjalan dan key-nya list, sorted set, atau stream. |
 | **Menunggu** | Tunggu update-nya selesai, atau perbaiki masalah yang disebut di halaman itu. |
+
+Selama angkanya tidak terbaca, Zwarm membiarkan jumlah replikanya.
 
 ## Service yang bisa memakainya
 
@@ -62,8 +100,9 @@ Service yang jumlah replikanya ditentukan sendiri dan tidak menyimpan data di se
 - Service yang belum [diimpor](/id/services/import).
 
 <Note>
-  Yang dihitung hanya CPU. Service yang lebih banyak menunggu database atau service lain tetap rendah CPU-nya walaupun
-  lambat, jadi replikanya tidak ditambah. Replika yang lebih banyak juga tidak membuat database yang sibuk jadi lebih cepat.
+  Service yang lebih banyak menunggu database atau service lain tetap rendah CPU-nya walaupun lambat. Untuk service
+  seperti itu, ikuti **Waktu jawab** atau **Permintaan per detik**. Replika yang lebih banyak tetap tidak membuat
+  database yang sibuk jadi lebih cepat.
 </Note>
 
 ## Selama menyala

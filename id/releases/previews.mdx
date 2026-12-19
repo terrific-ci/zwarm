@@ -38,6 +38,9 @@ melakukannya.
   <Step title="Atur batasnya">
     Paling banyak 5 sekaligus, dihapus setelah 7 hari tanpa push, masing-masing 512 MB memori. Sesuaikan dengan
     servermu.
+
+    **Tidur saat sepi** menghentikan pratinjau yang tidak dibuka siapa pun selama 30 menit. Pilih **Tidak pernah**, 15
+    atau 30 menit, 1 jam, atau 3 jam. Lihat [Pratinjau yang tidur](#pratinjau-yang-tidur).
   </Step>
 </Steps>
 
@@ -136,6 +139,7 @@ Tab **Pratinjau** menampilkan semua pull request yang terbuka, beserta alamat, l
 | Perlu izin | Datang dari fork. Lihat di bawah. |
 | Gagal | Alasannya ada di sebelahnya. Perbaiki lalu push, atau tekan **Bangun ulang**. |
 | Tidak berjalan | Dihapus manual, atau terlalu lama tanpa push. Muncul lagi setelah push berikutnya atau **Mulai lagi**. |
+| Tidur | Sudah lama tidak dibuka. Pengunjung berikutnya membangunkannya. |
 
 Setiap push mengganti pratinjaunya. Commit sebelumnya tetap bisa dibuka sampai image yang baru siap.
 
@@ -151,6 +155,27 @@ diminta lagi.
 Pipeline kamu biasanya juga tidak mengirim image untuk fork, karena fork tidak mendapat password registry.
 Bangun dan kirim image itu sendiri, dengan commit sebagai tag. Jangan memakai `pull_request_target` untuk
 mengakalinya.
+
+## Pratinjau yang tidur
+
+Pratinjau yang tidak dibuka siapa pun tetap memakai memorinya. Dengan **Tidur saat sepi**, Zwarm menghentikan
+pratinjau kalau [DNZ Proxy](/id/access/proxy) tidak melihat permintaan ke alamatnya selama waktu yang kamu pilih.
+Pratinjau, alamat, dan penyimpanannya tetap ada, hanya replikanya menjadi 0.
+
+Selama tidur, DNZ Proxy menjawab alamatnya dengan halaman yang menyebut pratinjau ini sedang tidur. Kunjungan pertama
+itu membangunkannya. Zwarm menyalakan replikanya dalam beberapa detik, lalu halamannya berganti menjadi "sedang
+dibangunkan", menghitung mundur, dan memuat ulang sendiri. Biasanya pratinjau kembali dalam sekitar semenit.
+
+Tab **Pratinjau** menyebut kapan pratinjau tertidur dan kapan pengunjung membangunkannya. Push ke pull request-nya
+juga membangunkannya, dengan commit yang baru.
+
+Pengaturan yang disimpan sebelum pilihan ini ada tetap membiarkan pratinjaunya berjalan. Pilih waktunya di pengaturan
+untuk menyalakannya.
+
+<Note>
+  Tidur butuh DNZ Proxy, karena Zwarm membaca kunjungannya dari sana. [Halaman pengunjung](/id/access/visitor-pages)
+  yang kamu pasang sendiri di alamat pratinjau tetap ada: selama halaman itu ada, Zwarm tidak menidurkan pratinjaunya.
+</Note>
 
 ## Bedanya dengan service utama
 

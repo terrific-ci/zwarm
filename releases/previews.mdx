@@ -34,6 +34,9 @@ Open the service, then **Previews → Turn on previews**. Anyone who can manage 
   </Step>
   <Step title="Set the limits">
     At most 5 at once, removed after 7 days without a push, 512 MB of memory each. Change them to fit your servers.
+
+    **Sleep when quiet** stops a preview nobody opened for 30 minutes. Choose **Never**, 15 or 30 minutes, 1 hour or
+    3 hours. See [Sleeping previews](#sleeping-previews).
   </Step>
 </Steps>
 
@@ -131,6 +134,7 @@ The **Previews** tab lists every open pull request with its address, its logs an
 | Needs approval | It comes from a fork. See below. |
 | Failed | The reason is next to it. Fix it and push, or press **Rebuild**. |
 | Not running | Removed by hand, or no push for too long. The next push or **Start again** brings it back. |
+| Asleep | Nobody opened it for a while. The next visitor wakes it. |
 
 A push replaces the preview. The earlier commit stays open until the new image is ready.
 
@@ -144,6 +148,26 @@ changes, then press **Allow**. The approval covers that one commit. After a new 
 
 Your pipeline normally doesn't push an image for a fork either, because forks don't get your registry password.
 Build and push that image yourself, tagged with the commit. Never use `pull_request_target` to get around this.
+
+## Sleeping previews
+
+A preview that nobody opens still holds its memory. With **Sleep when quiet** on, Zwarm stops a preview when
+[DNZ Proxy](/access/proxy) saw no requests to its address for the time you chose. It keeps the preview, its address
+and its storage, and runs 0 replicas.
+
+While it sleeps, DNZ Proxy answers the address with a page that says the preview is asleep. That first visit wakes it.
+Zwarm starts the replica within a few seconds, and from then on the page says it's waking up, counts down and reloads
+by itself. The preview is usually back in about a minute.
+
+The **Previews** tab says when a preview went to sleep and when a visitor woke it. A push to the pull request also wakes
+it, with the new commit.
+
+Settings saved before this option existed keep their previews running. Choose a time in the settings to turn it on.
+
+<Note>
+  Sleeping needs DNZ Proxy, because Zwarm reads the visits from it. A [visitor page](/access/visitor-pages) you set
+  on the preview's address yourself stays: Zwarm doesn't put a preview to sleep while one is there.
+</Note>
 
 ## How a preview differs from the service
 

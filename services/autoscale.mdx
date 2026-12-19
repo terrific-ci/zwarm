@@ -1,16 +1,27 @@
 ---
 title: "Automatic replicas"
-description: "Let Zwarm add replicas of a service when it's busy and remove them when it's quiet, within limits you choose."
+description: "Let Zwarm add replicas of a service when it's busy and remove them when it's quiet, following CPU, requests, response time or a Redis queue."
 ---
 
-Zwarm watches how much CPU each replica of a service uses. When they are too busy it adds replicas, and when it has been
-quiet for a while it removes them again.
+Zwarm watches how busy a service is: its CPU, the requests it gets, how fast it answers, or the jobs waiting in a Redis
+queue. When it's too busy Zwarm adds replicas, and when it has been quiet for a while it removes them again.
 
 ## Turn it on
 
 1. Open the service. Under **Automatic replicas**, choose **Turn on**.
 2. Set **At least** and **At most**. Zwarm never goes below or above these.
-3. Choose when to **add replicas**:
+3. Under **Follow**, choose what Zwarm watches, then set its target.
+
+| Follow | Zwarm adds replicas when | Good for |
+| --- | --- | --- |
+| **CPU** | The replicas work harder than your choice | Most services |
+| **Requests per second** | Each replica gets more requests than **Each replica serves** | Websites and APIs behind a domain |
+| **Response time** | 95% of requests take longer than **Keep response time under** | Services that wait on other services |
+| **Queue** | More jobs wait than **Each replica handles** times the replicas | Workers that take jobs from Redis |
+
+### CPU
+
+Choose when to **add replicas**:
 
 | Choice | CPU per replica | Good for |
 | --- | --- | --- |
@@ -20,6 +31,25 @@ quiet for a while it removes them again.
 
 100% is the CPU limit of one replica. Without a CPU limit, it is one full core.
 
+### Requests per second and response time
+
+Both are read from [DNZ Proxy](/access/proxy), for all domains that go to the service. They are offered once the
+service has a domain served by DNZ Proxy. Without one, the window says what's missing.
+
+- **Requests per second** counts the requests the service answers. Requests DNZ Proxy blocks or answers from its cache
+  don't count. With 30 per replica and 180 requests per second, Zwarm aims for 6 replicas.
+- **Response time** is the time 95% of requests take, over the last two minutes. With only a few visitors, under one
+  request every two seconds, it doesn't count: a single slow request shouldn't add replicas.
+
+### Queue
+
+Pick a Redis, Valkey or Dragonfly service that Zwarm manages, the **Key** your jobs wait in, and its **Database**
+(0 to 15). The key can be a list, a sorted set or a stream. For a stream with consumer groups, Zwarm counts the jobs not
+yet read or not yet acknowledged, in the busiest group. For example, with BullMQ the key is `bull:<queue>:wait`.
+
+Zwarm reads the queue every 30 seconds and checks the key when you save. A key that doesn't exist yet counts as an empty
+queue.
+
 The window also shows whether that many replicas fit on your servers, and how much memory they reserve together. A new
 range applies right away. Owners, Admins, and Service managers for their own services can change it.
 
@@ -27,10 +57,11 @@ range applies right away. Owners, Admins, and Service managers for their own ser
 
 | | When | How much at once |
 | --- | --- | --- |
-| **Added** | The average of the last minute is more than a tenth above your choice | Up to twice as many |
+| **Added** | The average of the last minute is more than a tenth above your target | Up to twice as many |
 | **Removed** | Fewer replicas were enough for 5 minutes in a row | At most half |
 
-After each change Zwarm waits a minute, so new replicas can start helping. CPU used while a replica starts doesn't count.
+The same rules apply whatever you follow. After each change Zwarm waits a minute, so new replicas can start helping. CPU
+used while a replica starts doesn't count.
 
 Nothing changes while the service is being updated, moved, restored or released gradually, while its replicas keep
 stopping, or while it [gives way](/services/priority) to an important service. Zwarm continues once that's over, and watches for another 5 minutes before it removes replicas. A service you
@@ -38,7 +69,8 @@ turned off stays off.
 
 ## What the service page tells you
 
-Next to the CPU per replica and your choice, the page says how it's going, with the latest changes below it.
+The page shows what Zwarm follows right now, for example **180 requests/s** next to **aims for 30 per replica**, and how
+it's going. Below it are the latest changes with their reason, such as **4 to 6 replicas** because of **180 requests/s**.
 
 | What you see | What to do |
 | --- | --- |
@@ -48,7 +80,11 @@ Next to the CPU per replica and your choice, the page says how it's going, with 
 | **Needs more replicas, but the servers are full** | Add a server, or [reserve less memory](/services/resize) per replica. |
 | **Needs more replicas, but the project limit is used up** | Raise the [project](/team/projects) limit, or lower the CPU or memory limit per replica. |
 | **CPU use isn't being reported** | Check under **Servers** that the servers it runs on are connected. |
+| **Requests can't be read** or **Response time can't be read** | Check that DNZ Proxy is running and the service still has a domain. |
+| **The queue can't be read** | Check that the Redis service is running and the key is a list, sorted set or stream. |
 | **On hold** | Wait for the update to finish, or fix the problem shown on the page. |
+
+While a number can't be read, Zwarm leaves the replicas as they are.
 
 ## Which services can use it
 
@@ -61,8 +97,9 @@ Services that run a chosen number of replicas and don't keep data on their serve
 - Services that aren't [imported](/services/import) yet.
 
 <Note>
-  Only CPU counts. A service that mostly waits for a database or another service stays low on CPU even when it's slow,
-  so more replicas aren't added. More replicas also can't make a busy database faster.
+  A service that mostly waits for a database or another service stays low on CPU even when it's slow. Follow
+  **Response time** or **Requests per second** for those instead. More replicas still can't make a busy database
+  faster.
 </Note>
 
 ## While it's on
