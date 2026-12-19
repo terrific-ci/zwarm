@@ -14,7 +14,8 @@ Login yang disimpan dipakai di semua server, setiap kali Zwarm:
 ## Isi halamannya
 
 - **Terdaftar:** tiap registry dengan login-nya, apakah login itu diterima saat ini, dan service yang mengambil
-  image dari sana. Login-nya dicoba lagi setiap halaman dibuka.
+  image dari sana. Login-nya dicoba lagi setiap halaman dibuka. Untuk token GitHub (`ghcr.io`) dan GitLab.com
+  (`registry.gitlab.com`), barisnya juga menyebut kapan token-nya berakhir.
 - **Dipakai, belum terdaftar:** registry yang sudah dipakai service tanpa login, misalnya Docker Hub. Pilih
   **Daftarkan** untuk menambah login dengan alamat yang sudah terisi. Image publik bisa diambil tanpa login, tapi
   login Docker Hub menaikkan batas unduhannya.
@@ -30,6 +31,20 @@ Pilih **Tambah registry**. Boleh lebih dari satu, dan semuanya berlaku di semua 
 
 Zwarm hanya menyimpan registry yang menjawab dan menerima login-nya. Password-nya disimpan terenkripsi. Kalau
 kamu menggantinya, service yang dipasang atau diimpor di Zwarm mendapat login baru tanpa dimulai ulang.
+
+## Login yang berhenti bekerja
+
+Token yang berakhir atau dicabut tidak langsung merusak apa pun. Rilis baru gagal belakangan, begitu juga replika
+baru, misalnya saat server mati dan replikanya dinyalakan di server lain. Karena itu, setiap enam jam dan tepat
+setelah login disimpan, Zwarm masuk ke tiap registry dengan login yang tersimpan, tanpa mengambil image apa pun.
+
+- Kalau registry menolak login-nya, kamu mendapat satu notifikasi, dengan jumlah service yang mengambil image dari
+  sana.
+- Untuk `ghcr.io` dan `registry.gitlab.com`, Zwarm juga membaca kapan token-nya berakhir. Mulai 14 hari sebelumnya,
+  kamu mendapat notifikasi sekali sehari, dan tanggal di halamannya berwarna oranye.
+
+Docker Hub dan registry sendiri tidak menyebut kapan token berakhir, jadi untuk keduanya hanya login yang ditolak
+yang ketahuan. Kedua notifikasi dikirim bersama **Update gagal** di [notifikasi](/id/notifications/channels).
 
 ## Registry tanpa HTTPS
 

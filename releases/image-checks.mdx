@@ -1,0 +1,60 @@
+---
+title: "Image checks"
+description: "Before a release, Zwarm checks that the image runs on your servers' processors and hasn't grown much. After it, it notes how long new replicas take to be ready."
+---
+
+Zwarm reads the image's manifest from its registry, without downloading the image. A private registry is read with
+the login saved on [Registry](/services/registries).
+
+## Processor
+
+Some images are built for one kind of processor only, such as Intel/AMD. A server with an ARM processor can't run
+them, and the other way round.
+
+When you install a service, edit its image or version, release a version, go back to an earlier one, or install a
+patch, Zwarm compares the processors the image is built for with the servers the service may use under its
+[placement](/services/placement) rules. If some don't match, it names them:
+
+| What you see | What it means |
+| --- | --- |
+| **This image won't run on wrk-02** | Replicas placed on that server fail. Build the image for that processor too, or keep the service off that server. |
+| **No server can run this image** | The version can't start anywhere. |
+
+The note under it says which processors the image does come for. An image that doesn't name its processors gets no
+warning.
+
+## Size
+
+Every release notes the image's download size. When an image comes for several processors, the Intel/AMD one is
+used, so versions are compared like for like.
+
+A version at least 30% and 20 MB bigger than the one running gets a warning, with both sizes, in the edit form and
+when you release a version. After the release, the **Image** column on **Releases** shows each version's size, and
+the page warns if the newest one grew that much.
+
+A bigger image takes longer to download on every release and every time a replica moves to another server. The
+usual cause is build tools or caches left in the image. A multi-stage build keeps them out.
+
+## Time until ready
+
+After every release, Zwarm notes how long new replicas take from being created until they run. That includes
+downloading the image and waiting for the [health check](/services/edit#health-check). The number is the middle one
+of all new replicas, so one slow server doesn't decide it. The **Image** column on **Releases** shows it as
+*ready in 14 s*.
+
+A release whose replicas take at least 1.5 times and 10 seconds longer than the release before gets a warning on
+**Releases**.
+
+Zwarm waits up to two hours for all new replicas to run. Releases that are replaced or don't come up in that time
+show no number.
+
+## Notifications
+
+A much bigger image and a slower start are also sent with **An update fails** in [notifications](/notifications/channels),
+for releases from the last six hours. Webhooks receive them as `release.heavier` and `release.slower`.
+
+## Next
+
+<Card title="Registry" icon="box" href="/services/registries">
+  Logins for private registries, and warnings before a token ends.
+</Card>

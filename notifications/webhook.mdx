@@ -49,6 +49,8 @@ Use `event` and `target` in your code. The text can change between versions.
 | `recovered` | A problem is solved |
 | `weekly` | The weekly summary |
 | `git.denied`, `token.expiring` | A git token was refused or ends soon |
+| `registry.denied`, `registry.expiring` | A [registry](/services/registries) turned down Zwarm's login, or its token ends soon. `target` is the registry address. |
+| `release.heavier`, `release.slower` | A new version's [image](/releases/image-checks) is much bigger, or its replicas take much longer to be ready |
 | `zwarm.update`, `zwarm.update-failed` | A new Zwarm version is out, or its update failed |
 | `test` | You pressed **Send test** |
 

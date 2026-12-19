@@ -1,0 +1,60 @@
+---
+title: "Cek image"
+description: "Sebelum rilis, Zwarm memeriksa apakah image jalan di prosesor server dan tidak membengkak. Sesudahnya, lama replika baru sampai siap dicatat."
+---
+
+Zwarm membaca manifest image dari registry-nya, tanpa mengunduh image-nya. Registry pribadi dibaca dengan login yang
+disimpan di [Registry](/id/services/registries).
+
+## Prosesor
+
+Sebagian image hanya dibuat untuk satu jenis prosesor, misalnya Intel/AMD. Server dengan prosesor ARM tidak bisa
+menjalankannya, dan sebaliknya.
+
+Saat kamu memasang service, mengubah image atau versinya, merilis versi, kembali ke versi sebelumnya, atau memasang
+patch, Zwarm mencocokkan prosesor yang didukung image dengan server yang boleh dipakai service itu menurut aturan
+[penempatannya](/id/services/placement). Kalau ada yang tidak cocok, servernya disebut:
+
+| Yang terlihat | Artinya |
+| --- | --- |
+| **Image ini tidak jalan di wrk-02** | Replika yang ditempatkan di server itu gagal. Buat image untuk prosesor itu juga, atau jauhkan service dari server itu. |
+| **Tidak ada server yang bisa menjalankan image ini** | Versi ini tidak bisa menyala di mana pun. |
+
+Keterangan di bawahnya menyebut prosesor yang didukung image itu. Image yang tidak menyebut prosesornya tidak
+mendapat peringatan.
+
+## Ukuran
+
+Setiap rilis mencatat ukuran unduhan image-nya. Kalau image tersedia untuk beberapa prosesor, yang dipakai ukuran
+untuk Intel/AMD, supaya versi-versinya sebanding.
+
+Versi yang paling sedikit 30% dan 20 MB lebih besar dari yang berjalan mendapat peringatan, dengan kedua ukurannya,
+di form ubah dan saat kamu merilis versi. Setelah rilis, kolom **Image** di **Rilis** menampilkan ukuran tiap versi,
+dan halamannya memberi peringatan kalau versi terbaru membengkak sebanyak itu.
+
+Image yang lebih besar lebih lama diunduh di setiap rilis dan setiap kali replika pindah server. Penyebab yang biasa:
+alat build atau cache ikut masuk ke image. Build bertahap (multi-stage) mencegahnya.
+
+## Lama sampai siap
+
+Setelah setiap rilis, Zwarm mencatat berapa lama replika baru dari dibuat sampai berjalan. Termasuk mengunduh image
+dan menunggu [health check](/id/services/edit#health-check). Angkanya nilai tengah semua replika baru, jadi satu
+server yang lambat tidak menentukannya. Kolom **Image** di **Rilis** menampilkannya sebagai *siap 14 dtk*.
+
+Rilis yang replikanya paling sedikit 1,5 kali dan 10 detik lebih lama siap daripada rilis sebelumnya mendapat
+peringatan di **Rilis**.
+
+Zwarm menunggu sampai dua jam hingga semua replika baru berjalan. Rilis yang sudah diganti atau tidak menyala dalam
+waktu itu tidak punya angka.
+
+## Notifikasi
+
+Image yang jauh membengkak dan waktu mulai yang melambat juga dikirim bersama **Update gagal** di
+[notifikasi](/id/notifications/channels), untuk rilis enam jam terakhir. Webhook menerimanya sebagai `release.heavier`
+dan `release.slower`.
+
+## Berikutnya
+
+<Card title="Registry" icon="box" href="/id/services/registries">
+  Login untuk registry pribadi, dan peringatan sebelum token-nya habis.
+</Card>

@@ -139,6 +139,7 @@
                   "releases/automatic",
                   "releases/gradual",
                   "releases/checks",
+                  "releases/image-checks",
                   "releases/planned",
                   "releases/previews"
                 ]
@@ -277,6 +278,7 @@
                   "id/releases/automatic",
                   "id/releases/gradual",
                   "id/releases/checks",
+                  "id/releases/image-checks",
                   "id/releases/planned",
                   "id/releases/previews"
                 ]

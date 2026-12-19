@@ -49,6 +49,8 @@ Pakai `event` dan `target` di kode kamu. Teksnya bisa berubah antar versi.
 | `recovered` | Masalahnya sudah selesai |
 | `weekly` | Ringkasan mingguan |
 | `git.denied`, `token.expiring` | Token git ditolak atau hampir habis |
+| `registry.denied`, `registry.expiring` | [Registry](/id/services/registries) menolak login Zwarm, atau token-nya hampir habis. `target` berisi alamat registry. |
+| `release.heavier`, `release.slower` | [Image](/id/releases/image-checks) versi baru jauh lebih besar, atau replikanya jauh lebih lama siap |
 | `zwarm.update`, `zwarm.update-failed` | Ada versi Zwarm baru, atau update-nya gagal |
 | `test` | Kamu menekan **Kirim tes** |
 

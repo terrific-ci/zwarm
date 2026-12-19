@@ -36,7 +36,7 @@ in the table.
 | A server disconnects | It stays away for 20 seconds. The message names the services that moved for now and those held back. |
 | A domain can't be opened | Two checks in a row fail. See [how domains are checked](/access/domains#is-the-domain-open-for-visitors). Also for a [page that must work](/releases/checks#pages-that-must-work). |
 | Maintenance left on | [Maintenance](/access/visitor-pages) has been on for 2 hours without an end time, then every day. With an end time: 10 minutes before it opens. |
-| An update fails | Also when a service [gets worse after a release](/releases/checks#check-after-a-release), a step of a [release in order](/releases/planned) fails, a [step before start](/services/before-start) fails, a git token is refused or about to expire, or a service could not be moved |
+| An update fails | Also when a service [gets worse after a release](/releases/checks#check-after-a-release), a step of a [release in order](/releases/planned) fails, a [step before start](/services/before-start) fails, a git token is refused or about to expire, a registry turns down Zwarm's login or its token ends soon, a new version's [image is much bigger or slower to be ready](/releases/image-checks), or a service could not be moved |
 | A scheduled task fails | A [task](/services/scheduled-tasks) ends with an error, takes too long or can't start |
 | A database backup doesn't work | It failed three times, or there hasn't been a good one for longer than the schedule allows |
 | A disk will be full within days | It is [about a week](/servers/storage#when-disks-fill-up) from full, and stays that way for an hour |

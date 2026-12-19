@@ -14,7 +14,8 @@ The login you save is used on every server, each time Zwarm:
 ## What the page shows
 
 - **Registered:** each registry with its login, whether it accepts that login right now, and the services that
-  pull from it. The login is tried again every time you open the page.
+  pull from it. The login is tried again every time you open the page. For GitHub (`ghcr.io`) and GitLab.com
+  (`registry.gitlab.com`) tokens, the row also says when the token ends.
 - **In use, not registered:** registries your services already pull from without a login, such as Docker Hub.
   Choose **Register** to add a login with the address filled in. Public images work without one, but a Docker Hub
   login raises its download limit.
@@ -30,6 +31,19 @@ Choose **Add registry**. You can add more than one, and each works on every serv
 
 Zwarm only saves a registry that answers and accepts the login. The password is stored encrypted. When you
 change it, services installed or imported in Zwarm get the new login without restarting.
+
+## Logins that stop working
+
+A token that ends or is revoked doesn't break anything right away. Releases fail later, and so do new replicas,
+for example when a server goes down and its replicas start on another one. So every six hours, and right after you
+save a login, Zwarm signs in to each registry with its saved login, without pulling anything.
+
+- When a registry turns the login down, you get one notification, with how many services pull from it.
+- For `ghcr.io` and `registry.gitlab.com`, Zwarm also reads when the token ends. From 14 days before, you get a
+  notification once a day, and the date on the page turns orange.
+
+Docker Hub and your own registries don't say when a token ends, so for those only a refused login is noticed. Both
+notifications come with **An update fails** in [notifications](/notifications/channels).
 
 ## Registries without HTTPS
 
