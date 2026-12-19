@@ -31,7 +31,9 @@ and variables.
 
 ## Address and ports
 
-- **Who can call it:** other services only, through a domain, or through a port.
+- **Who can call it:** other services only, through a domain, or through a port. A domain can carry a path, such
+  as `shop.example.com/api`, to [share the domain](/access/domains#share-a-domain-between-services) with other
+  services. **Remove path prefix** then chooses whether the service gets `/users` or `/api/users`.
 - **Other names:** extra names other services can use to reach it.
 - **Open on:** *All servers* sends visitors to a running replica, whichever server it's on. *Only servers
   running the service* sends them straight to the replica on that server.

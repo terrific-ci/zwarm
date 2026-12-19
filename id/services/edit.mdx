@@ -30,7 +30,9 @@ Image dan versinya, jumlah replika, memori per replika, siapa yang bisa membuka,
 
 ## Alamat dan port
 
-- **Siapa yang bisa memanggil:** hanya service lain, lewat domain, atau lewat port.
+- **Siapa yang bisa memanggil:** hanya service lain, lewat domain, atau lewat port. Domain boleh memakai path,
+  misalnya `shop.example.com/api`, untuk [membagi domainnya](/id/access/domains#bagi-satu-domain-ke-beberapa-service)
+  dengan service lain. **Buang awal path** lalu menentukan service menerima `/users` atau `/api/users`.
 - **Nama lain:** nama tambahan yang bisa dipakai service lain untuk menghubunginya.
 - **Dibuka di:** *Semua server* meneruskan pengunjung ke replika yang berjalan, di server mana pun. *Hanya
   server yang menjalankan service* meneruskannya langsung ke replika di server itu.

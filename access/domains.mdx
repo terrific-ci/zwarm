@@ -1,6 +1,6 @@
 ---
 title: "Domains and ports"
-description: "Connect a domain to a service, with HTTPS, caching, attack filtering, a password or a maintenance page."
+description: "Connect a domain to a service, share it between services by path, and add HTTPS, caching, attack filtering, a request limit, a password or a maintenance page."
 ---
 
 **Domain & SSL** lists every domain, where it goes, and whether its DNS and certificate are ready.
@@ -41,8 +41,29 @@ The certificate is created once the domain points to your servers.
 | **Redirect www** | `www.example.com` opens `example.com`. |
 | **Speed up pages** | Caches images and files people open often. |
 | **Filter attacks** | Blocks suspicious requests. |
+| **Limit requests** | Turns away a visitor who asks too often. See [below](#limit-requests). |
 | **Ask for a password** | Only people with the username and password get in. |
 | **Maintenance** | Shows [your message](/access/visitor-pages) while you work on the service. |
+
+The options belong to the domain, so they apply to [every path](#share-a-domain-between-services) of it.
+
+### Limit requests
+
+Turn on **Limit requests** and type how many requests one visitor may make per minute, such as `600`, then choose
+**Save**. A visitor who asks more often gets error 429 until enough of the minute has passed. All paths of the domain
+count together.
+
+A page with many images or scripts can ask for dozens of files at once, so leave room above what one person
+needs. **Change limit** sets another number. Turning it off removes the limit.
+
+While it's on, the domain shows how many requests were refused in the last 24 hours, out of how many, and the
+addresses refused most.
+
+<Note>
+  If most refusals come from a CDN or your own network, the domain says so. The limit is then counting that
+  forwarder instead of your visitors. Add it as a trusted forwarder on the entry point in DNZ Proxy, so the limit
+  sees the visitor's own address.
+</Note>
 
 ### Routes made outside Zwarm
 
@@ -51,6 +72,49 @@ A domain whose route was made directly in DNZ, and that Zwarm took in for an
 changes or deletes it, so these options don't show for it. Change them in DNZ itself.
 
 If you delete the route in DNZ, the mark goes away and Zwarm makes its own route for the domain.
+
+A domain made outside Zwarm can't be shared by path from Zwarm. **Add a path** is refused for it.
+
+## Share a domain between services
+
+One domain can open different services by path, the way a Kubernetes Ingress does. For example,
+`shop.example.com/api` opens the API and the rest of `shop.example.com` opens the website. This needs
+[DNZ Proxy](/access/proxy).
+
+<Steps>
+  <Step title="Open the domain">
+    In **Domain & SSL**, choose the domain. **Paths** shows where it goes now.
+  </Step>
+  <Step title="Add a path">
+    Choose **Add a path**, type the path such as `/api`, then choose the service and its port.
+  </Step>
+  <Step title="Choose what the service receives">
+    With **Remove path prefix** on, `/api/users` reaches the service as `/users`. Off, the service gets the full
+    address, `/api/users`.
+  </Step>
+</Steps>
+
+You can also type the address with its path in the service's form, under **Address and ports**:
+`shop.example.com/api`. **Remove path prefix** shows there once a domain has a path. It counts for every path of
+that service.
+
+How a visit finds its service:
+
+- The longest path wins. `/api/v2` is tried before `/api`.
+- `/api` covers `/api` and everything under `/api/`, but not `/apix`.
+- Everything else goes to the service that has the domain without a path.
+
+To stop sharing one path, choose **×** next to it. The service keeps running. The last path can't be removed this
+way: remove the domain instead.
+
+<Note>
+  A shared domain has one [maintenance page](/access/visitor-pages) for all its paths. Putting one of its services in
+  maintenance closes the whole domain, and the maintenance window names the other services that close too.
+  [Gradual releases](/releases/gradual) aren't offered for a service on a shared domain.
+</Note>
+
+On **Overview**, the map shows one card for the domain with its paths and their services, and choosing the card
+lights up all of them.
 
 ## Zwarm's own address
 
@@ -107,7 +171,8 @@ Databases have their own way to open up, with a list of allowed IPs. See
 ## Is the domain open for visitors?
 
 A service can run fine while its domain doesn't open. Every minute, Zwarm opens each domain of your running
-services the way a visitor would, also when you use your own proxy. The result is on the service's page.
+services the way a visitor would, also when you use your own proxy. A shared domain is opened once per path, so
+the domain says which path can't be opened. The result is on the service's page.
 
 After two failures in a row, the domain shows up under what needs attention on **Overview**, and you get a
 [notification](/notifications/channels) with the reason. Channels with **Back to normal** on get one more message

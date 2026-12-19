@@ -1,6 +1,6 @@
 ---
 title: "Domain dan port"
-description: "Sambungkan domain ke service, dengan HTTPS, cache, penyaring serangan, password, atau halaman perawatan."
+description: "Sambungkan domain ke service, bagi satu domain ke beberapa service lewat path, dan tambahkan HTTPS, cache, penyaring serangan, batas permintaan, password, atau halaman perawatan."
 ---
 
 **Domain & SSL** menampilkan semua domain, tujuannya, dan apakah DNS serta sertifikatnya sudah siap.
@@ -41,8 +41,29 @@ Sertifikat dibuat setelah domain mengarah ke server kamu.
 | **Alihkan www** | `www.example.com` membuka `example.com`. |
 | **Percepat halaman** | Menyimpan gambar dan file yang sering dibuka. |
 | **Saring serangan** | Menolak permintaan yang mencurigakan. |
+| **Batasi permintaan** | Menolak sebentar pengunjung yang meminta terlalu sering. Lihat [di bawah](#batasi-permintaan). |
 | **Minta password** | Hanya yang punya username dan password bisa masuk. |
 | **Perawatan** | Menampilkan [pesanmu](/id/access/visitor-pages) saat service sedang dikerjakan. |
+
+Pilihan ini milik domain, jadi berlaku untuk [semua path-nya](#bagi-satu-domain-ke-beberapa-service).
+
+### Batasi permintaan
+
+Nyalakan **Batasi permintaan**, isi berapa permintaan per menit yang boleh dibuat satu pengunjung, misalnya `600`,
+lalu pilih **Simpan**. Pengunjung yang meminta lebih sering mendapat galat 429 sampai sebagian menit itu lewat.
+Semua path domain itu dihitung bersama.
+
+Satu halaman dengan banyak gambar atau skrip bisa meminta puluhan file sekaligus, jadi sisakan ruang di atas yang
+dibutuhkan satu orang. **Ubah batas** mengganti angkanya. Mematikannya melepas batas itu.
+
+Selama menyala, domainnya menampilkan berapa permintaan yang ditolak dalam 24 jam terakhir, dari berapa banyak,
+dan alamat yang paling sering ditolak.
+
+<Note>
+  Kalau yang ditolak kebanyakan berasal dari CDN atau jaringanmu sendiri, domainnya memberi tahu. Batasnya lalu
+  menghitung perantara itu, bukan pengunjung. Jadikan perantara itu tepercaya di entry point DNZ Proxy, supaya batasnya
+  melihat alamat pengunjung sendiri.
+</Note>
 
 ### Rute yang dibuat di luar Zwarm
 
@@ -51,6 +72,48 @@ bertanda **Di luar Zwarm**. Zwarm membacanya tetapi tidak pernah mengubah atau m
 atas tidak tampil untuknya. Ubah langsung di DNZ.
 
 Kalau rutenya dihapus di DNZ, tandanya hilang dan Zwarm membuat rutenya sendiri untuk domain itu.
+
+Domain yang dibuat di luar Zwarm tidak bisa dibagi per path dari Zwarm. **Tambah path** ditolak untuknya.
+
+## Bagi satu domain ke beberapa service
+
+Satu domain bisa membuka service yang berbeda per path, seperti Ingress di Kubernetes. Misalnya
+`shop.example.com/api` membuka API, dan sisa `shop.example.com` membuka situsnya. Butuh
+[DNZ Proxy](/id/access/proxy).
+
+<Steps>
+  <Step title="Buka domainnya">
+    Di **Domain & SSL**, pilih domainnya. **Path** menampilkan tujuannya sekarang.
+  </Step>
+  <Step title="Tambah path">
+    Pilih **Tambah path**, ketik path-nya, misalnya `/api`, lalu pilih service dan port-nya.
+  </Step>
+  <Step title="Pilih yang diterima service">
+    Kalau **Buang awal path** menyala, `/api/users` sampai ke service sebagai `/users`. Kalau mati, service menerima
+    alamat lengkapnya, `/api/users`.
+  </Step>
+</Steps>
+
+Alamat dengan path juga bisa diketik di form service, bagian **Alamat dan port**: `shop.example.com/api`.
+**Buang awal path** muncul di sana setelah ada domain dengan path. Pilihan itu berlaku untuk semua path service itu.
+
+Cara kunjungan menemukan service-nya:
+
+- Path yang lebih panjang menang. `/api/v2` dicoba lebih dulu daripada `/api`.
+- `/api` mencakup `/api` dan semua yang ada di bawah `/api/`, tetapi tidak `/apix`.
+- Sisanya menuju service yang memegang domain tanpa path.
+
+Untuk berhenti membagi satu path, pilih **×** di sebelahnya. Service-nya tetap berjalan. Path terakhir tidak bisa
+dilepas dengan cara ini: hapus domainnya saja.
+
+<Note>
+  Domain yang dibagi punya satu [halaman perawatan](/id/access/visitor-pages) untuk semua path-nya. Merawat salah satu
+  service-nya menutup seluruh domain, dan jendela perawatan menyebut service lain yang ikut tertutup.
+  [Rilis bertahap](/id/releases/gradual) tidak ditawarkan untuk service di domain yang dibagi.
+</Note>
+
+Di **Ringkasan**, peta menampilkan satu kartu untuk domain itu beserta path dan service-nya, dan memilih kartunya
+menyorot semuanya.
 
 ## Alamat Zwarm sendiri
 
@@ -107,7 +170,7 @@ Database punya cara sendiri untuk dibuka, dengan daftar IP yang boleh masuk. Lih
 
 Service bisa berjalan normal sementara domainnya tidak terbuka. Tiap menit Zwarm membuka semua domain dari service yang
 berjalan, seperti yang dilakukan pengunjung. Ini juga berlaku kalau kamu memakai proxy sendiri. Hasilnya ada di
-halaman service.
+halaman service. Domain yang dibagi dibuka sekali untuk tiap path-nya, jadi domainnya menyebut path mana yang tidak bisa dibuka.
 
 Setelah dua kali gagal berturut-turut, domainnya muncul di daftar yang perlu ditangani di **Ringkasan**, dan kamu
 mendapat [notifikasi](/id/notifications/channels) beserta penyebabnya. Kanal yang memilih **Kembali normal** mendapat

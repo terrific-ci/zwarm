@@ -30,7 +30,8 @@ Leaving a [note](/services/overview#leave-a-note) works without importing.
 ## Domains from DNZ Proxy
 
 Zwarm reads the routes in DNZ Proxy and works out which service each one leads to: by its name, its network
-alias, its `hostname`, or a port it publishes. A domain you keep becomes the service's domain in Zwarm. It gets a line from the
+alias, its `hostname`, or a port it publishes. A route for one path is listed with it, such as
+`shop.example.com/api`. A domain you keep becomes the service's domain in Zwarm. It gets a line from the
 proxy on the overview map, the domain shows on its card, and a Web App gets a picture of its home page.
 
 Routes made outside Zwarm stay as they are. Zwarm doesn't send its own route for that domain, doesn't change
