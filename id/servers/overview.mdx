@@ -20,10 +20,36 @@ beberapa zona. Buka menu server lalu pilih **Atur label**. Labelnya tampil di se
 
 ## Kalau server terputus
 
-Swarm memindahkan service-nya ke server lain kalau muat. Service yang datanya ada di server itu berhenti
-sampai server kembali, karena datanya tidak ada di tempat lain.
+Swarm memindahkan replikanya ke server lain kalau muat. Zwarm ingat di mana setiap service biasanya berjalan, jadi
+perpindahan ini ditampilkan sebagai sementara, dan nanti bisa dikembalikan.
 
 Pastikan server menyala dan port 7946 terbuka, lalu pilih **Cek sekarang**.
+
+### Di peta Ringkasan
+
+- **Server yang terputus tetap ada di peta** dengan garis tepi merah: **Terputus sejak 07.00 · 23 menit**.
+- **Biasanya di sini** mendaftar, di dalam server itu, service yang biasanya berjalan di sana dan posisinya sekarang:
+  **di mgr-01**, **Tertahan**, **Bisa kembali**, atau **Dikembalikan**.
+- **sementara** menandai replika di server tujuannya. Arahkan kursor ke sana untuk melihat asal dan sejak kapan.
+- **Garis kuning** menghubungkan tempat biasanya dengan tempat sementaranya. Klik salah satu ujungnya, keduanya tetap
+  menyala.
+
+Klik servernya untuk daftar lengkap, atau klik service untuk melihat apa yang terjadi berikutnya. Halaman service
+menampilkan catatan yang sama. Daftar masalah di atas, [notifikasi](/id/notifications/channels), dan
+**Pengguna → Aktivitas** menyebut berapa service yang pindah dan berapa yang tertahan.
+
+### Service yang tertahan
+
+Sebagian service tidak bisa pindah. Peta menyebut alasannya dengan warna merah:
+
+| Alasan | Yang bisa dilakukan |
+| --- | --- |
+| **Datanya hanya ada di wrk-02** | Tunggu servernya. Atau jalankan service di server lain lalu [pulihkan dari cadangan](/id/data/restore). Setelah server kembali, Anda bisa [memindahkan service beserta datanya](/id/services/move). |
+| **Dikunci ke wrk-02** | Tunggu, atau izinkan server lain di [penempatannya](/id/services/placement). |
+| **Server lain tidak muat** | Kurangi memori yang dipesan, atau tambah server. |
+
+Database yang pindah tanpa dikunci mulai di server lain dengan folder data kosong. Zwarm menandainya
+**Pindah tanpa datanya**, karena data aslinya masih di server yang terputus.
 
 ### Saat server kembali
 
@@ -42,6 +68,26 @@ tanpa Zwarm, jalankan `docker node update --availability active <server>` di ser
   Server tempat Zwarm berjalan tidak ikut terlindungi, karena Zwarm ikut terputus bersamanya. Kalau bisa, taruh
   database penting di server lain.
 </Warning>
+
+### Mengembalikan service
+
+Swarm tidak pernah memindahkan replika kembali dengan sendirinya. Zwarm melakukannya dengan dua cara:
+
+- **Sendiri**, untuk service dengan minimal 2 replika: setelah server tersambung 10 menit tanpa putus. Replikanya
+  diganti bergiliran, jadi service tetap melayani.
+- **Saat Anda memilih**, untuk yang lainnya: buka service lalu pilih **Kembalikan ke wrk-02**, atau buka server lalu
+  pilih **Kembalikan semua**. Zwarm menjelaskan dulu apa yang terjadi pada tiap service.
+
+| Service | Saat dikembalikan |
+| --- | --- |
+| 2 replika atau lebih | Diganti bergiliran. Tetap melayani. |
+| 1 replika | Berhenti beberapa detik. |
+| Database yang pindah tanpa datanya | Dikunci ke server tempat datanya. Yang ditulis selama di server lain tidak ikut kembali. |
+
+Pilih **Biarkan di sini** agar service tetap di tempatnya sekarang. Server itu menjadi tempat biasanya.
+
+Kalau replika mendarat di server lain lagi, biasanya karena servernya penuh, Zwarm memberi tahu dan tidak mencoba
+lagi sendiri. Pilih **Kembalikan** lagi, atau **Biarkan di sini**.
 
 ## Kosongkan server
 

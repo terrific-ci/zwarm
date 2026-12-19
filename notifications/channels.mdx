@@ -33,7 +33,7 @@ in the table.
 | Event | Sent when |
 | --- | --- |
 | A service fails or stops | It stays down for 20 seconds, or keeps restarting |
-| A server disconnects | It stays away for 20 seconds |
+| A server disconnects | It stays away for 20 seconds. The message names the services that moved for now and those held back. |
 | A domain can't be opened | Two checks in a row fail. See [how domains are checked](/access/domains#is-the-domain-open-for-visitors). |
 | Maintenance left on | [Maintenance](/access/visitor-pages) has been on for 2 hours without an end time, then every day. With an end time: 10 minutes before it opens. |
 | An update fails | Also when a [step before start](/services/before-start) fails, a git token is refused or about to expire, or a service could not be moved |

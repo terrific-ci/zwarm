@@ -20,10 +20,35 @@ Open a server's menu and choose **Edit labels**. They show next to the server's 
 
 ## If a server disconnects
 
-Swarm moves its services to other servers if they fit. Services that keep data on that server stop until
-it returns, because their data isn't anywhere else.
+Swarm moves its replicas to other servers if they fit. Zwarm remembers where each service usually runs, so the move
+is shown as temporary, and you can bring it back later.
 
 Check that the server is on and that port 7946 is open, then choose **Check now**.
+
+### On the overview map
+
+- **The disconnected server stays on the map** with a red border: **Disconnected since 07:00 · 23 minutes**.
+- **Usually here** lists, inside that server, the services that normally run there and where they are now:
+  **on mgr-01**, **Held back**, **Can return** or **Returning**.
+- **for now** marks a replica on the server it moved to. Point at it to see where it came from and since when.
+- **An amber line** joins the usual place to the temporary one. Click either end and both stay lit.
+
+Click the server for the full list, or a service for what happens next. A service's page shows the same note.
+The issues list on top, the [notification](/notifications/channels), and **Users → Activity** say how many services
+moved and how many were held back.
+
+### Services that are held back
+
+Some services can't move. The map says why, in red:
+
+| Why | What you can do |
+| --- | --- |
+| **Its data is only on wrk-02** | Wait for the server. Or start the service on another server and [restore a backup](/data/restore). Once the server is back, you can [move the service with its data](/services/move). |
+| **Pinned to wrk-02** | Wait, or allow other servers in its [placement](/services/placement). |
+| **No room on other servers** | Reserve less memory, or add a server. |
+
+A database that moves without a pin starts on another server with an empty data folder. Zwarm marks it
+**Moved without its data**, because its real data is still on the disconnected server.
 
 ### When it comes back
 
@@ -40,6 +65,26 @@ Zwarm, run `docker node update --availability active <server>` on a manager.
   This doesn't protect the server Zwarm runs on, because Zwarm is disconnected along with it. If you can, keep
   important databases on another server.
 </Warning>
+
+### Bring services back
+
+Swarm never moves replicas back by itself. Zwarm does it in two ways:
+
+- **By itself**, for services with at least 2 replicas: once the server has stayed connected for 10 minutes. Replicas
+  are replaced one at a time, so the service keeps serving.
+- **When you choose**, for everything else: open the service and choose **Return to wrk-02**, or open the server and
+  choose **Return all**. Zwarm says first what happens to each service.
+
+| Service | When it returns |
+| --- | --- |
+| 2 replicas or more | Replaced one at a time. It keeps serving. |
+| 1 replica | Stops for a few seconds. |
+| Database that moved without its data | Pinned to the server with its data. Anything written while it was away doesn't come back. |
+
+Choose **Keep it here** to leave a service where it is. That server becomes its usual place.
+
+If a replica lands on another server again, usually because the server is full, Zwarm says so and doesn't try again
+by itself. Choose **Return** again, or **Keep it here**.
 
 ## Empty a server
 

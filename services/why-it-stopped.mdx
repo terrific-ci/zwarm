@@ -34,6 +34,7 @@ and the last 80 lines that replica wrote. Lines from earlier replicas don't coun
 | Port already in use, or not allowed | Change the port. |
 | Disk full | Free some space under [Storage](/servers/storage). |
 | No server it may run on: no room, no server with a required label, or every allowed server at its limit | See [Replica spread](/services/placement#when-replicas-wait). |
+| Waiting for a disconnected server, because it is pinned there or its data is there | Wait, restore a backup, or move it. See [Services that are held back](/servers/overview#services-that-are-held-back). |
 | No permission for a file or folder | Check who owns the volume. |
 | A file, command or module that isn't in the image | Fix the image, or go back to the previous version. |
 | An image for another processor type | Build it for `amd64` and `arm64`. |
