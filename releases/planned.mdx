@@ -1,0 +1,57 @@
+---
+title: "Scheduled and ordered releases"
+description: "Release at a set time, such as midnight, or release several services one after another, each only once the one before is healthy."
+---
+
+## Release at a set time
+
+<Steps>
+  <Step title="Open the service and choose Releases">
+    Then choose **Release a new version**. For a service connected to git, open a pipeline in the list and choose
+    **Release now**.
+  </Step>
+  <Step title="Choose At a set time">
+    Pick a day in the coming week and a time. Times are in your own time zone.
+  </Step>
+  <Step title="Choose Schedule">
+    The release shows on the **Releases** page of the service, with **Cancel** until it starts.
+  </Step>
+</Steps>
+
+At that time, Zwarm releases the version the same way as **Now**, with the same [checks](/releases/checks). The
+result goes to your [notification channels](/notifications/channels): **An update succeeds**, or **An update fails**
+with the reason.
+
+## Release several services in order
+
+For changes that depend on each other, such as a database migration, then the API, then the website:
+
+1. Open **Services** and choose **Release in order**. The **Planned releases** page lists every scheduled and ordered
+   release.
+2. Choose **Release in order**, then a service and version for each step, up to 10. Move them up or down, and
+   turn on **Gradual** for a step that should be a [gradual release](/releases/gradual).
+3. Choose **Now** or **At a set time**, then **Start release** or **Schedule**.
+
+The next service only goes once the one before is healthy:
+
+- Every replica is running and has stayed up for 30 seconds, within 15 minutes.
+- Its [pages that must work](/releases/checks#pages-that-must-work), if any, open.
+- A gradual release reached everyone.
+
+If a step fails, the rest are held and nothing more is released. The page and the notification say why: there
+wasn't room for both versions, a page doesn't open, Docker put the old version back, or it wasn't ready in time.
+A service already on the chosen version is skipped. When every step is done, you get one **Release in order
+finished** message.
+
+If the service has [backups](/data/backups) turned on, Zwarm makes one before its step, as for any release.
+
+## Cancel
+
+Choose **Cancel** on the release. Steps that haven't started won't run. A service being released at that moment is
+finished first.
+
+## Who can
+
+Owners, Admins and [Service managers](/team/users-and-roles#roles), including Managers in a
+[project](/team/projects), for every service in the release. Viewers see planned releases of the services
+they can see, but can't change them.

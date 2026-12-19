@@ -1,0 +1,79 @@
+---
+title: "Cek di sekitar rilis"
+description: "Sebelum rilis, Zwarm memeriksa apakah ada tempat untuk dua versi. Sesudahnya, 15 menit dibandingkan dengan 15 menit sebelumnya, dan halaman yang wajib jalan dibuka."
+---
+
+Setiap rilis dari Zwarm mendapat tiga cek: satu sebelum, untuk melihat apakah versi baru muat di server, dan dua
+sesudah, untuk melihat apakah versi baru bekerja sebaik versi lama.
+
+## Ruang sebelum rilis
+
+Saat kamu merilis versi baru, jendelanya memberi tahu apakah server sanggup menjalankannya.
+
+| Yang terlihat | Artinya |
+| --- | --- |
+| **Versi lama berhenti dulu** | Tiap replika diganti satu per satu, jadi tidak butuh ruang tambahan. |
+| **Versi lama dan baru muat bersamaan** | Urutan update-nya *Nyalakan yang baru dulu*, dan ada tempat untuk replika tambahannya. |
+| **Ruangnya tidak cukup untuk dua versi bersamaan** | Rilisnya bisa macet di tengah. Jendelanya menyebut yang kurang: memori, CPU, atau server yang boleh dipakai service ini. |
+
+Zwarm menghitung yang dipesan atau dipakai tiap replika, berapa replika yang dinyalakan sekaligus, dan hanya server
+yang diizinkan [penempatannya](/id/services/placement), termasuk batas replika per server.
+
+Kalau ruangnya tidak cukup, pilih cara melanjutkan:
+
+- **Ganti satu per satu** menghentikan replika lama sebelum yang baru menyala, khusus untuk rilis ini. Sebentar ada
+  replika yang kurang. Kalau replikanya hanya satu, app tidak bisa dibuka beberapa detik.
+- **Coba saja** merilis seperti biasa. Versi baru menunggu tempat kosong, dan rilisnya tertahan kalau tidak dapat.
+
+[Rilis bertahap](/id/releases/gradual) menjalankan dua versi lebih lama, jadi punya pemeriksaan memorinya sendiri.
+
+## Cek setelah rilis
+
+Setelah versi baru atau perubahan pengaturan dari Zwarm, termasuk rilis dari git dan mengembalikan pengaturan, Zwarm
+mengawasi service-nya. Zwarm menunggu semua replika berjalan, lalu membandingkan 15 menit dengan 15 menit sebelum
+rilis. Halaman **Rilis** menunjukkan sisa menitnya.
+
+| Yang dibandingkan | Dianggap memburuk kalau |
+| --- | --- |
+| **Galat** | Lebih banyak permintaan gagal, dari [DNZ Proxy](/id/access/proxy). Ujiannya sama dengan [rilis bertahap](/id/releases/gradual#kapan-zwarm-kembali): mulai dari 5 permintaan gagal, dan setidaknya 2 poin persen lebih banyak. |
+| **Waktu jawab** | Di akhir: dua kali lebih lambat dan setidaknya 150 milidetik lebih lama, dengan setidaknya 30 permintaan sebelum dan sesudah. |
+| **Replika** | Sebagian tidak bertahan tiga pemeriksaan berturut-turut, padahal sebelumnya bertahan. |
+| **Halaman wajib** | Halaman yang sebelumnya terbuka sekarang tidak. Lihat [di bawah](#halaman-yang-wajib-jalan). |
+| **Galat di log** | Di akhir: setidaknya 20 baris galat, tiga kali lebih banyak dari sebelumnya, dan setidaknya 1% dari semua baris. |
+
+Galat dan waktu jawab butuh domain lewat DNZ Proxy. Tanpa itu, cek lainnya tetap berjalan.
+
+Perubahan di luar Zwarm, service yang dimatikan, dan perubahan jumlah replika saja tidak dicek. Rilis yang lebih baru
+menggantikan cek yang masih berjalan.
+
+### Kalau memburuk
+
+Zwarm tidak kembali sendiri. Halaman service dan halaman **Rilis**-nya menunjukkan apa yang memburuk, dengan angka
+sebelum dan sesudah, dan dua pilihan:
+
+- **Kembali ke …** membuka [Riwayat pengaturan](/id/services/history) dengan pengaturan dan versi sebelumnya sudah
+  dicentang. Periksa, lalu pilih **Kembalikan**.
+- **Tetap pakai yang baru** menyembunyikan tawarannya.
+
+Kamu juga mendapat [notifikasi](/id/notifications/channels) **Update gagal**, dan
+[kronologi insiden](/id/services/incidents) mencatat ceknya kalau ada insiden di saat yang sama.
+
+Kalau update gagal sebelum replikanya siap, Docker mengembalikan atau menjedanya sesuai
+[Replika dan update](/id/services/updates), dan kamu diberi tahu seperti biasa.
+
+## Halaman yang wajib jalan
+
+Di halaman **Rilis** sebuah service, tulis sampai 10 alamat yang harus selalu terbuka, misalnya `/login` atau
+`/api/health`. Alamatnya memakai domain service itu. Kalau domainnya lebih dari satu, pilih domain untuk tiap halaman.
+
+Zwarm membuka tiap halaman setiap 5 menit, dan setiap menit selama cek setelah rilis berjalan. Jawaban 2xx atau
+pengalihan dianggap normal. Jawaban 4xx atau 5xx, atau tidak menjawab dalam 15 detik, dianggap gagal. **Cek sekarang**
+langsung membukanya.
+
+Halaman yang gagal dua kali berturut-turut:
+
+- Membuat rilis dianggap memburuk, kalau halaman itu terbuka sebelum rilis.
+- Mengirim [notifikasi](/id/notifications/channels) **Domain tidak bisa dibuka** dan membuka
+  [insiden](/id/services/incidents), kalau halaman itu pernah terbuka. Halaman yang belum pernah terbuka, misalnya
+  karena salah ketik, hanya ditandai gagal di halamannya.
+- Menghentikan [rilis berurutan](/id/releases/planned#rilis-beberapa-service-berurutan) sebelum service berikutnya.

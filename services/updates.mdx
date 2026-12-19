@@ -27,6 +27,11 @@ the way you set under **Edit → Replicas and updates**:
 
 The page tells you in plain words what will happen, and about how long it takes.
 
+Before a release, Zwarm checks there is [room for both versions](/releases/checks#room-before-a-release). After it,
+Zwarm [compares 15 minutes with the 15 before](/releases/checks#check-after-a-release) and offers to go back if the
+service got worse. To release at a set time, or several services one after another, see
+[Scheduled and ordered releases](/releases/planned).
+
 To run a command such as a database migration before the new version goes live, add a
 [step before start](/services/before-start). If it fails, the old version keeps running.
 

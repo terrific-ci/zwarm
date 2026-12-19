@@ -27,6 +27,11 @@ mengikuti pengaturan di **Ubah → Replika dan update**:
 
 Halaman itu menjelaskan apa yang akan terjadi, dan kira-kira berapa lama.
 
+Sebelum rilis, Zwarm memeriksa apakah ada [tempat untuk dua versi](/id/releases/checks#ruang-sebelum-rilis). Sesudahnya,
+Zwarm [membandingkan 15 menit dengan 15 menit sebelumnya](/id/releases/checks#cek-setelah-rilis) dan menawarkan
+kembali kalau service-nya memburuk. Untuk rilis pada jam tertentu, atau beberapa service satu per satu, lihat
+[Rilis terjadwal dan berurutan](/id/releases/planned).
+
 Untuk menjalankan perintah seperti migrasi database sebelum versi baru mulai melayani, tambahkan
 [langkah sebelum mulai](/id/services/before-start). Kalau gagal, versi lama tetap jalan.
 

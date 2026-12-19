@@ -138,6 +138,8 @@
                   "releases/connect",
                   "releases/automatic",
                   "releases/gradual",
+                  "releases/checks",
+                  "releases/planned",
                   "releases/previews"
                 ]
               },
@@ -274,6 +276,8 @@
                   "id/releases/connect",
                   "id/releases/automatic",
                   "id/releases/gradual",
+                  "id/releases/checks",
+                  "id/releases/planned",
                   "id/releases/previews"
                 ]
               },

@@ -1,0 +1,79 @@
+---
+title: "Checks around a release"
+description: "Before a release, Zwarm checks there is room for both versions. After it, it compares 15 minutes with the 15 before, and opens the pages that must work."
+---
+
+Every release from Zwarm gets three checks: one before, to see that the new version fits on your servers, and two
+after, to see that it works as well as the old one.
+
+## Room before a release
+
+When you release a new version, the window says whether your servers can run it.
+
+| What you see | What it means |
+| --- | --- |
+| **The old version stops first** | Each replica is replaced in turn, so no extra room is needed. |
+| **Old and new versions fit side by side** | The update order is *Start the new one first*, and there is room for the extra replicas. |
+| **There isn't room for both versions at once** | The release could get stuck halfway. The window says what is short: memory, CPU, or a server the service may use. |
+
+Zwarm counts what the service reserves or uses per replica, how many replicas start at a time, and only the servers
+its [placement](/services/placement) allows, including any limit of replicas per server.
+
+When there isn't room, choose how to go on:
+
+- **Replace one at a time** stops an old replica before its new one starts, for this release only. For a moment
+  there is one replica fewer. With a single replica, the app is unavailable for a few seconds.
+- **Try anyway** releases as usual. The new version waits for a free spot, and the release is held if none comes up.
+
+A [gradual release](/releases/gradual) runs both versions for longer, so it has its own memory check.
+
+## Check after a release
+
+After a new version or a settings change from Zwarm, including a release from git and putting settings back, Zwarm
+watches the service. It waits until every replica is running, then compares 15 minutes with the 15 minutes before
+the release. The **Releases** page shows how many minutes are left.
+
+| What it compares | Worse means |
+| --- | --- |
+| **Errors** | More requests fail, from [DNZ Proxy](/access/proxy). The same test as a [gradual release](/releases/gradual#when-zwarm-goes-back): from 5 failed requests, and at least 2 percentage points more. |
+| **Response time** | At the end: twice as slow and at least 150 milliseconds more, with at least 30 requests before and after. |
+| **Replicas** | Some don't stay up for three checks in a row, when they did before. |
+| **Pages that must work** | A page that opened before no longer does. See [below](#pages-that-must-work). |
+| **Errors in the log** | At the end: at least 20 error lines, three times as many as before, and at least 1% of all lines. |
+
+Errors and response time need a domain through DNZ Proxy. Without one, the other checks still run.
+
+Changes made outside Zwarm, a service turned off, and changes to the number of replicas alone aren't checked. A newer
+release replaces the check that is still running.
+
+### When it gets worse
+
+Zwarm doesn't go back on its own. The service page and its **Releases** page show what got worse, with the figures
+before and after, and two choices:
+
+- **Go back to …** opens [Settings history](/services/history) with the earlier settings and version ticked. Check
+  them and choose **Put back**.
+- **Keep the new one** hides the offer.
+
+You also get the **An update fails** [notification](/notifications/channels), and the
+[incident timeline](/services/incidents) shows the check if there is an incident at the same time.
+
+If an update fails before the replicas are ready, Docker goes back or pauses it as set in
+[Replicas and updates](/services/updates), and you are told the usual way.
+
+## Pages that must work
+
+On the **Releases** page of a service, list up to 10 addresses that must always open, such as `/login` or
+`/api/health`. They use the service's domains. With more than one domain, pick the domain for each page.
+
+Zwarm opens each page every 5 minutes, and every minute while a check after a release runs. A 2xx answer or a
+redirect is normal. A 4xx or 5xx answer, or no answer within 15 seconds, is a failure. **Check now** opens them at
+once.
+
+A page that fails twice in a row:
+
+- Makes a release count as worse, if it opened before the release.
+- Sends the **A domain can't be opened** [notification](/notifications/channels) and opens an
+  [incident](/services/incidents), if the page has opened at least once. A page that never opened, such as a typo,
+  only shows as failing on the page.
+- Stops a [release in order](/releases/planned#release-several-services-in-order) before the next service.

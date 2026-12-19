@@ -34,7 +34,7 @@ Pakai `event` dan `target` di kode kamu. Teksnya bisa berubah antar versi.
 | `node.down` | Server terputus |
 | `site.down` | Domain tidak bisa dibuka. `target` berisi domainnya. |
 | `site.care` | Service masih dirawat, atau sebentar lagi dibuka |
-| `release.failed` | Update gagal |
+| `release.failed` | Update gagal, atau service memburuk dalam 15 menit setelah rilis |
 | `task.failed` | Tugas terjadwal gagal. `target` berisi service dan nomor tugasnya, misalnya `shop_checkout-api:12`. |
 | `outside.down` | Layanan luar mati atau lambat. `target` berisi nomornya, misalnya `outside:3`, atau `outside:internet` kalau server Zwarm kemungkinan kehilangan internet. |
 | `release.ok` | Update berhasil |

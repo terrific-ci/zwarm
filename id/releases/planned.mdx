@@ -1,0 +1,58 @@
+---
+title: "Rilis terjadwal dan berurutan"
+description: "Rilis pada jam tertentu, misalnya tengah malam, atau rilis beberapa service satu per satu, masing-masing hanya setelah yang sebelumnya sehat."
+---
+
+## Rilis pada jam tertentu
+
+<Steps>
+  <Step title="Buka service, lalu pilih Rilis">
+    Setelah itu pilih **Rilis versi baru**. Untuk service yang terhubung ke git, buka satu pipeline di daftar, lalu
+    pilih **Rilis sekarang**.
+  </Step>
+  <Step title="Pilih Pada jam tertentu">
+    Pilih hari dalam seminggu ke depan dan jamnya. Jamnya mengikuti zona waktumu.
+  </Step>
+  <Step title="Pilih Jadwalkan">
+    Rilisnya muncul di halaman **Rilis** service itu, dengan **Batalkan** sampai rilisnya mulai.
+  </Step>
+</Steps>
+
+Pada jam itu, Zwarm merilis versinya sama seperti **Sekarang**, dengan [cek](/id/releases/checks) yang sama.
+Hasilnya dikirim ke [kanal notifikasi](/id/notifications/channels): **Update berhasil**, atau **Update gagal**
+dengan alasannya.
+
+## Rilis beberapa service berurutan
+
+Untuk perubahan yang saling bergantung, misalnya migrasi database, lalu API, lalu website:
+
+1. Buka **Service**, lalu pilih **Rilis berurutan**. Halaman **Rilis terencana** memuat semua rilis yang dijadwalkan
+   dan berurutan.
+2. Pilih **Rilis berurutan**, lalu service dan versi untuk tiap langkah, sampai 10. Naikkan atau turunkan urutannya,
+   dan nyalakan **Bertahap** untuk langkah yang perlu [rilis bertahap](/id/releases/gradual).
+3. Pilih **Sekarang** atau **Pada jam tertentu**, lalu **Mulai rilis** atau **Jadwalkan**.
+
+Service berikutnya hanya dirilis setelah yang sebelumnya sehat:
+
+- Semua replika berjalan dan bertahan 30 detik, dalam 15 menit.
+- [Halaman yang wajib jalan](/id/releases/checks#halaman-yang-wajib-jalan), kalau ada, terbuka.
+- Rilis bertahapnya sudah sampai ke semua pengunjung.
+
+Kalau satu langkah gagal, sisanya ditahan dan tidak ada lagi yang dirilis. Halaman dan notifikasinya menyebut
+sebabnya: ruangnya tidak cukup untuk dua versi, halaman wajib tidak terbuka, Docker mengembalikan versi lama, atau
+tidak siap tepat waktu. Service yang sudah memakai versi yang dipilih dilewati. Setelah semua langkah selesai, kamu
+mendapat satu pesan **Rilis berurutan selesai**.
+
+Kalau [cadangan](/id/data/backups) service itu dinyalakan, Zwarm membuatnya dulu sebelum langkahnya, sama seperti
+rilis lain.
+
+## Batalkan
+
+Pilih **Batalkan** di rilisnya. Langkah yang belum mulai tidak dijalankan. Service yang sedang dirilis saat itu
+diselesaikan dulu.
+
+## Siapa yang bisa
+
+Pemilik, Admin, dan [Pengelola service](/id/team/users-and-roles#role), termasuk Pengelola di
+[proyek](/id/team/projects), untuk setiap service di rilis itu. Pelihat melihat rilis terencana dari service yang
+boleh ia lihat, tetapi tidak bisa mengubahnya.
