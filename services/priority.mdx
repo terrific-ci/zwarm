@@ -27,7 +27,8 @@ Docker only knows a service lacks room if it has memory or CPU reserved. Without
 on a full server anyway and may run out of memory there, and nothing waits, so there is nothing for Zwarm to do.
 
 When you make a service **Important** and it has nothing reserved, the window offers to reserve memory per replica,
-from what it uses now. You can also set it yourself with [size suggestions](/services/resize).
+from what it uses now. Its replicas restart, as with any change to its size. You can also set it
+yourself with [size suggestions](/services/resize).
 
 The same goes the other way: a service that can give way only frees room if it has memory or CPU reserved. Its
 **Priority** box says so when it has none.
