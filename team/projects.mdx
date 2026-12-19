@@ -1,0 +1,83 @@
+---
+title: "Projects"
+description: "Group services by team or customer, give them a shared CPU and memory limit, and give a team its own roles there."
+---
+
+A project is a set of service groups and services. Use one per team or per customer, so each sees its own services
+and can't use more CPU and memory than you gave it.
+
+Running services aren't touched. A project lives in Zwarm, so adding a group to one doesn't restart anything.
+
+## Create a project
+
+1. Open **Projects → New project**. Only Owners and Admins can.
+2. Give it a name and, if you like, a description and limits. Leave a limit empty for no limit.
+3. Choose **Choose contents** and pick groups, or services without a group.
+
+A group comes in whole, including services installed in it later. A group or service is in one project at a time.
+Choosing it for another project moves it.
+
+## Limits
+
+| Limit | What counts |
+| --- | --- |
+| **CPU limit, in cores** | The CPU limit of each replica, or what it reserves when it has no limit, times its replicas. |
+| **Memory limit, in GB** | The same for memory. |
+
+A service with one replica on each server counts once per ready server. Previews don't count.
+
+The project page shows how much is used and how much is left for new replicas, with each service's share.
+
+When a change would pass a limit, Zwarm refuses it and says by how much:
+
+- Installing services, including several at once from [Compose](/services/compose).
+- **Edit**, when it adds replicas or raises the CPU or memory per replica.
+- Changing the number of replicas, also through an [AI assistant](/team/ai-assistants).
+
+[Automatic replicas](/services/autoscale) and [replica schedules](/services/copy-schedule) add only what still
+fits. Automatic replicas then show **Needs more replicas, but the project limit is used up**.
+
+Changes that don't add more are always allowed, so a project over its limit can still be brought down. If you
+set a limit below what's in use, running services stay as they are.
+
+<Note>
+  When a project has a CPU or memory limit, each new replica needs a CPU or memory limit or reservation of its own,
+  under **Resources per replica**. Otherwise Zwarm couldn't count it. Services already running without one keep
+  running, and the project page lists them.
+</Note>
+
+## Team
+
+Add Service managers and Viewers under **Team → Add member**, with a role for this project only:
+
+| Role in the project | What they can do with its services |
+| --- | --- |
+| **Manager** | What a [Service manager](/team/users-and-roles#roles) can do: install, edit, scale, restart and the rest. |
+| **Viewer** | See them, their logs and their activity. |
+
+For each service the higher role wins. A Viewer of all services who is a Manager in one project can change that
+project's services and only view the rest. Owners and Admins always manage everything, so they aren't members.
+
+To give someone only their projects, choose no services for them under **Users**. They then see nothing else.
+
+Users who aren't in any project keep exactly the access they had before.
+
+## Pick a project to look at
+
+The **Project** menu at the top of the sidebar narrows **Services**, the **Dashboard** and the **Overview** map to
+one project, or to services outside any project. Your choice is kept in this browser.
+
+A new service goes into the project chosen there. Installing it in a group that is already in a project puts it in
+that project instead.
+
+## Find what happened
+
+The project page lists recent activity on its services. Under **Users → Activity** you can filter by project.
+Project members see what anyone did to the project's services, not only their own entries.
+
+[Quick search](/get-started/search) also finds projects by name.
+
+## Delete a project
+
+**Delete project** keeps its services running, outside any project. Its members lose the access the project gave
+them.

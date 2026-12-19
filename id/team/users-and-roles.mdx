@@ -30,6 +30,7 @@ mengganggu yang lain.
 | Tambah, lepas, dan amankan server | Ya | Ya | Tidak | Tidak |
 | Pindahkan service dan datanya ke server lain | Ya | Ya | Tidak | Tidak |
 | Pakai folder server dan izin kernel | Ya | Ya | Tidak | Tidak |
+| Buat [proyek](/id/team/projects), atur batas dan anggotanya | Ya | Ya | Tidak | Tidak |
 | Undang dan atur pengguna | Ya | Ya, kecuali Pemilik | Tidak | Tidak |
 | Tunjuk Pemilik | Ya | Tidak | Tidak | Tidak |
 
@@ -37,6 +38,10 @@ Isi secret tidak pernah ditampilkan ke siapa pun, apa pun role-nya. Tombol yang 
 tidak ditampilkan.
 
 Pengelola service dan Pelihat mendapat **Semua service**, atau grup dan service yang kamu pilih.
+
+Mereka juga bisa menjadi anggota [proyek](/id/team/projects), sebagai Pengelola atau Pelihat service-nya. Untuk tiap
+service yang berlaku role yang lebih tinggi, jadi Pelihat semua service bisa mengurus service satu proyek. Jangan
+pilihkan service apa pun untuk orang yang hanya boleh melihat proyeknya.
 
 ## Undang seseorang
 
@@ -60,8 +65,8 @@ Harus selalu ada minimal satu Pemilik yang aktif.
 ## Lihat siapa mengubah apa
 
 Tab **Aktivitas** mencatat semua perubahan, lengkap dengan waktu, orang, tipe, dan service-nya. Saring menurut
-pengguna atau tipe, atau cari tindakannya. Pemilik dan Admin melihat catatan semua orang, yang lain hanya catatannya
-sendiri. Yang dikerjakan Zwarm sendiri ditandai **Otomatis**, dan yang dikerjakan
+pengguna, tipe, atau proyek, atau cari tindakannya. Pemilik dan Admin melihat catatan semua orang, yang lain hanya
+catatannya sendiri dan, kalau disaring ke proyek tempat ia menjadi anggota, catatan semua orang di proyek itu. Yang dikerjakan Zwarm sendiri ditandai **Otomatis**, dan yang dikerjakan
 [asisten AI](/id/team/ai-assistants) untuk seseorang juga menyebut nama asistennya.
 
 | Tipe | Isinya |
@@ -72,7 +77,7 @@ sendiri. Yang dikerjakan Zwarm sendiri ditandai **Otomatis**, dan yang dikerjaka
 | Jaringan dan domain | Domain, sertifikat, DNZ Proxy, port, jaringan, dan layanan luar. |
 | Keamanan | Pemeriksaan dan perbaikan keamanan, aturan firewall, dan sesi terminal server. |
 | Server | Menambah, memulai ulang, dan melepas server. |
-| Pengguna | Masuk, undangan, role, dan akses. |
+| Pengguna | Masuk, undangan, role, dan akses, proyek dan anggotanya. |
 | Pengaturan | Integrasi, registry, notifikasi, nilai Global, dan cara Zwarm mengecek update. |
 
 Setiap update Zwarm tercatat di **Versi dan rilis**, juga yang tidak lewat tombol **Update**, misalnya menjalankan

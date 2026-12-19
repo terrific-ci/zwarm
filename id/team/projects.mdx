@@ -1,0 +1,87 @@
+---
+title: "Proyek"
+description: "Kelompokkan service per tim atau per pelanggan, beri batas CPU dan RAM bersama, dan beri timnya role sendiri di sana."
+---
+
+Proyek adalah kumpulan grup service dan service. Pakai satu per tim atau per pelanggan, supaya masing-masing melihat
+service-nya sendiri dan tidak memakai CPU dan RAM lebih dari yang kamu berikan.
+
+Service yang berjalan tidak disentuh. Proyek disimpan di Zwarm, jadi memasukkan grup ke proyek tidak memulai ulang
+apa pun.
+
+## Buat proyek
+
+1. Buka **Proyek → Proyek baru**. Hanya Pemilik dan Admin yang bisa.
+2. Beri nama, lalu kalau mau keterangan dan batasnya. Kosongkan batas kalau tanpa batas.
+3. Pilih **Pilih isi**, lalu pilih grup, atau service tanpa grup.
+
+Grup ikut seluruhnya, termasuk service yang nanti dipasang di grup itu. Satu grup atau service hanya berada di satu
+proyek. Memilihnya untuk proyek lain berarti memindahkannya.
+
+## Batas
+
+| Batas | Yang dihitung |
+| --- | --- |
+| **Batas CPU, dalam inti** | Batas CPU tiap replika, atau yang dipesannya kalau tanpa batas, dikali jumlah replikanya. |
+| **Batas RAM, dalam GB** | Sama, untuk RAM. |
+
+Service dengan satu replika di tiap server dihitung sekali per server yang siap. Pratinjau tidak dihitung.
+
+Halaman proyek menunjukkan berapa yang terpakai dan sisanya untuk replika baru, dengan bagian tiap service.
+
+Kalau sebuah perubahan akan melewati batas, Zwarm menolaknya dan menyebut kelebihannya:
+
+- Memasang service, termasuk beberapa sekaligus dari [Compose](/id/services/compose).
+- **Ubah**, kalau menambah replika atau menaikkan CPU atau RAM per replika.
+- Mengubah jumlah replika, juga lewat [asisten AI](/id/team/ai-assistants).
+
+[Replika otomatis](/id/services/autoscale) dan [jadwal replika](/id/services/copy-schedule) hanya menambah yang masih
+muat. Replika otomatis lalu menampilkan **Butuh replika lagi, tetapi batas proyek sudah habis**.
+
+Perubahan yang tidak menambah selalu boleh, jadi proyek yang sudah lewat batas tetap bisa diturunkan. Kalau batasnya
+diatur di bawah yang sedang terpakai, service yang berjalan dibiarkan.
+
+<Note>
+  Kalau proyek punya batas CPU atau RAM, setiap replika baru harus punya batas atau pesanan CPU atau RAM sendiri, di
+  **Sumber daya per replika**. Tanpa itu Zwarm tidak bisa menghitungnya. Service yang sudah berjalan tanpa itu tetap
+  berjalan, dan halaman proyek menyebutkannya.
+</Note>
+
+## Tim
+
+Tambahkan Pengelola service dan Pelihat di **Tim → Tambah anggota**, dengan role khusus untuk proyek ini:
+
+| Role di proyek | Yang bisa dilakukan pada service-nya |
+| --- | --- |
+| **Pengelola** | Yang bisa dilakukan [Pengelola service](/id/team/users-and-roles#role): memasang, mengubah, mengatur replika, memulai ulang, dan lainnya. |
+| **Pelihat** | Melihatnya, log-nya, dan aktivitasnya. |
+
+Untuk tiap service, yang berlaku role yang lebih tinggi. Pelihat semua service yang menjadi Pengelola di satu proyek
+bisa mengubah service proyek itu dan hanya melihat yang lain. Pemilik dan Admin selalu mengurus semuanya, jadi tidak
+menjadi anggota.
+
+Supaya seseorang hanya melihat proyeknya, jangan pilihkan service apa pun untuknya di **Pengguna**. Ia tidak melihat
+yang lain.
+
+Pengguna yang tidak berada di proyek mana pun tetap punya akses yang sama seperti sebelumnya.
+
+## Pilih proyek yang dilihat
+
+Menu **Proyek** di atas sidebar menyaring **Service**, **Dashboard**, dan peta **Ringkasan** ke satu proyek, atau ke
+service di luar proyek. Pilihannya diingat di browser ini.
+
+Service baru masuk ke proyek yang dipilih di sana. Kalau dipasang di grup yang sudah berada di sebuah proyek, service
+itu masuk ke proyek grupnya.
+
+## Cari yang terjadi
+
+Halaman proyek menampilkan aktivitas terbaru pada service-nya. Di **Pengguna → Aktivitas** kamu bisa menyaring
+menurut proyek. Anggota proyek melihat apa yang dilakukan siapa pun pada service proyek itu, bukan hanya catatannya
+sendiri.
+
+[Pencarian cepat](/id/get-started/search) juga menemukan proyek lewat namanya.
+
+## Hapus proyek
+
+**Hapus proyek** membiarkan service-nya tetap berjalan, di luar proyek mana pun. Anggotanya kehilangan akses yang
+didapat dari proyek itu.

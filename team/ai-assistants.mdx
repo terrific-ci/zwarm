@@ -38,7 +38,10 @@ can only connect by signing in (OAuth), such as connectors on the Claude website
 | **View and change** | Also restart, scale, start and install services, change versions, variables and settings, add a domain, back up a database, put back earlier settings, and release the latest build from git |
 
 The assistant never gets more than [your role](/team/users-and-roles) allows. A Service manager's assistant only sees the
-chosen services, and only an Admin's or Owner's assistant can add a domain. Viewers can only create view only keys. If
+chosen services and those of their [projects](/team/projects), and only an Admin's or Owner's assistant can add a
+domain. Viewers can only create view only keys, unless they are a Manager in a project. Ask it about one project,
+such as "what runs in project Shop?", and it stays within it. The [project limits](/team/projects#limits) apply to
+what it installs or scales. If
 your role changes, the key follows right away.
 
 It can't delete anything, restore a backup, open the server terminal, or touch users, passwords and security. Do those

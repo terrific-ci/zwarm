@@ -158,6 +158,7 @@
                 "group": "Team",
                 "pages": [
                   "team/users-and-roles",
+                  "team/projects",
                   "team/sign-in",
                   "team/ai-assistants"
                 ]
@@ -290,6 +291,7 @@
                 "group": "Tim",
                 "pages": [
                   "id/team/users-and-roles",
+                  "id/team/projects",
                   "id/team/sign-in",
                   "id/team/ai-assistants"
                 ]

@@ -30,12 +30,17 @@ affecting the rest.
 | Add, remove and secure servers | Yes | Yes | No | No |
 | Move a service with its data to another server | Yes | Yes | No | No |
 | Use server folders and kernel permissions | Yes | Yes | No | No |
+| Create [projects](/team/projects), set their limits and members | Yes | Yes | No | No |
 | Invite and manage users | Yes | Yes, not Owners | No | No |
 | Appoint Owners | Yes | No | No | No |
 
 Secret values are never shown to anyone, whatever the role. Buttons a role can't use are hidden.
 
 Service managers and Viewers get **All services**, or the groups and services you choose.
+
+They can also be members of a [project](/team/projects), as Manager or Viewer of its services. For each service
+the higher role wins, so a Viewer of all services can manage one project's services. Choose no services for someone
+who should only see their projects.
 
 ## Invite someone
 
@@ -57,8 +62,9 @@ There must always be at least one active Owner.
 
 ## See who changed what
 
-The **Activity** tab lists every change with the time, the person, its type and the service. Filter it by user
-or by type, or search for an action. Owners and Admins see everyone's entries, others only their own. Things Zwarm
+The **Activity** tab lists every change with the time, the person, its type and the service. Filter it by user,
+type or project, or search for an action. Owners and Admins see everyone's entries, others only their own and,
+filtered by a project they're a member of, everyone's entries for that project. Things Zwarm
 did by itself are marked **Automatic**, and what an [AI assistant](/team/ai-assistants) did for someone also names
 the assistant.
 
@@ -70,7 +76,7 @@ the assistant.
 | Network and domains | Domains, certificates, DNZ Proxy, ports, networks and outside services. |
 | Security | Security checks and fixes, firewall rules and server terminal sessions. |
 | Servers | Adding, restarting and removing servers. |
-| Users | Sign-ins, invitations, roles and access. |
+| Users | Sign-ins, invitations, roles and access, projects and their members. |
 | Settings | Integrations, registries, notifications, Global values and how Zwarm checks for updates. |
 
 Every Zwarm update is listed under **Versions and releases**, also one that didn't go through the **Update**
