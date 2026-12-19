@@ -42,11 +42,13 @@ in the table.
 | A disk will be full within days | It is [about a week](/servers/storage#when-disks-fill-up) from full, and stays that way for an hour |
 | An outside service fails or is slow | Two checks in a row fail, or three are slow. See [outside services](/access/outside-services). |
 | RAM, CPU or disk nearly full | CPU or RAM is over 90% for 5 minutes, or a disk is over 90%. Also when a service [gives way](/services/priority) to an important one, and when it's back. |
+| Something unusual | A service's CPU, traffic or errors stay [far from usual](#something-unusual) for 10 minutes |
 | A certificate fails to renew | Also 14 days before an uploaded one expires |
 | Security problems | The hourly check finds something new |
 | Back to normal | A problem is solved |
 | An update succeeds | A new version runs |
 | A patch is available | There is a newer version of something you run |
+| Weekly summary | Once a week, at the day and time you choose. See [Weekly summary](#weekly-summary). |
 
 **Emergencies only** sends services that stop, servers that disconnect, domains that can't be opened,
 and critical security problems.
@@ -64,3 +66,49 @@ Messages about a service that stopped, a domain that can't be opened or a server
 - **Quiet hours.** Between 22:00 and 06:00 only emergencies get through. On by default, and you can change
   the hours.
 - **Daily summary.** One email in the morning. Needs an Email channel.
+
+## Weekly summary
+
+Turn on **Weekly summary** and choose the day and time. One message goes to every channel that has **Weekly
+summary** ticked in the table, and covers the last 7 days:
+
+- **Uptime** of all services, and the ones that were down, with how long.
+- **Incidents**: how many, how long in total, compared with the week before, and the longest ones.
+- **Pending patches**: services with a new version, servers with system updates, and images with holes that can
+  already be fixed.
+- **Disks** that will be full, and roughly when.
+- **The heaviest services** by average CPU and RAM, with their share of all services and the change from the week
+  before.
+
+Choose **Preview** to read what it would say now. Uptime is counted from the day you update to this version, so the
+first summary may cover fewer days.
+
+## Something unusual
+
+Zwarm learns what is normal for each service, hour by hour across the week: CPU, and for services with a domain
+also traffic and errors (5xx answers) from DNZ Proxy. When one of them stays far from usual for that hour for 10
+minutes, channels with **Something unusual** get a message, such as *api uses far more CPU than usual: 1.8 cores,
+usually 0.3 at this hour*. Traffic that suddenly drops is reported too, because it often means the app can't be
+reached. There are no limits to set.
+
+- Nothing is sent until Zwarm has seen about 3 days of each hour. The Notifications page shows how many services
+  it knows and when the first message can come. Weekday patterns get sharper after 2 weeks.
+- One event, one message. When it's back to normal you get **Back to normal**, and the same service and measure
+  stay quiet for an hour after that.
+- Zwarm keeps only a small summary per hour, not the measurements themselves, and forgets old weeks slowly, so
+  the pattern follows your app as it changes.
+
+## Owners and on call
+
+Give each service an **Owner** on its page, and set up **On call** on the Notifications page: people take turns
+by the week, changing on the day and time you choose. **On call this week** decides who starts.
+
+When you add a channel, choose who it is **For**: the **Team**, or one person. A team channel gets every event that
+is ticked, as before. A personal channel only gets:
+
+- events about services that person owns,
+- events about services without an owner, and server problems, while that person is on call.
+
+Zwarm still respects roles: a person is only told about services they can see, server problems only reach people
+who see every service, and security problems only reach Owners and Admins. Viewers can't own a service or be on
+call. Anyone who can change a service can choose its owner; Owners and Admins set the on-call schedule.

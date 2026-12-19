@@ -42,11 +42,13 @@ per satu di tabel.
 | Disk akan penuh dalam beberapa hari | Sisanya [sekitar seminggu](/id/servers/storage#kapan-penuh), dan bertahan begitu selama satu jam |
 | Layanan luar mati atau lambat | Dua cek berturut-turut gagal, atau tiga kali lambat. Lihat [layanan luar](/id/access/outside-services). |
 | RAM, CPU, atau disk hampir penuh | CPU atau RAM di atas 90% selama 5 menit, atau disk di atas 90%. Juga saat service [mengalah](/id/services/priority) untuk service penting, dan saat kembali. |
+| Lonjakan tidak biasa | CPU, trafik, atau error sebuah service [jauh dari biasanya](#lonjakan-tidak-biasa) selama 10 menit |
 | Sertifikat gagal diperpanjang | Termasuk 14 hari sebelum sertifikat unggahan berakhir |
 | Masalah keamanan | Pemeriksaan tiap jam menemukan hal baru |
 | Kembali normal | Masalahnya sudah selesai |
 | Update berhasil | Versi baru sudah berjalan |
 | Patch tersedia | Ada versi lebih baru dari yang kamu pakai |
+| Ringkasan mingguan | Seminggu sekali, pada hari dan jam yang kamu pilih. Lihat [Ringkasan mingguan](#ringkasan-mingguan). |
 
 **Hanya darurat** mengirim service yang berhenti, server yang terputus, domain yang tidak bisa dibuka, dan masalah
 keamanan tingkat darurat.
@@ -63,3 +65,51 @@ Pesan tentang service yang berhenti, domain yang tidak bisa dibuka, atau server 
 - **Gabungkan pesan yang sama.** Satu masalah, satu pesan. Nyala sejak awal.
 - **Jam tenang.** Antara 22.00 dan 06.00 hanya yang darurat yang dikirim. Nyala sejak awal, dan jamnya bisa diubah.
 - **Ringkasan harian.** Satu email setiap pagi. Butuh kanal Email.
+
+## Ringkasan mingguan
+
+Nyalakan **Ringkasan mingguan**, lalu pilih hari dan jamnya. Satu pesan dikirim ke setiap kanal yang mencentang
+**Ringkasan mingguan** di tabel, berisi 7 hari terakhir:
+
+- **Uptime** semua service, dan yang sempat mati beserta lamanya.
+- **Insiden**: berapa, total lamanya, dibanding minggu sebelumnya, dan yang paling lama.
+- **Patch tertunda**: service yang punya versi baru, server dengan pembaruan sistem, dan image yang celahnya sudah
+  bisa ditambal.
+- **Disk** yang akan penuh, dan kira-kira kapan.
+- **Service paling boros** menurut rata-rata CPU dan RAM, dengan bagiannya dari semua service dan perubahannya dari
+  minggu sebelumnya.
+
+Pilih **Lihat isinya** untuk membaca isinya kalau dikirim sekarang. Uptime dihitung sejak hari kamu memperbarui ke
+versi ini, jadi ringkasan pertama bisa mencakup kurang dari seminggu.
+
+## Lonjakan tidak biasa
+
+Zwarm mempelajari yang biasa untuk tiap service, jam demi jam dalam seminggu: CPU, dan untuk service yang punya domain
+juga trafik dan error (jawaban 5xx) dari DNZ Proxy. Kalau salah satunya jauh dari biasanya pada jam itu selama 10
+menit, kanal yang mencentang **Lonjakan tidak biasa** dikabari, misalnya *CPU api jauh di atas biasanya: 1,8 inti,
+biasanya 0,3 pada jam ini*. Trafik yang mendadak turun juga dikabarkan, karena sering berarti app-nya tidak bisa
+dicapai. Tidak ada batas yang perlu diatur.
+
+- Belum ada kabar sebelum Zwarm melihat sekitar 3 hari untuk tiap jam. Halaman Notifikasi menunjukkan berapa service
+  yang sudah dikenali dan kapan kabar pertama paling cepat datang. Pola per hari dalam seminggu makin tepat setelah
+  2 minggu.
+- Satu kejadian, satu pesan. Saat kembali biasa, datang **Kembali normal**, dan service serta ukuran yang sama
+  tidak dikabarkan lagi selama satu jam sesudahnya.
+- Zwarm hanya menyimpan ringkasan kecil per jam, bukan angka-angka mentahnya, dan perlahan melupakan minggu-minggu
+  lama, jadi polanya ikut berubah bersama app-mu.
+
+## Penanggung jawab dan jadwal jaga
+
+Beri tiap service **Penanggung jawab** di halamannya, lalu atur **Jadwal jaga** di halaman Notifikasi: orang-orangnya
+bergiliran per minggu, berganti pada hari dan jam yang kamu pilih. **Jaga minggu ini** menentukan siapa yang mulai.
+
+Saat menambah kanal, pilih kanal itu **Untuk** siapa: **Tim**, atau satu orang. Kanal tim menerima semua kejadian yang
+dicentang, seperti sebelumnya. Kanal pribadi hanya menerima:
+
+- kejadian tentang service yang ia pegang,
+- kejadian tentang service tanpa penanggung jawab, dan masalah server, selama ia sedang jaga.
+
+Role tetap berlaku: seseorang hanya dikabari tentang service yang boleh ia lihat, masalah server hanya sampai ke yang
+melihat semua service, dan masalah keamanan hanya ke Pemilik dan Admin. Pelihat tidak bisa menjadi penanggung jawab
+atau orang jaga. Siapa pun yang boleh mengubah sebuah service bisa memilih penanggung jawabnya; jadwal jaga diatur
+Pemilik dan Admin.

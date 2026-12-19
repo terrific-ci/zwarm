@@ -41,11 +41,13 @@ Pakai `event` dan `target` di kode kamu. Teksnya bisa berubah antar versi.
 | `backup.failed` | Cadangan database gagal, atau terlambat |
 | `disk.filling` | Disk penuh sekitar seminggu lagi. `target` berisi nama server. |
 | `usage.high` | RAM, CPU, atau disk hampir penuh |
+| `service.spike` | CPU, trafik, atau error sebuah service jauh dari biasanya. `target` berisi service dan ukurannya, misalnya `shop_api:cpu`, `shop_api:traffic`, atau `shop_api:errors`. |
 | `service.yield`, `service.yield-back` | Service dikurangi atau dihentikan untuk [memberi tempat](/id/services/priority) ke service penting, atau sudah kembali seperti semula |
 | `cert.failed` | Sertifikat gagal diperpanjang |
 | `security.issue` | Ada masalah keamanan |
 | `patch.available` | Patch tersedia |
 | `recovered` | Masalahnya sudah selesai |
+| `weekly` | Ringkasan mingguan |
 | `git.denied`, `token.expiring` | Token git ditolak atau hampir habis |
 | `zwarm.update`, `zwarm.update-failed` | Ada versi Zwarm baru, atau update-nya gagal |
 | `test` | Kamu menekan **Kirim tes** |
