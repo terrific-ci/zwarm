@@ -42,7 +42,7 @@ Use `event` and `target` in your code. The text can change between versions.
 | `disk.filling` | A disk will be full in about a week. `target` is the server. |
 | `usage.high` | RAM, CPU or disk is nearly full |
 | `service.spike` | A service's CPU, traffic or errors are far from usual. `target` is the service and the measure, such as `shop_api:cpu`, `shop_api:traffic` or `shop_api:errors`. |
-| `service.yield`, `service.yield-back` | A service was cut back or paused to [make room](/services/priority) for an important one, or is back to normal |
+| `service.yield`, `service.yield-back`, `service.yield-quota` | A service was cut back or paused to [make room](/services/priority) for an important one, is back to normal, or stays smaller because its project limit is used up |
 | `cert.failed` | A certificate fails to renew |
 | `security.issue` | A security problem was found |
 | `patch.available` | A patch is available |

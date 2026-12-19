@@ -42,7 +42,7 @@ Pakai `event` dan `target` di kode kamu. Teksnya bisa berubah antar versi.
 | `disk.filling` | Disk penuh sekitar seminggu lagi. `target` berisi nama server. |
 | `usage.high` | RAM, CPU, atau disk hampir penuh |
 | `service.spike` | CPU, trafik, atau error sebuah service jauh dari biasanya. `target` berisi service dan ukurannya, misalnya `shop_api:cpu`, `shop_api:traffic`, atau `shop_api:errors`. |
-| `service.yield`, `service.yield-back` | Service dikurangi atau dihentikan untuk [memberi tempat](/id/services/priority) ke service penting, atau sudah kembali seperti semula |
+| `service.yield`, `service.yield-back`, `service.yield-quota` | Service dikurangi atau dihentikan untuk [memberi tempat](/id/services/priority) ke service penting, sudah kembali seperti semula, atau tetap lebih kecil karena batas proyeknya terpakai |
 | `cert.failed` | Sertifikat gagal diperpanjang |
 | `security.issue` | Ada masalah keamanan |
 | `patch.available` | Patch tersedia |

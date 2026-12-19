@@ -61,6 +61,11 @@ comes back fully when there is room for all its replicas, for example when a dis
 
 While an important service still waits, nothing is given back.
 
+If the service belongs to a [project](/team/projects) whose limit was used up while it gave way, Zwarm gives back
+only what fits in the limit and then stops looking after it, because waiting could take forever. Activity and
+notifications say so, for example *Stays at 2 of 4 replicas: the Shop project limit is used up*. Raise the limit or
+scale down another service in that project, then set the replicas yourself.
+
 If you change the number of replicas of a service yourself while it is giving way, Zwarm leaves it to you and doesn't
 take it again for 30 minutes. When you change a service from **Can give way** to another priority, its replicas come
 back right away, even if they then have to wait for room.
@@ -73,7 +78,8 @@ back right away, even if they then have to wait for room.
 - **On a service that gives way:** at the top of the page, for example *Cut to 2 of 4 replicas to make room for
   checkout*, with a link to it.
 - **In Activity:** each change, with how many replicas and for which service. Zwarm made them, not a person.
-- **In notifications:** a message when a service is cut back or paused, and when it's back to normal. They belong to
+- **In notifications:** a message when a service is cut back or paused, when it's back to normal, and when a project
+  limit holds it back. They belong to
   **RAM, CPU or disk nearly full** in [channel settings](/notifications/channels).
 
 ## Together with other features

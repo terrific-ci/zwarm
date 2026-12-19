@@ -35,7 +35,8 @@ When a change would pass a limit, Zwarm refuses it and says by how much:
 - Changing the number of replicas, also through an [AI assistant](/team/ai-assistants).
 
 [Automatic replicas](/services/autoscale) and [replica schedules](/services/copy-schedule) add only what still
-fits. Automatic replicas then show **Needs more replicas, but the project limit is used up**.
+fits. Automatic replicas then show **Needs more replicas, but the project limit is used up**. So does a service that
+[gave way](/services/priority) to an important one: it comes back only as far as the limit allows.
 
 Changes that don't add more are always allowed, so a project over its limit can still be brought down. If you
 set a limit below what's in use, running services stay as they are.

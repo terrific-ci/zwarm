@@ -64,6 +64,11 @@ tersambung lagi.
 
 Selama service penting masih menunggu, tidak ada yang dikembalikan.
 
+Kalau service itu milik [proyek](/id/team/projects) yang batasnya terpakai habis selama ia mengalah, Zwarm hanya
+mengembalikan yang muat di batas itu, lalu berhenti mengurusnya, karena menunggu bisa tidak ada habisnya. Aktivitas dan
+notifikasi menyebutnya, misalnya *Tetap 2 dari 4 replika: batas proyek Toko sudah terpakai*. Naikkan batasnya atau
+kurangi service lain di proyek itu, lalu atur sendiri jumlah replikanya.
+
 Kalau kamu mengubah sendiri jumlah replika service yang sedang mengalah, Zwarm menyerahkannya kepadamu dan tidak
 mengambilnya lagi selama 30 menit. Saat kamu mengubah service dari **Boleh mengalah** ke prioritas lain, replikanya
 langsung dikembalikan, walau setelah itu harus menunggu tempat.
@@ -76,7 +81,8 @@ langsung dikembalikan, walau setelah itu harus menunggu tempat.
 - **Di service yang mengalah:** di bagian atas halaman, misalnya *Dikurangi ke 2 dari 4 replika untuk memberi tempat ke
   checkout*, dengan tautan ke sana.
 - **Di Aktivitas:** setiap perubahan, berapa replika dan untuk service apa. Yang membuatnya Zwarm, bukan orang.
-- **Di notifikasi:** pesan saat service dikurangi atau dihentikan, dan saat kembali seperti semula. Keduanya termasuk
+- **Di notifikasi:** pesan saat service dikurangi atau dihentikan, saat kembali seperti semula, dan saat tertahan batas
+  proyek. Semuanya termasuk
   **RAM, CPU, atau disk hampir penuh** di [pengaturan kanal](/id/notifications/channels).
 
 ## Bersama fitur lain
