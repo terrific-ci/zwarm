@@ -1,0 +1,76 @@
+---
+title: "Pindah ke server baru"
+description: "Pindahkan seluruh swarm ke server atau penyedia baru, satu service demi satu, tanpa waktu mati yang lama."
+---
+
+Pakai ini untuk meninggalkan penyedia lama, atau mengganti server lama dengan yang baru. Zwarm memindahkan semua
+service ke server baru langkah demi langkah, lalu melepas server lama. Kamu bisa menjedanya kapan saja dan
+melanjutkannya nanti.
+
+Hanya Pemilik dan Admin yang bisa. Buka **Server → Pindah ke server baru**.
+
+## Sebelum mulai
+
+1. [Tambahkan server baru](/id/servers/add) ke swarm dengan perintah satu baris. Server baru bergabung di samping
+   yang lama.
+2. Pastikan server baru bisa menjangkau server lama di port swarm: TCP 2377, TCP dan UDP 7946, serta UDP 4789.
+   Kalau beda penyedia, buka port itu di firewall kedua penyedia.
+
+## Buat rencananya
+
+Centang server yang ditinggalkan, misalnya semua server di penyedia lama. Sisanya menjadi tujuan. Pilih
+**Buat rencana**.
+
+Rencananya berisi delapan langkah. Langkah yang tidak perlu dikerjakan sudah tercentang. Langkah yang butuh sesuatu
+darimu, misalnya tujuan atau perubahan DNS, ditandai kuning.
+
+| Langkah | Yang terjadi |
+| --- | --- |
+| **Server baru tersambung** | Menunggu sampai minimal satu server baru siap dan agennya tersambung. |
+| **App tanpa data pindah** | Server lama berhenti menerima replika baru. Tiap app dimulai ulang di server baru, satu app demi satu. Replika baru menyala sebelum yang lama berhenti, jadi app dengan 1 replika pun tetap jalan. |
+| **Service dengan data pindah** | Database dan service lain yang menyimpan data [pindah beserta datanya](/id/services/move), satu per satu. Tiap service menunjukkan ukurannya dan kira-kira berapa lama berhenti. Pilih tujuan masing-masing; Zwarm sudah menyarankan. |
+| **Server baru jadi pengendali** | Server baru mendapat peran manager, sampai 3 (1 kalau server barunya kurang dari 3), satu per satu. |
+| **Zwarm pindah** | Kalau Zwarm berjalan di server lama, ia memindahkan dirinya sendiri. Lihat [Zwarm sendiri](#zwarm-sendiri). |
+| **Pintu masuk pindah** | Dengan [DNZ Proxy](/id/access/proxy), isi IP publik tiap server baru lalu pilih **Simpan IP**. Proxy ikut berjalan di sana, dan pengelolanya pindah beserta datanya. Proxy milikmu sendiri pindah seperti app lain. |
+| **DNS mengarah ke server baru** | Domain di zona Cloudflare berubah sendiri. Untuk yang lain, ubah DNS-nya sendiri, pakai **Cek DNS** untuk melihat ke mana tiap domain mengarah sekarang, lalu centang **DNS sudah saya ubah**. |
+| **Server lama dilepas** | IP lama dicabut dari pintu masuk. Dengan Cloudflare, pengunjung diberi waktu 5 menit pindah dulu. Lalu server lama [keluar dari swarm](/id/servers/overview#keluarkan-server) satu per satu, worker lebih dulu. |
+
+Pilih **Mulai**. Kalau ada app yang tidak muat di server baru, langkahnya berhenti dan menyebut namanya: tambah
+ruang, atau ubah [penempatannya](/id/services/placement), lalu pilih **Lanjutkan**.
+
+## Jeda dan lanjutkan
+
+**Jeda** berhenti setelah service yang sedang dipindah. Pindah beserta data selalu diselesaikan dulu. **Lanjutkan**
+meneruskan dari tempat berhenti, juga setelah Zwarm dimulai ulang.
+
+**Batalkan rencana** berhenti sepenuhnya. Yang sudah pindah tetap di server baru, dan server lama menerima replika
+lagi.
+
+## Pengendali
+
+Kotak **Pengendali** menunjukkan berapa manager yang terhubung dan berapa yang boleh terputus sebelum swarm tidak bisa
+diubah lagi. Zwarm memeriksanya sebelum setiap perubahan manager dan sebelum server lama dilepas. Kalau swarm sudah
+kehilangan mayoritasnya, Zwarm menunggu sampai manager yang terputus dinyalakan lagi.
+
+Kotak itu juga membandingkan memori yang dipakai di server lama dengan yang masih lega di server baru.
+
+## Zwarm sendiri
+
+Kalau Zwarm berjalan di server lama, ia menyalin datanya ke server baru lalu menyala di sana. Halamannya menulis
+**Zwarm sedang pindah…** dan tersambung lagi sendiri setelah sekitar semenit.
+
+Data di server lama tidak diubah. Kalau ada yang gagal, Zwarm menyala lagi di server lama seperti semula, dan
+langkahnya memberi tahu. Apa pun hasilnya, tercatat di **Pengguna → Aktivitas**.
+
+Kalau kamu membuka Zwarm lewat alamat server lama, halamannya memberi peringatan. Setelahnya, buka lewat alamat
+server baru atau domain Zwarm.
+
+## Agen
+
+Agen server tersambung ke alamat Zwarm saat agen itu dipasang. Kalau alamat itu server lama, langkah terakhir menulis
+**Sambungkan ulang agen**. Isi alamat Zwarm yang tetap bisa dibuka setelah server lama dilepas, misalnya domainnya,
+lalu pilih **Sambungkan ulang**.
+
+<Note>
+  Setiap langkah tercatat di **Pengguna → Aktivitas**, beserta tiap service yang pindah dan tiap server yang dilepas.
+</Note>

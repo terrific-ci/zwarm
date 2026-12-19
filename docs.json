@@ -79,6 +79,7 @@
                   "services/edit",
                   "services/compose",
                   "services/import",
+                  "services/import-other",
                   "services/updates",
                   "services/autoscale",
                   "services/placement",
@@ -122,6 +123,7 @@
                   "servers/overview",
                   "servers/health",
                   "servers/add",
+                  "servers/relocate",
                   "servers/terminal",
                   "servers/storage"
                 ]
@@ -226,6 +228,7 @@
                   "id/services/edit",
                   "id/services/compose",
                   "id/services/import",
+                  "id/services/import-other",
                   "id/services/updates",
                   "id/services/autoscale",
                   "id/services/placement",
@@ -269,6 +272,7 @@
                   "id/servers/overview",
                   "id/servers/health",
                   "id/servers/add",
+                  "id/servers/relocate",
                   "id/servers/terminal",
                   "id/servers/storage"
                 ]

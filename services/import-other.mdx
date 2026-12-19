@@ -1,0 +1,62 @@
+---
+title: "Import from Coolify, CapRover or Portainer"
+description: "Bring apps with their settings from another product into Zwarm, with a preview before anything is installed."
+---
+
+Zwarm reads your apps through the other product's API: image, variables and secrets, domains, volumes, ports,
+replicas and limits. You see what will be created, and what can't be brought, before anything is installed.
+
+Only the Owner and Admins can do this. Go to **Services → New service → Import from Coolify, CapRover, or Portainer**.
+
+<Steps>
+  <Step title="Pick the product">
+    Enter its address, such as `https://coolify.example.com`, and its key or password. Zwarm reads from its own
+    server, so the address must be reachable from there. The key is only used for this read and isn't saved.
+  </Step>
+  <Step title="Choose Read apps">
+    Each app shows its image, replicas, variables, secrets, volumes, ports, memory and CPU limit, its domains, and a
+    list of what isn't brought.
+  </Step>
+  <Step title="Tick the ones to install">
+    Apps that already run on this swarm are left unticked. Use [Import running services](/services/import) for
+    those, so nothing restarts.
+  </Step>
+  <Step title="Review and install">
+    **Review** opens the same check as an [imported Compose file](/services/install). Change any setting, then
+    install.
+  </Step>
+</Steps>
+
+| Product | Key | What is read |
+| --- | --- | --- |
+| **Coolify** | API key from **Keys & Tokens**, with `read` and `read:sensitive` so variable values come along | Applications, databases (PostgreSQL, MySQL, MariaDB, MongoDB, Redis, KeyDB, Dragonfly, ClickHouse) and services made from Compose |
+| **CapRover** | The dashboard password | Apps with their domains, volumes, ports, variables and instance count |
+| **Portainer** | An access token from **My account → Access tokens** | Compose and Swarm stacks, with the stack's variables filled in |
+
+## Apps built from code
+
+Coolify and CapRover can build an image from your repo on their own server. That image can't be downloaded from
+anywhere else, so the app asks for an image from a registry, such as `ghcr.io/example/web:1.0`. Once you type one,
+the app is ticked. The repo and branch come along, so you can [release from GitHub or GitLab](/releases/connect)
+later.
+
+## What isn't brought
+
+| What | Why |
+| --- | --- |
+| **Contents of volumes and databases** | New volumes start empty. Restore from a [backup](/data/backups), or copy the data yourself. |
+| **Values that weren't readable** | Coolify hides values without `read:sensitive`. The variable comes along empty; fill it in. |
+| **Build variables, commands before or after a release** | Zwarm doesn't build. Use [Step before start](/services/before-start) for a migration. |
+| **Password in front of the app, redirects** | Turn them on again for the domain in [Domain & SSL](/access/domains). |
+| **Custom nginx settings** in CapRover | Zwarm doesn't read them. |
+| **The product's own domains**, such as `app.captain.example.com` | They belong to the old product. |
+| **Public database ports** | Open them again under **Edit → Address and ports** if you need them. |
+| **Folders on the old server** | A bind mount is kept, but the folder must exist on the new server. |
+| **Kubernetes stacks** in Portainer | Zwarm runs Docker Swarm. |
+
+## Good to know
+
+- **The old apps keep running.** Turn them off yourself once the new ones work.
+- **Domains** start working once their DNS points to this swarm.
+- **Compose files** from Coolify services and Portainer stacks go through the same reader as
+  [Import a Compose file](/services/compose), including Traefik and Caddy labels for domains.

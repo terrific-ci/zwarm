@@ -1,0 +1,62 @@
+---
+title: "Impor dari Coolify, CapRover, atau Portainer"
+description: "Bawa app beserta pengaturannya dari produk lain ke Zwarm, dengan pratinjau sebelum apa pun dipasang."
+---
+
+Zwarm membaca app-mu lewat API produk itu: image, variabel dan secret, domain, volume, port, replika, dan batas.
+Kamu melihat apa yang akan dibuat, dan apa yang tidak bisa dibawa, sebelum apa pun dipasang.
+
+Hanya Pemilik dan Admin yang bisa. Pilih **Service → Service baru → Impor dari Coolify, CapRover, atau Portainer**.
+
+<Steps>
+  <Step title="Pilih produknya">
+    Isi alamatnya, misalnya `https://coolify.example.com`, serta kunci atau password-nya. Zwarm membaca dari
+    servernya sendiri, jadi alamat itu harus bisa dijangkau dari sana. Kuncinya hanya dipakai untuk membaca ini dan
+    tidak disimpan.
+  </Step>
+  <Step title="Pilih Baca app">
+    Tiap app menunjukkan image, replika, variabel, secret, volume, port, batas memori dan CPU, domainnya, serta
+    daftar yang tidak ikut.
+  </Step>
+  <Step title="Centang yang dipasang">
+    App yang sudah berjalan di swarm ini tidak dicentang. Pakai [Impor service yang sudah berjalan](/id/services/import)
+    untuk app itu, supaya tidak ada yang dimulai ulang.
+  </Step>
+  <Step title="Periksa lalu pasang">
+    **Periksa** membuka pemeriksaan yang sama dengan [file Compose yang diimpor](/id/services/install). Ubah
+    pengaturan apa pun, lalu pasang.
+  </Step>
+</Steps>
+
+| Produk | Kunci | Yang dibaca |
+| --- | --- | --- |
+| **Coolify** | Kunci API dari **Keys & Tokens**, dengan izin `read` dan `read:sensitive` supaya nilai variabel ikut | Application, database (PostgreSQL, MySQL, MariaDB, MongoDB, Redis, KeyDB, Dragonfly, ClickHouse), dan service dari Compose |
+| **CapRover** | Password dashboard | App beserta domain, volume, port, variabel, dan jumlah instance |
+| **Portainer** | Access token dari **My account → Access tokens** | Stack Compose dan Swarm, dengan variabel stack sudah diisikan |
+
+## App yang dibangun dari kode
+
+Coolify dan CapRover bisa membangun image dari repo di servernya sendiri. Image itu tidak bisa diunduh dari tempat
+lain, jadi app-nya meminta image dari registry, misalnya `ghcr.io/example/web:1.0`. Begitu kamu mengisinya, app itu
+tercentang. Repo dan branch-nya ikut, jadi nanti kamu bisa [rilis dari GitHub atau GitLab](/id/releases/connect).
+
+## Yang tidak ikut
+
+| Apa | Kenapa |
+| --- | --- |
+| **Isi volume dan database** | Volume baru dimulai kosong. Pulihkan dari [cadangan](/id/data/backups), atau salin datanya sendiri. |
+| **Nilai yang tidak terbaca** | Coolify menyembunyikan nilai tanpa izin `read:sensitive`. Variabelnya ikut dalam keadaan kosong; isi sendiri. |
+| **Variabel build, perintah sebelum atau sesudah rilis** | Zwarm tidak membangun image. Pakai [Langkah sebelum mulai](/id/services/before-start) untuk migrasi. |
+| **Password di depan app, pengalihan** | Nyalakan lagi untuk domainnya di [Domain & SSL](/id/access/domains). |
+| **Pengaturan nginx sendiri** di CapRover | Zwarm tidak membacanya. |
+| **Domain bawaan produknya**, misalnya `app.captain.example.com` | Domain itu milik produk lama. |
+| **Port database publik** | Buka lagi di **Ubah → Alamat dan port** kalau perlu. |
+| **Folder di server lama** | Bind mount tetap dibawa, tetapi foldernya harus ada di server baru. |
+| **Stack Kubernetes** di Portainer | Zwarm menjalankan Docker Swarm. |
+
+## Perlu diketahui
+
+- **App lama tetap berjalan.** Matikan sendiri setelah yang baru jalan.
+- **Domain** mulai jalan setelah DNS-nya mengarah ke swarm ini.
+- **File Compose** dari service Coolify dan stack Portainer dibaca dengan pembaca yang sama seperti
+  [Impor file Compose](/id/services/compose), termasuk label Traefik dan Caddy untuk domain.

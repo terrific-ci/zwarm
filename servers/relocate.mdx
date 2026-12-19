@@ -1,0 +1,74 @@
+---
+title: "Move to new servers"
+description: "Move the whole swarm to new servers or a new provider, one service at a time, without long downtime."
+---
+
+Use this to leave a provider, or to swap old servers for new ones. Zwarm moves every service to the new servers
+step by step, then lets the old servers go. You can pause at any time and continue later.
+
+Only the Owner and Admins can do this. Open **Servers → Move to new servers**.
+
+## Before you start
+
+1. [Add the new servers](/servers/add) to the swarm with the one-line command. They join next to the old ones.
+2. Make sure the new servers can reach the old ones on the swarm ports: TCP 2377, TCP and UDP 7946, and UDP 4789.
+   Across providers, open them in both providers' firewalls.
+
+## Make the plan
+
+Tick the servers you are leaving, for example every server at your old provider. The rest become the destination.
+Choose **Make the plan**.
+
+The plan shows eight steps. Steps that have nothing to do are already ticked. A step that needs something from you,
+such as a destination or a DNS change, says so in amber.
+
+| Step | What happens |
+| --- | --- |
+| **New servers connected** | Waits until at least one new server is ready and its agent is connected. |
+| **Apps without data move** | The old servers stop taking new replicas. Each app restarts on the new servers, one app at a time. The new replica starts before the old one stops, so even an app with 1 replica stays up. |
+| **Services with data move** | Databases and other services that keep data move [with their data](/services/move), one at a time. Each shows its size and about how long it stops. Pick a destination for each; Zwarm suggests one. |
+| **New servers become managers** | New servers take the manager role, up to 3 (1 if you have fewer than 3 new servers), one at a time. |
+| **Zwarm moves** | If Zwarm runs on an old server, it moves itself. See [Zwarm itself](#zwarm-itself). |
+| **The entry point moves** | With [DNZ Proxy](/access/proxy), enter the public IP of each new server and choose **Save IPs**. The proxy starts there too, and its manager moves with its data. Your own proxy moves like any other app. |
+| **DNS points to the new servers** | Domains in a Cloudflare zone change by themselves. For the others, change the DNS yourself, use **Check DNS** to see where each one points now, then tick **I've changed the DNS**. |
+| **Old servers leave** | The old IPs are taken out of the entry point. With Cloudflare, visitors get 5 minutes to switch first. Then the old servers [leave the swarm](/servers/overview#remove-a-server) one at a time, workers first. |
+
+Choose **Start**. If an app won't fit on the new servers, the step stops and names it: add room, or change its
+[placement](/services/placement), then choose **Continue**.
+
+## Pause and continue
+
+**Pause** stops after the service being moved. A move with data always finishes first. **Continue** picks up where it
+stopped, also after Zwarm restarts.
+
+**Cancel the plan** stops for good. What already moved stays on the new servers, and the old servers take replicas
+again.
+
+## Managers
+
+The **Managers** box shows how many managers are connected and how many may disconnect before the swarm can no longer
+be changed. Zwarm checks this before every manager change and before an old server leaves. If the swarm has lost its
+majority, it waits until you bring the disconnected managers back.
+
+The box also compares the memory used on the old servers with what is free on the new ones.
+
+## Zwarm itself
+
+When Zwarm runs on an old server, it copies its data to a new server and starts there. The page says **Zwarm is
+moving…** and reconnects by itself after about a minute.
+
+The data on the old server is not changed. If anything goes wrong, Zwarm starts again on the old server as before,
+and the step says so. Either way it is written in **Users → Activity**.
+
+If you open Zwarm through an old server's address, the page warns you. Use a new server's address or Zwarm's domain
+afterwards.
+
+## Agents
+
+Server agents connect to the address Zwarm had when they were installed. If that is an old server, the last step
+says **Reconnect the agents**. Enter a Zwarm address that still works after the old servers leave, such as its
+domain, and choose **Reconnect**.
+
+<Note>
+  Every step is written in **Users → Activity**, together with each service that moved and each server that left.
+</Note>
