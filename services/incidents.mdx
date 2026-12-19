@@ -1,0 +1,66 @@
+---
+title: "Incidents"
+description: "When a service stops, a domain can't be opened or a server disconnects, Zwarm writes down what happened, in order, until it recovers."
+---
+
+An incident is one outage, from the moment something broke until it works again. Zwarm opens it by itself when:
+
+- a service stops,
+- a domain [can't be opened](/access/domains#is-the-domain-open-for-visitors), or
+- a server [disconnects](/servers/overview#if-a-server-disconnects).
+
+Problems with one cause become one incident. When a server disconnects and five services on it stop, you get one
+incident, not six.
+
+## Where you see them
+
+- **Logs → Incidents** lists every incident from the last 90 days, newest first. Ones still going on are red.
+- **The service page** shows its last few outages on the right, when it had any in the last 30 days. **All** opens
+  the list for that service only.
+- **Notifications** about a service that stopped, a domain that can't be opened or a server that disconnected link
+  to the incident, and so does the message when it recovers.
+
+## What the timeline shows
+
+Each incident has a timeline, with times. It starts with what happened in the 24 hours before:
+
+- **Changes and who made them,** from Activity: edits, releases, restarts, a version going back, domain and port
+  changes, a Zwarm update, firewall changes.
+- **Changes made outside Zwarm,** and settings Docker rolled back after a failed update, from
+  [Settings history](/services/history). If a service had no change in those 24 hours, its last change is shown
+  anyway, with who made it.
+- **Automatic replicas** going up or down, from [Automatic replicas](/services/autoscale).
+- **The step before start,** and whether it finished or failed, from [Step before start](/services/before-start).
+- **Outside services** the app uses that stopped answering or got slow.
+
+Then the outage itself:
+
+- **The service that stopped,** on which server, with the cause and the log lines from
+  [Why it stopped](/services/why-it-stopped), and the domain checks at that moment.
+- **The domain that couldn't be opened,** and why: not in DNS, HTTPS problem, no answer, or an error code.
+- **The server that disconnected,** and which services moved to other servers for now or were held back.
+- **Anything during the outage:** updates that failed or went through, a server running out of disk, RAM or CPU,
+  and what people did to fix it.
+- **Recovery:** when each problem was gone, and how long the outage lasted.
+
+While an incident is still going on, the page refreshes by itself.
+
+## Notes and sharing
+
+Write down the **Cause** and the **Follow-up** next to the timeline, then choose **Save notes**. The notes show who
+wrote them and when.
+
+**Copy timeline** copies the whole incident as plain text, with times, the services and servers involved, the
+timeline and your notes, ready to paste into a chat or a report.
+
+## Who can see what
+
+- **Owners and Admins** see every incident.
+- **App managers and Viewers** see incidents that touch a service they may see, and only the parts about those
+  services. Changes to other services and Zwarm-wide changes are left out.
+- Anyone who isn't a Viewer can write notes.
+
+## How long they are kept
+
+Recovered incidents are kept for 90 days, at most the last 300. An incident that is still going on is never removed.
+If the same problem comes back within 10 minutes of recovering, it goes into the same incident.

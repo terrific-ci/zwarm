@@ -55,6 +55,9 @@ For a service that stopped or an update that failed, the message includes [the c
 Zwarm knows it. Log lines, variable names and addresses are never sent. When several services stop at once, the
 merged message lists only their names.
 
+Messages about a service that stopped, a domain that can't be opened or a server that disconnected link to its
+[incident](/services/incidents), with the whole timeline. So does the message when it is back to normal.
+
 ## Keep it quiet
 
 - **Merge repeated messages.** One problem, one message. On by default.

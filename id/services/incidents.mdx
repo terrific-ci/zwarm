@@ -1,0 +1,68 @@
+---
+title: "Insiden"
+description: "Saat service berhenti, domain tidak bisa dibuka, atau server terputus, Zwarm mencatat urutan kejadiannya sampai pulih."
+---
+
+Insiden adalah satu gangguan, dari saat ada yang rusak sampai berjalan lagi. Zwarm membukanya sendiri saat:
+
+- sebuah service berhenti,
+- sebuah domain [tidak bisa dibuka](/id/access/domains#apakah-domainnya-terbuka-untuk-pengunjung), atau
+- sebuah server [terputus](/id/servers/overview#kalau-server-terputus).
+
+Masalah yang satu sebab menjadi satu insiden. Kalau server terputus dan lima service di atasnya berhenti, yang muncul
+satu insiden, bukan enam.
+
+## Di mana melihatnya
+
+- **Log → Insiden** mendaftar semua insiden 90 hari terakhir, yang terbaru di atas. Yang masih berlangsung berwarna
+  merah.
+- **Halaman service** menampilkan beberapa gangguan terakhirnya di sebelah kanan, kalau ada dalam 30 hari terakhir.
+  **Semua** membuka daftarnya untuk service itu saja.
+- **Notifikasi** tentang service yang berhenti, domain yang tidak bisa dibuka, atau server yang terputus menautkan ke
+  insidennya, begitu juga pesan saat pulih.
+
+## Isi kronologi
+
+Setiap insiden punya kronologi, lengkap dengan jamnya. Diawali yang terjadi dalam 24 jam sebelumnya:
+
+- **Perubahan dan siapa yang membuatnya,** dari Aktivitas: pengaturan yang diubah, rilis, mulai ulang, versi yang
+  dikembalikan, perubahan domain dan port, update Zwarm, perubahan firewall.
+- **Perubahan dari luar Zwarm,** dan pengaturan yang dikembalikan Docker setelah update gagal, dari
+  [Riwayat pengaturan](/id/services/history). Kalau sebuah service tidak berubah dalam 24 jam itu, perubahan
+  terakhirnya tetap ditampilkan, dengan siapa yang membuatnya.
+- **Replika otomatis** yang naik atau turun, dari [Replika otomatis](/id/services/autoscale).
+- **Langkah sebelum mulai,** dan apakah selesai atau gagal, dari [Langkah sebelum mulai](/id/services/before-start).
+- **Layanan luar** yang dipakai app dan tidak menjawab atau melambat.
+
+Lalu gangguannya sendiri:
+
+- **Service yang berhenti,** di server mana, dengan sebab dan baris log dari
+  [Kenapa berhenti](/id/services/why-it-stopped), serta hasil Cek domain saat itu.
+- **Domain yang tidak bisa dibuka,** dan sebabnya: tidak ada di DNS, HTTPS bermasalah, tidak menjawab, atau kode
+  galat.
+- **Server yang terputus,** dan service mana yang pindah sementara ke server lain atau tertahan.
+- **Yang terjadi selama gangguan:** update yang gagal atau berhasil, server yang kehabisan disk, RAM, atau CPU, dan
+  yang dikerjakan orang untuk memperbaikinya.
+- **Pulih:** kapan tiap masalah selesai, dan berapa lama gangguannya.
+
+Selama insiden masih berlangsung, halamannya diperbarui sendiri.
+
+## Catatan dan berbagi
+
+Tulis **Penyebab** dan **Tindak lanjut** di sebelah kronologi, lalu pilih **Simpan catatan**. Catatannya menyebut
+siapa yang menulis dan kapan.
+
+**Salin kronologi** menyalin seluruh insiden sebagai teks biasa, dengan jam, service dan server yang terlibat,
+kronologi, dan catatanmu, siap ditempel ke chat atau laporan.
+
+## Siapa melihat apa
+
+- **Pemilik dan Admin** melihat semua insiden.
+- **Pengelola app dan Pelihat** melihat insiden yang mengenai service yang boleh mereka lihat, dan hanya bagian
+  tentang service itu. Perubahan pada service lain dan perubahan untuk seluruh Zwarm tidak ditampilkan.
+- Siapa pun selain Pelihat bisa menulis catatan.
+
+## Berapa lama disimpan
+
+Insiden yang sudah pulih disimpan 90 hari, paling banyak 300 yang terakhir. Insiden yang masih berlangsung tidak
+pernah dibuang. Kalau masalah yang sama kambuh dalam 10 menit setelah pulih, masalah itu masuk ke insiden yang sama.

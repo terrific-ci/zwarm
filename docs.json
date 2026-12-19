@@ -92,7 +92,8 @@
                   "services/scheduled-tasks",
                   "services/before-start",
                   "services/logs",
-                  "services/why-it-stopped"
+                  "services/why-it-stopped",
+                  "services/incidents"
                 ]
               },
               {
@@ -226,7 +227,8 @@
                   "id/services/scheduled-tasks",
                   "id/services/before-start",
                   "id/services/logs",
-                  "id/services/why-it-stopped"
+                  "id/services/why-it-stopped",
+                  "id/services/incidents"
                 ]
               },
               {
