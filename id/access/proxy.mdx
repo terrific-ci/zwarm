@@ -34,6 +34,37 @@ proxy**, dan bisa diganti kapan saja.
 Zwarm memasang DNZ Proxy di server yang kamu pilih, tanpa server DNS yang juga dimiliki DNZ. Replika yang
 bertambah atau berkurang diikuti otomatis.
 
+### Domain pindah sendiri
+
+Kalau semua server yang menerima pengunjung terputus, Zwarm bisa mengarahkan domain ke server cadangan, lalu
+mengembalikannya setelah salah satu server pintu masuk tersambung lagi. Ini perlu token Cloudflare, karena Zwarm
+mengubah catatan DNS-nya. Fitur ini mati sampai kamu menyalakannya.
+
+<Steps>
+  <Step title="Buka Atur proxy">
+    Di **Domain & SSL**, pilih **Atur proxy**. **Domain pindah sendiri** ada di bagian bawah halaman itu.
+  </Step>
+  <Step title="Pilih server cadangan">
+    Centang satu atau beberapa server yang sekarang tidak menerima pengunjung, lalu periksa IP publiknya. DNZ Proxy
+    ikut berjalan di sana supaya siap, tetapi pengunjung baru diarahkan ke sana saat pindah.
+  </Step>
+  <Step title="Nyalakan">
+    Nyalakan **Pindahkan saat server pintu masuk terputus**.
+  </Step>
+</Steps>
+
+Domain pindah setelah semua server pintu masuk terputus selama 90 detik, dan kembali setelah salah satunya
+tersambung lagi selama 5 menit. Selama pindah, **Domain & SSL** menyebut di mana domainnya sekarang.
+
+Setiap perpindahan dicatat di Aktivitas, ditambahkan ke [insiden](/id/services/incidents) server yang terputus, dan
+dikirim ke [kanal](/id/notifications/channels) bersama kabar tentang server. Kepulangannya dikirim lewat
+**Kembali normal**.
+
+<Note>
+  Hanya domain yang DNS-nya ditulis Zwarm di Cloudflare yang ikut pindah. Kalau kamu [memakai DNZ yang sudah
+  ada](#pakai-dnz-yang-sudah-ada), pastikan DNZ itu juga berjalan di server cadangan.
+</Note>
+
 ### Pakai DNZ yang sudah ada
 
 Pilih **Pakai yang sudah ada**, pilih service-nya, lalu isi username dan password superadmin DNZ.
@@ -61,7 +92,8 @@ Siapkan proxy kamu dulu. Setelah pindah:
 - Database yang dibuka lewat domain tidak bisa lagi dihubungi dengan cara itu.
 - [Halaman perawatan](/id/access/visitor-pages) yang sedang tampil berakhir, dan proxy kamu yang menentukan apa yang
   dilihat pengunjung.
-- Catatan DNS buatan Zwarm di Cloudflare dihapus.
+- Catatan DNS buatan Zwarm di Cloudflare dihapus, dan [domain tidak lagi pindah
+  sendiri](#domain-pindah-sendiri).
 - DNZ Proxy yang dipasang Zwarm dilepas. DNZ yang sudah kamu punya sebelumnya tetap berjalan, tanpa domain yang
   ditambahkan Zwarm.
 

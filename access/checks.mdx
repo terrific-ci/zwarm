@@ -1,0 +1,52 @@
+---
+title: "Expiry and email"
+description: "Get warned before a domain registration or a certificate ends, and check the DNS records your email needs."
+---
+
+**Domain & SSL → Checks** looks after two things around your domains that are easy to forget: when they end, and
+whether email sent in their name is trusted. This needs [DNZ Proxy](/access/proxy) and the Owner or Admin role.
+
+## Expiry
+
+Zwarm checks when each domain's registration ends once a day, from the registry's public RDAP record. It also
+opens each address over HTTPS twice a day to read the certificate, for certificates that aren't in DNZ Proxy.
+Certificates in DNZ Proxy are under [Certificates](/access/certificates) and warned about from there.
+
+| What | Warned |
+| --- | --- |
+| Domain registration | 30 days before it ends |
+| Certificate outside DNZ Proxy | 14 days before it ends |
+
+The warning shows on **Domain & SSL** and goes to your [channels](/notifications/channels) with the certificate
+events. Once it's renewed, channels with **Back to normal** on get one more message. **Check now** checks
+everything again right away.
+
+<Note>
+  Some domain endings have no RDAP, and some registries don't share the end date. The row then says so, and you
+  check the date with your registrar.
+</Note>
+
+## Email DNS
+
+For each domain, Zwarm reads four DNS records and says what to fix:
+
+| Record | What it's for |
+| --- | --- |
+| Mail servers (MX) | Where email for the domain is delivered. A domain without it doesn't receive email. |
+| Allowed senders (SPF) | Which servers may send email in the domain's name. |
+| Email signature (DKIM) | Proves an email really came from you. Zwarm tries the selectors common providers use. |
+| Rule for fake email (DMARC) | What receivers do with email that fails the checks above. |
+
+When something is missing or wrong, the domain shows the TXT record to add or change, with its name and value
+ready to copy. A domain without mail servers gets records that turn away all email sent in its name.
+
+If your provider uses another DKIM selector, type it under **DKIM selector** and choose **Check this selector**.
+Zwarm remembers it for that domain.
+
+### Add DMARC through Cloudflare
+
+When the domain is on your Cloudflare account and has no DMARC record, choose **Add through Cloudflare**. Zwarm
+adds `v=DMARC1; p=none`, which only watches, so no email is turned away because of it. Once you know your own
+email passes, raise it to `p=quarantine` or `p=reject`. Zwarm never changes a DMARC record that's already there.
+
+The results are kept for 10 minutes. **Check again** reads the records anew.

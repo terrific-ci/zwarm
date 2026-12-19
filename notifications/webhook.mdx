@@ -44,6 +44,8 @@ Use `event` and `target` in your code. The text can change between versions.
 | `service.spike` | A service's CPU, traffic or errors are far from usual. `target` is the service and the measure, such as `shop_api:cpu`, `shop_api:traffic` or `shop_api:errors`. |
 | `service.yield`, `service.yield-back`, `service.yield-quota` | A service was cut back or paused to [make room](/services/priority) for an important one, is back to normal, or stays smaller because its project limit is used up |
 | `cert.failed` | A certificate fails to renew |
+| `domain.moved` | Every entry server is down and DNS now points to a [backup server](/access/proxy#domains-move-on-their-own). `target` is `dns`. |
+| `domain.expiring` | A [domain registration or a certificate](/access/checks#expiry) is about to expire. `target` is the domain, or `cert:` and the name for a certificate. |
 | `security.issue` | A security problem was found |
 | `patch.available` | A patch is available |
 | `version.ending` | A version's support ends within 90 days, or has ended. Sent once per version. |

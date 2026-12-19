@@ -1,6 +1,6 @@
 ---
 title: "Domains and ports"
-description: "Connect a domain to a service, share it between services by path, and add HTTPS, caching, attack filtering, a request limit, a password or a maintenance page."
+description: "Connect a domain to a service, share it between services by path, see its visitors, and add HTTPS, caching, attack filtering, a request limit, a password or a maintenance page."
 ---
 
 **Domain & SSL** lists every domain, where it goes, and whether its DNS and certificate are ready.
@@ -65,6 +65,31 @@ addresses refused most.
   sees the visitor's own address.
 </Note>
 
+### Under attack
+
+When many domains are hit at once, **Under attack** at the top of **Domain & SSL** tightens all of them in one go.
+This needs the Owner or Admin role.
+
+<Steps>
+  <Step title="Choose a limit">
+    How many requests one visitor may make per minute: 30, 60, 120 or 300. Domains with a stricter limit keep theirs.
+  </Step>
+  <Step title="Choose when it ends">
+    From 30 minutes to 24 hours.
+  </Step>
+  <Step title="Hold back the busiest addresses">
+    Zwarm lists the addresses that made the most requests in the last 15 minutes. Those over the new limit are ticked.
+    Your own address, private addresses and the swarm's servers are never held back.
+  </Step>
+</Steps>
+
+Choose **Turn on**. A notice shows until when it lasts. When the time is up, or when you choose **Turn off now**,
+every domain gets back the limit it had, and the held addresses are let go. A domain whose limit you changed in
+the meantime keeps your change. Turning it on and off is written to Activity.
+
+Redirect-only domains, Zwarm's own domain and [routes made outside Zwarm](#routes-made-outside-zwarm) are left
+alone.
+
 ### Routes made outside Zwarm
 
 A domain whose route was made directly in DNZ, and that Zwarm took in for an
@@ -74,6 +99,21 @@ changes or deletes it, so these options don't show for it. Change them in DNZ it
 If you delete the route in DNZ, the mark goes away and Zwarm makes its own route for the domain.
 
 A domain made outside Zwarm can't be shared by path from Zwarm. **Add a path** is refused for it.
+
+## Visitors
+
+Choosing a domain shows its visitors for the last 24 hours, 7 days or 30 days, from DNZ Proxy:
+
+- How many requests, and how that compares with the period before.
+- Requests over time, with app errors in red.
+- How many worked, were redirected, were refused or not found, or ended in an app error.
+- The slowest pages, among those opened at least 5 times.
+- The countries visitors came from.
+- On a [shared domain](#share-a-domain-between-services), how many requests each path got. When DNZ only reports
+  the busiest pages, the counts say so.
+
+Zwarm doesn't keep these numbers. They're read from DNZ Proxy each time you look. If no DNZ Proxy server answers,
+the domain says the numbers couldn't be read instead of showing zero.
 
 ## Share a domain between services
 

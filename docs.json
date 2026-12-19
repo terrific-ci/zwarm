@@ -131,6 +131,7 @@
                   "access/domains",
                   "access/visitor-pages",
                   "access/certificates",
+                  "access/checks",
                   "access/networks",
                   "access/outside-services"
                 ]
@@ -275,6 +276,7 @@
                   "id/access/domains",
                   "id/access/visitor-pages",
                   "id/access/certificates",
+                  "id/access/checks",
                   "id/access/networks",
                   "id/access/outside-services"
                 ]

@@ -44,6 +44,8 @@ Pakai `event` dan `target` di kode kamu. Teksnya bisa berubah antar versi.
 | `service.spike` | CPU, trafik, atau error sebuah service jauh dari biasanya. `target` berisi service dan ukurannya, misalnya `shop_api:cpu`, `shop_api:traffic`, atau `shop_api:errors`. |
 | `service.yield`, `service.yield-back`, `service.yield-quota` | Service dikurangi atau dihentikan untuk [memberi tempat](/id/services/priority) ke service penting, sudah kembali seperti semula, atau tetap lebih kecil karena batas proyeknya terpakai |
 | `cert.failed` | Sertifikat gagal diperpanjang |
+| `domain.moved` | Semua server pintu masuk terputus dan DNS kini mengarah ke [server cadangan](/id/access/proxy#domain-pindah-sendiri). `target` berisi `dns`. |
+| `domain.expiring` | [Pendaftaran domain atau sertifikat](/id/access/checks#masa-berlaku) hampir berakhir. `target` berisi domainnya, atau `cert:` dan namanya untuk sertifikat. |
 | `security.issue` | Ada masalah keamanan |
 | `patch.available` | Patch tersedia |
 | `version.ending` | Dukungan sebuah versi habis dalam 90 hari, atau sudah habis. Dikirim sekali per versi. |

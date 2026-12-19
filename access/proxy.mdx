@@ -35,6 +35,37 @@ under **Domain & SSL → Proxy settings**, and switch any time.
 Zwarm installs DNZ Proxy on the servers you chose, without the DNS server that DNZ can also run. New and
 removed replicas are followed automatically.
 
+### Domains move on their own
+
+If every server that receives visitors goes down, Zwarm can point your domains at a backup server instead, and
+point them back once one of the entry servers is up again. This needs a Cloudflare token, because Zwarm changes
+the DNS records. It is off until you turn it on.
+
+<Steps>
+  <Step title="Open Proxy settings">
+    In **Domain & SSL**, choose **Proxy settings**. **Domains move on their own** is further down that page.
+  </Step>
+  <Step title="Pick backup servers">
+    Tick one or more servers that don't receive visitors now, and check their public IPs. DNZ Proxy also runs on
+    them, so they're ready, but visitors are only sent there during a move.
+  </Step>
+  <Step title="Turn it on">
+    Turn on **Move when the entry servers go down**.
+  </Step>
+</Steps>
+
+Domains move once every entry server has been down for 90 seconds, and move back once one of them has been
+connected again for 5 minutes. While they're moved, **Domain & SSL** says where they are.
+
+Each move is written to Activity, added to the [incident](/services/incidents) of the server that went down, and
+sent to your [channels](/notifications/channels) with the events for servers. A move back is sent with
+**Back to normal**.
+
+<Note>
+  Only domains whose DNS Zwarm writes on Cloudflare move. If you [use a DNZ you already
+  have](#use-a-dnz-you-already-have), make sure it also runs on the backup servers.
+</Note>
+
 ### Use a DNZ you already have
 
 Choose **Use an existing one**, pick its service, and enter the username and password of a DNZ superadmin.
@@ -61,7 +92,8 @@ Get your proxy ready first. When you switch:
 - Domains stop going through DNZ Proxy.
 - Databases opened through a domain can't be reached that way anymore.
 - [Maintenance pages](/access/visitor-pages) that are on stop, and your own proxy decides what visitors see.
-- DNS records that Zwarm made on Cloudflare are deleted.
+- DNS records that Zwarm made on Cloudflare are deleted, and [domains no longer move on their
+  own](#domains-move-on-their-own).
 - The DNZ Proxy that Zwarm installed is removed. A DNZ you already had keeps running, without the domains
   Zwarm added.
 

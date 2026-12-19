@@ -1,6 +1,6 @@
 ---
 title: "Domain dan port"
-description: "Sambungkan domain ke service, bagi satu domain ke beberapa service lewat path, dan tambahkan HTTPS, cache, penyaring serangan, batas permintaan, password, atau halaman perawatan."
+description: "Sambungkan domain ke service, bagi satu domain ke beberapa service lewat path, lihat pengunjungnya, dan tambahkan HTTPS, cache, penyaring serangan, batas permintaan, password, atau halaman perawatan."
 ---
 
 **Domain & SSL** menampilkan semua domain, tujuannya, dan apakah DNS serta sertifikatnya sudah siap.
@@ -65,6 +65,33 @@ dan alamat yang paling sering ditolak.
   melihat alamat pengunjung sendiri.
 </Note>
 
+### Mode serangan
+
+Saat banyak domain diserbu sekaligus, **Mode serangan** di atas **Domain & SSL** memperketat semuanya dalam satu
+langkah. Ini perlu role Pemilik atau Admin.
+
+<Steps>
+  <Step title="Pilih batas">
+    Berapa permintaan per menit untuk satu pengunjung: 30, 60, 120, atau 300. Domain yang batasnya sudah lebih
+    ketat tidak diubah.
+  </Step>
+  <Step title="Pilih kapan berakhir">
+    Dari 30 menit sampai 24 jam.
+  </Step>
+  <Step title="Tahan alamat paling ramai">
+    Zwarm menampilkan alamat yang paling banyak meminta dalam 15 menit terakhir. Yang melewati batas baru sudah
+    dicentang. Alamatmu sendiri, alamat privat, dan server swarm tidak pernah ditahan.
+  </Step>
+</Steps>
+
+Pilih **Nyalakan**. Sebuah pemberitahuan menyebut sampai kapan mode ini berlaku. Saat waktunya habis, atau saat kamu
+memilih **Matikan sekarang**, setiap domain mendapat kembali batasnya yang semula dan alamat yang ditahan
+dilepas. Domain yang batasnya kamu ubah selama itu tetap memakai ubahanmu. Menyalakan dan mematikannya dicatat di
+Aktivitas.
+
+Domain yang hanya mengalihkan, domain Zwarm sendiri, dan [rute yang dibuat di luar
+Zwarm](#rute-yang-dibuat-di-luar-zwarm) tidak disentuh.
+
 ### Rute yang dibuat di luar Zwarm
 
 Domain yang rutenya dibuat langsung di DNZ, lalu diambil Zwarm untuk [service yang diimpor](/id/services/import#domain-dari-dnz-proxy),
@@ -74,6 +101,21 @@ atas tidak tampil untuknya. Ubah langsung di DNZ.
 Kalau rutenya dihapus di DNZ, tandanya hilang dan Zwarm membuat rutenya sendiri untuk domain itu.
 
 Domain yang dibuat di luar Zwarm tidak bisa dibagi per path dari Zwarm. **Tambah path** ditolak untuknya.
+
+## Pengunjung
+
+Memilih domain menampilkan pengunjungnya selama 24 jam, 7 hari, atau 30 hari terakhir, dari DNZ Proxy:
+
+- Berapa permintaan, dan bandingannya dengan rentang sebelumnya.
+- Permintaan dari waktu ke waktu, dengan error dari app berwarna merah.
+- Berapa yang berhasil, dialihkan, ditolak atau tidak ada, dan yang berakhir dengan error dari app.
+- Halaman paling lambat, di antara yang dibuka minimal 5 kali.
+- Negara asal pengunjung.
+- Di [domain yang dibagi](#bagi-satu-domain-ke-beberapa-service), berapa permintaan tiap path. Kalau DNZ hanya
+  melaporkan halaman yang paling ramai, angkanya menyebut hal itu.
+
+Zwarm tidak menyimpan angka ini. Angkanya dibaca dari DNZ Proxy setiap kali kamu membukanya. Kalau tidak ada server
+DNZ Proxy yang menjawab, domain menyebut angkanya belum terbaca, bukan nol.
 
 ## Bagi satu domain ke beberapa service
 

@@ -1,0 +1,53 @@
+---
+title: "Masa berlaku dan email"
+description: "Dapat peringatan sebelum pendaftaran domain atau sertifikat berakhir, dan periksa catatan DNS yang dibutuhkan email."
+---
+
+**Domain & SSL → Cek** menjaga dua hal di sekitar domain yang mudah terlupa: kapan berakhir, dan apakah email atas
+nama domain itu dipercaya. Ini perlu [DNZ Proxy](/id/access/proxy) dan role Pemilik atau Admin.
+
+## Masa berlaku
+
+Zwarm mengecek kapan pendaftaran tiap domain berakhir sehari sekali, dari catatan RDAP publik tempat
+pendaftarannya. Zwarm juga membuka tiap alamat lewat HTTPS dua kali sehari untuk membaca sertifikatnya, untuk
+sertifikat yang tidak ada di DNZ Proxy. Sertifikat di DNZ Proxy ada di [Sertifikat](/id/access/certificates) dan
+diperingatkan dari sana.
+
+| Apa | Diperingatkan |
+| --- | --- |
+| Pendaftaran domain | 30 hari sebelum berakhir |
+| Sertifikat di luar DNZ Proxy | 14 hari sebelum berakhir |
+
+Peringatannya tampil di **Domain & SSL** dan dikirim ke [kanal](/id/notifications/channels) bersama kabar tentang
+sertifikat. Setelah diperpanjang, kanal yang memilih **Kembali normal** mendapat satu kabar lagi. **Cek sekarang**
+mengecek semuanya lagi saat itu juga.
+
+<Note>
+  Sebagian akhiran domain tidak punya RDAP, dan sebagian tempat pendaftaran tidak menyebut tanggal berakhirnya.
+  Barisnya lalu menyebut hal itu, dan kamu mengecek tanggalnya di tempat kamu mendaftarkan domain.
+</Note>
+
+## DNS email
+
+Untuk tiap domain, Zwarm membaca empat catatan DNS dan menyebut apa yang perlu dibereskan:
+
+| Catatan | Gunanya |
+| --- | --- |
+| Penerima email (MX) | Ke mana email untuk domain ini dikirim. Domain tanpa catatan ini tidak menerima email. |
+| Pengirim yang diizinkan (SPF) | Server mana yang boleh mengirim email atas nama domain ini. |
+| Tanda tangan email (DKIM) | Membuktikan email benar-benar dari kamu. Zwarm mencoba selector yang umum dipakai penyedia email. |
+| Aturan untuk email palsu (DMARC) | Apa yang dilakukan penerima terhadap email yang gagal di pemeriksaan di atas. |
+
+Kalau ada yang belum ada atau keliru, domain menampilkan catatan TXT yang perlu ditambah atau diganti, dengan nama
+dan isinya siap disalin. Domain tanpa penerima email mendapat catatan yang menolak semua email atas namanya.
+
+Kalau penyedia emailmu memakai selector DKIM lain, ketik di **Selector DKIM** lalu pilih **Cek selector ini**. Zwarm
+mengingatnya untuk domain itu.
+
+### Tambahkan DMARC lewat Cloudflare
+
+Kalau domainnya ada di akun Cloudflare-mu dan belum punya DMARC, pilih **Tambahkan lewat Cloudflare**. Zwarm
+menambahkan `v=DMARC1; p=none`, yang hanya memantau, jadi tidak ada email yang ditolak karenanya. Setelah emailmu
+sendiri terbukti lolos, naikkan ke `p=quarantine` atau `p=reject`. Zwarm tidak pernah mengubah DMARC yang sudah ada.
+
+Hasilnya disimpan 10 menit. **Cek lagi** membaca catatannya dari awal.

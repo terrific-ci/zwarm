@@ -33,7 +33,7 @@ per satu di tabel.
 | Kejadian | Dikirim saat |
 | --- | --- |
 | Service gagal atau berhenti | Belum pulih setelah 20 detik, atau terus dimulai ulang |
-| Server terputus | Belum kembali setelah 20 detik. Pesannya menyebut service yang pindah sementara dan yang tertahan. |
+| Server terputus | Belum kembali setelah 20 detik. Pesannya menyebut service yang pindah sementara dan yang tertahan. Juga saat domain [pindah ke server cadangan](/id/access/proxy#domain-pindah-sendiri), dan saat kembali. |
 | Domain tidak bisa dibuka | Dua pengecekan berturut-turut gagal. Lihat [cara domain dicek](/id/access/domains#apakah-domainnya-terbuka-untuk-pengunjung). Juga untuk [halaman yang wajib jalan](/id/releases/checks#halaman-yang-wajib-jalan). |
 | Perawatan lupa dimatikan | [Perawatan](/id/access/visitor-pages) tanpa waktu selesai sudah 2 jam, lalu tiap hari. Kalau ada waktunya: 10 menit sebelum dibuka lagi. |
 | Update gagal | Termasuk saat service [memburuk setelah rilis](/id/releases/checks#cek-setelah-rilis), satu langkah [rilis berurutan](/id/releases/planned) gagal, [langkah sebelum mulai](/id/services/before-start) gagal, token git ditolak atau hampir habis, registry menolak login Zwarm atau token-nya hampir habis, [image versi baru jauh lebih besar atau lebih lambat siap](/id/releases/image-checks), service tidak jadi pindah, atau [naik versi database](/id/data/upgrade) gagal |
@@ -43,15 +43,15 @@ per satu di tabel.
 | Layanan luar mati atau lambat | Dua cek berturut-turut gagal, atau tiga kali lambat. Lihat [layanan luar](/id/access/outside-services). |
 | RAM, CPU, atau disk hampir penuh | CPU atau RAM di atas 90% selama 5 menit, atau disk di atas 90%. Juga saat service [mengalah](/id/services/priority) untuk service penting, dan saat kembali. |
 | Lonjakan tidak biasa | CPU, trafik, atau error sebuah service [jauh dari biasanya](#lonjakan-tidak-biasa) selama 10 menit |
-| Sertifikat gagal diperpanjang | Termasuk 14 hari sebelum sertifikat unggahan berakhir |
+| Sertifikat gagal diperpanjang | Termasuk 14 hari sebelum sertifikat unggahan berakhir, 30 hari sebelum [pendaftaran domain berakhir](/id/access/checks#masa-berlaku), dan 14 hari sebelum sertifikat di luar DNZ Proxy berakhir |
 | Masalah keamanan | Pemeriksaan tiap jam menemukan hal baru |
 | Kembali normal | Masalahnya sudah selesai |
 | Update berhasil | Versi baru sudah berjalan, semua service di [rilis berurutan](/id/releases/planned) selesai, service kembali setelah memburuk, atau [naik versi database](/id/data/upgrade) siap pindah atau selesai |
 | Patch tersedia | Ada versi lebih baru dari yang kamu pakai, atau dukungan versinya habis dalam 90 hari atau sudah habis. Lihat [Naik versi database](/id/data/upgrade). |
 | Ringkasan mingguan | Seminggu sekali, pada hari dan jam yang kamu pilih. Lihat [Ringkasan mingguan](#ringkasan-mingguan). |
 
-**Hanya darurat** mengirim service yang berhenti, server yang terputus, domain yang tidak bisa dibuka, dan masalah
-keamanan tingkat darurat.
+**Hanya darurat** mengirim service yang berhenti, server yang terputus, domain yang tidak bisa dibuka atau yang
+pindah ke server cadangan, dan masalah keamanan tingkat darurat.
 
 Untuk service yang berhenti atau update yang gagal, pesannya memuat [sebabnya](/id/services/why-it-stopped) kalau
 Zwarm mengenalinya. Baris log, nama variable, dan alamat tidak pernah dikirim. Kalau beberapa service
