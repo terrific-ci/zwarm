@@ -82,10 +82,9 @@ makes one first.
 While it installs, the window shows each step, the one that is running, and how long it has taken so far. You
 can close it. The install keeps going, and Zwarm tells you when it's done.
 
-<Warning>
-  A new major version of PostgreSQL can't read the old data. Zwarm doesn't install it directly. Install
-  the new version as a new service, then move the data over.
-</Warning>
+A new major version, such as PostgreSQL 15 to 17, can't read the old data, so Zwarm doesn't install it as a patch.
+For PostgreSQL, MySQL and MariaDB, choose **Upgrade to …** to [copy the data to the new version](/data/upgrade).
+The service shows when its version's support ends soon or has ended, and which version to move to.
 
 ## Restart
 

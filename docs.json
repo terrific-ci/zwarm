@@ -109,7 +109,8 @@
                 "group": "Database backups",
                 "pages": [
                   "data/backups",
-                  "data/restore"
+                  "data/restore",
+                  "data/upgrade"
                 ]
               },
               {
@@ -248,7 +249,8 @@
                 "group": "Cadangan database",
                 "pages": [
                   "id/data/backups",
-                  "id/data/restore"
+                  "id/data/restore",
+                  "id/data/upgrade"
                 ]
               },
               {

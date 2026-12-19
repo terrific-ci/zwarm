@@ -1,0 +1,86 @@
+---
+title: "Naik versi database"
+description: "Pindahkan PostgreSQL, MySQL, atau MariaDB ke versi mayor baru: cadangan, percobaan salinan, berhenti sebentar, dan jalan kembali."
+---
+
+Versi mayor baru, misalnya PostgreSQL 15 ke 17, tidak bisa langsung dipasang di atas data lama. Zwarm menyalin
+datanya ke versi baru, memeriksanya, dan bertanya dulu sebelum database berhenti sebentar. Data lama tidak diubah,
+jadi kamu bisa kembali.
+
+Bisa untuk service PostgreSQL, MySQL, dan MariaDB yang diurus Zwarm, dengan 1 replika dan datanya di volume
+bernama. Hanya Pemilik dan Admin yang bisa memulainya.
+
+## Kapan Zwarm menyarankannya
+
+Kartu **Versi dan patch** di halaman tiap service menunjukkan sampai kapan versinya didukung, menurut
+[endoflife.date](https://endoflife.date):
+
+| Yang terlihat | Artinya |
+| --- | --- |
+| **Berakhir …** di kartu service | Dukungannya habis dalam 6 bulan. |
+| **Versi 15 segera tidak didukung** | Dukungannya habis dalam 6 bulan. Zwarm menyarankan versi yang lebih baru. |
+| **Versi 13 sudah tidak didukung** | Tidak ada perbaikan keamanan lagi. |
+| **Naik ke PostgreSQL 17** | Ada versi lebih baru yang masih didukung. Tombol ini membuka naik versi. |
+
+Zwarm menyarankan versi terbaru yang berdukungan jangka panjang kalau versi kamu juga begitu, selain itu versi
+terbaru. [Dasbor](/id/services/dashboard) mencantumkan service ini di **Patch tersedia**, dan
+[ringkasan mingguan](/id/notifications/channels#ringkasan-mingguan) menyebutnya. Kanal dengan **Patch tersedia** mendapat
+satu pesan 90 hari sebelum dukungannya habis, atau begitu Zwarm melihat dukungannya sudah habis.
+
+## Yang terjadi
+
+Pilih **Naik ke …** di halaman service, pilih versi tujuan, lalu **Mulai**. Jendelanya menampilkan setiap langkah
+beserta perkiraan lamanya.
+
+**Sebelum kamu setuju**, app tetap jalan:
+
+1. **Cadangan.** [Cadangan](/id/data/backups) baru ke tujuan cadangan service itu.
+2. **Siapkan versi baru.** Service sementara di server yang sama, dengan volume baru.
+3. **Coba salin dan cek.** Cadangannya dituang ke versi baru, lalu tabel dan barisnya dihitung.
+
+Kalau percobaan salinannya cocok, halaman service menampilkan **… siap, menunggu persetujuan**. Jendelanya boleh
+ditutup dan dibuka lagi nanti. Di sana tertulis berapa lama database berhenti dan app mana yang tidak bisa menulis
+selama itu. Pilih **Pindah sekarang**.
+
+**Setelah kamu setuju**, database berhenti sebentar:
+
+1. **Tutup dan cadangkan.** App tidak bisa menghubungi database, jadi tidak ada tulisan yang tertinggal.
+2. **Salin ke versi baru.** Isi terakhir dituang dan dihitung lagi.
+3. **Nyalakan versi baru.** Nama dan alamat service tetap, jadi app tidak perlu diubah.
+4. **Cek.** Tabel, baris, dan akun yang dipakai app.
+
+Akun, password, dan haknya ikut, sama seperti setiap [cadangan](/id/data/backups). Akun utama (`postgres` atau
+`root`) tetap memakai password yang sekarang.
+
+Jumlah baris diambil dari statistik database, jadi berupa perkiraan. Tabel yang hilang atau baris yang jauh
+berkurang dianggap gagal.
+
+## Kalau ada yang gagal
+
+Sebelum kamu setuju, Zwarm membuang service sementara dan volumenya. Database tidak berubah.
+
+Setelah kamu setuju, Zwarm mengarahkan service kembali ke versi lama dan volume lamanya, lalu membukanya lagi
+untuk app. Data lama tidak pernah diubah. Kanal dengan **Update gagal** mendapat pesan di kedua keadaan itu.
+
+Kamu bisa **Batalkan** selama mencadangkan, menyiapkan, atau menyalin, dan selama menunggu persetujuan.
+
+## Kembali atau hapus versi lama
+
+Volume versi lama disimpan 7 hari. Selama itu, **Kembali ke …** di jendela yang sama mengembalikan service ke versi
+lama. Zwarm mencadangkan versi baru dulu, lalu database berhenti sebentar. Yang ditulis sejak pindah tidak ikut
+kembali; isinya ada di cadangan itu.
+
+**Hapus versi lama** menghapus volume lama lebih cepat. Setelah 7 hari Zwarm menghapusnya sendiri.
+
+## Yang menghalangi
+
+| Pesan | Yang perlu dilakukan |
+| --- | --- |
+| Tambahkan tujuan cadangan dulu | Atur [cadangan](/id/data/backups) untuk service ini. |
+| Disk servernya tidak cukup untuk salinan kedua | Datanya disalin sekali lagi di server yang sama. Kosongkan [disk](/id/servers/storage). |
+| Datanya di folder server atau penyimpanan jaringan | Hanya volume lokal bernama yang disalin. Pindahkan datanya sendiri. |
+| Butuh tepat 1 replika | Service penyimpan data berjalan dengan [1 replika](/id/services/updates#ubah-jumlah-replika). |
+| Impor service ini dulu | [Impor](/id/services/import) service-nya. |
+| Akun ini memakai mysql_native_password | MySQL 8.4 tidak memuat cara masuk itu. Ganti akun yang disebut ke `caching_sha2_password`, lalu mulai lagi. |
+
+Selama berjalan, service tidak bisa diubah, diganti namanya, atau [dipindahkan](/id/services/move).

@@ -1,0 +1,86 @@
+---
+title: "Upgrade a database version"
+description: "Move PostgreSQL, MySQL or MariaDB to a new major version: backup, a trial copy, a short stop, and a way back."
+---
+
+A new major version, such as PostgreSQL 15 to 17, can't simply be installed over the old data. Zwarm copies the data
+to the new version instead, checks it, and asks you before the short stop. The old data isn't changed, so you
+can go back.
+
+It works for PostgreSQL, MySQL and MariaDB services that Zwarm manages, with 1 replica and their data in a named
+volume. Only Owners and Admins can start it.
+
+## When Zwarm suggests it
+
+The **Version and patches** card on each service page shows how long its version is supported, from
+[endoflife.date](https://endoflife.date):
+
+| What you see | What it means |
+| --- | --- |
+| **Ends …** on the service card | Support ends within 6 months. |
+| **Version 15 loses support soon** | Support ends within 6 months. Zwarm suggests a newer version. |
+| **Version 13 is no longer supported** | There are no more security fixes. |
+| **Upgrade to PostgreSQL 17** | A newer supported version exists. This opens the upgrade. |
+
+Zwarm suggests the newest version with long-term support if your version has it, otherwise the newest one. The
+[dashboard](/services/dashboard) lists these services under **Patches available**, and the
+[weekly summary](/notifications/channels#weekly-summary) mentions them. Channels with **A patch is available**
+get one message 90 days before support ends, or as soon as Zwarm sees it has ended.
+
+## What happens
+
+Choose **Upgrade to …** on the service page, pick the target version, then **Start**. The window shows each step
+with how long it should take.
+
+**Before you approve**, apps keep running:
+
+1. **Back up.** A fresh [backup](/data/backups) to the service's backup destination.
+2. **Set up the new version.** A temporary service on the same server, with new volumes.
+3. **Trial copy and check.** The backup is loaded into the new version, and its tables and rows are counted.
+
+When the trial copy matches, the service page shows **… is ready and waiting for your go-ahead**. You can close the
+window and come back later. The window says how long the database will stop and which apps can't write during that
+time. Choose **Switch now**.
+
+**After you approve**, the database stops for a short while:
+
+1. **Close and back up.** Apps can't reach the database, so nothing written gets left behind.
+2. **Copy to the new version.** The latest data is loaded and counted again.
+3. **Start the new version.** The service keeps its name and address, so apps need no changes.
+4. **Check.** Tables, rows and the accounts apps use.
+
+Accounts, their passwords and their access come along, as in every [backup](/data/backups). The main account
+(`postgres` or `root`) keeps the password it has now.
+
+Row counts come from the database's statistics, so they are an estimate. A table that is missing, or a big drop
+in rows, counts as a failure.
+
+## If something fails
+
+Before you approve, Zwarm removes the temporary service and its volumes. The database is unchanged.
+
+After you approve, Zwarm points the service back to the old version and its old volumes, and opens it again for
+apps. The old data was never changed. Channels with **An update fails** get a message either way.
+
+You can **Cancel** while it backs up, sets up or copies, and while it waits for your go-ahead.
+
+## Go back or delete the old version
+
+The old version's volumes are kept for 7 days. Until then, **Go back to …** in the same window returns the service
+to the old version. Zwarm backs up the new version first, then the database stops briefly. What was written since
+the switch doesn't come back with it; it is in that backup.
+
+**Delete old version** removes the old volumes sooner. After 7 days Zwarm deletes them by itself.
+
+## What blocks it
+
+| Message | What to do |
+| --- | --- |
+| Add a backup destination first | Set up [backups](/data/backups) for the service. |
+| The server's disk doesn't have room for a second copy | The data is copied once more on the same server. Free some [disk space](/servers/storage). |
+| Its data is in a server folder or network storage | Only named local volumes are copied. Move the data by hand. |
+| It needs exactly 1 replica | Services that store data run [1 replica](/services/updates#change-the-number-of-replicas). |
+| Import this service first | [Import](/services/import) it. |
+| These accounts use mysql_native_password | MySQL 8.4 doesn't load that sign-in method. Switch the named accounts to `caching_sha2_password`, then start again. |
+
+While it runs, the service can't be edited, renamed or [moved](/services/move).
