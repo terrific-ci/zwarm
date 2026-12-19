@@ -1,0 +1,76 @@
+---
+title: "Step before start"
+description: "Run a command such as a database migration once before a new version replaces the old one. If it fails, the release is cancelled and the old version keeps running."
+---
+
+A step before start is one command that runs before every new version of a service goes live, such as
+`php artisan migrate --force` or `npx prisma migrate deploy`. The new version is only installed when the command
+succeeds. If it fails, nothing is replaced.
+
+## Set it up
+
+Open a service, choose **Tasks**, then **Set up a step** under **Step before start**, and fill in:
+
+- **Command:** what you would type in the container. It runs through `sh`, so `&&` and `|` work. An image
+  without a shell can't run it.
+- **Time limit:** 10 minutes by default, from 1 minute to 3 hours. It includes downloading the new image.
+- **Also for previews:** only shown when the service is [connected to a repo](/releases/connect). On by default.
+
+A service has one step. Only services managed by Zwarm can have one. [Import](/services/import) others first.
+
+## When it runs
+
+It runs once, each time the service gets a new image:
+
+- A new **Version** in **Edit**, or **Release a new version** on the **Releases** page
+- A [patch](/services/updates#patches-for-known-products)
+- A [release from GitHub or GitLab](/releases/automatic)
+- A [gradual release](/releases/gradual), before any visitor gets the new version
+- A [preview](/releases/previews), when **Also for previews** is on
+
+It doesn't run when you go back to a version the service had before, when Docker puts the old version back by
+itself, or when you only change settings such as variables or replicas.
+
+The command runs in one extra replica with the new image and the same variables, secrets, volumes and networks as
+the service. It has no ports and no domain, and it's removed when the command ends.
+
+While it runs, other changes to the service are refused until it ends.
+
+## If it fails
+
+The command fails when it ends with any code other than 0, takes longer than the time limit, or can't start, for
+example because the image can't be downloaded. Then:
+
+- The release is cancelled and the old version keeps running.
+- Zwarm shows the reason where you started the release. **Edit** and **Release a new version** also show the output.
+- Channels with **An update fails** get a [message](/notifications/channels) with the reason. The output is never
+  in the message, because it may contain secrets.
+
+A gradual release stops with the reason. A preview shows **Failed** with the reason.
+
+If the step succeeded for a version but the release didn't go through, saving the same version again within 10
+minutes doesn't run it a second time.
+
+## See what happened
+
+Choose **View history** to see the last 30 runs: the version, when it ran, how long it took, on which server, and
+who started it. Zwarm keeps the output of the last 10 runs, up to 64 KB each. The output appears while the
+command runs.
+
+**Try now** runs the command with the version that is running now, without replacing anything. The command really
+runs, so a migration really changes your database.
+
+<Note>
+Viewers can see the runs and their results, but not the command or the output.
+</Note>
+
+## Good to know
+
+- The old version keeps running after the step succeeds, until its replicas are replaced. Write migrations that
+  the old version can live with, such as adding a column before removing the old one.
+- If the replicas of the new version fail after the step succeeded, Docker can put the old version back, but the
+  step is not undone.
+- Write the command so that running it twice does no harm. Most migration tools already skip what's done.
+- If Zwarm restarts while the step runs, the command is stopped, the run is marked as failed, and the new version is
+  not installed.
+- Renaming a service keeps its step and history. Deleting a service deletes them.

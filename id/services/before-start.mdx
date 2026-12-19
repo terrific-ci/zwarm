@@ -1,0 +1,78 @@
+---
+title: "Langkah sebelum mulai"
+description: "Jalankan perintah seperti migrasi database sekali sebelum versi baru menggantikan yang lama. Kalau gagal, rilisnya dibatalkan dan versi lama tetap jalan."
+---
+
+Langkah sebelum mulai adalah satu perintah yang dijalankan sebelum setiap versi baru sebuah service mulai melayani,
+misalnya `php artisan migrate --force` atau `npx prisma migrate deploy`. Versi baru hanya dipasang kalau perintahnya
+berhasil. Kalau gagal, tidak ada yang diganti.
+
+## Atur langkahnya
+
+Buka service, pilih **Tugas**, lalu **Atur langkah** di bagian **Langkah sebelum mulai**, dan isi:
+
+- **Perintah:** yang biasa kamu ketik di dalam container. Perintahnya berjalan lewat `sh`, jadi `&&` dan `|` bisa
+  dipakai. Image tanpa shell tidak bisa menjalankannya.
+- **Batas waktu:** bawaannya 10 menit, dari 1 menit sampai 3 jam. Waktu mengunduh image baru ikut dihitung.
+- **Juga untuk pratinjau:** hanya tampil kalau service [tersambung ke repo](/id/releases/connect). Bawaannya menyala.
+
+Satu service punya satu langkah. Hanya service yang dikelola Zwarm yang bisa memilikinya. [Impor](/id/services/import)
+yang lain dulu.
+
+## Kapan dijalankan
+
+Langkahnya dijalankan sekali, setiap kali service mendapat image baru:
+
+- **Versi** baru di **Ubah**, atau **Rilis versi baru** di halaman **Rilis**
+- [Patch](/id/services/updates#patch-untuk-produk-yang-dikenal)
+- [Rilis dari GitHub atau GitLab](/id/releases/automatic)
+- [Rilis bertahap](/id/releases/gradual), sebelum ada pengunjung yang mendapat versi baru
+- [Pratinjau](/id/releases/previews), kalau **Juga untuk pratinjau** menyala
+
+Langkahnya tidak dijalankan saat kamu kembali ke versi yang pernah dipakai service itu, saat Docker sendiri
+mengembalikan versi lama, atau saat kamu hanya mengubah pengaturan seperti variabel atau replika.
+
+Perintahnya berjalan di satu replika tambahan dengan image baru, serta variabel, rahasia, volume, dan jaringan yang
+sama dengan service-nya. Replika itu tidak punya port atau domain, dan dihapus begitu perintahnya selesai.
+
+Selama berjalan, perubahan lain pada service itu ditolak sampai langkahnya selesai.
+
+## Kalau gagal
+
+Perintahnya dianggap gagal kalau berakhir dengan kode selain 0, lebih lama dari batas waktunya, atau tidak bisa
+dimulai, misalnya karena image-nya tidak bisa diunduh. Lalu:
+
+- Rilisnya dibatalkan dan versi lama tetap jalan.
+- Zwarm menampilkan sebabnya di tempat kamu memulai rilis. **Ubah** dan **Rilis versi baru** juga menampilkan
+  keluarannya.
+- Kanal dengan **Update gagal** mendapat [pesan](/id/notifications/channels) berisi sebabnya. Keluarannya tidak pernah
+  ikut dalam pesan, karena bisa memuat rahasia.
+
+Rilis bertahap berhenti dengan sebabnya. Pratinjau menampilkan **Gagal** beserta sebabnya.
+
+Kalau langkahnya sudah berhasil untuk sebuah versi tetapi rilisnya tidak jadi, menyimpan versi yang sama lagi dalam
+10 menit tidak menjalankannya untuk kedua kali.
+
+## Lihat apa yang terjadi
+
+Pilih **Lihat riwayat** untuk melihat 30 jalan terakhir: versinya, kapan dijalankan, berapa lama, di server mana,
+dan siapa yang memulainya. Zwarm menyimpan keluaran 10 jalan terakhir, paling banyak 64 KB per jalan. Keluarannya
+tampil selagi perintahnya berjalan.
+
+**Coba sekarang** menjalankan perintahnya dengan versi yang sedang berjalan, tanpa mengganti apa pun. Perintahnya
+benar-benar berjalan, jadi migrasi memang mengubah database kamu.
+
+<Note>
+Pelihat bisa melihat jalan dan hasilnya, tetapi tidak perintah atau keluarannya.
+</Note>
+
+## Perlu diketahui
+
+- Setelah langkahnya berhasil, versi lama tetap jalan sampai replikanya diganti. Tulis migrasi yang tidak
+  merusak versi lama, misalnya tambahkan kolom baru dulu sebelum menghapus yang lama.
+- Kalau replika versi baru gagal setelah langkahnya berhasil, Docker bisa mengembalikan versi lama, tetapi
+  langkahnya tidak dibatalkan.
+- Tulis perintahnya supaya aman dijalankan dua kali. Kebanyakan alat migrasi sudah melewati yang sudah dikerjakan.
+- Kalau Zwarm dimulai ulang saat langkahnya berjalan, perintahnya dihentikan, jalannya ditandai gagal, dan versi
+  baru tidak dipasang.
+- Ganti nama service tetap membawa langkah dan riwayatnya. Menghapus service ikut menghapusnya.

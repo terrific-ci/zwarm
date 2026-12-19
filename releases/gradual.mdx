@@ -55,6 +55,7 @@ You can't change, restart or delete the service until the release ends.
 | The new version is much slower | At the end of a step: twice as slow, and at least 150 milliseconds more. |
 | A replica stops or its health check fails | At once |
 | The new version isn't ready within 15 minutes | Before any visitor gets it |
+| The [step before start](/services/before-start) fails | Before the new version starts |
 
 A failed request is one that got a 5xx answer or no answer. Both versions are compared over the same minutes, so
 errors that the old version has too don't count against the new one.

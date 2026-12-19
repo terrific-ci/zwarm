@@ -89,6 +89,7 @@
                   "services/secrets-and-variables",
                   "services/registries",
                   "services/scheduled-tasks",
+                  "services/before-start",
                   "services/logs",
                   "services/why-it-stopped"
                 ]
@@ -220,6 +221,7 @@
                   "id/services/secrets-and-variables",
                   "id/services/registries",
                   "id/services/scheduled-tasks",
+                  "id/services/before-start",
                   "id/services/logs",
                   "id/services/why-it-stopped"
                 ]

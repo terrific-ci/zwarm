@@ -27,6 +27,9 @@ the way you set under **Edit → Replicas and updates**:
 
 The page tells you in plain words what will happen, and about how long it takes.
 
+To run a command such as a database migration before the new version goes live, add a
+[step before start](/services/before-start). If it fails, the old version keeps running.
+
 To let a few visitors try the new version first, use a [gradual release](/releases/gradual) from the service's
 **Releases** page.
 

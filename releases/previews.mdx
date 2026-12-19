@@ -47,6 +47,10 @@ In **Other value**, `{url}` becomes the address of the preview, such as
 
 If the service later gets a new secret or database variable, new previews wait until you choose for it too.
 
+If the service has a [step before start](/services/before-start), it runs before each preview too, with the
+preview's own values, so a migration reaches the database you chose for previews. Turn off **Also for previews** in
+the step to skip it.
+
 ## Push an image for each pull request
 
 The image must carry the **latest commit of the pull request**, as its tag or in its label. Any of these works
