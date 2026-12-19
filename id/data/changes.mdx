@@ -1,0 +1,75 @@
+---
+title: "Ubah data dengan persetujuan"
+description: "Menghapus key, mengosongkan antrean, dan query yang mengubah data diajukan dengan alasan, disetujui orang lain, lalu dijalankan Zwarm."
+---
+
+Perubahan data dari Zwarm tidak langsung berjalan. Kamu mengajukannya dengan alasan, orang lain menyetujuinya, lalu
+Zwarm menjalankannya dan mencatat hasilnya di Aktivitas.
+
+## Yang lewat sini
+
+| Service | Perubahan |
+| --- | --- |
+| Redis, Valkey, Dragonfly | Hapus key, hapus semua key yang cocok dengan pencarian, ubah nilai teks, ubah batas waktu key |
+| RabbitMQ | Kosongkan antrean |
+| PostgreSQL, MySQL, MariaDB | Satu query yang mengubah data, misalnya `UPDATE` atau `DELETE` |
+
+Key dan antrean diajukan dari [tampilan isinya](/id/data/keys-and-queues). Untuk query, buka tab **Data**, lalu
+**Perubahan**, dan pilih **Ajukan perubahan**. Ini tetap bisa walau membaca database belum dinyalakan.
+
+## Ajukan perubahan
+
+Sebelum dikirim, Zwarm menghitung apa yang terkena:
+
+- Berapa key yang akan dihapus.
+- Berapa pesan yang akan dibuang.
+- Berapa baris yang diubah query-nya. Di PostgreSQL query-nya dicoba di dalam transaksi lalu dibatalkan. Di MySQL
+  dan MariaDB hanya `INSERT`, `UPDATE`, `DELETE`, dan `REPLACE` yang bisa dicoba; perintah lain langsung disimpan
+  oleh database itu, jadi tidak bisa dihitung dulu.
+
+Tulis satu perintah per query. Tanpa memilih database, query dijalankan di database bawaan service itu.
+
+Alasan wajib diisi. Orang yang menyetujui membacanya, dan alasannya tersimpan di Aktivitas.
+
+## Setujui atau tolak
+
+Orang yang bisa mengelola service itu melihat **Setujui** dan **Tolak** di tampilan **Perubahan**: Pemilik, Admin,
+dan Pengelola service dari service itu. Tidak ada yang bisa menyetujui pengajuannya sendiri.
+
+Saat menyetujui, terlihat apa yang terkena saat diajukan di samping apa yang terkena sekarang. Kamu bisa
+meninggalkan catatan untuk pengajunya. Zwarm lalu menjalankannya dan menampilkan berapa key, pesan, atau baris yang
+terkena.
+
+Zwarm menghentikan perubahan yang tiba-tiba mengenai jauh lebih banyak dari yang disetujui:
+
+- Key dan antrean dihitung ulang saat disetujui. Kalau jauh lebih banyak, persetujuan ditolak sampai kamu
+  memeriksanya lagi.
+- Menghapus key lewat pencarian berhenti begitu melewati jumlah itu.
+- Query PostgreSQL dibatalkan kalau mengubah lebih banyak baris.
+
+MySQL dan MariaDB tidak punya penghenti seperti itu.
+
+Kalau [cadangan](/id/data/backups) service itu menyala, cadangan baru dibuat dulu sebelum query dijalankan.
+
+Pengajuan yang tidak diputuskan siapa pun kedaluwarsa setelah 7 hari. Pengajunya, atau Admin, bisa membatalkannya
+selama masih menunggu.
+
+## Siapa yang wajib mengajukan
+
+Pemilik mengaturnya di bagian bawah tampilan **Perubahan**. Aturannya berlaku untuk semua service.
+
+| Role | Wajib mengajukan, bawaannya |
+| --- | --- |
+| Pemilik | Tidak |
+| Admin | Ya |
+| Pengelola service | Ya |
+
+Yang tidak wajib tetap mengajukan, supaya perubahan dan alasannya tercatat, lalu bisa langsung menjalankannya
+sendiri.
+
+**Hanya Pemilik dan Admin yang boleh menyetujui** membuat Pengelola service tidak ikut menyetujui.
+
+## Aktivitas
+
+Mengajukan, menyetujui, menolak, membatalkan, dan hasilnya masing-masing tercatat di
+[Aktivitas](/id/team/users-and-roles#lihat-siapa-mengubah-apa), di bawah **Data dan cadangan**.

@@ -1,0 +1,65 @@
+---
+title: "Lihat isi Redis dan RabbitMQ"
+description: "Telusuri key Redis dan antrean RabbitMQ dari browser, dan intip pesannya tanpa mengambilnya."
+---
+
+Buka service Redis, Valkey, Dragonfly, atau RabbitMQ, lalu tab **Data**. Halaman ini hanya membaca. Menghapus atau
+mengubah sesuatu [diajukan dulu](/id/data/changes).
+
+Pemilik, Admin, dan Pengelola service dari service itu bisa membukanya. Pelihat tidak melihat tab ini.
+
+## Redis, Valkey, dan Dragonfly
+
+**Key** menampilkan key di satu database beserta tipenya. Tanda jam berarti key itu punya batas waktu.
+
+- Ketik sebagian nama, misalnya `cart:`, untuk mencari key yang mengandungnya. Pakai `*` dan `?` untuk pola,
+  misalnya `sess:*`.
+- Key dicari sedikit demi sedikit, jadi Redis tidak pernah tertahan, walau isinya jutaan key. **Muat lagi** mencari
+  lebih jauh.
+- Kalau lebih dari satu database berisi key, pilih databasenya di sebelah kotak pencarian.
+- Key yang namanya bukan teks dihitung di bawah daftar, tetapi tidak ditampilkan.
+
+Pilih satu key untuk melihat isinya, memori yang dipakainya, dan kapan key itu hilang:
+
+| Tipe | Yang tampil |
+| --- | --- |
+| String | Nilainya. Yang lebih dari 4.096 huruf dipotong. Isi biner ditampilkan ukuran dan byte pertamanya |
+| Hash | Isian dan nilainya |
+| List | Isinya berurutan |
+| Set | Anggotanya |
+| Sorted set | Anggota dan skornya |
+| Stream | 20 pesan terbaru, dan tiap grup pembaca dengan jumlah pesan yang belum selesai dan belum dibaca |
+
+Hash, list, set, dan sorted set menampilkan 100 isi pertamanya.
+
+Dari satu key, kamu bisa mengajukan **Ubah nilai** (hanya nilai teks), **Ubah batas waktu**, atau **Hapus key**.
+Saat mencari, **Hapus semua yang cocok** mengajukan penghapusan semua key yang ditemukan pencarian itu.
+
+## RabbitMQ
+
+**Antrean** menampilkan semua antrean, yang paling penuh di atas, dengan jumlah pesan yang menunggu, berapa app yang
+membacanya, dan seberapa cepat pesan masuk dan keluar. Antrean berisi pesan yang tidak dibaca siapa pun ditandai.
+Antrean untuk pesan gagal, misalnya yang namanya mengandung `dead`, `dlq`, `failed`, atau `gagal`, juga ditandai.
+
+Pilih satu antrean untuk melihat:
+
+- Berapa pesan yang siap dan berapa yang sedang diproses.
+- Ke mana pesan gagal dikirim, kalau antreannya mengirimkannya.
+- **Siapa yang membaca**: service-nya, dicocokkan dari alamatnya, atau **Dari luar swarm**.
+- **Intip pesan**: 1, 5, atau 10 pesan. Pesannya diambil lalu langsung dikembalikan, jadi tidak ada yang hilang,
+  tetapi urutannya bisa bergeser dan RabbitMQ menandainya pernah dikirim. Isi yang lebih dari 4 KB dipotong.
+
+**Kosongkan antrean** mengajukan pembuangan semua pesan yang menunggu.
+
+### Yang dibutuhkan RabbitMQ
+
+Zwarm membaca management API di port 15672, dari dalam jaringan service itu sendiri. Pakai image dengan plugin
+management, misalnya `rabbitmq:4-management`.
+
+Zwarm masuk dengan akun di variabel lingkungan service-nya: `RABBITMQ_DEFAULT_USER` dan `RABBITMQ_DEFAULT_PASS`,
+atau `RABBITMQ_USERNAME` dan `RABBITMQ_PASSWORD` di image Bitnami. Tanpa itu, Zwarm memakai `guest`.
+
+## Aktivitas
+
+Membuka key dan mengintip pesan tercatat di [Aktivitas](/id/team/users-and-roles#lihat-siapa-mengubah-apa), beserta nama key atau
+antreannya.

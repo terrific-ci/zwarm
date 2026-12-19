@@ -1,0 +1,74 @@
+---
+title: "Change data with approval"
+description: "Deleting keys, emptying queues and queries that change data are asked for with a reason, approved by someone else, then run by Zwarm."
+---
+
+Changes to data made from Zwarm don't run straight away. You ask for the change with a reason, someone else
+approves it, and then Zwarm runs it and records the result in Activity.
+
+## What goes through here
+
+| Service | Change |
+| --- | --- |
+| Redis, Valkey, Dragonfly | Delete a key, delete every key matching a search, change a text value, change when a key expires |
+| RabbitMQ | Empty a queue |
+| PostgreSQL, MySQL, MariaDB | One query that changes data, such as `UPDATE` or `DELETE` |
+
+Keys and queues are asked for from [what you see in them](/data/keys-and-queues). For a query, open the **Data**
+tab, then **Changes**, and choose **Ask for a change**. This works even if reading the database isn't turned on.
+
+## Ask for a change
+
+Before you send it, Zwarm works out what it touches:
+
+- How many keys will be deleted.
+- How many messages will be thrown away.
+- How many rows a query changes. On PostgreSQL the query is tried inside a transaction and undone. On MySQL and
+  MariaDB only `INSERT`, `UPDATE`, `DELETE` and `REPLACE` can be tried; anything else is saved at once by those
+  databases, so it can't be worked out first.
+
+Write one statement per query. Without a database chosen, the query runs in the service's own database.
+
+A reason is required. Whoever approves reads it, and it stays in Activity.
+
+## Approve or reject
+
+People who can manage the service see **Approve** and **Reject** on the **Changes** view: Owners, Admins, and
+Service managers of that service. Nobody can approve their own request.
+
+Approving shows what the change touched when it was asked for next to what it touches now. You can leave a note
+for the person who asked. Zwarm then runs it and shows how many keys, messages or rows it touched.
+
+Zwarm stops a change that suddenly touches far more than was approved:
+
+- Keys and queues are counted again when approved. If there are many more, approving is refused until you look
+  again.
+- Deleting keys by a search stops when it passes that number.
+- A PostgreSQL query is undone if it changes more rows.
+
+MySQL and MariaDB have no such stop.
+
+If the service has [backups](/data/backups) turned on, a fresh backup is made before a query runs.
+
+A request nobody decides on expires after 7 days. The person who asked, or an Admin, can withdraw it while it
+waits.
+
+## Who has to ask
+
+The Owner chooses this at the bottom of the **Changes** view. It applies to every service.
+
+| Role | Has to ask, by default |
+| --- | --- |
+| Owner | No |
+| Admin | Yes |
+| Service manager | Yes |
+
+Someone who doesn't have to ask still asks, so the change and its reason are recorded, and can then run it
+right away.
+
+**Only Owners and Admins can approve** leaves Service managers out of approving.
+
+## Activity
+
+Asking, approving, rejecting, withdrawing and the result are each recorded in
+[Activity](/team/users-and-roles#see-who-changed-what), under **Data and backups**.

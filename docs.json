@@ -102,6 +102,8 @@
                 "pages": [
                   "data/accounts",
                   "data/query",
+                  "data/keys-and-queues",
+                  "data/changes",
                   "data/connect"
                 ]
               },
@@ -244,6 +246,8 @@
                 "pages": [
                   "id/data/accounts",
                   "id/data/query",
+                  "id/data/keys-and-queues",
+                  "id/data/changes",
                   "id/data/connect"
                 ]
               },

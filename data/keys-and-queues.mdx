@@ -1,0 +1,66 @@
+---
+title: "Look inside Redis and RabbitMQ"
+description: "Browse Redis keys and RabbitMQ queues from the browser, and peek at messages without taking them."
+---
+
+Open a Redis, Valkey, Dragonfly or RabbitMQ service, then the **Data** tab. It only reads. Deleting or
+changing something is [asked for first](/data/changes).
+
+Owners, Admins and Service managers of the service can open it. Viewers don't see the tab.
+
+## Redis, Valkey and Dragonfly
+
+**Keys** lists the keys in a database, with their type. A clock means the key expires.
+
+- Type part of a name, such as `cart:`, to find keys that contain it. Use `*` and `?` for a pattern, such as
+  `sess:*`.
+- Keys are found a little at a time, so Redis is never held up, even with millions of keys. **Load more** looks
+  further.
+- When more than one database has keys, pick one next to the search box.
+- Keys whose name isn't text are counted below the list, but not shown.
+
+Pick a key to see what is in it, how much memory it uses and when it expires:
+
+| Type | You see |
+| --- | --- |
+| String | The value. Longer than 4,096 characters is cut short. Binary values show their size and first bytes |
+| Hash | Fields and values |
+| List | Items in order |
+| Set | Members |
+| Sorted set | Members with their score |
+| Stream | The 20 newest messages, and each reader group with how many messages it hasn't finished or read yet |
+
+Hashes, lists, sets and sorted sets show their first 100 items.
+
+From a key you can ask to **Change value** (text values only), **Change expiry**, or **Delete key**. While
+searching, **Delete all that match** asks to delete every key the search finds.
+
+## RabbitMQ
+
+**Queues** lists every queue, the fullest first, with how many messages wait, how many apps read it, and how
+fast messages come in and go out. A queue with messages that nobody reads is marked. Queues for failed
+messages, such as names with `dead`, `dlq` or `failed`, are marked too.
+
+Pick a queue to see:
+
+- How many messages are ready and how many are being worked on.
+- Where failed messages go, if the queue sends them somewhere.
+- **Who reads it**: the service, matched by its address, or **From outside the swarm**.
+- **Peek at messages**: 1, 5 or 10 messages. They are taken and put straight back, so nothing is lost, but
+  their order can shift and RabbitMQ marks them as delivered before. Bodies longer than 4 KB are cut short.
+
+**Empty the queue** asks to throw away every waiting message.
+
+### What RabbitMQ needs
+
+Zwarm reads the management API on port 15672, from inside the service's own network. Use an image with the
+management plugin, such as `rabbitmq:4-management`.
+
+It signs in with the account in the service's environment variables: `RABBITMQ_DEFAULT_USER` and
+`RABBITMQ_DEFAULT_PASS`, or `RABBITMQ_USERNAME` and `RABBITMQ_PASSWORD` on Bitnami images. Without them it
+uses `guest`.
+
+## Activity
+
+Opening a key and peeking at messages are recorded in [Activity](/team/users-and-roles#see-who-changed-what), with the key
+or queue name.

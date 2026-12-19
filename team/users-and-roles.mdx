@@ -24,7 +24,9 @@ affecting the rest.
 | Put services in [maintenance](/access/visitor-pages) | Yes | Yes | Chosen services | No |
 | Replace secrets and variables | Yes | Yes | Chosen services | No |
 | Turn on [previews](/releases/previews) and allow code from forks | Yes | Yes | Chosen services | No |
-| [Look inside databases](/data/query) | Yes | Yes | Chosen services | No |
+| [Look inside databases](/data/query), [Redis and RabbitMQ](/data/keys-and-queues) | Yes | Yes | Chosen services | No |
+| [Ask for data changes](/data/changes) and approve other people's | Yes | Yes | Chosen services | No |
+| Choose who has to ask for approval | Yes | No | No | No |
 | See database backups and start one | Yes | Yes | Chosen services | See only |
 | Set up, restore, download and delete backups | Yes | Yes | No | No |
 | See [outside services](/access/outside-services) | Yes | Yes | Those of chosen services | Those of chosen services |
@@ -86,6 +88,7 @@ Every Zwarm update is listed under **Versions and releases**, also one that didn
 button, such as running `install.sh` again. That one is marked **Automatic** and recorded the first time the new
 version starts.
 
-Queries run on the [Data](/data/query) tab are listed with their text, which can contain personal data.
+Queries run on the [Data](/data/query) tab are listed with their text, which can contain personal data. So are
+the Redis keys opened and the RabbitMQ queues peeked at, by name.
 
 For the exact settings before and after, open [History](/services/history) on the service page.
