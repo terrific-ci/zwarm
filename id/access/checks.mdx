@@ -9,7 +9,7 @@ nama domain itu dipercaya. Ini perlu [DNZ Proxy](/id/access/proxy) dan role Pemi
 ## Masa berlaku
 
 Zwarm mengecek kapan pendaftaran tiap domain berakhir sehari sekali, dari catatan RDAP publik tempat
-pendaftarannya. Zwarm juga membuka tiap alamat lewat HTTPS dua kali sehari untuk membaca sertifikatnya, untuk
+pendaftarannya, yang ditanyakan lewat `rdap.org`. Zwarm juga membuka tiap alamat lewat HTTPS dua kali sehari untuk membaca sertifikatnya, untuk
 sertifikat yang tidak ada di DNZ Proxy. Sertifikat di DNZ Proxy ada di [Sertifikat](/id/access/certificates) dan
 diperingatkan dari sana.
 
@@ -29,7 +29,8 @@ mengecek semuanya lagi saat itu juga.
 
 ## DNS email
 
-Untuk tiap domain, Zwarm membaca empat catatan DNS dan menyebut apa yang perlu dibereskan:
+Untuk tiap domain, Zwarm membaca empat catatan DNS lewat DNS publik Cloudflare (`cloudflare-dns.com`) dan menyebut apa
+yang perlu dibereskan:
 
 | Catatan | Gunanya |
 | --- | --- |

@@ -8,7 +8,8 @@ whether email sent in their name is trusted. This needs [DNZ Proxy](/access/prox
 
 ## Expiry
 
-Zwarm checks when each domain's registration ends once a day, from the registry's public RDAP record. It also
+Zwarm checks when each domain's registration ends once a day, from the registry's public RDAP record, asked
+through `rdap.org`. It also
 opens each address over HTTPS twice a day to read the certificate, for certificates that aren't in DNZ Proxy.
 Certificates in DNZ Proxy are under [Certificates](/access/certificates) and warned about from there.
 
@@ -28,7 +29,8 @@ everything again right away.
 
 ## Email DNS
 
-For each domain, Zwarm reads four DNS records and says what to fix:
+For each domain, Zwarm reads four DNS records through Cloudflare's public DNS (`cloudflare-dns.com`) and says what to
+fix:
 
 | Record | What it's for |
 | --- | --- |
