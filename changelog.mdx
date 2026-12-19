@@ -6,13 +6,26 @@ rss: true
 
 {/* Written by the Zwarm release workflow on every release. Edits here are overwritten. */}
 
-The latest release is **v1.10.1**, released December 18, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
+The latest release is **v1.11.0**, released December 19, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
 
 ```bash
-docker pull terrificci/zwarm:1.10.1
+docker pull terrificci/zwarm:1.11.0
 ```
 
-<Update label="v1.10.1" description="December 18, 2026" tags={["Latest"]}>
+<Update label="v1.11.0" description="December 19, 2026" tags={["Latest"]}>
+
+
+### New
+
+- **Domains from DNZ Proxy come by themselves:** a DNZ Proxy route that leads to an imported service becomes its domain within about a minute, without Edit or Import. It shows on the service's card, gets its home page picture and is checked like any other domain. Nothing restarts and the route stays as it is. A domain you remove under **Edit** stays removed.
+
+### Fixed
+
+- **Web App pictures behind DNZ Proxy:** the picture of a home page no longer shows the gray "Checking your browser" page. Zwarm waits until the page is done loading, including the DNZ Proxy browser check, then takes it. It uses the same Chromium image as before, so nothing new is downloaded. For a picture that is already gray, choose **Retake** on its card.
+
+</Update>
+
+<Update label="v1.10.1" description="December 18, 2026">
 
 
 ### Fixed
