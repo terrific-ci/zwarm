@@ -27,6 +27,7 @@ and the last 80 lines that replica wrote. Lines from earlier replicas don't coun
 | Cause | What you can do |
 | --- | --- |
 | Can't reach another service or address | The page says whether that service is off, failing, on another network, or doesn't exist. |
+| An address blocked by its [outbound access](/services/outbound-access) | Add the address to its list, if the service needs it. Zwarm names the address. |
 | It looks for another service at `localhost` | Use the name of the service instead. `localhost` is the replica itself. |
 | Refused sign-in, or an account without permission | Check the password in [Secrets and Variables](/services/secrets-and-variables), or the [database account](/data/accounts). |
 | A database, table or column that doesn't exist, or a failed migration | Create it, or run the migration. |

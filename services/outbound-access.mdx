@@ -1,0 +1,81 @@
+---
+title: "Outbound access"
+description: "Stop a service from reaching the internet, or let it reach only the addresses it needs, such as a payment API."
+---
+
+A service can normally reach any address on the internet. If it only needs your database and one payment API, limit it
+to those. Then a broken dependency or a hacked package can't send your data elsewhere, and you see when the service
+tries.
+
+Visitors, DNZ Proxy and databases keep working, because the limit only applies to traffic that leaves the swarm.
+
+## Limit a service
+
+Open the service. Under **Outbound access**, choose **Limit**.
+
+| Choice | What the service may reach |
+| --- | --- |
+| **Open** | Any address. The default. |
+| **Only other services** | Other services in the swarm, but not the internet. |
+| **Other services and these addresses** | Other services, plus the domains, IPs or networks you add, such as `api.stripe.com` or `203.0.113.0/24`. |
+
+It takes effect within seconds, without a restart. Choose **Open** again to remove the limit.
+
+Every service is **Open** until you change it, so nothing is cut off by itself. Owners, Admins, and Service managers
+for their own services can change it. [Previews](/releases/previews) follow the limit of their service.
+
+### What stays allowed
+
+- Other services in the swarm, by name or address.
+- DNZ Proxy, so visitors still reach the service, and replies to its published ports.
+- The swarm's own servers.
+- Name lookups (DNS).
+
+### Addresses
+
+Add an exact domain, an IP, or a network in CIDR form, up to 50. A domain allows only that name: add `api.stripe.com`
+and `files.stripe.com` separately. Wildcards, ports, URLs and `localhost` aren't accepted.
+
+Zwarm looks up each domain every 5 minutes and keeps the addresses it saw for 24 hours, so a service that changes
+addresses now and then keeps working.
+
+Before you save, the window lists the addresses this service uses that would be blocked, from its variables and the
+[outside services](/access/outside-services) you watch, so you can add them.
+
+## What you see
+
+The **Outbound access** box on the service's page says:
+
+- what it may reach, such as **Other services and 2 addresses**,
+- whether every replica is guarded, or which server isn't yet and why,
+- how many outbound attempts were blocked, and the last addresses they went to.
+
+The Overview map marks limited services with a lock. An outside service the service may not reach shows **Blocked**.
+
+When a replica stops because a connection was blocked, [Why it stopped](/services/why-it-stopped) says so, such as
+**Outbound limit blocks api.example.com**, with a button to change the outbound access.
+
+## Services that can't be limited
+
+- **DNZ Proxy**, because it needs the internet for certificates.
+- A service that uses the server's network directly.
+- A service that may change its own network (the `NET_ADMIN` capability), because it could lift the limit itself.
+
+## How it works
+
+The Zwarm agent on each server adds a firewall rule (nftables) inside the network of each replica of a limited service,
+as soon as the replica starts. Traffic that leaves through the server's internet connection is refused, unless it goes
+to an allowed address. Traffic between services goes over the swarm's own network and isn't touched.
+
+The rule belongs to the replica, so it goes away with it and doesn't affect other services on the server. The agent
+keeps the rules on the server, so a replica that restarts while Zwarm itself is down is still limited. If nftables is
+missing, the agent installs it.
+
+A blocked connection fails within about a second instead of waiting for a timeout. Programs see *No route to host* or
+*Host is unreachable*, or *Permission denied* over IPv6.
+
+<Note>
+A replica can reach the internet for a moment after it starts, until the agent adds the rule, usually within a quarter of a second.
+A server with an agent from before v1.12.0 shows **The agent on this server needs an update**, and its replicas aren't
+limited until you update it.
+</Note>

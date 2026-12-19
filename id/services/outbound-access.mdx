@@ -1,0 +1,83 @@
+---
+title: "Akses keluar"
+description: "Cegah service menghubungi internet, atau izinkan hanya alamat yang ia perlukan, misalnya API pembayaran."
+---
+
+Biasanya service boleh menghubungi alamat mana saja di internet. Kalau ia hanya butuh database dan satu API pembayaran,
+batasi ke situ saja. Dependensi yang rusak atau paket yang dibobol tidak bisa mengirim datamu ke tempat lain, dan kamu
+melihat saat service-nya mencoba.
+
+Pengunjung, DNZ Proxy, dan database tetap tersambung, karena batasnya hanya berlaku untuk lalu lintas yang keluar dari
+swarm.
+
+## Batasi service
+
+Buka service-nya. Di **Akses keluar**, pilih **Batasi**.
+
+| Pilihan | Yang boleh dihubungi |
+| --- | --- |
+| **Terbuka** | Alamat mana saja. Ini bawaannya. |
+| **Hanya service lain** | Service lain di swarm, tapi tidak internet. |
+| **Service lain dan alamat ini** | Service lain, ditambah domain, IP, atau jaringan yang kamu masukkan, misalnya `api.stripe.com` atau `203.0.113.0/24`. |
+
+Berlaku dalam beberapa detik, tanpa memulai ulang. Pilih **Terbuka** lagi untuk melepas batasnya.
+
+Setiap service **Terbuka** sampai kamu mengubahnya, jadi tidak ada yang terputus dengan sendirinya. Pemilik, Admin, dan
+Pengelola service untuk service-nya sendiri bisa mengubahnya. [Pratinjau](/id/releases/previews) mengikuti batas service-nya.
+
+### Yang tetap boleh
+
+- Service lain di swarm, lewat nama atau alamatnya.
+- DNZ Proxy, jadi pengunjung tetap sampai, dan balasan ke port yang dibuka.
+- Server-server swarm itu sendiri.
+- Pencarian nama (DNS).
+
+### Alamat
+
+Masukkan domain persis, IP, atau jaringan dalam bentuk CIDR, paling banyak 50. Domain hanya mengizinkan nama itu:
+masukkan `api.stripe.com` dan `files.stripe.com` sendiri-sendiri. Wildcard, port, URL, dan `localhost` tidak diterima.
+
+Zwarm mencari alamat setiap domain tiap 5 menit dan menyimpan alamat yang pernah terlihat selama 24 jam, jadi service
+yang sesekali berganti alamat tetap tersambung.
+
+Sebelum disimpan, jendelanya mendaftar alamat yang dipakai service ini dan akan ditolak, dari variabelnya dan
+[layanan luar](/id/access/outside-services) yang kamu pantau, supaya bisa kamu tambahkan.
+
+## Yang terlihat
+
+Kotak **Akses keluar** di halaman service menyebut:
+
+- apa yang boleh dihubungi, misalnya **Service lain dan 2 alamat**,
+- apakah semua replika sudah dijaga, atau server mana yang belum dan kenapa,
+- berapa percobaan keluar yang ditolak, dan alamat tujuannya yang terakhir.
+
+Peta Ringkasan menandai service yang dibatasi dengan gembok. Layanan luar yang tidak boleh dihubungi service itu
+bertanda **Diblokir**.
+
+Saat replika berhenti karena sambungannya ditolak, [Kenapa berhenti](/id/services/why-it-stopped) menyebutnya, misalnya
+**api.example.com diblokir oleh batas akses keluar**, dengan tombol untuk mengubah akses keluarnya.
+
+## Service yang tidak bisa dibatasi
+
+- **DNZ Proxy**, karena butuh internet untuk sertifikat.
+- Service yang memakai jaringan server langsung.
+- Service yang boleh mengatur jaringannya sendiri (capability `NET_ADMIN`), karena ia bisa melepas batasnya sendiri.
+
+## Cara kerjanya
+
+Agen Zwarm di setiap server memasang aturan firewall (nftables) di dalam jaringan setiap replika service yang dibatasi,
+begitu replika itu menyala. Lalu lintas yang keluar lewat sambungan internet server ditolak, kecuali ke alamat yang
+diizinkan. Lalu lintas antar-service lewat jaringan swarm sendiri dan tidak disentuh.
+
+Aturannya milik replika itu, jadi hilang bersamanya dan tidak memengaruhi service lain di server. Agen menyimpan aturannya
+di server, jadi replika yang menyala ulang saat Zwarm sendiri sedang mati tetap dibatasi. Kalau nftables belum ada, agen
+memasangnya.
+
+Sambungan yang ditolak gagal dalam sekitar sedetik, tidak menunggu sampai habis waktu. Program melihat *No route to host*
+atau *Host is unreachable*, atau *Permission denied* lewat IPv6.
+
+<Note>
+Replika bisa menghubungi internet sesaat setelah menyala, sampai agen memasang aturannya, biasanya dalam seperempat detik. Server
+dengan agen dari sebelum v1.12.0 menampilkan **Agen di server ini perlu diperbarui**, dan replikanya belum dibatasi
+sampai agennya diperbarui.
+</Note>
