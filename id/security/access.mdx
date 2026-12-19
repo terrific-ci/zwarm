@@ -1,0 +1,55 @@
+---
+title: "Akses ke Zwarm"
+description: "Zwarm hanya bisa dibuka dari kantor, VPN, atau alamat lain yang kamu percaya."
+---
+
+Bawaannya, siapa pun yang bisa menjangkau Zwarm melihat halaman masuknya. **Keamanan → Akses ke Zwarm** membatasinya
+ke alamat dan jaringan di sebuah daftar. Alamat lain mendapat halaman singkat yang bilang alamatnya tidak diizinkan.
+
+Daftar ini berlaku untuk halaman, API, dan [asisten AI](/id/team/ai-assistants). Kosongkan untuk mengizinkan semua.
+
+## Tambah alamat
+
+1. Buka **Keamanan → Akses ke Zwarm**.
+2. Pilih **Tambah alamat**, lalu ketik satu alamat, misalnya `203.0.113.7`, atau satu jaringan, misalnya `10.8.0.0/16`.
+   Nama, misalnya *Kantor*, membantu kamu mengingatnya.
+3. Pilih **Simpan**.
+
+Zwarm menampilkan alamat yang sedang kamu pakai. **Tambah alamat saya** memasukkannya ke daftar. Paling banyak 50.
+
+<Warning>
+  Zwarm menolak menyimpan daftar yang tidak memuat alamatmu sendiri, supaya kamu tidak terkunci di luar tanpa sengaja.
+</Warning>
+
+## Dari mana alamatmu terbaca
+
+Kalau kamu membuka Zwarm lewat domain di [DNZ Proxy](/id/access/proxy), Zwarm membaca alamat asli pengunjung dari
+proxy. Port yang dibuka lewat Docker menyembunyikannya: semua pengunjung tampak datang dari dalam swarm. Zwarm lalu
+bilang tidak bisa melihat alamatmu dan tidak mau menyimpan daftar. Buka Zwarm lewat domainnya dulu.
+
+Server Zwarm sendiri selalu bisa membukanya.
+
+## Yang tetap jalan
+
+| Apa | Kenapa |
+| --- | --- |
+| Agen server | Masuk dengan tokennya sendiri, dari alamat mana pun. |
+| Webhook GitHub dan GitLab | [Rilis dari repo](/id/releases/connect) tetap berjalan. |
+
+## Terkunci di luar?
+
+Kalau alamatmu berubah dan kamu tidak bisa masuk, mulai Zwarm sekali dengan `ZWARM_OPEN_ACCESS=1`:
+
+```bash
+sudo docker service update --env-add ZWARM_OPEN_ACCESS=1 zwarm_server
+```
+
+Daftarnya tetap ada, tapi tidak berlaku, dan halamannya menyebut itu. Betulkan daftarnya, lalu hapus lagi variabelnya:
+
+```bash
+sudo docker service update --env-rm ZWARM_OPEN_ACCESS zwarm_server
+```
+
+Lihat [Konfigurasi](/id/install/configuration#server).
+
+Perubahan daftar ini tercatat di **Aktivitas**.

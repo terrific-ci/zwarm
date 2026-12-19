@@ -151,7 +151,9 @@
                   "security/overview",
                   "security/firewall",
                   "security/ssh",
-                  "security/updates-and-images"
+                  "security/updates-and-images",
+                  "security/access",
+                  "security/secrets"
                 ]
               },
               {
@@ -291,7 +293,9 @@
                   "id/security/overview",
                   "id/security/firewall",
                   "id/security/ssh",
-                  "id/security/updates-and-images"
+                  "id/security/updates-and-images",
+                  "id/security/access",
+                  "id/security/secrets"
                 ]
               },
               {

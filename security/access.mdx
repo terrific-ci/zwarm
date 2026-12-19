@@ -1,0 +1,55 @@
+---
+title: "Access to Zwarm"
+description: "Let Zwarm be opened only from your office, VPN or other addresses you trust."
+---
+
+By default anyone who can reach Zwarm sees its sign-in page. **Security → Access to Zwarm** limits that to the
+addresses and networks on a list. Everything else gets a short page saying the address isn't allowed.
+
+The list covers the pages, the API and [AI assistants](/team/ai-assistants). Leave it empty to allow everyone.
+
+## Add an address
+
+1. Open **Security → Access to Zwarm**.
+2. Choose **Add address** and type one address, such as `203.0.113.7`, or a network, such as `10.8.0.0/16`.
+   A name, such as *Office*, helps you remember it.
+3. Choose **Save**.
+
+Zwarm shows the address you're using now. **Add my address** puts it on the list for you. Up to 50 entries.
+
+<Warning>
+  Zwarm refuses to save a list that leaves out your own address, so you can't lock yourself out by accident.
+</Warning>
+
+## Where your address comes from
+
+When you open Zwarm through a domain on [DNZ Proxy](/access/proxy), Zwarm reads the visitor's real address
+from the proxy. A port opened through Docker hides it: every visitor seems to come from inside the swarm.
+Zwarm then says it can't see your address and won't save a list. Open Zwarm through its domain first.
+
+The Zwarm server itself can always open it.
+
+## What keeps working
+
+| What | Why |
+| --- | --- |
+| Server agents | They sign in with their own token, from any address. |
+| GitHub and GitLab webhooks | [Releases from a repo](/releases/connect) still start. |
+
+## Locked out?
+
+If your address changed and you can't get in, start Zwarm once with `ZWARM_OPEN_ACCESS=1`:
+
+```bash
+sudo docker service update --env-add ZWARM_OPEN_ACCESS=1 zwarm_server
+```
+
+The list stays, but isn't in effect, and the page says so. Fix the list, then remove the variable again:
+
+```bash
+sudo docker service update --env-rm ZWARM_OPEN_ACCESS zwarm_server
+```
+
+See [Configuration](/install/configuration#server).
+
+Changes to the list are recorded in **Activity**.

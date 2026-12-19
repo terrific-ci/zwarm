@@ -18,6 +18,8 @@ kamu memilih **Periksa ulang**.
 | **Darurat** | Port database bisa dihubungi siapa saja | [Firewall](/id/security/firewall) |
 | **Penting** | SSH menerima password | [SSH](/id/security/ssh) |
 | **Penting** | Ada image dengan celah darurat | [Image](/id/security/updates-and-images#image) |
+| **Penting** | Password atau token tertulis terang-terangan | [Rahasia](/id/security/secrets#tertulis-terang-terangan) |
+| **Penting** | Log memperlihatkan rahasia | [Rahasia](/id/security/secrets#terlihat-di-log) |
 | **Sebaiknya** | Pembaruan keamanan belum dipasang | [Pembaruan](/id/security/updates-and-images) |
 | **Sebaiknya** | Server perlu restart | [Pembaruan](/id/security/updates-and-images) |
 | **Sebaiknya** | Ada image yang belum dipindai | [Image](/id/security/updates-and-images#image) |
@@ -41,10 +43,14 @@ Pilih **Atur di Firewall** untuk mengubah siapa yang bisa masuk.
 
 ## Perlindungan otomatis
 
-Ada tiga sakelar. Nyalakan yang kamu mau.
+Ada empat sakelar. Nyalakan yang kamu mau.
 
 - **Blokir IP penebak password.** Setelah 5 kali gagal masuk lewat SSH, alamatnya diblokir 24 jam. Kamu bisa
   membukanya lagi. Kalau server sudah memakai fail2ban, tugas ini diserahkan kepadanya.
 - **Periksa image sebelum dipasang.** Image dengan celah darurat ditahan kalau perbaikannya sudah ada. Kalau
   pemindaiannya sendiri gagal, image tetap dipasang.
 - **Pasang pembaruan tiap malam.** Sekitar pukul 03.00, satu server satu kali.
+- **Ganti password berkala.** Password database dan kunci Zee3 yang dikelola Zwarm diganti setiap beberapa bulan.
+  Lihat [Rahasia](/id/security/secrets#ganti-password-berkala).
+
+Untuk membatasi dari mana Zwarm sendiri bisa dibuka, lihat [Akses ke Zwarm](/id/security/access).
