@@ -82,7 +82,7 @@ hapus.
 Nyalakan **Tanya dulu sebelum mengganggu service ini** supaya catatannya muncul, beserta pertanyaan, sebelum
 setiap tindakan yang mengganggu service:
 
-- Memulai ulang, melanjutkan update yang dijeda, memasang versi atau patch, atau kembali ke versi sebelumnya.
+- Memulai ulang atau mengganti nama, melanjutkan update yang dijeda, memasang versi atau patch, atau kembali ke versi sebelumnya.
 - Menerapkan pengaturan, secret, atau variable yang memulai ulang replikanya, atau mengubah jaringannya.
 - Mengurangi replika, atau menghapus service.
 - Mengosongkan, memulai ulang, memperbarui, atau mengeluarkan server tempatnya berjalan.
@@ -100,6 +100,33 @@ Pemilik, Admin, dan Pengelola service bisa menulis catatan di service yang merek
 service-nya bisa membaca catatannya. Menulis, mengubah, atau menghapus catatan tidak memulai ulang apa pun dan
 tidak dihitung sebagai rilis. Catatan tetap ada saat service diubah atau [diimpor](/id/services/import), dan hilang
 saat service dihapus.
+
+## Ganti nama service
+
+Pilih ikon pensil di sebelah nama service, ketik nama barunya, lalu pilih **Ganti nama**. Service tetap di
+grupnya, jadi `app` di grup `toko` yang diganti menjadi `api` bernama lengkap `toko_api`.
+
+Docker tidak bisa mengganti nama service, jadi Zwarm membuatnya ulang:
+
+1. Semua replika berhenti, dan Zwarm menunggu sampai benar-benar berhenti, supaya data database tidak pernah
+   dipakai dua kali sekaligus.
+2. Service menyala lagi dengan pengaturan dan volume yang sama di bawah nama baru.
+3. Riwayat, rilis, catatan, cadangan, tugas terjadwal, replika otomatis, akun database, domain, dan siapa yang
+   boleh mengelolanya pindah ke nama baru.
+
+Selama itu service-nya mati: beberapa detik untuk kebanyakan service, lebih lama untuk yang perlu waktu untuk
+berhenti. Dialognya boleh ditutup. Halamannya pindah ke nama baru setelah selesai. Kalau service barunya tidak
+bisa dinyalakan, yang lama dipasang lagi seperti semula.
+
+### Yang masih memanggil nama lama tetap tersambung
+
+Service lain menghubungi service ini lewat namanya di variabelnya, misalnya `REDIS_URL=redis://redis:6379`. Kalau
+salah satunya, atau rute di DNZ Proxy, masih memakai nama lama, Zwarm menyimpan nama itu sebagai salah satu
+**Nama lain** service yang baru. Tidak ada yang putus dan tidak ada service lain yang dimulai ulang. Ganti
+variabel itu ke nama baru kapan saja, lalu hapus nama lamanya di **Ubah → Alamat dan port → Nama lain**.
+
+Pekerjaan sekali jalan tidak bisa diganti namanya, karena membuatnya ulang berarti menjalankannya lagi. Ganti
+nama menunggu selama service sedang diperbarui, dipindah, dicadangkan, atau diganti password databasenya.
 
 ## Matikan service
 

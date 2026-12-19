@@ -80,7 +80,7 @@ list. It also appears in dialogs that already ask you to confirm, such as restar
 Turn on **Ask before disturbing this service** to show the note, with a question, before every action that
 disturbs the service:
 
-- Restart it, resume a paused update, install a version or a patch, or go back to an earlier one.
+- Restart or rename it, resume a paused update, install a version or a patch, or go back to an earlier one.
 - Apply settings, secrets or variables that restart its replicas, or change its networks.
 - Run fewer replicas, or delete the service.
 - Empty, restart, update or remove a server it runs on.
@@ -97,6 +97,32 @@ Owners, Admins and Service managers can write notes on the services they manage.
 service can read its note. Writing, changing or removing a note doesn't restart anything and isn't a release.
 The note stays when you edit or [import](/services/import) the service, and goes away when the service is
 deleted.
+
+## Rename a service
+
+Choose the pencil next to the service's name, type the new name and choose **Rename**. The service stays in
+its group, so `app` in the group `shop` renamed to `api` becomes `shop_api`.
+
+Docker can't rename a service, so Zwarm recreates it:
+
+1. Every replica stops, and Zwarm waits until they have, so a database's data is never used twice at once.
+2. The service starts again with the same settings and volumes under the new name.
+3. Its history, releases, note, backups, scheduled tasks, automatic replicas, database accounts, domains and
+   who may manage it move to the new name.
+
+The service is down while that happens: a few seconds for most services, longer for one that takes a while to
+stop. You can close the dialog. The page moves to the new name when it's done. If the new service can't be
+started, the old one is put back as it was.
+
+### What still calls the old name keeps working
+
+Other services reach this one by its name in their variables, such as `REDIS_URL=redis://redis:6379`. If one of
+them, or a route in DNZ Proxy, still uses the old name, Zwarm keeps that name as one of the renamed service's
+**Other names**. Nothing breaks and nothing else restarts. Change those variables to the new name when it suits
+you, then remove the old name in **Edit → Address and ports → Other names**.
+
+A one-off job can't be renamed, because recreating it would run it again. Renaming waits while the service is
+being updated, moved, backed up or getting a new database password.
 
 ## Turn off a service
 
