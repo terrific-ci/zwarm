@@ -98,6 +98,10 @@ changes or deletes it, so these options don't show for it. Change them in DNZ it
 
 If you delete the route in DNZ, the mark goes away and Zwarm makes its own route for the domain.
 
+When the route names the service or its network alias with a port, such as `http://s3storage:9001`, and the service
+has no port in Zwarm yet, Zwarm keeps that port as the service's port. Its own route later goes to the same port, not
+to port 80.
+
 A domain made outside Zwarm can't be shared by path from Zwarm. **Add a path** is refused for it.
 
 ## Visitors

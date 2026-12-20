@@ -101,6 +101,10 @@ atas tidak tampil untuknya. Ubah langsung di DNZ.
 
 Kalau rutenya dihapus di DNZ, tandanya hilang dan Zwarm membuat rutenya sendiri untuk domain itu.
 
+Kalau rutenya menyebut nama service atau alias jaringannya beserta port, misalnya `http://s3storage:9001`, dan
+service itu belum punya port di Zwarm, Zwarm menyimpan port itu sebagai port service-nya. Rute buatan Zwarm nanti
+menuju port yang sama, bukan port 80.
+
 Domain yang dibuat di luar Zwarm tidak bisa dibagi per path dari Zwarm. **Tambah path** ditolak untuknya.
 
 ## Pengunjung
