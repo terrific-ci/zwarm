@@ -22,6 +22,10 @@ run doesn't wait for a [note](/services/overview#leave-a-note) on a service. The
 Zwarm scans the images your services use for known holes, once a day after the first scan. It uses Trivy on
 your own server, so the image isn't sent anywhere.
 
+Images not scanned yet are listed under **Needs fixing**. **Scan** checks them now: the row shows which image it is on,
+such as **Scanning 4/11 prometheus**. The first scan can take a few minutes while the scanner is fetched. When it
+ends, Zwarm says how many were scanned, and why the rest weren't: the scan failed, or their server isn't connected.
+
 Open an image to see each hole, split in two:
 
 | Group | What to do |

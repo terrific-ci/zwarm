@@ -84,8 +84,16 @@ The map also shows DNZ Proxy routes made outside Zwarm that lead to a service no
 - **History:** who changed which setting, and a way to [put it back](/services/history).
 
 The tabs lead to [Database accounts](/data/accounts) (for services that have them),
-[Secrets and Variables](/services/secrets-and-variables), [Tasks](/services/scheduled-tasks), [Logs](/services/logs)
-and [Previews](/releases/previews) (for services connected to a repo).
+[Secrets and Variables](/services/secrets-and-variables), [Tasks](/services/scheduled-tasks), [Logs](/services/logs),
+[Previews](/releases/previews) (for services connected to a repo) and **Settings**.
+
+**Settings** holds what Zwarm looks after for the service, in groups:
+
+- **Replicas:** [automatic replicas](/services/autoscale), the [replica schedule](/services/copy-schedule), the
+  [load test](/services/load-test) and [priority](/services/priority).
+- **Protection:** [restart on memory leak](/services/memory-leak) and [outbound access](/services/outbound-access).
+- **Owner and expiry:** the service's [owner](/notifications/channels) and its [expiry date](/services/expiry).
+- **How it runs:** the image or repo, the port and the variables it uses.
 
 ## Leave a note
 
