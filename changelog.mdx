@@ -6,13 +6,26 @@ rss: true
 
 {/* Written by the Zwarm release workflow on every release. Edits here are overwritten. */}
 
-The latest release is **v1.12.4**, released December 20, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
+The latest release is **v1.12.5**, released December 20, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
 
 ```bash
-docker pull terrificci/zwarm:1.12.4
+docker pull terrificci/zwarm:1.12.5
 ```
 
-<Update label="v1.12.4" description="December 20, 2026" tags={["Latest"]}>
+<Update label="v1.12.5" description="December 20, 2026" tags={["Latest"]}>
+
+
+### New
+
+- Database services that store data in a server folder (bind mount) can now be upgraded to a new major version. The data is backed up and restored into a new named volume; the original folder is left untouched and restored when going back.
+
+### Fixed
+
+- The upgrade blocker message now says "network storage" instead of "server folder or network storage", and includes a link to the Settings page where volumes can be changed.
+
+</Update>
+
+<Update label="v1.12.4" description="December 20, 2026">
 
 
 ### Changed

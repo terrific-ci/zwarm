@@ -6,13 +6,26 @@ rss: true
 
 {/* Ditulis otomatis setiap Zwarm dirilis. Perubahan di sini akan tertimpa. */}
 
-Rilis terbaru adalah **v1.12.4**, terbit 20 Desember 2026. Kalau Zwarm sudah berjalan, perbarui lewat tombol di sidebar-nya. Image-nya:
+Rilis terbaru adalah **v1.12.5**, terbit 20 Desember 2026. Kalau Zwarm sudah berjalan, perbarui lewat tombol di sidebar-nya. Image-nya:
 
 ```bash
-docker pull terrificci/zwarm:1.12.4
+docker pull terrificci/zwarm:1.12.5
 ```
 
-<Update label="v1.12.4" description="20 Desember 2026" tags={["Terbaru"]}>
+<Update label="v1.12.5" description="20 Desember 2026" tags={["Terbaru"]}>
+
+
+### Baru
+
+- Service database yang menyimpan data di folder server (bind mount) kini bisa naik versi mayor. Datanya di-backup lalu dituang ke volume bernama baru; folder asli tidak diubah dan dikembalikan saat kembali ke versi lama.
+
+### Diperbaiki
+
+- Pesan pemblokir naik versi kini menyebut "penyimpanan jaringan" saja, bukan "folder server atau penyimpanan jaringan", dan dilengkapi tautan ke halaman Pengaturan tempat volume bisa diubah.
+
+</Update>
+
+<Update label="v1.12.4" description="20 Desember 2026">
 
 
 ### Changed
