@@ -48,6 +48,12 @@ melihat rinciannya. Masalah tampil paling atas, dengan penyebab dan tombol untuk
 Garis putus-putus dan bergerak selama ada trafik yang lewat: permintaan ke sebuah domain, atau paling sedikit
 0,1 MB/s antara proxy, service, dan databasenya. Garis yang sepi tampil utuh.
 
+Dengan [DNZ Proxy](/id/access/domains), setiap domain menampilkan jumlah permintaannya dari Analytics DNZ Proxy,
+dibaca tiap 30 detik untuk dua menit terakhir. Sebuah kunjungan menggerakkan garis paling lama setengah menit
+kemudian, dari domain lewat DNZ Proxy sampai ke service. Kurang dari satu permintaan per detik ditulis per menit,
+misalnya **12 permintaan/mnt**. Dengan proxy sendiri, jumlah permintaan tetap kosong dan garis bergerak hanya
+karena trafik jaringan.
+
 Database atau penyimpanan yang dibuka lewat domain atau port, misalnya Zee3 dengan domainnya sendiri, punya garis
 sendiri dari DNZ Proxy atau port-nya sampai ke kartunya.
 

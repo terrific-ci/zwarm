@@ -47,6 +47,11 @@ Problems are listed on top, with the cause and a button to fix them. Switch from
 A line is dashed and moving while traffic passes along it: requests on a domain, or at least 0.1 MB/s between the
 proxy, a service and its database. A quiet line is solid.
 
+With [DNZ Proxy](/access/domains), each domain shows its requests from DNZ Proxy's analytics, read every 30 seconds
+over the last two minutes. A visit takes up to half a minute to move the line, from the domain through DNZ Proxy
+to the service. Fewer than one request a second reads per minute, such as **12 requests/min**. With your own proxy
+the request counts stay empty, and lines move by network traffic only.
+
 A database or storage opened through a domain or a port, such as Zee3 on its own domain, gets its own line from
 DNZ Proxy or the port to its card.
 
