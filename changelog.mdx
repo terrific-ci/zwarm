@@ -6,13 +6,23 @@ rss: true
 
 {/* Written by the Zwarm release workflow on every release. Edits here are overwritten. */}
 
-The latest release is **v1.12.2**, released December 20, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
+The latest release is **v1.12.3**, released December 20, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
 
 ```bash
-docker pull terrificci/zwarm:1.12.2
+docker pull terrificci/zwarm:1.12.3
 ```
 
-<Update label="v1.12.2" description="December 20, 2026" tags={["Latest"]}>
+<Update label="v1.12.3" description="December 20, 2026" tags={["Latest"]}>
+
+
+### Fixed
+
+- On the overview map, visits to a domain now move its line through DNZ Proxy to the service, and DNZ Proxy shows its requests. Before, request counts stayed empty on real servers, so lines moved only with heavy network traffic. Counts come from DNZ Proxy every 30 seconds.
+- A few requests now read per minute, such as **12 requests/min**, instead of 0 per second.
+
+</Update>
+
+<Update label="v1.12.2" description="December 20, 2026">
 
 
 ### Fixed
