@@ -1,0 +1,55 @@
+---
+title: "Expiry date"
+description: "Let a demo or trial service stop and delete itself on a date you choose, with a reminder first and a backup before deletion."
+---
+
+Some services only need to run for a while: a demo for a customer, a trial, a test branch. Give them an expiry date
+and Zwarm cleans up after them.
+
+Open the service, then **Expiry date → Set expiry date**. Anyone who can manage the service can set, extend or
+remove it.
+
+## Choose the dates
+
+| Choice | Options |
+| --- | --- |
+| **Runs for** | 1, 7, 30 or 90 days from now |
+| **Deleted after it stops** | 1, 3, 7 or 14 days |
+
+The dialog shows the exact moment it stops. There's no calendar to pick from. Extend it later if you need more time.
+
+## What happens
+
+<Steps>
+  <Step title="Reminders">
+    3 days and 1 day before, Zwarm sends a reminder to your notification channels, and to the service's
+    [owner](/notifications/channels#owners-and-on-call) if it has one.
+  </Step>
+  <Step title="It stops">
+    On the date, Zwarm sets the service to 0 replicas. Its settings, volumes and data stay. Zwarm remembers how many
+    replicas it had.
+  </Step>
+  <Step title="It is deleted">
+    After the days you chose, Zwarm deletes the service. If it has [backups](/data/backups) turned on, Zwarm makes one
+    more backup first. If that backup fails, the service is not deleted and you get a message.
+  </Step>
+</Steps>
+
+Backups made before deletion are kept, as are earlier ones. You can [restore](/data/backups) them into another
+service.
+
+Each step is recorded in **Activity** and sent to [notification channels](/notifications/channels#what-gets-sent)
+under **An update succeeds**. The failed backup goes under **A database backup doesn't work**.
+
+## Extend it
+
+Choose **Extend** and add 1, 7, 30 or 90 days to the current expiry date.
+
+If the service has already stopped, extending it starts it again with the replicas it had, counted from now.
+
+**Remove expiry date** keeps the service running until someone deletes it. A service that already stopped stays
+off until you start it.
+
+## Previews
+
+[Previews](/releases/previews) don't need this: each one is removed on its own after some days without a push.

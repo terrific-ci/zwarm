@@ -46,7 +46,7 @@ later.
 | --- | --- |
 | **Contents of volumes and databases** | New volumes start empty. Restore from a [backup](/data/backups), or copy the data yourself. |
 | **Values that weren't readable** | Coolify hides values without `read:sensitive`. The variable comes along empty; fill it in. |
-| **Build variables, commands before or after a release** | Zwarm doesn't build. Use [Step before start](/services/before-start) for a migration. |
+| **Build variables, commands before or after a release** | [Build in Zwarm](/releases/build) uses your Dockerfile only. Use [Step before start](/services/before-start) for a migration. |
 | **Password in front of the app, redirects** | Turn them on again for the domain in [Domain & SSL](/access/domains). |
 | **Custom nginx settings** in CapRover | Zwarm doesn't read them. |
 | **The product's own domains**, such as `app.captain.example.com` | They belong to the old product. |

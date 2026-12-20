@@ -1,0 +1,51 @@
+---
+title: "Uji beban"
+description: "Kirim permintaan yang naik bertahap ke salah satu service kamu, lalu lihat kapan melambat, kapan gagal, dan berapa replika yang dibutuhkan."
+---
+
+Uji beban mengirim permintaan ke sebuah service secara bertahap, misalnya 10, 25, 50, 100, lalu 200 per detik. Tiap
+langkah berjalan sama lama. Setelah selesai, Zwarm memberi tahu sampai mana service tetap lancar dengan replika
+yang ada sekarang.
+
+Buka sebuah web service, lalu **Uji beban → Uji beban**. Siapa pun yang bisa mengelola service itu bisa menjalankannya.
+
+## Pilih yang diuji
+
+| Pilihan | Gunanya |
+| --- | --- |
+| **Domain** | Salah satu domain milik service ini. Domain service lain, atau di luar Zwarm, tidak bisa diuji. |
+| **Halaman** | Jalur seperti `/api/health`. Kosong berarti halaman utama. |
+| **Paling banyak per detik** | 50, 100, 200, atau 500. Langkahnya berhenti di sana. |
+| **Lama tiap langkah** | 10, 20, atau 30 detik. |
+
+Sebelum mulai, Zwarm menampilkan langkahnya dan perkiraan lamanya.
+
+## Cara kerjanya
+
+Permintaan dikirim dari dalam swarm, dari server yang menjalankan salah satu replika service, langsung ke service
+lewat jaringan internalnya. Permintaan membawa domain yang kamu pilih, jadi app menjawab seperti kepada pengunjung.
+
+- Permintaan tidak lewat [DNZ Proxy](/id/access/proxy), jadi tidak memakai [batas permintaan](/id/access/domains#batasi-permintaan)
+  domain itu dan tidak terhitung sebagai pengunjung.
+- Pengunjung tetap bisa merasakan bebannya, karena replika yang sama juga menjawab mereka.
+- Hanya satu uji yang berjalan dalam satu waktu.
+- Uji berhenti sendiri kalau app sudah kewalahan: lebih dari 1 dari 5 permintaan gagal, atau jawabannya lebih lama
+  dari 8 detik. Langkah berikutnya tidak dikirim.
+- **Hentikan** mengakhirinya kapan saja.
+
+Setiap uji tercatat di **Aktivitas**, saat mulai dan saat selesai.
+
+## Membaca hasilnya
+
+Tiap langkah menampilkan lama jawabannya. Ringkasan di bawahnya menyebutkan:
+
+| Baris | Artinya |
+| --- | --- |
+| **Lancar sampai** | Langkah tertinggi yang tetap lancar, dengan replika yang berjalan sekarang. |
+| **Mulai melambat di** | Jawabannya lebih dari dua kali lebih lama daripada langkah pertama. |
+| **Mulai gagal di** | Lebih dari 1% permintaan tidak terjawab atau dijawab error. |
+| **Butuh sekitar N replika** | Perkiraan untuk langkah tertinggi yang kamu pilih, kalau server punya cukup CPU dan memori. |
+
+Perkiraan ini menganggap beban terbagi rata ke semua replika. Database bersama atau layanan luar yang lambat tidak
+menjadi lebih cepat dengan replika tambahan. Pakai hasilnya bersama [Saran ukuran](/id/services/resize) dan
+[Replika otomatis](/id/services/autoscale).

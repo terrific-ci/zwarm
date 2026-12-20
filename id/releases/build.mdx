@@ -1,0 +1,71 @@
+---
+title: "Build di Zwarm"
+description: "Tanpa CI? Zwarm membangun image dari repo kamu di salah satu server, menyimpannya di registry, lalu merilisnya."
+---
+
+Biasanya pipeline di GitHub Actions atau GitLab CI/CD yang membangun image, lalu Zwarm memasangnya. Kalau sebuah
+repo tidak punya pipeline, Zwarm bisa membangunnya.
+
+## Yang dibutuhkan
+
+- Service yang [terhubung](/id/releases/connect) ke repo GitHub atau GitLab.
+- Registry dari image service itu sudah ditambahkan di [**Registry**](/id/services/registries), supaya Zwarm bisa
+  mengirim image ke sana.
+
+## Siapkan
+
+Buka service-nya, lalu **Rilis → Build di Zwarm → Atur build**. Siapa pun yang bisa mengelola service itu bisa
+melakukannya.
+
+| Pengaturan | Gunanya |
+| --- | --- |
+| **Simpan image di** | Selalu image yang sudah dipakai service. Versinya 7 karakter pertama commit, misalnya `3f9c2ab`. |
+| **Dockerfile** | Letak Dockerfile di repo, misalnya `deploy/api.Dockerfile`. |
+| **Server untuk build** | Satu server, atau **Server mana saja**. |
+| **Batas CPU** dan **Batas memori** | Paling banyak 0,5, 1, 2, atau 4 CPU, dan 1, 2, 4, atau 8 GB. App lain di server itu tetap mendapat sisanya. |
+| **Build setiap commit baru** | Membangun setiap commit baru di cabang service. |
+| **Build untuk pratinjau** | Membangun pull request yang menunggu image [pratinjau](/id/releases/previews). |
+
+## Tanpa Dockerfile
+
+Kalau tidak ada Dockerfile di tempat itu, Zwarm melihat berkas di repo:
+
+| Ditemukan | Dibangun sebagai |
+| --- | --- |
+| `package.json` | Node.js 22: `npm ci` (atau `npm install`), `npm run build` kalau ada, lalu `npm start` di port 3000 |
+| `go.mod` | Go 1.24, satu program di port 8080 |
+| `requirements.txt` | Python 3.13: `main.py` atau `app.py` di port 8000 |
+| `composer.json` atau `index.php` | PHP 8.4 dengan Apache di port 80 |
+| `index.html` | Situs statis dengan nginx di port 80 |
+
+Selain itu, tambahkan Dockerfile.
+
+## Build dan rilis
+
+**Build sekarang** membangun commit terbaru di cabangnya dan merilisnya setelah selesai.
+
+Dengan **Build setiap commit baru**, Zwarm memeriksa cabangnya setiap menit. Build baru dirilis atau tidak mengikuti
+[**Rilis otomatis**](/id/releases/automatic#aturan-rilis): kalau menyala, dirilis; kalau mati, image-nya menunggu dan
+kamu merilisnya dengan **Rilis sekarang**. Pemeriksaannya sama dengan rilis dari pipeline.
+
+## Pantau build
+
+Kartunya menampilkan build terakhir. Pilih salah satu untuk melihat lognya, langsung selama berjalan.
+
+| Status | Artinya |
+| --- | --- |
+| **Berjalan** | Sedang mengunduh, membangun, atau mengirim. |
+| **Dirilis** | Image sudah dikirim dan service menjalankannya. |
+| **Image siap** | Image sudah dikirim tetapi belum dirilis, misalnya untuk pratinjau atau saat rilis otomatis mati. |
+| **Gagal** | Buka lognya untuk melihat sebabnya. Build cabang yang gagal dikirim ke kanal kamu dalam kelompok **Update gagal**. |
+
+## Batasan
+
+- Satu build dalam satu waktu, untuk seluruh swarm. Yang lain menunggu giliran.
+- Build yang lebih dari 30 menit dihentikan.
+- Setiap build berjalan di container sementara yang memakai Docker server itu. Container-nya dihapus setelah build
+  selesai, dan image-nya dihapus dari server setelah dikirim.
+- Pull request dari fork baru dibangun setelah kamu [mengizinkan](/id/releases/previews#pull-request-dari-fork)
+  commit-nya.
+
+Build tercatat di **Aktivitas**.

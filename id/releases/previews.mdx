@@ -13,7 +13,7 @@ Pratinjau mati sampai kamu menyalakannya di sebuah service.
 - Repo GitHub atau GitLab yang [terhubung](/id/releases/connect) ke service.
 - [DNZ Proxy](/id/access/proxy), karena tiap pratinjau butuh alamat sendiri.
 - Domain di service itu sendiri. Dari sana Zwarm tahu port mana yang dibuka.
-- Pipeline yang mengirim image untuk tiap pull request. Zwarm tidak pernah membangun image sendiri.
+- Pipeline yang mengirim image untuk tiap pull request, atau [Build di Zwarm](/id/releases/build) dengan **Build untuk pratinjau** menyala.
 
 Kalau ada yang kurang, tab **Pratinjau** menyebutkannya.
 
@@ -59,6 +59,10 @@ setiap pratinjau dengan nilai milik pratinjaunya, jadi migrasi menuju database y
 Matikan **Juga untuk pratinjau** di langkahnya untuk melewatinya.
 
 ## Kirim image untuk tiap pull request
+
+Dengan [Build di Zwarm](/id/releases/build) dan **Build untuk pratinjau** menyala, Zwarm membangun sendiri tiap pull
+request, dan pratinjaunya menampilkan **Build di Zwarm** sampai image-nya siap. Pipeline di bawah tidak diperlukan.
+
 
 Image-nya harus membawa **commit terakhir dari pull request**, di tag atau di labelnya. Salah satu dari ini cukup
 untuk commit `3f9c2ab` di pull request 12:

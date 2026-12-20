@@ -1,0 +1,56 @@
+---
+title: "Masa berlaku"
+description: "Biarkan service demo atau percobaan berhenti dan terhapus sendiri pada tanggal yang kamu pilih, dengan pengingat lebih dulu dan cadangan sebelum dihapus."
+---
+
+Sebagian service hanya perlu berjalan sebentar: demo untuk pelanggan, masa percobaan, cabang uji. Beri masa berlaku,
+dan Zwarm yang membereskannya.
+
+Buka service-nya, lalu **Masa berlaku → Beri masa berlaku**. Siapa pun yang bisa mengelola service itu bisa
+memberi, memperpanjang, atau menghapusnya.
+
+## Pilih tanggalnya
+
+| Pilihan | Isinya |
+| --- | --- |
+| **Berlaku selama** | 1, 7, 30, atau 90 hari dari sekarang |
+| **Dihapus setelah dihentikan** | 1, 3, 7, atau 14 hari |
+
+Dialognya menampilkan kapan tepatnya service dihentikan. Tidak ada kalender untuk dipilih. Perpanjang nanti kalau
+butuh waktu lebih.
+
+## Yang terjadi
+
+<Steps>
+  <Step title="Pengingat">
+    3 hari dan 1 hari sebelumnya, Zwarm mengirim pengingat ke kanal notifikasi kamu, dan ke
+    [penanggung jawab](/id/notifications/channels#penanggung-jawab-dan-jadwal-jaga) service kalau ada.
+  </Step>
+  <Step title="Dihentikan">
+    Pada tanggalnya, Zwarm mengubah service menjadi 0 replika. Pengaturan, volume, dan datanya tetap ada. Zwarm
+    mengingat berapa replika sebelumnya.
+  </Step>
+  <Step title="Dihapus">
+    Setelah jumlah hari yang kamu pilih, Zwarm menghapus service. Kalau [cadangan](/id/data/backups) menyala, Zwarm
+    membuat satu cadangan lagi lebih dulu. Kalau cadangan itu gagal, service tidak dihapus dan kamu mendapat pesan.
+  </Step>
+</Steps>
+
+Cadangan yang dibuat sebelum dihapus tetap disimpan, begitu juga cadangan sebelumnya. Kamu bisa
+[memulihkannya](/id/data/backups) ke service lain.
+
+Setiap langkah tercatat di **Aktivitas** dan dikirim ke [kanal notifikasi](/id/notifications/channels#yang-dikirim)
+dalam kelompok **Update berhasil**. Cadangan yang gagal masuk ke **Cadangan database gagal**.
+
+## Perpanjang
+
+Pilih **Perpanjang**, lalu tambahkan 1, 7, 30, atau 90 hari ke masa berlaku yang sekarang.
+
+Kalau service sudah dihentikan, memperpanjang menyalakannya lagi dengan jumlah replika semula, dihitung dari sekarang.
+
+**Hapus masa berlaku** membuat service berjalan terus sampai ada yang menghapusnya. Service yang sudah dihentikan tetap
+mati sampai kamu menyalakannya.
+
+## Pratinjau
+
+[Pratinjau](/id/releases/previews) tidak membutuhkan ini: tiap pratinjau dihapus sendiri setelah beberapa hari tanpa push.

@@ -1,0 +1,51 @@
+---
+title: "Load test"
+description: "Send rising traffic to one of your services and see where it slows down, where it fails, and how many replicas it needs."
+---
+
+A load test sends requests to a service in steps, for example 10, 25, 50, 100 and 200 per second. Each step lasts
+the same time. When it ends, Zwarm tells you how far the service stays smooth with the replicas it has now.
+
+Open a web service, then **Load test → Run a load test**. Anyone who can manage the service can run one.
+
+## Choose what to test
+
+| Choice | What it does |
+| --- | --- |
+| **Domain** | One of this service's own domains. Domains of other services, or outside Zwarm, can't be tested. |
+| **Page** | A path such as `/api/health`. Empty means the home page. |
+| **At most per second** | 50, 100, 200 or 500. The steps stop there. |
+| **Each step lasts** | 10, 20 or 30 seconds. |
+
+Zwarm shows the steps and roughly how long the test takes before you start.
+
+## How it runs
+
+The requests start inside your swarm, from the server that runs one of the service's replicas, and go straight to
+the service over its internal network. They carry the domain you chose, so the app answers as it does for
+visitors.
+
+- They don't pass through [DNZ Proxy](/access/proxy), so they don't use up the domain's
+  [request limit](/access/domains#limit-requests) and don't show up as visitors.
+- Visitors can still notice the extra load, because the same replicas answer them too.
+- Only one test runs at a time.
+- The test stops by itself when the app is overwhelmed: more than 1 in 5 requests fail, or answers take longer than
+  8 seconds. The next steps aren't sent.
+- **Stop** ends it at any time.
+
+Each test is recorded in **Activity**, when it starts and when it ends.
+
+## Read the result
+
+Each step shows how long answers took. The summary below it says:
+
+| Line | Meaning |
+| --- | --- |
+| **Smooth up to** | The highest step that stayed smooth, with the replicas running now. |
+| **Slows down from** | Answers took more than twice as long as in the first step. |
+| **Starts failing at** | More than 1% of requests got no answer or an error. |
+| **Needs about N replicas** | An estimate for the highest step you chose, if your servers have enough CPU and memory. |
+
+The estimate assumes replicas share the load evenly. A shared database or a slow outside service doesn't get faster
+with more replicas. Use the result with [Size suggestions](/services/resize) and
+[Automatic replicas](/services/autoscale).

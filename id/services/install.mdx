@@ -30,7 +30,8 @@ Buka **Service → Service baru**, lalu pilih yang ingin dijalankan.
 
     **Image jadi:** ketik nama dan versi image, misalnya `ghcr.io/acme/shop`.
 
-    Zwarm tidak membangun image. Itu tugas GitHub Actions atau GitLab CI/CD, lalu Zwarm memasang hasilnya.
+    Biasanya GitHub Actions atau GitLab CI/CD yang membangun image, lalu Zwarm memasang hasilnya. Tanpa pipeline,
+    [Build di Zwarm](/id/releases/build) bisa membangunnya untuk service yang terhubung ke repo.
   </Step>
   <Step title="Pilih siapa yang bisa membukanya">
     - **Hanya service lain:** bisa dihubungi di dalam swarm lewat `http://<nama>:<port>`.

@@ -36,9 +36,9 @@ in the table.
 | A server disconnects | It stays away for 20 seconds. The message names the services that moved for now and those held back. Also when domains [move to a backup server](/access/proxy#domains-move-on-their-own), and when they move back. Also for [server health](/servers/health): a path between servers is slow, closed or down two checks in a row, a clock is 2 seconds off or more, or a server's operating system is no longer supported or ends within 180 days. |
 | A domain can't be opened | Two checks in a row fail. See [how domains are checked](/access/domains#is-the-domain-open-for-visitors). Also for a [page that must work](/releases/checks#pages-that-must-work). |
 | Maintenance left on | [Maintenance](/access/visitor-pages) has been on for 2 hours without an end time, then every day. With an end time: 10 minutes before it opens. |
-| An update fails | Also when a service [gets worse after a release](/releases/checks#check-after-a-release), a step of a [release in order](/releases/planned) fails, a [step before start](/services/before-start) fails, a git token is refused or about to expire, a registry turns down Zwarm's login or its token ends soon, a new version's [image is much bigger or slower to be ready](/releases/image-checks), a service could not be moved, or a [database upgrade](/data/upgrade) fails |
+| An update fails | Also when a service [gets worse after a release](/releases/checks#check-after-a-release), a step of a [release in order](/releases/planned) fails, a [step before start](/services/before-start) fails, a [build in Zwarm](/releases/build) for the branch fails, a git token is refused or about to expire, a registry turns down Zwarm's login or its token ends soon, a new version's [image is much bigger or slower to be ready](/releases/image-checks), a service could not be moved, or a [database upgrade](/data/upgrade) fails |
 | A scheduled task fails | A [task](/services/scheduled-tasks) ends with an error, takes too long or can't start |
-| A database backup doesn't work | It failed three times, or there hasn't been a good one for longer than the schedule allows |
+| A database backup doesn't work | It failed three times, or there hasn't been a good one for longer than the schedule allows. Also when an [expired](/services/expiry) service isn't deleted because its last backup failed. |
 | A disk will be full within days | It is [about a week](/servers/storage#when-disks-fill-up) from full, and stays that way for an hour |
 | An outside service fails or is slow | Two checks in a row fail, or three are slow. See [outside services](/access/outside-services). |
 | RAM, CPU or disk nearly full | CPU or RAM is over 90% for 5 minutes, or a disk is over 90%. Also when a service [gives way](/services/priority) to an important one, and when it's back, and when a service's [memory keeps rising](/services/memory-leak). |
@@ -46,7 +46,7 @@ in the table.
 | A certificate fails to renew | Also 14 days before an uploaded one expires, 30 days before a [domain registration ends](/access/checks#expiry), and 14 days before a certificate outside DNZ Proxy expires |
 | Security problems | The hourly check finds something new |
 | Back to normal | A problem is solved |
-| An update succeeds | A new version runs, every service of a [release in order](/releases/planned) is done, a service went back after getting worse, or a [database upgrade](/data/upgrade) is ready to switch or done |
+| An update succeeds | A new version runs, every service of a [release in order](/releases/planned) is done, a service went back after getting worse, or a [database upgrade](/data/upgrade) is ready to switch or done. Also [expiry date](/services/expiry) reminders, and when a service is stopped or deleted because it expired. |
 | A patch is available | There is a newer version of something you run, or its version's support ends within 90 days or has ended. See [Upgrade a database version](/data/upgrade). |
 | Weekly summary | Once a week, at the day and time you choose. See [Weekly summary](#weekly-summary). |
 

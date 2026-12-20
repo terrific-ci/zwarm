@@ -1,0 +1,68 @@
+---
+title: "Build in Zwarm"
+description: "No CI? Zwarm builds the image from your repo on one of your servers, stores it in your registry, then releases it."
+---
+
+Usually a pipeline in GitHub Actions or GitLab CI/CD builds the image, and Zwarm installs it. If a repo has no
+pipeline, Zwarm can build it.
+
+## What you need
+
+- A service [connected](/releases/connect) to a GitHub or GitLab repo.
+- The registry of the service's image added in [**Registry**](/services/registries), so Zwarm can push to it.
+
+## Set it up
+
+Open the service, then **Releases → Build in Zwarm → Set up build**. Anyone who can manage the service can do this.
+
+| Setting | What it does |
+| --- | --- |
+| **Store the image at** | Always the image the service already uses. The version is the first 7 characters of the commit, such as `3f9c2ab`. |
+| **Dockerfile** | Where the Dockerfile is in the repo, such as `deploy/api.Dockerfile`. |
+| **Server to build on** | One server, or **Any server**. |
+| **CPU limit** and **Memory limit** | At most 0.5, 1, 2 or 4 CPU, and 1, 2, 4 or 8 GB. Other apps on that server keep the rest. |
+| **Build every new commit** | Builds each new commit on the service's branch. |
+| **Build for previews** | Builds pull requests waiting for a [preview](/releases/previews) image. |
+
+## Without a Dockerfile
+
+If the repo has no Dockerfile at that place, Zwarm looks at its files:
+
+| Found | Built as |
+| --- | --- |
+| `package.json` | Node.js 22: `npm ci` (or `npm install`), `npm run build` if there is one, then `npm start` on port 3000 |
+| `go.mod` | Go 1.24, as one program on port 8080 |
+| `requirements.txt` | Python 3.13: `main.py` or `app.py` on port 8000 |
+| `composer.json` or `index.php` | PHP 8.4 with Apache on port 80 |
+| `index.html` | A static site with nginx on port 80 |
+
+For anything else, add a Dockerfile.
+
+## Build and release
+
+**Build now** builds the latest commit of the branch and releases it when it's done.
+
+With **Build every new commit**, Zwarm checks the branch every minute. Whether a new build is released follows
+[**Release automatically**](/releases/automatic#release-rules): on, it is released; off, the image waits and you
+release it with **Release now**. It goes through the same checks as a release from a pipeline.
+
+## Watch a build
+
+The card lists the last builds. Choose one to see its log, live while it runs.
+
+| Status | Meaning |
+| --- | --- |
+| **Running** | Downloading, building or pushing. |
+| **Released** | The image is pushed and the service runs it. |
+| **Image ready** | The image is pushed but not released, such as a preview or with automatic releases off. |
+| **Failed** | Open the log to see why. A failed build of the branch is sent to your channels under **An update fails**. |
+
+## Limits
+
+- One build at a time, for the whole swarm. Others wait their turn.
+- A build that takes over 30 minutes is stopped.
+- Each build runs in a temporary container that uses the server's Docker. It is removed when the build ends, and its
+  image is removed from the server after it is pushed.
+- Fork pull requests are only built after you [allow](/releases/previews#pull-requests-from-forks) their commit.
+
+Builds are recorded in **Activity**.

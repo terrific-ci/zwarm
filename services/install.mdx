@@ -30,7 +30,8 @@ Open **Services → New service** and pick what you want to run.
 
     **Ready image:** type the image name and version, such as `ghcr.io/acme/shop`.
 
-    Zwarm doesn't build images. GitHub Actions or GitLab CI/CD does, and Zwarm installs the result.
+    GitHub Actions or GitLab CI/CD usually builds the image, and Zwarm installs the result. Without a pipeline,
+    [Build in Zwarm](/releases/build) can build it for a service linked to a repo.
   </Step>
   <Step title="Choose who can open it">
     - **Other services only:** reachable inside the swarm at `http://<name>:<port>`.

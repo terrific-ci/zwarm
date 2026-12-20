@@ -13,7 +13,7 @@ Previews are off until you turn them on for a service.
 - A [connected](/releases/connect) GitHub or GitLab repo on the service.
 - [DNZ Proxy](/access/proxy), because each preview needs its own address.
 - A domain on the service itself. That tells Zwarm which port to open.
-- A pipeline that pushes an image for each pull request. Zwarm never builds images itself.
+- A pipeline that pushes an image for each pull request, or [Build in Zwarm](/releases/build) with **Build for previews** on.
 
 If something is missing, the **Previews** tab says what.
 
@@ -55,6 +55,10 @@ preview's own values, so a migration reaches the database you chose for previews
 the step to skip it.
 
 ## Push an image for each pull request
+
+With [Build in Zwarm](/releases/build) and **Build for previews** on, Zwarm builds each pull request itself and the
+preview shows **Building in Zwarm** until the image is ready. You don't need the pipeline below.
+
 
 The image must carry the **latest commit of the pull request**, as its tag or in its label. Any of these works
 for commit `3f9c2ab` of pull request 12:
