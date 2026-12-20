@@ -1,0 +1,52 @@
+---
+title: "Zwarm on your phone"
+description: "Add Zwarm to your home screen, see what needs attention at a glance, and get push notifications."
+---
+
+Every page works on a phone. The sidebar becomes a menu behind the button at the top left, tables become lists,
+and windows fill the screen with their buttons at the bottom.
+
+## Add it to your home screen
+
+Zwarm opens like an app, without the browser's address bar.
+
+- **Android, Chrome:** open the menu and choose **Add to Home screen** or **Install app**.
+- **iPhone and iPad, Safari:** tap **Share**, then **Add to Home Screen**.
+
+Your Zwarm address must use HTTPS. After an update, Zwarm shows the new version the next time you open it.
+It needs a connection: without one, it shows a short page that says it is offline.
+
+## At a glance
+
+On a phone, the first page lists what needs attention, servers under maintenance, and every service with its
+replicas, starting with the ones in trouble.
+
+If you can change a service, its problem comes with a button:
+
+- **Go back to …** when an update was paused,
+- **Restart** when it is down or its domain can't be opened. Choose **One at a time** or **All at once**, as on
+  the service page.
+
+## Push notifications
+
+Open **Settings → Notifications** on the phone or computer and press **Turn on**. Allow notifications when the
+browser asks. Problems then appear on the screen, even when Zwarm is closed.
+
+Each device becomes a personal channel for you, so it follows the
+[owner and on-call rules](/notifications/channels#owners-and-on-call): you are told about services you own, and
+about unowned services and server problems while you are on call. Viewers can't own a service or be on call, so
+their devices stay quiet.
+
+**Your devices** lists every device you turned on, with **Send test** and **Delete**. Owners and Admins also see
+them on the Notifications page, where they can choose its events like any other channel.
+
+<Note>
+On iPhone and iPad, push only works once Zwarm is on the home screen and opened from there. If the browser
+blocked notifications, allow them in the site settings, then press **Turn on** again.
+</Note>
+
+A device that stops receiving, for example after you remove the app or block notifications, shows **Failed, the
+device stopped receiving**. Delete it, or turn it on again from that device.
+
+Notifications are encrypted for each device. Zwarm creates its own sending key the first time someone turns push
+on; nothing needs to be set up.

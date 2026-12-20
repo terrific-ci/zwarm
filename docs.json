@@ -57,6 +57,7 @@
                   "index",
                   "get-started/quickstart",
                   "get-started/search",
+                  "get-started/phone",
                   "get-started/concepts"
                 ]
               },
@@ -209,6 +210,7 @@
                   "id/index",
                   "id/get-started/quickstart",
                   "id/get-started/search",
+                  "id/get-started/phone",
                   "id/get-started/concepts"
                 ]
               },
