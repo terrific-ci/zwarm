@@ -36,7 +36,8 @@ When Postgres, MySQL, Redis, MongoDB or another database can be reached by anyon
 
 - **Used by**: apps in the swarm that use the database. They keep working, because they reach it over the
   network between services.
-- **Connected from outside**: addresses outside the swarm connected right now. They will be cut off.
+- **Connected from outside**: addresses outside the swarm connected right now. They will be cut off. If a server
+  doesn't answer, the page says it can't see who is connected yet.
 
 **Close** lets only servers in this swarm reach those ports, the same as **Other servers** above. It doesn't need
 confirming, because it can't lock you out of Zwarm or SSH. A port opened on purpose through a service's
