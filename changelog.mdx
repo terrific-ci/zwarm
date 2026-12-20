@@ -6,13 +6,23 @@ rss: true
 
 {/* Written by the Zwarm release workflow on every release. Edits here are overwritten. */}
 
-The latest release is **v1.12.1**, released December 20, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
+The latest release is **v1.12.2**, released December 20, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
 
 ```bash
-docker pull terrificci/zwarm:1.12.1
+docker pull terrificci/zwarm:1.12.2
 ```
 
-<Update label="v1.12.1" description="December 20, 2026" tags={["Latest"]}>
+<Update label="v1.12.2" description="December 20, 2026" tags={["Latest"]}>
+
+
+### Fixed
+
+- On the overview map, a database or storage opened through a domain or a port, such as Zee3 on its own domain, now has a line from DNZ Proxy or the port to its card. Before, the line stopped at the proxy.
+- A domain taken from a route made in DNZ, such as one to `s3storage:9001`, now keeps that port for a service without one. **Domain & SSL** no longer shows port 80, and routes Zwarm makes later use the right port. Earlier domains are fixed by themselves, without a restart.
+
+</Update>
+
+<Update label="v1.12.1" description="December 20, 2026">
 
 
 ### Fixed
