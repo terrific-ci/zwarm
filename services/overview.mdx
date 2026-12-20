@@ -44,6 +44,9 @@ Right-click a service's card, or press and hold it on a touch screen, for **Open
 Problems are listed on top, with the cause and a button to fix them. Switch from **Flow** to
 **Placement** to see which replica runs on which server.
 
+A line is dashed and moving while traffic passes along it: requests on a domain, or at least 0.1 MB/s between the
+proxy, a service and its database. A quiet line is solid.
+
 When a server disconnects, it stays on the map with the services that usually run there, and replicas that moved
 are marked **for now**. See [If a server disconnects](/servers/overview#if-a-server-disconnects).
 
