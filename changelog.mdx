@@ -6,13 +6,31 @@ rss: true
 
 {/* Written by the Zwarm release workflow on every release. Edits here are overwritten. */}
 
-The latest release is **v1.12.3**, released December 20, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
+The latest release is **v1.12.4**, released December 20, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
 
 ```bash
-docker pull terrificci/zwarm:1.12.3
+docker pull terrificci/zwarm:1.12.4
 ```
 
-<Update label="v1.12.3" description="December 20, 2026" tags={["Latest"]}>
+<Update label="v1.12.4" description="December 20, 2026" tags={["Latest"]}>
+
+
+### Changed
+
+- A service page has a new **Settings** tab for automatic replicas, the replica schedule, load test, priority, restart on memory leak, outbound access, owner and expiry date. **Overview** keeps what the service is doing now, so neither column runs far down the page.
+
+### Fixed
+
+- **Security → Scan** now shows it is working: the row names the image being scanned, such as **Scanning 4/11 prometheus**. At the end Zwarm says how many images were scanned, and why the rest weren't. Before, nothing seemed to happen.
+- Cards on a service page line up: some had wider padding than others.
+
+### Diubah
+
+- Halaman service punya tab baru **Pengaturan** untuk replika otomatis, jadwal replika, uji beban, prioritas, mulai ulang saat memori bocor, akses keluar, penanggung jawab, dan masa berlaku. **Ringkasan** berisi yang sedang terjadi saja, jadi tidak ada kolom yang memanjang sendiri.
+
+</Update>
+
+<Update label="v1.12.3" description="December 20, 2026">
 
 
 ### Fixed
