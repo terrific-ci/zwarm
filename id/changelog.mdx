@@ -6,13 +6,87 @@ rss: true
 
 {/* Ditulis otomatis setiap Zwarm dirilis. Perubahan di sini akan tertimpa. */}
 
-Rilis terbaru adalah **v1.11.0**, terbit 19 Desember 2026. Kalau Zwarm sudah berjalan, perbarui lewat tombol di sidebar-nya. Image-nya:
+Rilis terbaru adalah **v1.12.0**, terbit 20 Desember 2026. Kalau Zwarm sudah berjalan, perbarui lewat tombol di sidebar-nya. Image-nya:
 
 ```bash
-docker pull terrificci/zwarm:1.11.0
+docker pull terrificci/zwarm:1.12.0
 ```
 
-<Update label="v1.11.0" description="19 Desember 2026" tags={["Terbaru"]}>
+<Update label="v1.12.0" description="20 Desember 2026" tags={["Terbaru"]}>
+
+
+### Baru
+
+- **Tipe log di Aktivitas:** setiap catatan di **Pengguna → Aktivitas** kini punya tipe, misalnya Versi dan rilis, Service, Data dan cadangan, atau Pengguna, dan bisa disaring di sebelah pilihan pengguna.
+- **Setiap update Zwarm masuk Aktivitas:** juga yang tidak lewat tombol **Update**, misalnya menjalankan `install.sh` lagi. Catatannya ditandai **Otomatis** dan dibuat saat versi barunya pertama kali menyala.
+- **Akses kini Domain & SSL:** menu untuk domain, sertifikat, dan DNZ Proxy kini bernama sesuai isinya. Pencarian cepat tetap menemukannya lewat kata "akses".
+- **Ganti nama service:** pilih ikon pensil di sebelah namanya. Zwarm menyalakannya lagi dengan nama baru, pengaturan, dan volume yang sama, lalu memindahkan riwayat, cadangan, jadwal, dan domainnya. Nama lama tersimpan sebagai Nama lainnya, jadi tautannya tetap jalan.
+- **Langkah sebelum mulai:** di **Tugas**, beri service satu perintah, misalnya migrasi database, yang dijalankan sekali dengan versi baru sebelum menggantikan yang lama. Kalau gagal atau terlalu lama, rilisnya dibatalkan dan versi lama tetap jalan.
+- **Saat server terputus:** server itu tetap ada di peta Ringkasan beserta service yang biasanya berjalan di sana. Service yang tidak bisa pindah menyebut alasan dan langkahnya. Saat pulih, service dengan 2 replika atau lebih kembali setelah 10 menit; sisanya menunggu **Kembalikan semua**.
+- **Replika otomatis mengikuti lebih dari CPU:** di **Ikuti**, pilih **Permintaan per detik** atau **Waktu jawab** dari DNZ Proxy, atau **Antrean** di service Redis, Valkey, atau Dragonfly. Tiap perubahan menyebut alasannya, misalnya **4 ke 6 replika** pada **180 permintaan/dtk**.
+- **Pratinjau tidur saat sepi:** pratinjau yang tidak dibuka selama 30 menit berhenti dan melepas memorinya. Pengunjung pertama membangunkannya dalam sekitar semenit. Pilih waktunya, atau **Tidak pernah**, di **Tidur saat sepi** pada pengaturan pratinjau. Pratinjau lama tetap berjalan.
+- **Sebaran replika:** di **Ubah → Server dan sumber daya**, batasi jumlah replika sebuah service per server dan sebar rata menurut label server, misalnya zona atau rak. Database tetap 1 replika.
+- **Label server:** di **Servers**, pilih **Atur label** di menu sebuah server untuk menambah label seperti `zona=a` atau `ssd=true`. Labelnya tampil di kartu server, dan Zwarm menyebut service yang akan pergi dari server itu sebelum kamu mencabut label yang dibutuhkannya.
+- **Kenapa replika menunggu:** kalau tidak ada server yang memenuhi aturan penempatan service, halamannya menyebut sebabnya, misalnya tidak ada server berlabel `zona=b`, server yang dikunci sedang mati, atau semua server sudah penuh. **Kosongkan server** dan **Pindahkan** juga menyebutnya.
+- **Satu domain untuk beberapa service:** domain bisa membuka service berbeda per path, misalnya `shop.example.com/api` untuk API dan sisanya untuk situs. Di **Domain & SSL**, buka domainnya lalu pilih **Tambah path**. Path yang lebih panjang menang.
+- **Batas permintaan per domain:** nyalakan **Batasi permintaan** untuk domain dan pilih berapa permintaan per menit untuk satu pengunjung. Yang lebih sering mendapat galat 429 sebentar. Domainnya menampilkan jumlah yang ditolak dalam 24 jam terakhir dan alamat yang paling sering ditolak.
+- **Kronologi insiden:** saat service berhenti, domain tidak bisa dibuka, atau server terputus, **Log → Insiden** mencatat kronologinya sampai pulih: perubahan sebelumnya dan pelakunya, sebab dan log, service yang pindah, serta lama gangguan. Tambah penyebab dan tindak lanjut, atau salin.
+- **Proyek:** kelompokkan grup service per tim atau pelanggan di **Proyek**, dengan batas CPU dan memori bersama dan anggota sendiri sebagai Pengelola atau Pelihat. Perubahan yang melewati batas ditolak. Menu **Proyek** di sidebar menyaring Service, Dashboard, dan peta.
+- **Prioritas service:** di **Prioritas** pada halaman service, tandai sebagai **Penting**, **Biasa**, atau **Boleh mengalah**. Saat server penuh, Zwarm mengurangi service yang boleh mengalah supaya service penting dapat tempat, lalu mengembalikannya nanti. Semua tetap Biasa sampai diubah.
+- **Batasi akses keluar:** di **Akses keluar** pada halaman service, pilih **Hanya service lain** supaya ia tidak bisa ke internet, atau izinkan alamat yang ia perlukan saja, misalnya `api.stripe.com`. Tanpa memulai ulang. Setiap service tetap terbuka sampai kamu membatasinya.
+- **Ringkasan mingguan:** di **Notifikasi**, nyalakan **Ringkasan mingguan** dan pilih hari dan jamnya. Satu pesan berisi 7 hari terakhir: uptime, insiden, patch tertunda, disk yang akan penuh, dan service paling boros. **Lihat isinya** menampilkan isinya kalau dikirim sekarang.
+- **Lonjakan tidak biasa:** Zwarm mempelajari yang biasa untuk tiap service jam demi jam, untuk CPU dan, kalau domainnya di DNZ Proxy, trafik dan error. Kalau salah satunya jauh dari biasa selama 10 menit, datang satu pesan. Tanpa batas yang perlu diatur; mulai setelah sekitar 3 hari.
+- **Penanggung jawab dan jadwal jaga:** beri service **Penanggung jawab** di halamannya, dan atur giliran **Jadwal jaga** mingguan di **Notifikasi**. Kanal bisa untuk satu orang: ia menerima kabar service yang ia pegang, dan sisanya selama ia jaga.
+- **Cek di sekitar rilis:** sebelum rilis, Zwarm memberi tahu apakah server punya tempat untuk versi lama dan baru bersamaan. Selama 15 menit sesudahnya, galat dan waktu jawab dibandingkan dengan sebelumnya, dan **Kembali ke …** ditawarkan kalau service memburuk.
+- **Halaman yang wajib jalan:** di halaman **Rilis** sebuah service, tulis sampai 10 alamat seperti `/login` atau `/api/health`. Zwarm membukanya tiap 5 menit dan tepat setelah rilis. Halaman yang tidak terbuka membuat rilis dianggap memburuk dan membuka insiden.
+- **Rilis terjadwal dan berurutan:** pilih **Pada jam tertentu** saat merilis, misalnya tengah malam. Di **Service → Rilis berurutan**, rilis sampai 10 service satu per satu; yang berikutnya baru jalan setelah yang sebelumnya sehat, dan kegagalan menahan sisanya.
+- **Cek image:** sebelum memasang atau merilis versi, Zwarm memberi peringatan kalau image-nya tidak jalan di sebagian server service itu, misalnya image khusus Intel/AMD di server ARM, atau kalau jauh lebih besar. **Rilis** menunjukkan ukuran image tiap versi.
+- **Login registry yang berhenti bekerja:** setiap enam jam Zwarm masuk ke tiap registry yang tersimpan dan memberi tahu sekali saat login-nya ditolak, sebelum rilis mulai gagal. Untuk `ghcr.io` dan `registry.gitlab.com`, Zwarm juga mengingatkan 14 hari sebelum token-nya berakhir.
+- **Kode verifikasi per role:** di **Pengguna → Aturan masuk**, pilih role yang wajib memakai kode verifikasi, misalnya Pemilik dan Admin. Orang dengan role itu memasang kodenya saat masuk berikutnya. Aturan untuk semua orang yang disimpan sebelumnya kini berlaku untuk semua role.
+- **Akses ke Zwarm:** di **Keamanan → Akses ke Zwarm**, tulis alamat atau jaringan, misalnya kantor atau VPN, yang boleh membuka Zwarm. Terbuka untuk semua sampai kamu menambah alamat. Kalau terkunci, mulai Zwarm dengan `ZWARM_OPEN_ACCESS=1`, betulkan daftarnya, lalu hapus lagi.
+- **Siapa melihat rahasia:** tanda mata menampilkan nilai secret di pengaturan service dan di **Secrets and Variables**. Menampilkan atau menyalin nilai, atau membuka berkas pengaturan, tercatat di **Aktivitas** beserta alamatnya, dan **Keamanan → Rahasia** menampilkan 30 hari terakhir.
+- **Rahasia yang tertulis terang-terangan:** **Keamanan → Rahasia** menemukan kunci, token, dan password di variabel, label, dan perintah mulai, misalnya kunci AWS atau token Stripe. **Jadikan rahasia** menyembunyikannya sekali klik, tanpa memulai ulang. Log yang memuat rahasia juga ditandai.
+- **Ganti password berkala:** nyalakan di **Keamanan → Rahasia**, dan Zwarm mengganti password database dan kunci Zee3 yang dikelolanya setiap 1, 3, 6, atau 12 bulan, bersama app yang memakainya. Akun yang butuh orang dilewati dan dikabarkan. Mati sampai kamu menyalakannya.
+- **Lihat isi Redis dan RabbitMQ:** tab **Data** kini juga membuka Redis, Valkey, dan Dragonfly. Cari key dengan nama atau pola, lalu buka satu untuk melihat nilai, ukuran, dan kapan hilangnya. Untuk RabbitMQ, lihat semua antrean dengan pesannya dan intip sampai 10 pesan.
+- **Ubah data dengan persetujuan:** menghapus key Redis, mengosongkan antrean RabbitMQ, dan query yang mengubah data di PostgreSQL, MySQL, atau MariaDB diajukan dengan alasan di **Perubahan**. Pengelola lain menyetujuinya, lalu Zwarm menjalankannya dan mencatatnya di Aktivitas.
+- **Perawatan server:** di menu server, pilih **Siapkan untuk perawatan** sebelum mengganti disk atau meng-upgrade-nya. Zwarm memindahkan replikanya dan menahan kabar tentang server itu. **Selesai dirawat** membuat server dipakai lagi dan menyebar kembali replika ke sana.
+- **Kalau server mati:** tiap kartu server menyebut dalam satu baris apa yang berhenti kalau server itu mati sekarang, misalnya service, data yang hanya ada di sana, dan domain, dengan rincian sekali klik. Daftar yang sama muncul sebelum server dimulai ulang, dikosongkan, atau dikeluarkan.
+- **Pindah ke server baru:** di **Server → Pindah ke server baru**, centang server yang ditinggalkan, misalnya semua server di penyedia lama. Zwarm memindahkan semuanya ke server baru, termasuk data dan Zwarm sendiri, dalam delapan langkah yang bisa dijeda dan dilanjutkan.
+- **Impor dari Coolify, CapRover, atau Portainer:** di **Service → Service baru**, isi alamat dan kunci produk itu. Zwarm membaca app, database, dan stack, menunjukkan apa yang akan dibuat dan apa yang tidak bisa dibawa, lalu memasangnya seperti file Compose.
+- **Uji beban:** di web service, **Uji beban** mengirim permintaan yang naik bertahap ke salah satu domainnya sendiri, misalnya 10 sampai 200 per detik. Hasilnya menyebut kapan melambat, kapan mulai gagal, dan perkiraan jumlah replika untuk langkah tertinggi.
+- **Masa berlaku:** beri service demo atau percobaan **Masa berlaku** 1, 7, 30, atau 90 hari. Zwarm mengingatkan sebelumnya, mengubahnya menjadi 0 replika pada tanggalnya, lalu menghapusnya 1 sampai 14 hari kemudian. **Perpanjang** menambah hari dan menyalakannya lagi.
+- **Build di Zwarm:** service yang terhubung ke GitHub atau GitLab tidak lagi butuh pipeline. Di **Rilis → Build di Zwarm**, Zwarm membangun image di server pilihanmu lalu merilisnya. Tanpa Dockerfile, Zwarm mengenali app Node.js, Go, Python, PHP, dan situs statis.
+- **Nilai Global per proyek:** secret atau variable Global bisa menjadi milik satu proyek. Pengelola proyek itu bisa menambah dan menggantinya, hanya service di proyek itu yang bisa memakainya, dan daftar service yang dimulai ulang menghitung service yang tidak bisa kamu lihat.
+- **Pengunjung per domain:** memilih domain di **Domain & SSL** menampilkan permintaannya selama 24 jam, 7, atau 30 hari terakhir, berapa yang berhasil atau gagal, halaman paling lambat, dan negara asal pengunjung, dibaca dari DNZ Proxy.
+- **Domain pindah sendiri:** di **Atur proxy**, pilih server cadangan lalu nyalakan **Pindahkan saat server pintu masuk terputus**. Setelah 90 detik terputus, Zwarm mengarahkan DNS Cloudflare ke server cadangan, lalu kembali saat salah satunya pulih. Mati sampai dinyalakan.
+- **Domain dan sertifikat yang hampir berakhir:** **Domain & SSL → Cek** menampilkan kapan pendaftaran tiap domain berakhir, dibaca dari RDAP setiap hari, dan kapan sertifikat di luar DNZ Proxy berakhir, dengan peringatan 30 dan 14 hari sebelumnya.
+- **Cek DNS email:** halaman yang sama memeriksa MX, SPF, DKIM, dan DMARC tiap domain dan memberi catatan TXT yang perlu ditambah atau diganti, siap disalin. Domain di akun Cloudflare-mu bisa mendapat DMARC yang hanya memantau dengan satu tombol.
+- **Mode serangan:** satu tombol di **Domain & SSL** memperketat batas permintaan di semua domain dan menahan alamat paling ramai selama 30 menit sampai 24 jam. Setiap domain mendapat batasnya kembali saat waktunya habis atau saat kamu memilih **Matikan sekarang**.
+- **Kesehatan server:** **Server → Kesehatan server** memeriksa tiap 5 menit jaringan antar server, jam tiap server, versi Docker, dan sampai kapan sistem operasinya didukung. Masalah tampil paling atas dengan perbaikannya, misalnya **Nyalakan sinkron waktu** atau **Perbarui** Docker.
+- **Database terbuka ke internet:** kalau sebuah database bisa dihubungi siapa saja tanpa DNZ, **Keamanan → Tinjau** menunjukkan app yang memakainya dan alamat luar yang sedang tersambung. **Tutup** membuatnya hanya bisa dihubungi server sendiri.
+- **Versi yang segera tidak didukung:** kartu **Versi dan patch** menyebut kapan dukungan sebuah versi habis dalam 6 bulan atau sudah habis, misalnya PostgreSQL 13, beserta versi tujuannya. Kanal **Patch tersedia** dikabari 90 hari sebelumnya.
+- **Naik versi database:** pilih **Naik ke PostgreSQL 17** di service PostgreSQL, MySQL, atau MariaDB. Zwarm mencadangkannya, menyalin datanya ke versi baru sementara app tetap jalan, dan bertanya dulu sebelum berhenti sebentar. Versi lama disimpan 7 hari untuk kembali.
+- **Batas log dan log per server:** di **Storage → Log**, lihat berapa disk yang dipakai log di tiap server dan service mana yang paling cepat tumbuh. **Atur batas**, di sana atau di tab **Log** sebuah service, menyimpan 30 MB sampai 1 GB per replika.
+- **Bagikan beberapa baris log:** di tab **Log** sebuah service, klik jam sebuah baris, Shift-klik baris lain, lalu pilih **Salin tautan**. Tautannya membuka **Potongan log** dengan baris itu ditandai dan 30 detik di sekitarnya. Yang membukanya hanya melihat yang diizinkan role dan proyeknya.
+- **Mulai ulang saat memori bocor:** nyalakan per service. Kalau memori sebuah replika terus naik 3 jam dan dekat batasnya, Zwarm memulai ulang replikanya satu per satu tanpa berhenti dan membuka insiden. Paling banyak 4 kali sehari. Mati sampai kamu menyalakannya.
+- **Saran ukuran menghormati proyek dan ruang:** saran yang melewati batas proyeknya menyebut kurangnya berapa dan tidak bisa diterapkan, dan **Ubah ukuran** memeriksa dulu ruang di server, dengan pilihan **Ganti satu per satu** kalau tidak cukup.
+- **Ukuran server:** di **Server**, Zwarm menyebut server mana yang perlu lebih besar atau bisa lebih kecil, dari pemakaian 30 hari dan yang dipesan service, dengan contoh ukuran seperti 4 inti dan 8 GB beserta alasannya. Ringkasan mingguan juga menyebutnya.
+- **Zwarm di ponsel:** semua halaman pas di ponsel: sidebar menjadi menu, tabel menjadi daftar, dan jendela memenuhi layar. Tambahkan Zwarm ke layar utama supaya terbuka seperti app. Halaman pertama berisi yang perlu ditangani, dengan **Mulai ulang**.
+- **Notifikasi push:** **Pengaturan → Notifikasi → Nyalakan** mengirim masalah ke ponsel atau komputer itu, juga saat Zwarm tertutup. Tiap perangkat adalah kanal pribadi, jadi mengikuti penanggung jawab dan jadwal jaga. **Perangkatmu** berisi daftarnya dengan **Kirim tes** dan **Hapus**.
+
+### Diperbaiki
+
+- Halaman tidak lagi bergeser ke samping di tablet dan jendela sempit. Di bawah lebar 1024 piksel, sidebar dibuka dari tombol menu.
+- **Mulai ulang server** yang dibuka dari tautan tidak lagi membiarkan tombol **Mulai ulang**-nya mati.
+- Dashboard tidak lagi menyisakan ruang kosong di layar lebar. Kartu CPU, RAM, Jaringan, dan Disk mengisi satu baris, atau dua baris berisi dua di layar yang lebih sempit, dan Perlu ditangani atau Patch tersedia memakai lebar penuh kalau hanya satu yang tampil.
+- Kartu Disk kini juga punya grafik: IO delay satu jam terakhir, dengan nilainya sekarang di sebelah ruang yang terpakai.
+- Batang di **Paling berat** kini menyebut apa yang diukurnya. Setiap kartu menulis keseluruhannya, misalnya "Bagian dari 22 inti" atau "Bagian dari semua lalu lintas", dan batangnya bagian service itu darinya. Sebelumnya service teratas selalu berbatang penuh, walau 0.0 inti.
+- **Biasanya di sini** di peta tidak lagi menyebut **Bisa kembali** selama server asalnya dikosongkan atau sedang dirawat.
+- Saat Zwarm menyala, service sementara sisa langkah sebelum mulai kini hanya dihapus kalau membawa label milik Zwarm, seperti pembersihan cadangan.
+
+</Update>
+
+<Update label="v1.11.0" description="19 Desember 2026">
 
 
 ### Baru

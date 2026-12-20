@@ -6,13 +6,87 @@ rss: true
 
 {/* Written by the Zwarm release workflow on every release. Edits here are overwritten. */}
 
-The latest release is **v1.11.0**, released December 19, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
+The latest release is **v1.12.0**, released December 20, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
 
 ```bash
-docker pull terrificci/zwarm:1.11.0
+docker pull terrificci/zwarm:1.12.0
 ```
 
-<Update label="v1.11.0" description="December 19, 2026" tags={["Latest"]}>
+<Update label="v1.12.0" description="December 20, 2026" tags={["Latest"]}>
+
+
+### New
+
+- **Log types in Activity:** every entry under **Users → Activity** now has a type, such as Versions and releases, Services, Data and backups, or Users, and you can filter by it next to the user filter.
+- **Every Zwarm update is in Activity:** also one that didn't go through the **Update** button, such as running `install.sh` again. It is marked **Automatic** and recorded the first time the new version starts.
+- **Access is now Domain & SSL:** the menu for domains, certificates and DNZ Proxy has a name that says what is in it. Quick search still finds it by "access".
+- **Rename a service:** choose the pencil next to its name. Zwarm restarts it under the new name with the same settings and volumes, and moves its history, backups, schedules and domains along. The old name stays as an Other name, so links to it keep working.
+- **Step before start:** under **Tasks**, give a service one command, such as a database migration, that runs once with the new version before it replaces the old one. If it fails or takes too long, the release is cancelled and the old version keeps running.
+- **When a server disconnects:** it stays on the overview map with the services that usually run there. Services that can't move say why and what you can do. When it is back, services with 2 or more replicas return after 10 minutes; the rest wait for **Return all**.
+- **Automatic replicas follow more than CPU:** under **Follow**, choose **Requests per second** or **Response time** from DNZ Proxy, or **Queue**, the jobs waiting in a Redis, Valkey or Dragonfly service. Each change says why, such as **4 to 6 replicas** at **180 requests/s**.
+- **Previews sleep when quiet:** a preview nobody opened for 30 minutes stops and frees its memory. The first visitor wakes it in about a minute. Choose the time, or **Never**, under **Sleep when quiet** in the preview settings. Earlier previews keep running.
+- **Replica spread:** under **Edit → Servers and resources**, limit how many replicas a service runs per server and spread them evenly across a server label, such as zones or racks. Databases keep their 1 replica.
+- **Server labels:** on **Servers**, choose **Edit labels** in a server's menu to add labels such as `zone=a` or `ssd=true`. They show on the server's card, and Zwarm names the services that would leave the server before you remove a label they need.
+- **Why replicas wait:** when no server meets a service's placement rules, its page says why, such as no server with the label `zone=b`, a pinned server that is down, or every allowed server at its limit. **Empty server** and **Move** say the same.
+- **One domain for several services:** a domain can open a different service per path, such as `shop.example.com/api` for the API and the rest for the website. Under **Domain & SSL**, open the domain and choose **Add a path**. The longest path wins.
+- **Limit requests per domain:** turn on **Limit requests** for a domain and choose how many requests one visitor may make per minute. Visitors who ask more often get error 429 for a moment. The domain shows how many were refused in the last 24 hours and the addresses refused most.
+- **Incident timelines:** when a service stops, a domain can't be opened or a server disconnects, **Logs → Incidents** keeps the timeline until it recovers: changes before it and who made them, the cause and log lines, moved services, and downtime. Add a cause and follow-up, or copy it as text.
+- **Projects:** group service groups by team or customer under **Projects**, with a shared CPU and memory limit and their own members as Manager or Viewer. Changes that would pass the limit are refused. The **Project** menu in the sidebar narrows Services, the Dashboard and the map.
+- **Service priority:** under **Priority** on a service page, mark it **Important**, **Normal** or **Can give way**. When servers are full, Zwarm cuts back services that can give way so important ones get room, and brings them back later. Every service stays Normal until you change it.
+- **Limit outbound access:** under **Outbound access** on a service page, choose **Only other services** to keep it off the internet, or allow only the addresses it needs, such as `api.stripe.com`. No restart needed. Every service stays open until you limit it.
+- **Weekly summary:** under **Notifications**, turn on **Weekly summary** and choose the day and time. One message covers the last 7 days: uptime, incidents, pending patches, disks filling up and the heaviest services. **Preview** shows what it would say now.
+- **Something unusual:** Zwarm learns what is normal for each service hour by hour, for CPU and, with a domain on DNZ Proxy, traffic and errors. When one stays far from usual for 10 minutes, you get one message. No limits to set; alerts start after about 3 days.
+- **Owners and on call:** give a service an **Owner** on its page, and set up a weekly **On call** rotation under **Notifications**. A channel can be for one person: it gets alerts about services they own, and the rest while they are on call.
+- **Checks around a release:** before a release, Zwarm says whether servers have room to run the old and new versions side by side. For 15 minutes after, it compares errors and response time with before, and offers **Go back to …** if the service got worse.
+- **Pages that must work:** on a service's **Releases** page, list up to 10 addresses such as `/login` or `/api/health`. Zwarm opens them every 5 minutes and right after a release. A page that stops opening counts against the release and opens an incident.
+- **Scheduled and ordered releases:** choose **At a set time** when you release, such as midnight. Under **Services → Release in order**, release up to 10 services one after another; the next goes only once the one before is healthy, and a failure holds the rest.
+- **Image checks:** before you install or release a version, Zwarm warns when its image won't run on some of the service's servers, such as an Intel/AMD-only image on an ARM server, or when it is much bigger. **Releases** shows each version's image size.
+- **Registry logins that stop working:** every six hours Zwarm signs in to each saved registry and tells you once when a login is refused, before releases start failing. For `ghcr.io` and `registry.gitlab.com` it also warns 14 days before the token ends.
+- **Verification code per role:** under **Users → Sign-in rules**, pick which roles must use a verification code, such as Owner and Admin. People in those roles set one up the next time they sign in. A rule saved earlier for everyone now applies to every role.
+- **Access to Zwarm:** under **Security → Access to Zwarm**, list the addresses or networks, such as your office or VPN, that may open Zwarm. Open to everyone until you add one. If you get locked out, start Zwarm with `ZWARM_OPEN_ACCESS=1`, fix the list, then remove it.
+- **Who viewed a secret:** the eye next to a secret shows its value in a service's settings and under **Secrets and Variables**. Showing or copying a value, or opening a settings file, is recorded in **Activity** with the address it came from, and **Security → Secrets** lists the last 30 days.
+- **Secrets in plain sight:** **Security → Secrets** finds keys, tokens and passwords written in plain variables, labels and start commands, such as AWS keys or Stripe tokens. **Make it secret** hides a variable in one click, without a restart. Log lines that show a secret are marked too.
+- **Change passwords regularly:** turn it on under **Security → Secrets**, and Zwarm changes the database passwords and Zee3 keys it manages every 1, 3, 6 or 12 months, together with the apps that use them. Accounts that need a person are skipped and reported. Off by default.
+- **Look inside Redis and RabbitMQ:** the **Data** tab now opens Redis, Valkey and Dragonfly too. Search keys by name or pattern and open one to see its value, size and expiry. For RabbitMQ, see every queue with its messages and peek at up to 10 messages.
+- **Change data with approval:** deleting Redis keys, emptying a RabbitMQ queue and queries that change data in PostgreSQL, MySQL or MariaDB are asked for with a reason under **Changes**. Another manager approves, then Zwarm runs it and records it in Activity.
+- **Server maintenance:** in a server's menu, choose **Prepare for maintenance** before you replace a disk or upgrade it. Zwarm moves its replicas away and holds the alerts about it. **Finish maintenance** puts it back to work and spreads replicas back onto it.
+- **If a server goes down:** each server card says in one line what would stop if that server went down now, such as services, data that lives only there, and domains, with details one click away. The same list appears before you restart, empty or remove a server.
+- **Move to new servers:** under **Servers → Move to new servers**, tick the servers you are leaving, such as every server at your old provider. Zwarm moves everything to the new ones, data and Zwarm itself included, in eight steps you can pause and continue.
+- **Import from Coolify, CapRover, or Portainer:** under **Services → New service**, enter the product's address and key. Zwarm reads apps, databases and stacks, shows what will be created and what can't be brought, then installs them like a Compose file.
+- **Load test:** on a web service, **Load test** sends rising traffic to one of its own domains, such as 10 up to 200 requests per second. The result says where it slows down, where it starts failing and about how many replicas the highest step needs.
+- **Expiry date:** give a demo or trial service an **Expiry date** of 1, 7, 30 or 90 days. Zwarm reminds you before, sets it to 0 replicas on the date and deletes it 1 to 14 days later. **Extend** adds days and starts it again.
+- **Build in Zwarm:** a service linked to GitHub or GitLab no longer needs a pipeline. Under **Releases → Build in Zwarm**, Zwarm builds the image on a server you choose and releases it. Without a Dockerfile it recognizes Node.js, Go, Python, PHP and static sites.
+- **Global values per project:** a Global secret or variable can belong to one project. Managers of that project can add and change it, only services in it can use it, and the list of services that restart counts the ones you can't see.
+- **Visitors per domain:** choosing a domain under **Domain & SSL** shows its requests over the last 24 hours, 7 or 30 days, how many worked or failed, the slowest pages and visitors' countries, read from DNZ Proxy.
+- **Domains move on their own:** under **Proxy settings**, pick backup servers and turn on **Move when the entry servers go down**. After 90 seconds of downtime, Zwarm points your Cloudflare DNS at a backup server, and back when one returns. Off by default.
+- **Expiring domains and certificates:** **Domain & SSL → Checks** shows when each domain's registration ends, read from RDAP daily, and when certificates outside DNZ Proxy end, and you're warned 30 and 14 days before.
+- **Email DNS check:** the same page checks MX, SPF, DKIM and DMARC per domain and gives the TXT record to add or change, ready to copy. A domain on your Cloudflare account can get a watch-only DMARC record with one button.
+- **Under attack:** one button on **Domain & SSL** tightens the request limit on every domain and holds back the busiest addresses for 30 minutes to 24 hours. Each domain gets its own limit back when time is up or when you choose **Turn off now**.
+- **Server health:** **Servers → Server health** checks every 5 minutes the network between servers, each server's clock, Docker versions and how long each operating system is supported. Problems come first with a fix, such as **Turn on time sync** or **Update** Docker.
+- **Databases open to the internet:** when a database can be reached by anyone without DNZ, **Security → Review** shows which apps use it and which outside addresses are connected now. **Close** lets only your servers reach it.
+- **Versions losing support:** the **Version and patches** card says when a version's support ends within 6 months or has ended, such as PostgreSQL 13, and which version to move to. **A patch is available** channels are told 90 days before.
+- **Database version upgrades:** choose **Upgrade to PostgreSQL 17** on a PostgreSQL, MySQL or MariaDB service. Zwarm backs it up, copies the data to the new version while apps keep running, and asks before the short stop. The old version is kept 7 days to go back.
+- **Log limit and log use per server:** under **Storage → Logs**, see how much disk logs take on each server and which services grow fastest. **Set a limit**, there or on a service's **Logs** tab, keeps 30 MB to 1 GB per replica.
+- **Share a few log lines:** on a service's **Logs** tab, click the time of a line, Shift-click another, and choose **Copy link**. The link opens a **Log excerpt** with those lines marked and 30 seconds around them. Whoever opens it sees only what their own role and projects allow.
+- **Restart on memory leak:** turn it on per service. When a replica's memory keeps rising for 3 hours and nears its limit, Zwarm restarts the replicas one at a time without downtime and opens an incident. At most 4 times a day. Off by default.
+- **Size suggestions respect projects and room:** a suggestion that would pass its project's limit says by how much and can't be applied, and **Resize** first checks that the servers have room, offering **Replace one at a time** when they don't.
+- **Server sizes:** on **Servers**, Zwarm says which servers need to be bigger or could be smaller, from 30 days of use and what services reserved, with an example size such as 4 cores and 8 GB and the reason. The weekly summary names them too.
+- **Zwarm on your phone:** every page fits a phone: the sidebar becomes a menu, tables become lists, and windows fill the screen. Add Zwarm to the home screen to open it like an app. The first page lists what needs attention, with **Restart**.
+- **Push notifications:** **Settings → Notifications → Turn on** sends problems to that phone or computer, even when Zwarm is closed. Each device is a personal channel, so it follows owners and on call. **Your devices** lists them with **Send test** and **Delete**.
+
+### Fixed
+
+- Pages no longer scroll sideways on tablets and narrow windows. Below 1024 pixels wide, the sidebar opens from the menu button.
+- **Restart server** opened from a link no longer keeps its **Restart** button disabled.
+- The Dashboard no longer leaves empty space on wide screens. The CPU, RAM, Network and Disk cards fill one row, or two rows of two on narrower screens, and Needs attention or Patches available takes the full width when it is the only box shown.
+- The Disk card now has a chart too: IO delay over the last hour, with the current value next to the space used.
+- The bars under **Heaviest** now say what they measure. Each card names its whole, such as "Share of 22 cores" or "Share of all traffic", and the bar is the service's part of it. Before, the top service always had a full bar, even at 0.0 cores.
+- **Usually here** on the map no longer says **Can return** while the server those services came from is emptied or under maintenance.
+- When Zwarm starts, it now removes a leftover temporary service from a step before start only when that service carries Zwarm's own labels, as backup cleanup already did.
+
+</Update>
+
+<Update label="v1.11.0" description="December 19, 2026">
 
 
 ### New
