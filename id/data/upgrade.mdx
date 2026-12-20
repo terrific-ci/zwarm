@@ -8,7 +8,7 @@ datanya ke versi baru, memeriksanya, dan bertanya dulu sebelum database berhenti
 jadi kamu bisa kembali.
 
 Bisa untuk service PostgreSQL, MySQL, dan MariaDB yang diurus Zwarm, dengan 1 replika dan datanya di volume
-bernama. Hanya Pemilik dan Admin yang bisa memulainya.
+bernama atau folder server (bind mount). Hanya Pemilik dan Admin yang bisa memulainya.
 
 ## Kapan Zwarm menyarankannya
 
@@ -72,13 +72,25 @@ kembali; isinya ada di cadangan itu.
 
 **Hapus versi lama** menghapus volume lama lebih cepat. Setelah 7 hari Zwarm menghapusnya sendiri.
 
+## Folder server (bind mount)
+
+Kalau database menyimpan datanya di folder server (bind mount), Zwarm mencadangkan datanya, menuangnya ke
+volume bernama baru dengan versi baru, lalu mengarahkan service ke volume itu. Setelah naik versi, service
+memakai volume bernama, bukan folder aslinya.
+
+**Kembali** mengembalikan bind mount, jadi service kembali menunjuk folder aslinya. Folder itu tidak pernah
+diubah selama naik versi.
+
+**Hapus versi lama** hanya menghapus volume bernama. Folder asli tetap ada di disk — kamu bisa menghapusnya
+sendiri kalau sudah tidak dibutuhkan.
+
 ## Yang menghalangi
 
 | Pesan | Yang perlu dilakukan |
 | --- | --- |
 | Tambahkan tujuan cadangan dulu | Atur [cadangan](/id/data/backups) untuk service ini. |
 | Disk servernya tidak cukup untuk salinan kedua | Datanya disalin sekali lagi di server yang sama. Kosongkan [disk](/id/servers/storage). |
-| Datanya di folder server atau penyimpanan jaringan | Hanya volume lokal bernama yang disalin. Pindahkan datanya sendiri. |
+| Datanya di penyimpanan jaringan | Naik versi menyalin data antar volume Docker lokal dan tidak bisa menjangkau driver penyimpanan jaringan. Buka **Pengaturan → Volume** dan ubah driver volume ke `local`. |
 | Butuh tepat 1 replika | Service penyimpan data berjalan dengan [1 replika](/id/services/updates#ubah-jumlah-replika). |
 | Impor service ini dulu | [Impor](/id/services/import) service-nya. |
 | Akun ini memakai mysql_native_password | MySQL 8.4 tidak memuat cara masuk itu. Ganti akun yang disebut ke `caching_sha2_password`, lalu mulai lagi. |

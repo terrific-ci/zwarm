@@ -8,7 +8,7 @@ to the new version instead, checks it, and asks you before the short stop. The o
 can go back.
 
 It works for PostgreSQL, MySQL and MariaDB services that Zwarm manages, with 1 replica and their data in a named
-volume. Only Owners and Admins can start it.
+volume or a server folder (bind mount). Only Owners and Admins can start it.
 
 ## When Zwarm suggests it
 
@@ -72,13 +72,25 @@ the switch doesn't come back with it; it is in that backup.
 
 **Delete old version** removes the old volumes sooner. After 7 days Zwarm deletes them by itself.
 
+## Server folders (bind mounts)
+
+If the database stores its data in a server folder (bind mount), Zwarm backs up the data, loads it into a new
+named volume with the new version, and switches the service to that volume. After the upgrade the service uses a
+named volume instead of the original folder.
+
+**Going back** restores the bind mount, so the service points to the original folder again. The folder is never
+changed during the upgrade.
+
+**Delete old version** only removes named volumes. The original folder stays on disk — you can remove it yourself
+when you no longer need it.
+
 ## What blocks it
 
 | Message | What to do |
 | --- | --- |
 | Add a backup destination first | Set up [backups](/data/backups) for the service. |
 | The server's disk doesn't have room for a second copy | The data is copied once more on the same server. Free some [disk space](/servers/storage). |
-| Its data is in a server folder or network storage | Only named local volumes are copied. Move the data by hand. |
+| Its data is in network storage | The upgrade copies data between local Docker volumes and can't reach network storage drivers. Open the service's **Settings → Volumes** and change the volume driver to `local`. |
 | It needs exactly 1 replica | Services that store data run [1 replica](/services/updates#change-the-number-of-replicas). |
 | Import this service first | [Import](/services/import) it. |
 | These accounts use mysql_native_password | MySQL 8.4 doesn't load that sign-in method. Switch the named accounts to `caching_sha2_password`, then start again. |
