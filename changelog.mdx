@@ -6,13 +6,22 @@ rss: true
 
 {/* Written by the Zwarm release workflow on every release. Edits here are overwritten. */}
 
-The latest release is **v1.12.0**, released December 20, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
+The latest release is **v1.12.1**, released December 20, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
 
 ```bash
-docker pull terrificci/zwarm:1.12.0
+docker pull terrificci/zwarm:1.12.1
 ```
 
-<Update label="v1.12.0" description="December 20, 2026" tags={["Latest"]}>
+<Update label="v1.12.1" description="December 20, 2026" tags={["Latest"]}>
+
+
+### Fixed
+
+- On the overview map, a line is only dashed and moving while traffic passes along it. A quiet line, such as one to a database nobody is using, is now solid instead of looking busy.
+
+</Update>
+
+<Update label="v1.12.0" description="December 20, 2026">
 
 
 ### New
