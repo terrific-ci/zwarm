@@ -6,13 +6,22 @@ rss: true
 
 {/* Written by the Zwarm release workflow on every release. Edits here are overwritten. */}
 
-The latest release is **v1.12.6**, released December 22, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
+The latest release is **v1.12.7**, released December 22, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
 
 ```bash
-docker pull terrificci/zwarm:1.12.6
+docker pull terrificci/zwarm:1.12.7
 ```
 
-<Update label="v1.12.6" description="December 22, 2026" tags={["Latest"]}>
+<Update label="v1.12.7" description="December 22, 2026" tags={["Latest"]}>
+
+
+### Fixed
+
+- Upgrading a database whose group name contains characters that Zwarm doesn't allow (such as underscores or dots from Docker Compose) no longer fails with "Group names only use lowercase letters, numbers and dashes".
+
+</Update>
+
+<Update label="v1.12.6" description="December 22, 2026">
 
 
 ### Fixed

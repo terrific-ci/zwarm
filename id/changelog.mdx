@@ -6,13 +6,22 @@ rss: true
 
 {/* Ditulis otomatis setiap Zwarm dirilis. Perubahan di sini akan tertimpa. */}
 
-Rilis terbaru adalah **v1.12.6**, terbit 22 Desember 2026. Kalau Zwarm sudah berjalan, perbarui lewat tombol di sidebar-nya. Image-nya:
+Rilis terbaru adalah **v1.12.7**, terbit 22 Desember 2026. Kalau Zwarm sudah berjalan, perbarui lewat tombol di sidebar-nya. Image-nya:
 
 ```bash
-docker pull terrificci/zwarm:1.12.6
+docker pull terrificci/zwarm:1.12.7
 ```
 
-<Update label="v1.12.6" description="22 Desember 2026" tags={["Terbaru"]}>
+<Update label="v1.12.7" description="22 Desember 2026" tags={["Terbaru"]}>
+
+
+### Diperbaiki
+
+- Naik versi database yang nama grupnya mengandung karakter yang tidak diizinkan Zwarm (seperti underscore atau titik dari Docker Compose) tidak lagi gagal dengan pesan "Nama grup hanya huruf kecil, angka, dan tanda hubung".
+
+</Update>
+
+<Update label="v1.12.6" description="22 Desember 2026">
 
 
 ### Diperbaiki
