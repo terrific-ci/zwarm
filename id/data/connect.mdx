@@ -6,10 +6,25 @@ description: "Sambungkan service atau komputermu ke database, lewat swarm, DNZ P
 Tab **Ringkasan** di sebuah database menampilkan siapa yang memakainya, berapa koneksi yang terbuka, dan
 alamat yang bisa disalin.
 
-## Sambungkan service ke akun
+## Sambungkan service
 
-Di tab **Akun database**, pilih **Sambungkan** pada satu akun, lalu pilih service di jaringan yang sama. Zwarm
-mengisi alamat dan password-nya di service itu, lalu replikanya dimulai ulang satu per satu.
+<Steps>
+  <Step title="Buka formulirnya">
+    Di tab **Akun database**, buka **Koneksi** lalu pilih **Sambungkan service**.
+  </Step>
+  <Step title="Isi dari atas ke bawah">
+    Pilih **service**, **database**, dan **akun**, lalu isi **nama variabel** yang dibaca app-mu, misalnya
+    `DATABASE_URL`. Baris yang akan masuk ke env tampil di bawah formulir.
+  </Step>
+  <Step title="Sambungkan">
+    Zwarm menulis alamat dan password-nya di service itu, lalu replikanya dimulai ulang satu per satu.
+  </Step>
+</Steps>
+
+Kalau akunnya belum punya izin di database yang dipilih, izinnya disamakan dengan di database-nya sendiri.
+
+Satu service boleh punya beberapa koneksi, masing-masing dengan nama variabel sendiri. **Ubah** mengganti
+database, akun, atau nama variabel satu koneksi.
 
 Kalau ingin mengisinya sendiri, salin alamatnya dan tambahkan ke
 [secret dan variable](/id/services/secrets-and-variables) service. Alamat yang disalin tidak berisi password.
@@ -17,7 +32,7 @@ Password-nya ada di secret yang namanya tertulis di sebelahnya.
 
 ### Nama variabel
 
-Kalau service belum punya sambungan ke database ini, Zwarm menambahkan variabel berikut:
+Zwarm mengusulkan nama berikut. Untuk Zee3 namanya tetap:
 
 | Mesin | Variabel |
 | --- | --- |
@@ -33,19 +48,22 @@ const pool = new Pool({ connectionString: process.env.DATABASE_URL })
 
 ### Pakai nama sendiri
 
-Kalau service sudah punya variabel untuk database ini, Zwarm memakai nama yang sudah ada. Yang diganti hanya
-username dan password.
+Kalau service sudah punya variabel untuk database ini, variabelnya tampil di **Koneksi**. Pilih **Ubah** untuk
+mengganti akun atau database. Namanya tetap. Yang namanya bisa diganti hanya alamat lengkap.
 
 **Satu alamat lengkap** boleh bernama apa saja. Zwarm mengenalinya dari nilainya, yang harus memuat alamat
 database dan username, misalnya `postgres://sementara:sementara@toko_postgres:5432/toko`.
 
-**Variabel terpisah** boleh berawalan apa saja, asal awalan ketiganya sama dan akhirannya salah satu dari ini:
+**Variabel terpisah** boleh berawalan apa saja, asal awalannya sama dan akhirannya salah satu dari ini:
 
 | Isi | Akhiran yang dikenali |
 | --- | --- |
 | Alamat | `HOST`, `HOSTNAME`, `SERVER`, `ADDRESS`, `ADDR`, `ENDPOINT`, `URL` |
 | Username | `USERNAME`, `USER`, `LOGIN`, `ACCESS_KEY_ID`, `ACCESS_KEY` |
 | Password | `PASSWORD`, `PASSWD`, `PASS`, `SECRET_ACCESS_KEY`, `SECRET_KEY` |
+| Nama database | `DATABASE`, `DBNAME`, `DB_NAME`, `NAME`, `DB` |
+
+`NAME` dan `DB` hanya dikenali kalau ada awalannya, misalnya `DB_NAME`.
 
 Untuk menyiapkannya di app baru:
 
@@ -63,15 +81,13 @@ Untuk menyiapkannya di app baru:
     ```
 
     Alamat dan nama database ada di tab **Ringkasan** database, pilihan **Di dalam swarm**.
-    Jangan pakai nama akun yang asli sebagai isi sementara. Zwarm akan menganggap app sudah tersambung dan
-    menyembunyikan tombol **Sambungkan**.
   </Step>
   <Step title="Terapkan">
     Pilih **Terapkan**. App belum bisa masuk ke database sampai langkah berikutnya selesai.
   </Step>
-  <Step title="Sambungkan">
-    Di tab **Akun database** milik database, pilih **Sambungkan** pada akunnya, lalu pilih app-nya. Zwarm
-    mengganti kedua isi sementara itu.
+  <Step title="Pilih akunnya">
+    Di tab **Akun database** milik database, buka **Koneksi** lalu pilih **Ubah** di samping app-nya. Pilih
+    akunnya dan simpan. Zwarm mengganti kedua isi sementara itu.
   </Step>
 </Steps>
 
@@ -86,6 +102,8 @@ atau password-nya. Periksa akhiran di atas.
 | **Lewat DNZ Proxy** | Komputer di luar swarm | Hanya alamat proxy |
 | **Port langsung** | Komputer di luar, tanpa domain | Alamat server |
 
+**Port langsung** tidak ditawarkan selama DNZ Proxy tersambung, kecuali yang sudah terbuka.
+
 ## Buka dari luar
 
 Pakai ini untuk menghubungi database dari laptop, misalnya.
@@ -94,6 +112,9 @@ Pakai ini untuk menghubungi database dari laptop, misalnya.
   <Step title="Pilih jalannya">
     Pilih **Lewat DNZ Proxy** atau **Port langsung**, lalu **Buka**. DNZ Proxy lebih aman karena alamat server
     tidak terlihat. Cara ini butuh [DNZ Proxy](/id/access/proxy) dan sebuah domain.
+  </Step>
+  <Step title="Pilih entrypoint">
+    Untuk DNZ Proxy, pilih salah satu entrypoint yang terdaftar di sana. Lihat [mana yang dipilih](#entrypoint).
   </Step>
   <Step title="Batasi yang boleh masuk">
     Isi alamat IP yang boleh tersambung, misalnya `203.0.113.7` atau `198.51.100.0/24`. Dengan `0.0.0.0/0`,
@@ -107,6 +128,17 @@ Pakai ini untuk menghubungi database dari laptop, misalnya.
 Membuka port langsung memulai ulang database satu kali, jadi koneksinya terputus sebentar.
 
 **Tutup akses** langsung memutus komputer di luar swarm. Service di dalam tidak terpengaruh.
+
+### Entrypoint
+
+Entrypoint adalah port yang didengarkan DNZ Proxy. Daftarnya dibaca Zwarm dari DNZ Proxy langsung.
+
+| Entrypoint | Bisa untuk | Perlu diketahui |
+| --- | --- | --- |
+| **TCP**, misalnya `postgres :5432` | Semua database | Hanya muat satu database. Yang sudah terpakai menyebut pemakainya dan tidak bisa dipilih. |
+| **HTTPS**, misalnya `websecure :443` | PostgreSQL, Redis, Valkey, Dragonfly | Dipakai bersama website. Klien harus menyambung dengan TLS, jadi alamatnya berakhiran `?sslmode=require` atau berawalan `rediss://`. |
+
+Kalau tidak ada yang bebas, Zwarm menawarkan mendaftarkan yang baru, sebisanya di port bawaan database itu.
 
 <Note>
   Zee3 yang dibuka lewat DNZ Proxy mendapat alamat HTTPS biasa. Alamat ini tidak bisa dibatasi per IP, jadi

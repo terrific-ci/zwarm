@@ -13,6 +13,9 @@ database**.
   <img src="/images/accounts.png" alt="Halaman Akun database dengan akun untuk app dan admin, dan tabel izin" />
 </Frame>
 
+Halamannya punya dua tab. **Pengelolaan** berisi akun, izinnya, dan alamat sambungan. **Koneksi** menampilkan
+service yang memakai database ini, sekaligus tempat [menyambungkannya](/id/data/connect#sambungkan-service).
+
 ## App atau admin
 
 | | Akun app | Akun admin |
@@ -27,6 +30,10 @@ database**.
 <Steps>
   <Step title="Pilih untuk siapa">
     Pilih **Buat akun**, lalu **App** atau **Admin**, dan beri nama.
+  </Step>
+  <Step title="Pilih databasenya">
+    Kalau server PostgreSQL, MySQL, atau MariaDB berisi lebih dari satu database, pilih yang akan dipakai akun
+    ini. Kalau kamu membuatnya untuk service yang sudah tersambung, database-nya sudah terpilih.
   </Step>
   <Step title="Tentukan izinnya">
     Pilih tingkatnya dulu:
@@ -64,6 +71,29 @@ ditampilkan sekali, jadi segera salin.
 Untuk melihat isi datanya, pakai tab [Data](/id/data/query).
 
 Ingin tahu apa yang dijalankan Zwarm? Pilih **Lihat SQL** atau **Lihat perintah**.
+
+## Pindah ke database lain
+
+Satu akun bisa dipindah ke database lain di server PostgreSQL, MySQL, atau MariaDB yang sama.
+
+<Steps>
+  <Step title="Klik nama databasenya">
+    Di **Pengelolaan**, pilih akunnya. Di **Alamat sambungan**, klik nama di ujung alamat lalu pilih database
+    lain. Tabel di bawahnya sekarang menampilkan isi database itu.
+  </Step>
+  <Step title="Periksa izinnya">
+    Kalau akun ini belum bisa membaca apa pun di sana, Zwarm mengisi izin yang sama dengan sekarang. Tabel
+    bernama sama memakai izinnya masing-masing, sisanya mengikuti **Tabel baru nanti**. Ubah seperlunya.
+  </Step>
+  <Step title="Simpan">
+    Pilih **Simpan perubahan**. Bilahnya menyebut service yang dimulai ulang dengan alamat baru.
+  </Step>
+</Steps>
+
+- Yang ikut pindah hanya service yang memakai akun ini di database yang sekarang.
+- Izin akun di database lama tetap ada. Untuk mencabutnya, pindah kembali, hapus centangnya, lalu simpan.
+- Kalau alamat di sebuah service tersimpan di variable terpisah tanpa nama database, Zwarm tidak bisa
+  memindahkannya dan memberi tahu. Ganti sendiri di aplikasinya.
 
 ## Migrasi
 
@@ -141,9 +171,10 @@ Akun utama Zee3 diatur di variable service-nya sendiri dan tidak bisa diganti da
 
 ## Lepas sambungan service
 
-Pilih **Lepaskan** di akun, pilih service yang akan dilepas, lalu konfirmasi. Zwarm menghapus
-variable database dari env service itu, dan replikanya dimulai ulang. Akunnya tetap ada; yang hilang
-hanya sambungannya.
+Di **Koneksi**, pilih **Lepaskan** di samping koneksinya, lalu konfirmasi. Zwarm menyebut variable yang
+dihapus dari env service itu, dan replikanya dimulai ulang. Akun dan koneksi lainnya tetap ada.
+
+**Lepaskan** di akunnya sendiri menghapus semua koneksi service itu lewat akun tersebut.
 
 Kalau kamu menyambungkan ulang service yang sama dan tidak ada variable database lain lagi di env-nya,
 Zwarm akan memakai satu `DATABASE_URL` (atau `REDIS_URL`, atau variable S3). Jadi kamu bisa berpindah

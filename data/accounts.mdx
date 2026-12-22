@@ -13,6 +13,10 @@ accounts** tab.
   <img src="/images/accounts.png" alt="The Database accounts page with accounts for apps and admins, and a permission table" />
 </Frame>
 
+The page has two tabs. **Management** holds the accounts, their permissions and the connection address.
+**Connections** shows which services use this database, and is where you
+[connect them](/data/connect#connect-a-service).
+
 ## App or admin
 
 | | App account | Admin account |
@@ -27,6 +31,10 @@ accounts** tab.
 <Steps>
   <Step title="Choose who it is for">
     Choose **Create account**, then **App** or **Admin**, and give it a name.
+  </Step>
+  <Step title="Choose the database">
+    If a PostgreSQL, MySQL or MariaDB server has more than one database, pick the one this account is for. If
+    you came here for a service that is already connected, its database is picked for you.
   </Step>
   <Step title="Choose what it can do">
     Pick a base level first:
@@ -64,6 +72,29 @@ copy it right away.
 To look at the data itself, use the [Data](/data/query) tab.
 
 Want to see what Zwarm runs? Choose **View SQL** or **View commands**.
+
+## Switch to another database
+
+An account can move to another database on the same PostgreSQL, MySQL or MariaDB server.
+
+<Steps>
+  <Step title="Click the database name">
+    On **Management**, pick the account. Under **Connection address**, click the name at the end of the address
+    and choose another database. The table below now shows the tables of that database.
+  </Step>
+  <Step title="Check the permissions">
+    If the account can't read anything there yet, Zwarm fills in the same permissions it has now. Tables with
+    the same name keep theirs, and the rest follow **Future tables**. Change what you need.
+  </Step>
+  <Step title="Save">
+    Choose **Save changes**. The bar names the services that restart with the new address.
+  </Step>
+</Steps>
+
+- Only services that use this account in its current database move along.
+- The account keeps its permissions in the old database. To take them away, switch back, untick them and save.
+- If a service has the address in separate variables without a database name, Zwarm can't move it and says so.
+  Change it in the app itself.
 
 ## Migrations
 
@@ -137,8 +168,10 @@ accounts, a [backup destination](/data/backups) that uses the same key changes t
 
 ## Disconnect a service
 
-Choose **Disconnect** on the account, pick the service, and confirm. Zwarm removes the database
-variables from the service's env, and its replicas restart. The account stays; only the link goes.
+On **Connections**, choose **Disconnect** next to the connection and confirm. Zwarm names the variables it
+removes from the service's env, and the replicas restart. The account and any other connections stay.
+
+**Disconnect** on the account itself removes every connection the service has through that account.
 
 If you reconnect the same service afterward and it has no other database variables left, Zwarm sets
 a single `DATABASE_URL` (or `REDIS_URL`, or the S3 variables). That lets you switch from split

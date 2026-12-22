@@ -6,10 +6,25 @@ description: "Connect a service or your own computer to a database, through the 
 The **Overview** tab of a database shows who uses it, how many connections are open, and the address to
 copy.
 
-## Connect a service to an account
+## Connect a service
 
-On the **Database accounts** tab, choose **Connect** on an account and pick a service on the same network.
-Zwarm fills in the address and password in that service, and its replicas restart one by one.
+<Steps>
+  <Step title="Open the form">
+    On the **Database accounts** tab, open **Connections** and choose **Connect service**.
+  </Step>
+  <Step title="Fill it in from top to bottom">
+    Pick the **service**, the **database** and the **account**, then enter the **variable name** your app reads,
+    such as `DATABASE_URL`. The line that goes into the env is shown below the form.
+  </Step>
+  <Step title="Connect">
+    Zwarm writes the address and password into that service, and its replicas restart one by one.
+  </Step>
+</Steps>
+
+If the account has no permissions in the chosen database yet, it gets the same ones as in its own database.
+
+A service can have more than one connection, each under its own variable name. **Edit** changes the database,
+account or variable name of one connection.
 
 To do it yourself, copy the address and add it to the service's
 [secrets and variables](/services/secrets-and-variables). The password isn't in the copied address. It
@@ -17,7 +32,7 @@ lives in the secret named next to it.
 
 ### Variable names
 
-If the service has no connection to this database yet, Zwarm adds these variables:
+Zwarm suggests these names. For Zee3 they are fixed:
 
 | Engine | Variables |
 | --- | --- |
@@ -33,19 +48,22 @@ const pool = new Pool({ connectionString: process.env.DATABASE_URL })
 
 ### Use your own names
 
-If the service already has variables for this database, Zwarm keeps their names and replaces only the username
-and password.
+If the service already has variables for this database, they show up under **Connections**. Choose **Edit** to
+switch the account or database. Zwarm keeps the names. Only a full address can be renamed.
 
 **One full address** can have any name. Zwarm recognizes it by its value, which needs the database's address and a
 username, such as `postgres://placeholder:placeholder@shop_postgres:5432/shop`.
 
-**Separate variables** can start with anything, as long as all three start the same and end in one of these:
+**Separate variables** can start with anything, as long as they start the same and end in one of these:
 
 | Holds | Recognized endings |
 | --- | --- |
 | Address | `HOST`, `HOSTNAME`, `SERVER`, `ADDRESS`, `ADDR`, `ENDPOINT`, `URL` |
 | Username | `USERNAME`, `USER`, `LOGIN`, `ACCESS_KEY_ID`, `ACCESS_KEY` |
 | Password | `PASSWORD`, `PASSWD`, `PASS`, `SECRET_ACCESS_KEY`, `SECRET_KEY` |
+| Database name | `DATABASE`, `DBNAME`, `DB_NAME`, `NAME`, `DB` |
+
+`NAME` and `DB` only count when something comes before them, such as `DB_NAME`.
 
 To prepare them for a new app:
 
@@ -63,15 +81,13 @@ To prepare them for a new app:
     ```
 
     The address and database name are on the database's **Overview** tab, under **Inside the swarm**.
-    Don't use the account's real name as the placeholder. Zwarm would count the app as connected and hide
-    **Connect**.
   </Step>
   <Step title="Apply">
     Choose **Apply**. The app can't sign in until the next step is done.
   </Step>
-  <Step title="Connect">
-    On the database's **Database accounts** tab, choose **Connect** on the account and pick the app. Zwarm
-    replaces both placeholders.
+  <Step title="Choose the account">
+    On the database's **Database accounts** tab, open **Connections** and choose **Edit** next to the app. Pick
+    the account and save. Zwarm replaces both placeholders.
   </Step>
 </Steps>
 
@@ -86,6 +102,8 @@ the endings above.
 | **Through DNZ Proxy** | Computers outside the swarm | Only the proxy's address |
 | **Direct port** | Computers outside, without a domain | The server's address |
 
+**Direct port** isn't offered while DNZ Proxy is connected, unless it's already open.
+
 ## Open it from outside
 
 Use this to reach a database from your laptop, for example.
@@ -94,6 +112,9 @@ Use this to reach a database from your laptop, for example.
   <Step title="Pick a way">
     Choose **Through DNZ Proxy** or **Direct port**, then **Open**. DNZ Proxy is the safer choice, because
     the server's address stays hidden. It needs [DNZ Proxy](/access/proxy) and a domain.
+  </Step>
+  <Step title="Pick an entrypoint">
+    For DNZ Proxy, choose one of the entrypoints registered there. See [which one to pick](#entrypoints).
   </Step>
   <Step title="Limit who gets in">
     Enter the IP addresses that may connect, such as `203.0.113.7` or `198.51.100.0/24`. `0.0.0.0/0` lets
@@ -107,6 +128,17 @@ Use this to reach a database from your laptop, for example.
 Opening a direct port restarts the database once, so connections drop briefly.
 
 **Close access** cuts off computers outside the swarm right away. Services inside aren't affected.
+
+### Entrypoints
+
+An entrypoint is a port DNZ Proxy listens on. Zwarm reads the list from DNZ Proxy itself.
+
+| Entrypoint | Works for | Good to know |
+| --- | --- | --- |
+| **TCP**, such as `postgres :5432` | Every database | Holds one database. One already in use shows who uses it and can't be picked. |
+| **HTTPS**, such as `websecure :443` | PostgreSQL, Redis, Valkey, Dragonfly | Shared with your websites. Clients must connect with TLS, so the address ends in `?sslmode=require` or starts with `rediss://`. |
+
+If none is free, Zwarm offers to register a new one, on the database's own port where possible.
 
 <Note>
   Zee3 opened through DNZ Proxy gets a normal HTTPS address. It can't be limited by IP, so anyone can
