@@ -86,6 +86,21 @@ Versi mayor baru, misalnya PostgreSQL 15 ke 17, tidak bisa membaca data lama, ja
 patch. Untuk PostgreSQL, MySQL, dan MariaDB, pilih **Naik ke …** untuk [menyalin datanya ke versi baru](/id/data/upgrade).
 Service menunjukkan kapan dukungan versinya segera habis atau sudah habis, dan versi tujuannya.
 
+## Unduh ulang image
+
+Service yang tidak punya info patch dari Zwarm — image buatanmu sendiri, atau yang tag-nya seperti `latest`
+dan tidak cocok dengan produk yang dikenal — menampilkan tombol **Unduh ulang image** di halaman service.
+
+Tombol itu mengunduh image terbaru untuk tag yang sama dari registry, lalu memulai ulang service dengan
+image baru. Kalau image baru tidak bisa menyala, yang lama dijalankan lagi.
+
+Ini berguna kalau isi image sudah berubah tanpa mengganti nama tag-nya, yang biasa terjadi pada `latest`,
+`stable`, atau tag bergulir lainnya. Produk yang dikenal seperti PostgreSQL atau Redis tidak perlu ini:
+Zwarm menangani update-nya lewat [patch](#patch-untuk-produk-yang-dikenal).
+
+Jendelanya menampilkan tiap langkah selagi berjalan, seperti pemasangan patch. Kalau
+[cadangan](/id/data/backups) service itu menyala, Zwarm mencadangkannya dulu.
+
 ## Mulai ulang
 
 **Mulai ulang** mengganti replika satu per satu, jadi pengunjung tidak terputus. *Semua sekaligus* lebih

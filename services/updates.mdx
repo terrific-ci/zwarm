@@ -86,6 +86,21 @@ A new major version, such as PostgreSQL 15 to 17, can't read the old data, so Zw
 For PostgreSQL, MySQL and MariaDB, choose **Upgrade to …** to [copy the data to the new version](/data/upgrade).
 The service shows when its version's support ends soon or has ended, and which version to move to.
 
+## Re-pull image
+
+Services that Zwarm doesn't have patch information for — your own images, or ones with a tag like `latest`
+that doesn't match a known product — show a **Re-pull image** button on the service page.
+
+It downloads the latest image for the same tag from the registry and restarts the service with the new
+image. If the new image doesn't start, the old one runs again.
+
+This is useful when the image's contents have changed without renaming the tag, which is common with
+`latest`, `stable` or other rolling tags. Known products like PostgreSQL or Redis don't need this: Zwarm
+handles their updates through [patches](#patches-for-known-products) instead.
+
+The window shows each step while it runs, like a patch install. If the service has
+[backups](/data/backups) turned on, Zwarm makes one first.
+
 ## Restart
 
 **Restart** replaces replicas one at a time, so visitors aren't cut off. *All at once* is faster, with a few
