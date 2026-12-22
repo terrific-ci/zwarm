@@ -6,13 +6,23 @@ rss: true
 
 {/* Written by the Zwarm release workflow on every release. Edits here are overwritten. */}
 
-The latest release is **v1.12.15**, released December 22, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
+The latest release is **v1.12.16**, released December 22, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
 
 ```bash
-docker pull terrificci/zwarm:1.12.15
+docker pull terrificci/zwarm:1.12.16
 ```
 
-<Update label="v1.12.15" description="December 22, 2026" tags={["Latest"]}>
+<Update label="v1.12.16" description="December 22, 2026" tags={["Latest"]}>
+
+
+### Fixed
+
+- **A route you delete in DNZ stays deleted.** When you deleted a route made outside Zwarm, Zwarm made it again
+- **TCP and UDP routes are no longer taken for website domains.** A database's route in DNZ Proxy became a domain of
+
+</Update>
+
+<Update label="v1.12.15" description="December 22, 2026">
 
 
 ### Added
