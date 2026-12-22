@@ -6,13 +6,23 @@ rss: true
 
 {/* Written by the Zwarm release workflow on every release. Edits here are overwritten. */}
 
-The latest release is **v1.12.9**, released December 22, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
+The latest release is **v1.12.10**, released December 22, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
 
 ```bash
-docker pull terrificci/zwarm:1.12.9
+docker pull terrificci/zwarm:1.12.10
 ```
 
-<Update label="v1.12.9" description="December 22, 2026" tags={["Latest"]}>
+<Update label="v1.12.10" description="December 22, 2026" tags={["Latest"]}>
+
+
+### New
+
+- Account permissions now have three modes: **Read only**, **Read and write**, and **Full access**. Full access grants read, write and delete on all tables at once; switch back to Read and write to remove delete everywhere.
+- The port for opening a database through DNZ Proxy is now assigned automatically from the next available port. The field is read-only so it can't be filled in with an arbitrary value.
+
+</Update>
+
+<Update label="v1.12.9" description="December 22, 2026">
 
 
 ### Fixed
