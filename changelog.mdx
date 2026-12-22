@@ -6,13 +6,22 @@ rss: true
 
 {/* Written by the Zwarm release workflow on every release. Edits here are overwritten. */}
 
-The latest release is **v1.12.8**, released December 22, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
+The latest release is **v1.12.9**, released December 22, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
 
 ```bash
-docker pull terrificci/zwarm:1.12.8
+docker pull terrificci/zwarm:1.12.9
 ```
 
-<Update label="v1.12.8" description="December 22, 2026" tags={["Latest"]}>
+<Update label="v1.12.9" description="December 22, 2026" tags={["Latest"]}>
+
+
+### Fixed
+
+- Another fix for database upgrades failing on services whose group name starts with an uppercase letter or contains dots. The temporary service name is now safely lowercased and cleaned before validation.
+
+</Update>
+
+<Update label="v1.12.8" description="December 22, 2026">
 
 
 ### Fixed

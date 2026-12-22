@@ -6,13 +6,22 @@ rss: true
 
 {/* Ditulis otomatis setiap Zwarm dirilis. Perubahan di sini akan tertimpa. */}
 
-Rilis terbaru adalah **v1.12.8**, terbit 22 Desember 2026. Kalau Zwarm sudah berjalan, perbarui lewat tombol di sidebar-nya. Image-nya:
+Rilis terbaru adalah **v1.12.9**, terbit 22 Desember 2026. Kalau Zwarm sudah berjalan, perbarui lewat tombol di sidebar-nya. Image-nya:
 
 ```bash
-docker pull terrificci/zwarm:1.12.8
+docker pull terrificci/zwarm:1.12.9
 ```
 
-<Update label="v1.12.8" description="22 Desember 2026" tags={["Terbaru"]}>
+<Update label="v1.12.9" description="22 Desember 2026" tags={["Terbaru"]}>
+
+
+### Diperbaiki
+
+- Perbaikan lanjutan untuk naik versi database yang gagal pada service yang nama grupnya dimulai huruf besar atau mengandung titik. Nama service sementara kini di-lowercase dan dibersihkan sebelum validasi.
+
+</Update>
+
+<Update label="v1.12.8" description="22 Desember 2026">
 
 
 ### Diperbaiki
