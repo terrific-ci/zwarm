@@ -39,9 +39,10 @@ HTTPS or other options, and doesn't delete the route, even when you remove the d
 [Domain & SSL](/access/domains#routes-made-outside-zwarm) these domains are marked **Outside Zwarm**.
 
 Services you already imported get their domains by themselves. Within about a minute, a DNZ Proxy route that
-leads to one of them becomes its domain: it shows on the service's card, gets its home page picture and is
+leads to one of them becomes its domain (TCP and UDP routes don't): it shows on the service's card, gets its home page picture and is
 checked like any other domain. Nothing restarts, and the route stays as it is. A domain you remove from the
-service under **Edit** stays removed, unless its route is deleted in DNZ and made again. Each one is listed under
+service under **Edit** stays removed, unless its route is deleted in DNZ and made again. If you delete the route in
+DNZ, the domain is removed from the service too. Each one is listed under
 **Users → Activity** as **Automatic**.
 
 ## Good to know

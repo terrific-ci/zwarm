@@ -96,7 +96,12 @@ A domain whose route was made directly in DNZ, and that Zwarm took in for an
 [imported service](/services/import#domains-from-dnz-proxy), is marked **Outside Zwarm**. Zwarm reads it but never
 changes or deletes it, so these options don't show for it. Change them in DNZ itself.
 
-If you delete the route in DNZ, the mark goes away and Zwarm makes its own route for the domain.
+If you delete the route in DNZ, Zwarm removes the domain from the service within about a minute and doesn't make
+the route again. Nothing restarts, and it's written to Activity as **Automatic**. If DNZ lost all its routes at once,
+for example because its data was reset, Zwarm keeps the domains and makes the routes itself.
+
+TCP and UDP routes, such as one for a database, are never taken in as a domain. To open a database through DNZ Proxy
+from Zwarm, use the database's own page.
 
 When the route names the service or its network alias with a port, such as `http://s3storage:9001`, and the service
 has no port in Zwarm yet, Zwarm keeps that port as the service's port. Its own route later goes to the same port, not

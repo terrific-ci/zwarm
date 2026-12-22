@@ -99,7 +99,12 @@ Domain yang rutenya dibuat langsung di DNZ, lalu diambil Zwarm untuk [service ya
 bertanda **Di luar Zwarm**. Zwarm membacanya tetapi tidak pernah mengubah atau menghapusnya, jadi pilihan di
 atas tidak tampil untuknya. Ubah langsung di DNZ.
 
-Kalau rutenya dihapus di DNZ, tandanya hilang dan Zwarm membuat rutenya sendiri untuk domain itu.
+Kalau rutenya dihapus di DNZ, dalam sekitar semenit Zwarm melepas domainnya dari service dan tidak membuat rutenya
+lagi. Tidak ada yang dimulai ulang, dan perubahannya tercatat di Aktivitas dengan pelaku **Otomatis**. Kalau semua rute
+di DNZ hilang sekaligus, misalnya karena datanya dikosongkan, domainnya tetap disimpan dan Zwarm membuat rutenya sendiri.
+
+Rute TCP dan UDP, misalnya untuk database, tidak pernah diambil sebagai domain. Untuk membuka database lewat DNZ Proxy
+dari Zwarm, pakai halaman database itu.
 
 Kalau rutenya menyebut nama service atau alias jaringannya beserta port, misalnya `http://s3storage:9001`, dan
 service itu belum punya port di Zwarm, Zwarm menyimpan port itu sebagai port service-nya. Rute buatan Zwarm nanti
