@@ -139,6 +139,16 @@ Akun utama Zee3 diatur di variable service-nya sendiri dan tidak bisa diganti da
 - Mengganti password yang dipakai service di luar bagianmu perlu Admin.
 - Supaya Zwarm melakukannya setiap beberapa bulan, nyalakan [Ganti password berkala](/id/security/secrets#ganti-password-berkala).
 
+## Lepas sambungan service
+
+Pilih **Lepaskan** di akun, pilih service yang akan dilepas, lalu konfirmasi. Zwarm menghapus
+variable database dari env service itu, dan replikanya dimulai ulang. Akunnya tetap ada; yang hilang
+hanya sambungannya.
+
+Kalau kamu menyambungkan ulang service yang sama dan tidak ada variable database lain lagi di env-nya,
+Zwarm akan memakai satu `DATABASE_URL` (atau `REDIS_URL`, atau variable S3). Jadi kamu bisa berpindah
+dari variable terpisah (`*_HOST`, `*_PASSWORD`) ke satu connection string tanpa mengubah kode.
+
 ## Saran
 
 Zwarm menandai akun yang perlu dilihat:

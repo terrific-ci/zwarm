@@ -135,6 +135,15 @@ accounts, a [backup destination](/data/backups) that uses the same key changes t
 - Changing a password that reaches services you can't manage needs an Admin.
 - To have Zwarm do this every few months, turn on [Change passwords regularly](/security/secrets#change-passwords-regularly).
 
+## Disconnect a service
+
+Choose **Disconnect** on the account, pick the service, and confirm. Zwarm removes the database
+variables from the service's env, and its replicas restart. The account stays; only the link goes.
+
+If you reconnect the same service afterward and it has no other database variables left, Zwarm sets
+a single `DATABASE_URL` (or `REDIS_URL`, or the S3 variables). That lets you switch from split
+variables (`*_HOST`, `*_PASSWORD`) to a single connection string without changing your code.
+
 ## Suggestions
 
 Zwarm points out accounts that are worth a look:
