@@ -29,7 +29,15 @@ database**.
     Pilih **Buat akun**, lalu **App** atau **Admin**, dan beri nama.
   </Step>
   <Step title="Tentukan izinnya">
-    Centang Baca, Tulis, dan Hapus untuk tiap baris. Isi barisnya tergantung mesinnya:
+    Pilih tingkatnya dulu:
+
+    | Mode | Artinya |
+    | --- | --- |
+    | **Hanya baca** | Hanya bisa melihat |
+    | **Baca dan tulis** | Bisa melihat dan mengubah, tetapi tidak menghapus |
+    | **Akses penuh** | Bisa melihat, mengubah, dan menghapus semuanya |
+
+    Lalu centang Baca, Tulis, dan Hapus untuk tiap baris. Isi barisnya tergantung mesinnya:
 
     | Mesin | Izin diatur per |
     | --- | --- |
@@ -37,8 +45,8 @@ database**.
     | Redis | Kelompok key, yaitu awalan nama key |
     | Zee3 | Bucket |
 
-    Centang **Hapus** hanya kalau app memang butuh. Kalau isi tabel lain ikut terhapus, Zwarm
-    menyebutkannya.
+    Lazimnya: pilih **Baca dan tulis**, lalu centang **Hapus** hanya di tabel yang app-nya memang
+    perlu menghapus isinya. Kalau isi tabel lain ikut terhapus, Zwarm menyebutkannya.
   </Step>
   <Step title="Pilih siapa yang memakai">
     Pilih satu service, lalu Zwarm memasukkan akun barunya ke secret dan variable service itu. Replikanya

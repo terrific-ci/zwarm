@@ -29,7 +29,15 @@ accounts** tab.
     Choose **Create account**, then **App** or **Admin**, and give it a name.
   </Step>
   <Step title="Choose what it can do">
-    Tick Read, Write and Delete per item. What an item is depends on the engine:
+    Pick a base level first:
+
+    | Mode | What it gives |
+    | --- | --- |
+    | **Read only** | Can see, nothing else |
+    | **Read and write** | Can see and change, but not delete |
+    | **Full access** | Can see, change and delete everything |
+
+    Then tick Read, Write and Delete per item. What an item is depends on the engine:
 
     | Engine | Permissions are per |
     | --- | --- |
@@ -37,8 +45,8 @@ accounts** tab.
     | Redis | Key group, the start of a key's name |
     | Zee3 | Bucket |
 
-    Tick **Delete** only where the app really needs it. If rows in other tables would be deleted too,
-    Zwarm says which.
+    A common setup: pick **Read and write**, then tick **Delete** only on the tables the app really
+    needs to delete from. If rows in other tables would be deleted too, Zwarm says which.
   </Step>
   <Step title="Choose who uses it">
     Pick a service and Zwarm puts the new account in its secrets and variables. Its replicas restart one by
