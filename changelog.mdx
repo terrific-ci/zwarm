@@ -6,13 +6,22 @@ rss: true
 
 {/* Written by the Zwarm release workflow on every release. Edits here are overwritten. */}
 
-The latest release is **v1.12.7**, released December 22, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
+The latest release is **v1.12.8**, released December 22, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
 
 ```bash
-docker pull terrificci/zwarm:1.12.7
+docker pull terrificci/zwarm:1.12.8
 ```
 
-<Update label="v1.12.7" description="December 22, 2026" tags={["Latest"]}>
+<Update label="v1.12.8" description="December 22, 2026" tags={["Latest"]}>
+
+
+### Fixed
+
+- Upgrading a database to a new major version is no longer blocked by the image security scanner. The temporary service used during the upgrade now skips the hold check, so a critical vulnerability in the target image does not prevent the upgrade from starting.
+
+</Update>
+
+<Update label="v1.12.7" description="December 22, 2026">
 
 
 ### Fixed
