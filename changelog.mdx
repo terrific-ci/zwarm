@@ -6,13 +6,22 @@ rss: true
 
 {/* Written by the Zwarm release workflow on every release. Edits here are overwritten. */}
 
-The latest release is **v1.12.10**, released December 22, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
+The latest release is **v1.12.11**, released December 22, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
 
 ```bash
-docker pull terrificci/zwarm:1.12.10
+docker pull terrificci/zwarm:1.12.11
 ```
 
-<Update label="v1.12.10" description="December 22, 2026" tags={["Latest"]}>
+<Update label="v1.12.11" description="December 22, 2026" tags={["Latest"]}>
+
+
+### Fixed
+
+- Opening a database through DNZ Proxy no longer suggests the internal port (such as 5432) as the proxy port. The proxy port now starts from 10000 and counts up, so it is clearly separate from the database's own port.
+
+</Update>
+
+<Update label="v1.12.10" description="December 22, 2026">
 
 
 ### New
