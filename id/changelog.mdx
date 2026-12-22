@@ -6,13 +6,40 @@ rss: true
 
 {/* Ditulis otomatis setiap Zwarm dirilis. Perubahan di sini akan tertimpa. */}
 
-Rilis terbaru adalah **v1.12.14**, terbit 22 Desember 2026. Kalau Zwarm sudah berjalan, perbarui lewat tombol di sidebar-nya. Image-nya:
+Rilis terbaru adalah **v1.12.15**, terbit 22 Desember 2026. Kalau Zwarm sudah berjalan, perbarui lewat tombol di sidebar-nya. Image-nya:
 
 ```bash
-docker pull terrificci/zwarm:1.12.14
+docker pull terrificci/zwarm:1.12.15
 ```
 
-<Update label="v1.12.14" description="22 Desember 2026" tags={["Terbaru"]}>
+<Update label="v1.12.15" description="22 Desember 2026" tags={["Terbaru"]}>
+
+
+### Added
+
+- **Switch the database of an account.** Click the database name at the end of the connection address, pick
+- **Choose the DNZ Proxy entrypoint.** Opening a database through DNZ Proxy now lists the entrypoints that are
+- **Edit a connection.** Each connection on the Connections tab can switch database, account or variable name.
+- **Pick the database when creating an account**, if the server has more than one.
+
+### Ditambahkan
+
+- **Pindahkan akun ke database lain.** Klik nama database di ujung alamat sambungan, pilih yang lain, lalu
+- **Pilih entrypoint DNZ Proxy.** Membuka database lewat DNZ Proxy sekarang menampilkan entrypoint yang
+- **Ubah koneksi.** Tiap koneksi di tab Koneksi bisa diganti database, akun, atau nama variabelnya. Satu
+- **Pilih database saat membuat akun**, kalau server-nya berisi lebih dari satu.
+
+### Diperbaiki
+
+- **Nama variabel di tab Koneksi sekarang benar-benar dipakai.** Di v1.12.14 formulirnya menanyakan nama, tetapi
+- **Port langsung tampil lagi** kalau sudah terbuka atau DNZ Proxy belum tersambung. v1.12.14 terlalu sering
+- **Menghapus akun PostgreSQL** yang punya izin di beberapa database tidak gagal lagi.
+- Melepas service dengan variabel terpisah juga menghapus alamat dan nama databasenya.
+- Halaman akun muat di jendela sempit dan ponsel.
+
+</Update>
+
+<Update label="v1.12.14" description="22 Desember 2026">
 
 
 ### Added

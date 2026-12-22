@@ -6,13 +6,40 @@ rss: true
 
 {/* Written by the Zwarm release workflow on every release. Edits here are overwritten. */}
 
-The latest release is **v1.12.14**, released December 22, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
+The latest release is **v1.12.15**, released December 22, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
 
 ```bash
-docker pull terrificci/zwarm:1.12.14
+docker pull terrificci/zwarm:1.12.15
 ```
 
-<Update label="v1.12.14" description="December 22, 2026" tags={["Latest"]}>
+<Update label="v1.12.15" description="December 22, 2026" tags={["Latest"]}>
+
+
+### Added
+
+- **Switch the database of an account.** Click the database name at the end of the connection address, pick
+- **Choose the DNZ Proxy entrypoint.** Opening a database through DNZ Proxy now lists the entrypoints that are
+- **Edit a connection.** Each connection on the Connections tab can switch database, account or variable name.
+- **Pick the database when creating an account**, if the server has more than one.
+
+### Fixed
+
+- **The variable name on the Connections tab is now used.** In v1.12.14 the form asked for a name but always
+- **Direct port shows again** when it's already open or DNZ Proxy isn't connected. v1.12.14 hid it too often,
+- **Deleting a PostgreSQL account** that has permissions in several databases no longer fails.
+- Disconnecting a service with separate variables also removes the address and database name.
+- The accounts page fits narrow windows and phones.
+
+### Ditambahkan
+
+- **Pindahkan akun ke database lain.** Klik nama database di ujung alamat sambungan, pilih yang lain, lalu
+- **Pilih entrypoint DNZ Proxy.** Membuka database lewat DNZ Proxy sekarang menampilkan entrypoint yang
+- **Ubah koneksi.** Tiap koneksi di tab Koneksi bisa diganti database, akun, atau nama variabelnya. Satu
+- **Pilih database saat membuat akun**, kalau server-nya berisi lebih dari satu.
+
+</Update>
+
+<Update label="v1.12.14" description="December 22, 2026">
 
 
 ### Added
