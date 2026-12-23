@@ -6,13 +6,26 @@ rss: true
 
 {/* Written by the Zwarm release workflow on every release. Edits here are overwritten. */}
 
-The latest release is **v1.12.17**, released December 23, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
+The latest release is **v1.12.18**, released December 23, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
 
 ```bash
-docker pull terrificci/zwarm:1.12.17
+docker pull terrificci/zwarm:1.12.18
 ```
 
-<Update label="v1.12.17" description="December 23, 2026" tags={["Latest"]}>
+<Update label="v1.12.18" description="December 23, 2026" tags={["Latest"]}>
+
+
+### New
+
+- **The version fills itself in when you install from a repo.** Pick a GitHub or GitLab repo, and Zwarm picks the
+
+### Fixed
+
+- When the registry asked for a login, the version stayed empty without a word. Zwarm now says so and lets you fix it
+
+</Update>
+
+<Update label="v1.12.17" description="December 23, 2026">
 
 
 ### New
