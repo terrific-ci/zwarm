@@ -26,7 +26,12 @@ Buka **Service → Service baru**, lalu pilih yang ingin dijalankan.
 <Steps>
   <Step title="Pilih asalnya">
     **Repo:** pilih repo dan cabang dari [akun yang terhubung](/id/releases/connect). Zwarm mencari image,
-    port, dan variable-nya.
+    port, dan variable-nya. Versinya diambil dari pipeline terakhir
+    yang berhasil di cabang itu, dan bisa kamu ganti.
+
+    Kalau registry meminta login, Zwarm menyebutkannya. Admin bisa memilih **Pakai token ini untuk registry** untuk
+    GitLab, atau **Isi login** untuk registry lain. Untuk image privat di `ghcr.io`, pakai token classic GitHub dengan
+    izin `read:packages`.
 
     **Image jadi:** ketik nama dan versi image, misalnya `ghcr.io/acme/shop`.
 

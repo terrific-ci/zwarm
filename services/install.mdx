@@ -26,7 +26,12 @@ Open **Services → New service** and pick what you want to run.
 <Steps>
   <Step title="Choose where it comes from">
     **Repo:** pick a repo and branch from a [connected account](/releases/connect). Zwarm finds the
-    image, the port and the variables.
+    image, the port and the variables. The version comes from the last successful pipeline on that branch, and you
+    can pick another one.
+
+    If the registry asks for a login, Zwarm says so. An Admin can choose **Use this token for the registry** for
+    GitLab, or **Add login** for any other registry. For private images on `ghcr.io`, use a classic GitHub token with
+    the `read:packages` scope.
 
     **Ready image:** type the image name and version, such as `ghcr.io/acme/shop`.
 
