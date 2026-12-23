@@ -22,6 +22,9 @@ Login yang disimpan dipakai di semua server, setiap kali Zwarm:
 
 ## Tambah registry
 
+Registry GitLab bisa langsung ditambahkan saat kamu [menghubungkan GitLab](/id/releases/connect#gitlab). Barisnya
+kemudian menyebut token akun mana yang dipakai.
+
 Pilih **Tambah registry**. Boleh lebih dari satu, dan semuanya berlaku di semua server.
 
 1. Isi alamat registry, misalnya `registry.example.com` atau `10.0.0.5:5000`.
@@ -41,7 +44,8 @@ setelah login disimpan, Zwarm masuk ke tiap registry dengan login yang tersimpan
 - Kalau registry menolak login-nya, kamu mendapat satu notifikasi, dengan jumlah service yang mengambil image dari
   sana.
 - Untuk `ghcr.io` dan `registry.gitlab.com`, Zwarm juga membaca kapan token-nya berakhir. Mulai 14 hari sebelumnya,
-  kamu mendapat notifikasi sekali sehari, dan tanggal di halamannya berwarna oranye.
+  kamu mendapat notifikasi sekali sehari, dan tanggal di halamannya berwarna oranye. Login yang memakai token akun
+  GitLab yang terhubung tidak dikabarkan dua kali: pengingat untuk akun itu sudah mencakupnya.
 
 Docker Hub dan registry sendiri tidak menyebut kapan token berakhir, jadi untuk keduanya hanya login yang ditolak
 yang ketahuan. Kedua notifikasi dikirim bersama **Update gagal** di [notifikasi](/id/notifications/channels).

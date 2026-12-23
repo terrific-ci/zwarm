@@ -22,6 +22,9 @@ The login you save is used on every server, each time Zwarm:
 
 ## Add a registry
 
+GitLab's registry can be added for you when you [connect GitLab](/releases/connect#gitlab). Its row then says which
+account's token it uses.
+
 Choose **Add registry**. You can add more than one, and each works on every server.
 
 1. Enter the registry address, such as `registry.example.com` or `10.0.0.5:5000`.
@@ -40,7 +43,8 @@ save a login, Zwarm signs in to each registry with its saved login, without pull
 
 - When a registry turns the login down, you get one notification, with how many services pull from it.
 - For `ghcr.io` and `registry.gitlab.com`, Zwarm also reads when the token ends. From 14 days before, you get a
-  notification once a day, and the date on the page turns orange.
+  notification once a day, and the date on the page turns orange. A login that uses a connected GitLab account's
+  token isn't announced twice: the reminder for that account covers it.
 
 Docker Hub and your own registries don't say when a token ends, so for those only a refused login is noticed. Both
 notifications come with **An update fails** in [notifications](/notifications/channels).

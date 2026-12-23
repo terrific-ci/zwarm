@@ -35,10 +35,31 @@ Zwarm tidak bisa mengubah kode kamu.
 Bisa GitLab.com maupun GitLab di server sendiri, termasuk di jaringan kantor.
 
 1. Pilih **GitLab.com** atau **Server sendiri**, dan isi alamatnya kalau milikmu.
-2. Buat access token dengan izin `api`, lalu tempel.
+2. Buat access token dengan izin `api`, `read_registry`, dan `write_registry`, lalu tempel.
+   **Buat token di GitLab** membuka halamannya dengan izin ini sudah terisi.
 3. Kalau GitLab kamu memakai sertifikat buatan sendiri, tambahkan sertifikat CA-nya.
 
 Token disimpan terenkripsi dan tidak ditampilkan lagi. Zwarm mengingatkan 14 hari sebelum token berakhir.
+
+### Registry GitLab
+
+Kalau container registry di GitLab kamu dinyalakan, Zwarm menemukan alamatnya dan mencoba token itu di sana. Biarkan
+**Pakai token ini untuk registry** tercentang, dan login-nya langsung tersimpan di [Registry](/id/services/registries)
+saat akun dihubungkan. Image privat pun bisa diambil di semua server.
+
+- Saat token diganti, login registry ikut diganti. Kalau registry menolak token yang baru, yang lama tetap dipakai
+  dan Zwarm memberi tahu.
+- Kalau registry-nya sudah punya login yang kamu isi sendiri, login itu tetap dipakai.
+- Saat akun diputus, login-nya tetap ada di **Registry**, supaya service yang berjalan masih bisa mengambil image.
+  Hapus di sana kalau sudah tidak perlu.
+
+Untuk akun yang sudah terhubung sebelumnya, buka akunnya di **Integrasi** lalu pilih **Pakai token ini untuk registry**.
+
+<Note>
+  Docker Swarm memberikan login registry ke setiap server yang mengambil image, dan token ini juga bisa mengubah repo
+  kamu. Kalau ingin login yang lebih terbatas, hilangkan centangnya lalu tambahkan deploy token GitLab dengan izin
+  `read_registry` di **Registry**. Kalau Zwarm juga membangun image kamu, izin `write_registry` ikut diperlukan.
+</Note>
 
 ## Kalau Zwarm tidak bisa dihubungi dari internet
 
@@ -47,4 +68,5 @@ tidak bisa menghubunginya, Zwarm mengecek sendiri setiap menit.
 
 ## Registry sendiri
 
-Registry sekarang punya menu sendiri. Lihat [Registry](/id/services/registries).
+Untuk registry lain, atau registry GitLab yang tanpa HTTPS atau bersertifikat buatan sendiri, lihat
+[Registry](/id/services/registries).

@@ -36,10 +36,31 @@ Zwarm can't change your code.
 Works with GitLab.com and with your own GitLab, also on an office network.
 
 1. Choose **GitLab.com** or **Self-hosted**, and enter the address if it's yours.
-2. Create an access token with the `api` scope and paste it.
+2. Create an access token with the `api`, `read_registry` and `write_registry` scopes, and paste it.
+   **Create a token on GitLab** opens the page with these filled in.
 3. If your GitLab uses a self-signed certificate, add its CA certificate.
 
 The token is stored encrypted and is never shown again. Zwarm reminds you 14 days before it expires.
+
+### GitLab's registry
+
+If your GitLab has its container registry turned on, Zwarm finds its address and tries the token there. Leave **Use
+this token for the registry** checked, and the login is saved under [Registry](/services/registries) as you connect.
+Private images can then be pulled on every server.
+
+- When you replace the token, the registry login changes with it. If the registry turns the new token down, the old
+  one stays in use and Zwarm says so.
+- If the registry already has a login you added yourself, that one stays.
+- When you disconnect the account, the login stays under **Registry**, so running services can still pull their
+  images. Remove it there if you no longer need it.
+
+For an account you connected earlier, open it in **Integrations** and choose **Use this token for the registry**.
+
+<Note>
+  Docker Swarm hands the registry login to every server that pulls the image, and this token can also change your
+  repos. For a narrower login, uncheck the option and add a GitLab deploy token with `read_registry` under
+  **Registry**. If Zwarm also builds your images, it needs `write_registry` too.
+</Note>
 
 ## If Zwarm isn't reachable from the internet
 
@@ -48,4 +69,5 @@ it, Zwarm checks every minute instead.
 
 ## Your own registry
 
-Registries have their own menu now. See [Registry](/services/registries).
+For other registries, or a GitLab registry without HTTPS or with a self-signed certificate, see
+[Registry](/services/registries).
