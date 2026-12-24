@@ -27,7 +27,7 @@ Before you send it, Zwarm works out what it touches:
   MariaDB only `INSERT`, `UPDATE`, `DELETE` and `REPLACE` can be tried; anything else is saved at once by those
   databases, so it can't be worked out first.
 
-Write one statement per query. Without a database chosen, the query runs in the service's own database.
+Write one statement per query. For a whole file of table changes, use [Migrations](/data/migrations) instead. Without a database chosen, the query runs in the service's own database.
 
 A reason is required. Whoever approves reads it, and it stays in Activity.
 
@@ -55,7 +55,8 @@ waits.
 
 ## Who has to ask
 
-The Owner chooses this at the bottom of the **Changes** view. It applies to every service.
+The Owner chooses this at the bottom of the **Changes** view. It applies to every service, and to
+[migrations](/data/migrations) too.
 
 | Role | Has to ask, by default |
 | --- | --- |

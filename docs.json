@@ -110,6 +110,7 @@
                   "data/query",
                   "data/keys-and-queues",
                   "data/changes",
+                  "data/migrations",
                   "data/connect",
                   "data/replication"
                 ]
@@ -265,6 +266,7 @@
                   "id/data/query",
                   "id/data/keys-and-queues",
                   "id/data/changes",
+                  "id/data/migrations",
                   "id/data/connect",
                   "id/data/replication"
                 ]

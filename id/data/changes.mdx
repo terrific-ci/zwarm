@@ -27,7 +27,7 @@ Sebelum dikirim, Zwarm menghitung apa yang terkena:
   dan MariaDB hanya `INSERT`, `UPDATE`, `DELETE`, dan `REPLACE` yang bisa dicoba; perintah lain langsung disimpan
   oleh database itu, jadi tidak bisa dihitung dulu.
 
-Tulis satu perintah per query. Tanpa memilih database, query dijalankan di database bawaan service itu.
+Tulis satu perintah per query. Untuk satu berkas perubahan tabel, pakai [Migrasi](/id/data/migrations). Tanpa memilih database, query dijalankan di database bawaan service itu.
 
 Alasan wajib diisi. Orang yang menyetujui membacanya, dan alasannya tersimpan di Aktivitas.
 
@@ -56,7 +56,8 @@ selama masih menunggu.
 
 ## Siapa yang wajib mengajukan
 
-Pemilik mengaturnya di bagian bawah tampilan **Perubahan**. Aturannya berlaku untuk semua service.
+Pemilik mengaturnya di bagian bawah tampilan **Perubahan**. Aturannya berlaku untuk semua service, dan
+untuk [migrasi](/id/data/migrations) juga.
 
 | Role | Wajib mengajukan, bawaannya |
 | --- | --- |

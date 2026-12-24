@@ -1,0 +1,91 @@
+---
+title: "Database migrations"
+description: "Paste a migration, see what it changes like a git diff, what gets lost and which tables are held up, then run it from Zwarm."
+---
+
+Open a PostgreSQL, MySQL or MariaDB service, then the **Migrations** tab. Pick the database, paste your SQL or
+upload a `.sql` file, and choose **Check**.
+
+Checking only reads the shape of your tables. It changes nothing and locks nothing.
+
+## What the check shows
+
+**Changes** lists every table that is added, changed or dropped, like a git diff: what goes away is marked `−`, what
+comes in is marked `+`. Columns, indexes, keys and constraints are all included, next to the estimated number of
+rows and the size of the table.
+
+Above it are the things to know before you run it:
+
+| Group | What it means | Examples |
+| --- | --- | --- |
+| Data lost | It can't be undone without a backup | `DROP TABLE`, `DROP COLUMN`, `TRUNCATE`, `DELETE`, an `UPDATE` without `WHERE` |
+| Will be refused | The database will stop here | A `NOT NULL` column without a default on a table with rows, a table that doesn't exist |
+| Can't be checked | Zwarm doesn't know what it does | `DO` blocks, calls to your own functions, statements it doesn't recognise |
+| Tables held up | A large table is locked or rewritten | `CREATE INDEX` without `CONCURRENTLY`, a type change that rewrites the table |
+| Worth a look | It may fail or break your app | A renamed column, a new `UNIQUE` on existing data |
+
+<Warning>
+  A statement under **Can't be checked** is never treated as safe. Read it yourself before you run it.
+</Warning>
+
+The check compares your SQL with the tables as they are now. It doesn't read your rows, so it can tell you that a
+`UNIQUE` fails if there are duplicates, but not whether there are any.
+
+## Run it
+
+Choose **Run**. If data will be lost, or something can't be checked, Zwarm lists it and asks you to type the name of
+the database.
+
+If the service has [backups](/data/backups) turned on, **Back up first** is offered, and already ticked when data
+will be lost. If that backup fails, the migration doesn't run.
+
+If the tables changed after your check, Zwarm refuses and shows the new result first.
+
+While it runs you see which statement it is at. You can close the page; it keeps going. **Stop** ends it.
+
+- It waits at most 5 seconds for a table that is in use, then gives up instead of holding up your app. Building an
+  index `CONCURRENTLY` in PostgreSQL has no such limit.
+- It stops by itself after 4 hours.
+- Until it's done, you can't change, restart or back up that service from Zwarm, and Zwarm itself can't be updated.
+
+## If it fails midway
+
+The page says which line failed, what the database answered, and what happened to every statement: **Saved**,
+**Undone** or **Not run**.
+
+<Tabs>
+  <Tab title="PostgreSQL">
+    Statements run in one transaction, so a failure undoes everything.
+
+    Some statements can't run in a transaction, such as `CREATE INDEX CONCURRENTLY`. Zwarm then splits the migration
+    into groups that are saved one after another. The check shows these groups, and what is already saved stays.
+  </Tab>
+  <Tab title="MySQL and MariaDB">
+    These databases save every table change right away. What ran before the failure stays. Take those statements out
+    of your SQL before you try again.
+  </Tab>
+</Tabs>
+
+You don't have to write `BEGIN` and `COMMIT`; Zwarm handles the transaction. `ROLLBACK` and `SAVEPOINT` are refused.
+
+## Who can run it
+
+Migrations follow the same rule as [data changes](/data/changes#who-has-to-ask). Someone who has to ask writes a note
+and sends the migration for approval. Whoever approves sees a fresh check, and can choose to back up first.
+
+Viewers can't open this tab.
+
+## History
+
+The last 100 migrations of each service are kept: who sent it, who approved it, when, the SQL and the result. **Use
+again** puts the SQL back in the editor.
+
+Passwords in statements such as `CREATE USER` are hidden in the history, and SQL never appears in Activity or the
+logs.
+
+## What isn't supported
+
+- `COPY … FROM stdin` and commands for the `psql` or `mysql` program, such as `\i` or `source`.
+- SQL larger than 700 KB.
+- MySQL and MariaDB servers whose `sql_mode` includes `ANSI_QUOTES` or `NO_BACKSLASH_ESCAPES`.
+- Servers that only follow another server. Run it on the main one.

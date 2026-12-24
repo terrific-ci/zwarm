@@ -1,0 +1,94 @@
+---
+title: "Migrasi database"
+description: "Tempel migrasi, lihat perubahannya seperti git diff, data yang hilang dan tabel yang tertahan, lalu jalankan dari Zwarm."
+---
+
+Buka service PostgreSQL, MySQL, atau MariaDB, lalu tab **Migrasi**. Pilih databasenya, tempel SQL atau unggah berkas
+`.sql`, dan pilih **Periksa**.
+
+Pemeriksaan hanya membaca bentuk tabelnya. Tidak ada yang diubah atau dikunci.
+
+## Yang terlihat setelah diperiksa
+
+**Perubahan** menampilkan setiap tabel yang ditambah, berubah, atau dihapus, seperti git diff: yang dibuang bertanda
+`−`, yang ditambah bertanda `+`. Kolom, index, kunci, dan aturan semuanya ikut, di samping perkiraan jumlah baris dan
+ukuran tabelnya.
+
+Di atasnya ada yang perlu diketahui sebelum menjalankannya:
+
+| Kelompok | Artinya | Contoh |
+| --- | --- | --- |
+| Data hilang | Tidak bisa dikembalikan tanpa cadangan | `DROP TABLE`, `DROP COLUMN`, `TRUNCATE`, `DELETE`, `UPDATE` tanpa `WHERE` |
+| Akan ditolak | Databasenya akan berhenti di sini | Kolom `NOT NULL` tanpa nilai bawaan di tabel yang berisi, tabel yang tidak ada |
+| Tidak bisa diperiksa | Zwarm tidak tahu akibatnya | Blok `DO`, pemanggilan function buatan sendiri, perintah yang tidak dikenali |
+| Tabel tertahan | Tabel besar dikunci atau ditulis ulang | `CREATE INDEX` tanpa `CONCURRENTLY`, ganti tipe yang menulis ulang tabelnya |
+| Perlu diperhatikan | Bisa gagal atau membuat app bermasalah | Kolom yang ganti nama, `UNIQUE` baru di data yang sudah ada |
+
+<Warning>
+  Perintah di bawah **Tidak bisa diperiksa** tidak pernah dianggap aman. Baca sendiri sebelum menjalankannya.
+</Warning>
+
+SQL-nya dibandingkan dengan tabel yang ada sekarang. Isi barisnya tidak dibaca, jadi Zwarm bisa bilang `UNIQUE` akan
+gagal kalau ada yang kembar, tapi tidak tahu apakah memang ada.
+
+## Menjalankannya
+
+Pilih **Jalankan**. Kalau ada data yang hilang atau perintah yang tidak bisa diperiksa, Zwarm menyebutkannya dan
+memintamu mengetik nama databasenya.
+
+Kalau [cadangan](/id/data/backups) service itu menyala, ada pilihan **Buat cadangan dulu**, yang sudah tercentang kalau
+ada data yang hilang. Kalau cadangannya gagal, migrasi tidak dijalankan.
+
+Kalau tabelnya berubah setelah diperiksa, Zwarm menolak dan menampilkan hasil yang baru dulu.
+
+Selama berjalan terlihat sudah sampai perintah yang mana. Halamannya boleh ditutup; migrasinya tetap jalan.
+**Hentikan** mengakhirinya.
+
+- Tabel yang sedang dipakai ditunggu paling lama 5 detik, lalu menyerah supaya app tidak ikut tertahan. Membuat index
+  `CONCURRENTLY` di PostgreSQL tidak memakai batas ini.
+- Berhenti sendiri setelah 4 jam.
+- Sampai selesai, service itu tidak bisa diubah, dimulai ulang, atau dicadangkan dari Zwarm, dan Zwarm sendiri tidak
+  bisa diperbarui.
+
+## Kalau gagal di tengah
+
+Halamannya menyebut baris yang gagal, jawaban databasenya, dan nasib setiap perintah: **Tersimpan**, **Dibatalkan**,
+atau **Tidak dijalankan**.
+
+<Tabs>
+  <Tab title="PostgreSQL">
+    Semua perintah berjalan dalam satu transaksi, jadi kegagalan membatalkan semuanya.
+
+    Ada perintah yang tidak bisa di dalam transaksi, misalnya `CREATE INDEX CONCURRENTLY`. Migrasinya lalu dibagi
+    menjadi kelompok yang tersimpan satu per satu. Kelompoknya terlihat saat diperiksa, dan yang sudah tersimpan tetap
+    ada.
+  </Tab>
+  <Tab title="MySQL dan MariaDB">
+    Database ini langsung menyimpan setiap perubahan tabel. Yang sudah jalan sebelum gagal tetap tersimpan. Hapus
+    perintah itu dari SQL sebelum mencoba lagi.
+  </Tab>
+</Tabs>
+
+`BEGIN` dan `COMMIT` tidak perlu ditulis; transaksinya diatur Zwarm. `ROLLBACK` dan `SAVEPOINT` ditolak.
+
+## Siapa yang bisa menjalankan
+
+Migrasi mengikuti aturan yang sama dengan [perubahan data](/id/data/changes#siapa-yang-wajib-mengajukan). Yang wajib
+mengajukan menulis catatan, lalu mengirim migrasinya untuk disetujui. Yang menyetujui melihat hasil pemeriksaan terbaru
+dan bisa memilih membuat cadangan dulu.
+
+Pelihat tidak bisa membuka tab ini.
+
+## Riwayat
+
+100 migrasi terakhir tiap service disimpan: siapa yang mengirim, siapa yang menyetujui, kapan, SQL-nya, dan hasilnya.
+**Pakai lagi** mengembalikan SQL itu ke editor.
+
+Password di perintah seperti `CREATE USER` disembunyikan di riwayat, dan SQL tidak pernah muncul di Aktivitas atau log.
+
+## Yang belum didukung
+
+- `COPY … FROM stdin` dan perintah untuk program `psql` atau `mysql`, misalnya `\i` atau `source`.
+- SQL yang lebih besar dari 700 KB.
+- Server MySQL dan MariaDB dengan `sql_mode` yang memuat `ANSI_QUOTES` atau `NO_BACKSLASH_ESCAPES`.
+- Server yang hanya mengikuti server lain. Jalankan di server utamanya.
