@@ -48,8 +48,14 @@ dilepas dari service. Setiap domain tercatat di
 
 ## Yang perlu diketahui
 
+- **Service cukup diimpor sekali.** `docker stack deploy` menghapus label yang ditambahkan Zwarm, begitu juga
+  menghapus service lalu memasangnya lagi. Zwarm mengingat jenis, grup, domain, port, dan repo-nya, lalu memasangnya
+  lagi beberapa detik setelah update selesai. Tidak ada yang dimulai ulang. Service yang dipasang lagi harus bernama
+  dan memakai image yang sama; kalau tidak, dianggap service baru. Label yang kamu tulis sendiri di file Compose,
+  misalnya `zwarm.domain`, tetap menang.
 - **File Compose yang dulu kamu pakai tetap berlaku.** Kalau `docker stack deploy` dijalankan lagi dengan file
-  lama, perubahan dari Zwarm tertimpa. Pilih satu tempat untuk mengubah.
+  lama, pengaturan lain yang diubah dari Zwarm tertimpa, misalnya variabel, replika, dan batas. Pilih satu tempat
+  untuk mengubah.
 - **Database** tetap di server yang menyimpan datanya. Impor dulu sebelum
   [mengosongkan atau mengeluarkan](/id/servers/overview#kosongkan-server) server itu. Kalau belum, Zwarm
   menolak mengosongkannya supaya datanya aman.

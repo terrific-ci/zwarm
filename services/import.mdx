@@ -47,8 +47,13 @@ DNZ, the domain is removed from the service too. Each one is listed under
 
 ## Good to know
 
+- **You import a service once.** `docker stack deploy` wipes the labels Zwarm added, and so does removing a service
+  and installing it again. Zwarm remembers its type, group, domains, port and repo, and puts them back within
+  seconds of the update finishing. Nothing restarts. A service installed again must have the same name and image;
+  otherwise it counts as a new one. Labels you write in the Compose file yourself, such as `zwarm.domain`, win.
 - **Compose files you deployed before still work.** If you run `docker stack deploy` again with the old
-  file, it overwrites what you changed in Zwarm. Pick one place to make changes.
+  file, it overwrites other settings you changed in Zwarm, such as variables, replicas and limits. Pick one place to
+  make changes.
 - **Databases** stay on the server that holds their data. Import them before you
   [empty or remove](/servers/overview#empty-a-server) that server. Zwarm refuses to empty it otherwise,
   to protect the data.
