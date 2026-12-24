@@ -33,6 +33,40 @@ Only the Owner and Admins can do this.
   from the file.
 </Warning>
 
+## Scheduled export
+
+Be ready for the day a server suddenly has to be replaced. Zwarm can export by itself to a
+[backup destination](/data/backups), so the file is already outside your servers.
+
+<Steps>
+  <Step title="Open Settings → Configuration → Export, then Turn on under Scheduled export">
+    Pick a backup destination, or add one. Choose one outside this swarm, otherwise the exports are lost along with it.
+  </Step>
+  <Step title="Choose when and how long to keep them">
+    Every day, every week, or every few hours. Older files are deleted after a new one is saved. The newest one always
+    stays.
+  </Step>
+  <Step title="Choose a file password">
+    Write it down somewhere safe outside this server. You need it to import.
+  </Step>
+</Steps>
+
+The first export starts right away. Every service managed by Zwarm is included, also ones you add later. **Export now**
+makes one outside the schedule, and **View files** lists them all for download.
+
+If it fails three times or is overdue, you get the same
+[notification](/notifications/channels) as for a failed database backup.
+
+### Move to a new server
+
+1. Install Zwarm on the new server.
+2. Go to **Settings → Configuration → Import** and choose **Get it from a backup destination**.
+3. Add the same place your old Zwarm used, then choose the newest file.
+4. Enter the file password and continue [as usual](#import).
+
+The file holds the configuration, not the contents of your databases. With
+[database backups](/data/backups) in the same place, you can [restore](/data/restore) those afterwards.
+
 ## Import
 
 On the new Zwarm, go to **Settings → Configuration → Import**. The steps at the top show where you are:
@@ -108,4 +142,4 @@ new servers.
 - **Account permissions apply to new tables.** The tables don't exist yet, so an account with different permissions per
   table gets the widest ones, and Zwarm asks you to check it.
 - **Use the same or a newer Zwarm** on the importing side. A file from a newer version is refused with a message.
-- Exports and imports are recorded in the activity log.
+- Exports, scheduled export changes and imports are recorded in the activity log.

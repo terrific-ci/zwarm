@@ -109,10 +109,11 @@ shows the reason. Your data and account stay as they are.
     Open **Network** and use **Check another connection**. It tries the address from every server the
     service runs on and tells you why it failed.
   </Accordion>
-  <Accordion title="“DNZ Proxy can't see visitor IPs”">
+  <Accordion title="“DNZ Proxy can't see visitor IPs yet”">
     [Asking before new addresses connect](/data/connect#allow-an-address-for-a-while) needs the visitor's real IP. A port that is open
-    on all servers hides it. In the DNZ Proxy service's settings, set its ports to **Only servers running the service**. If Zwarm
-    installed DNZ Proxy, they already are.
+    on all servers hides it. Choose **Open port settings** in the message, and in the **Port** table change **Open on** to
+    **Only servers running the service**. Every domain must point to a server that runs DNZ Proxy, or it stops opening. Websites
+    can drop briefly while this is saved. If Zwarm installed DNZ Proxy, the ports are already set this way.
   </Accordion>
   <Accordion title="“This server's kernel can't record refused addresses”">
     This is about a direct port. Add your address under **IPs always allowed in**, or open the database through DNZ Proxy instead.

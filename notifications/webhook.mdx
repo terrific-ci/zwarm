@@ -39,6 +39,7 @@ Use `event` and `target` in your code. The text can change between versions.
 | `outside.down` | An outside service fails or is slow. `target` is its number, such as `outside:3`, or `outside:internet` when the Zwarm server has probably lost its internet. |
 | `release.ok` | An update succeeds |
 | `backup.failed` | A database backup fails, or is overdue |
+| `config.failed` | The [scheduled configuration export](/services/config#scheduled-export) fails, or is overdue |
 | `disk.filling` | A disk will be full in about a week. `target` is the server. |
 | `usage.high` | RAM, CPU or disk is nearly full |
 | `service.spike` | A service's CPU, traffic or errors are far from usual. `target` is the service and the measure, such as `shop_api:cpu`, `shop_api:traffic` or `shop_api:errors`. |

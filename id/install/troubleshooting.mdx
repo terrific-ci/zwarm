@@ -113,10 +113,12 @@ Penyebabnya ditampilkan. Data dan akun kamu tetap.
     Buka **Jaringan**, lalu pakai **Cek sambungan lain**. Zwarm mencoba alamatnya dari semua server tempat
     service itu berjalan, lalu memberi tahu penyebab gagalnya.
   </Accordion>
-  <Accordion title="“DNZ Proxy tidak bisa melihat IP pengunjung”">
+  <Accordion title="“DNZ Proxy belum bisa melihat IP pengunjung”">
     [Tanya dulu untuk alamat baru](/id/data/connect#izinkan-alamat-untuk-sementara) butuh IP asli pengunjung. Port yang dibuka di semua
-    server menyembunyikannya. Di pengaturan service DNZ Proxy, ubah portnya menjadi **Hanya server yang menjalankan service**. Kalau
-    DNZ Proxy dipasang oleh Zwarm, sudah begitu sejak awal.
+    server menyembunyikannya. Pilih **Buka pengaturan port** di pesannya, lalu di tabel **Port** ubah **Dibuka di**
+    menjadi **Hanya server yang menjalankan service**. Semua domain harus mengarah ke server yang menjalankan DNZ Proxy, kalau tidak
+    domainnya berhenti terbuka. Website bisa terputus sebentar saat disimpan. Kalau DNZ Proxy dipasang oleh Zwarm, portnya sudah
+    begitu sejak awal.
   </Accordion>
   <Accordion title="“Kernel server ini tidak bisa mencatat alamat yang ditolak”">
     Ini tentang port langsung. Tulis alamatmu di **IP yang selalu boleh masuk**, atau buka databasenya lewat DNZ Proxy.

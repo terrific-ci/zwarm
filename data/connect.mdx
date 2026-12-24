@@ -128,6 +128,9 @@ Use this to reach a database from your laptop, for example.
 
 Opening a direct port restarts the database once, so connections drop briefly.
 
+**Change IPs** replaces the addresses that may connect while access stays open. `0.0.0.0/0` means anyone; something like
+`0.0.0.0/24` lets no one in, so Zwarm refuses it.
+
 **Close access** cuts off computers outside the swarm right away. Services inside aren't affected.
 
 ### Allow an address for a while

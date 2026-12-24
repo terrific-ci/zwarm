@@ -33,6 +33,40 @@ Hanya Pemilik dan Admin yang bisa.
   kirim terpisah dari berkasnya.
 </Warning>
 
+## Ekspor berkala
+
+Siap kalau suatu hari server tiba-tiba harus diganti. Zwarm bisa mengekspor sendiri ke
+[tujuan cadangan](/id/data/backups), jadi berkasnya sudah ada di luar servermu.
+
+<Steps>
+  <Step title="Buka Pengaturan → Konfigurasi → Ekspor, lalu Nyalakan di Ekspor berkala">
+    Pilih tujuan cadangan, atau tambahkan satu. Pilih yang di luar swarm ini, supaya ekspornya tidak ikut hilang.
+  </Step>
+  <Step title="Pilih kapan dan berapa lama disimpan">
+    Tiap hari, tiap minggu, atau tiap beberapa jam. Berkas lama dihapus setelah yang baru tersimpan. Yang terbaru
+    selalu ada.
+  </Step>
+  <Step title="Buat kata sandi berkas">
+    Catat di tempat aman di luar server ini. Kamu membutuhkannya saat mengimpor.
+  </Step>
+</Steps>
+
+Ekspor pertama langsung dibuat. Semua service yang dikelola Zwarm ikut, termasuk yang kamu tambahkan nanti.
+**Ekspor sekarang** membuat satu di luar jadwal, dan **Lihat berkas** menampilkan semuanya untuk diunduh.
+
+Kalau gagal tiga kali atau terlambat, kamu mendapat [notifikasi](/id/notifications/channels) yang sama seperti
+cadangan database yang gagal.
+
+### Pindah ke server baru
+
+1. Pasang Zwarm di server baru.
+2. Buka **Pengaturan → Konfigurasi → Impor**, lalu pilih **Ambil dari tujuan cadangan**.
+3. Tambahkan tempat yang sama dengan di Zwarm lama, lalu pilih berkas terbaru.
+4. Isi kata sandi berkasnya dan lanjutkan [seperti biasa](#impor).
+
+Berkasnya berisi konfigurasi, bukan isi database. Dengan [cadangan database](/id/data/backups) di tempat yang sama,
+isinya bisa kamu [pulihkan](/id/data/restore) setelah itu.
+
 ## Impor
 
 Di Zwarm yang baru, buka **Pengaturan → Konfigurasi → Impor**. Langkahnya terlihat di atas: **Berkas**,
@@ -108,4 +142,4 @@ DNS ke server baru.
 - **Izin akun berlaku untuk tabel baru.** Tabelnya belum ada, jadi akun yang izinnya berbeda per tabel mendapat yang
   terluas, dan Zwarm memintamu memeriksanya.
 - **Pakai Zwarm versi sama atau lebih baru** untuk mengimpor. Berkas dari versi yang lebih baru ditolak dengan pesan.
-- Ekspor dan impor tercatat di aktivitas.
+- Ekspor, perubahan ekspor berkala, dan impor tercatat di aktivitas.
