@@ -1,0 +1,94 @@
+---
+title: "Ekspor dan impor konfigurasi"
+description: "Simpan service beserta semua pengaturannya ke satu berkas terkunci, lalu pasang susunan yang sama di Zwarm lain."
+---
+
+Memasang app yang sama untuk client baru? Ekspor konfigurasinya dari Zwarm yang sudah punya, impor di Zwarm yang baru,
+lalu jalankan migrasinya. Domain, server, dan port disesuaikan saat diimpor.
+
+Hanya Pemilik dan Admin yang bisa.
+
+## Ekspor
+
+<Steps>
+  <Step title="Buka Service → Ekspor">
+    Semua service yang dikelola Zwarm sudah tercentang. Lepas centang yang tidak diperlukan.
+  </Step>
+  <Step title="Buat kata sandi berkas">
+    Minimal 8 karakter. Zwarm yang baru akan memintanya, dan kata sandi ini tidak bisa dipulihkan.
+  </Step>
+  <Step title="Pilih Ekspor">
+    Browser mengunduh berkas seperti `config-20261224.zwarm`. Kalau ada yang tidak bisa ikut, Zwarm menyebutkannya.
+  </Step>
+</Steps>
+
+<Warning>
+  Berkas ini berisi password dan rahasia lain, terkunci dengan kata sandi berkasnya. Pakai kata sandi yang kuat, dan
+  kirim terpisah dari berkasnya.
+</Warning>
+
+## Impor
+
+Di Zwarm yang baru, pilih **Service → Service baru → Impor konfigurasi**.
+
+<Steps>
+  <Step title="Pilih berkasnya dan isi kata sandinya">
+    Zwarm membukanya dan menunjukkan apa yang akan dibuat. Belum ada yang dipasang.
+  </Step>
+  <Step title="Isi yang khusus untuk swarm baru">
+    | Bagian | Yang kamu lakukan |
+    | --- | --- |
+    | **Domain** | Ketik domain barunya. Subdomainnya ikut, dan domain lama di variabel, file, perintah, dan akses keluar juga diganti. |
+    | **Server** | Pilih pengganti untuk tiap server yang mengikat sebuah service, atau **Server mana saja**. |
+    | **Port yang sudah dipakai** | Ketik port lain, atau pilih **Jangan buka**. |
+    | **Rahasia yang harus diisi** | Ketik isinya. Ini hanya muncul untuk rahasia yang tidak terbaca saat diekspor. |
+    | **Tujuan cadangan** | Pilih satu untuk jadwal cadangan yang ikut. |
+  </Step>
+  <Step title="Pilih Pasang">
+    Zwarm memasang service, mengatur aturannya, lalu membuat akun database setelah databasenya menyala. Kalau ada
+    service yang gagal dipasang, semua yang sudah dibuat dihapus lagi.
+  </Step>
+  <Step title="Jalankan migrasinya">
+    Di **Jalankan migrasi**, pilih **Jalankan** di tiap app yang punya
+    [langkah sebelum mulai](/id/services/before-start). App yang memakai database tanpa langkah itu juga disebutkan,
+    supaya bisa kamu jalankan sendiri.
+  </Step>
+</Steps>
+
+Layar terakhir juga menyebutkan yang tinggal dikerjakan di luar service, misalnya menyalakan DNZ Proxy atau mengarahkan
+DNS ke server baru.
+
+## Yang ikut
+
+- Semua isi **Ubah**: image, versi, variabel, rahasia, file, domain, port, volume, batas, dan penempatan.
+- [Replika otomatis](/id/services/autoscale), [jadwal replika](/id/services/copy-schedule),
+  [prioritas](/id/services/priority), [akses keluar](/id/services/outbound-access), pantauan kebocoran memori, dan
+  [tugas terjadwal](/id/services/scheduled-tasks).
+- [Langkah sebelum mulai](/id/services/before-start), aturan rilis, [pengaturan build](/id/releases/build), dan
+  [halaman yang diperiksa](/id/releases/checks).
+- Variabel bersama dan [proyek](/id/team/projects), sejauh dipakai service yang dipilih.
+- [Akun app](/id/data/accounts) di database dengan password yang sama, dan login tiap
+  [registry](/id/services/registries) yang dipakai.
+- Jadwal cadangan, serta pengalihan dan pengaturan tiap domain.
+
+## Yang tidak ikut
+
+| Bagian | Yang perlu dilakukan |
+| --- | --- |
+| **Isi database dan volume** | Mulai dari kosong. Jalankan migrasi, atau [pulihkan cadangan](/id/data/restore). |
+| **Pengguna, role, dan riwayat** | Undang orangnya di Zwarm yang baru. |
+| **Akun database pribadi dan admin** | Buat lagi di **Akun**. |
+| **Akun GitHub dan GitLab** | [Hubungkan](/id/releases/connect) lagi supaya rilis dari repo jalan. |
+| **Tujuan cadangan dan kanal notifikasi** | Tambahkan di Zwarm yang baru. |
+| **DNZ Proxy** yang dipasang Zwarm | [Nyalakan](/id/access/proxy) di Zwarm yang baru. |
+| **Service yang tidak dikelola Zwarm** | [Impor](/id/services/import) dulu, lalu ekspor. |
+
+## Baik untuk diketahui
+
+- **Service yang sudah ada tidak disentuh.** Ditandai **Sudah ada di sini** dan dilewati.
+- **Variabel bersamamu tidak berubah.** Kalau namanya sama tapi nilainya berbeda, yang diimpor mendapat nama baru,
+  misalnya `db_password_2`, dan service yang diimpor memakai nama itu.
+- **Izin akun berlaku untuk tabel baru.** Tabelnya belum ada, jadi akun yang izinnya berbeda per tabel mendapat yang
+  terluas, dan Zwarm memintamu memeriksanya.
+- **Pakai Zwarm versi sama atau lebih baru** untuk mengimpor. Berkas dari versi yang lebih baru ditolak dengan pesan.
+- Ekspor dan impor tercatat di aktivitas.
