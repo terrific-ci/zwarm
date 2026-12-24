@@ -18,9 +18,15 @@ Hanya Pemilik dan Admin yang bisa.
     Minimal 8 karakter. Zwarm yang baru akan memintanya, dan kata sandi ini tidak bisa dipulihkan.
   </Step>
   <Step title="Pilih Ekspor">
-    Browser mengunduh berkas seperti `config-20261224.zwarm`. Kalau ada yang tidak bisa ikut, Zwarm menyebutkannya.
+    Browser mengunduh berkas seperti `config-20261224.zwarm`. Kalau ada yang tidak bisa ikut, Zwarm menyebutkannya
+    di **Tidak ikut**.
   </Step>
 </Steps>
+
+<Tip>
+  Biarkan service-nya berjalan saat mengekspor. Zwarm membaca secret Docker, setelan volume, dan akun database dari
+  service yang berjalan, jadi kamu tidak perlu mengisinya lagi di Zwarm yang baru.
+</Tip>
 
 <Warning>
   Berkas ini berisi password dan rahasia lain, terkunci dengan kata sandi berkasnya. Pakai kata sandi yang kuat, dan
@@ -29,10 +35,11 @@ Hanya Pemilik dan Admin yang bisa.
 
 ## Impor
 
-Di Zwarm yang baru, pilih **Service → Service baru → Impor konfigurasi**.
+Di Zwarm yang baru, pilih **Service → Service baru → Impor konfigurasi**. Langkahnya terlihat di atas: **Berkas**,
+**Sesuaikan**, **Pasang**, **Migrasi**.
 
 <Steps>
-  <Step title="Pilih berkasnya dan isi kata sandinya">
+  <Step title="Pilih berkasnya, isi kata sandinya, lalu Buka berkas">
     Zwarm membukanya dan menunjukkan apa yang akan dibuat. Belum ada yang dipasang.
   </Step>
   <Step title="Isi yang khusus untuk swarm baru">
@@ -41,17 +48,19 @@ Di Zwarm yang baru, pilih **Service → Service baru → Impor konfigurasi**.
     | **Domain** | Ketik domain barunya. Subdomainnya ikut, dan domain lama di variabel, file, perintah, dan akses keluar juga diganti. |
     | **Server** | Pilih pengganti untuk tiap server yang mengikat sebuah service, atau **Server mana saja**. |
     | **Port yang sudah dipakai** | Ketik port lain, atau pilih **Jangan buka**. |
+    | **Folder jaringan** | Ketik alamat NFS yang baru, misalnya `10.1.1.1:/data`. **Pakai yang sama** berarti kedua swarm memakai data yang sama. |
     | **Rahasia yang harus diisi** | Ketik isinya. Ini hanya muncul untuk rahasia yang tidak terbaca saat diekspor. |
     | **Tujuan cadangan** | Pilih satu untuk jadwal cadangan yang ikut. |
   </Step>
   <Step title="Pilih Pasang">
     Zwarm memasang service, mengatur aturannya, lalu membuat akun database setelah databasenya menyala. Kalau ada
-    service yang gagal dipasang, semua yang sudah dibuat dihapus lagi.
+    service yang gagal dipasang, semua yang sudah dibuat dihapus lagi. Pilih **Kembali ke isian** untuk membetulkannya
+    lalu coba lagi; isianmu masih ada.
   </Step>
   <Step title="Jalankan migrasinya">
     Di **Jalankan migrasi**, pilih **Jalankan** di tiap app yang punya
     [langkah sebelum mulai](/id/services/before-start). App yang memakai database tanpa langkah itu juga disebutkan,
-    supaya bisa kamu jalankan sendiri.
+    supaya bisa kamu jalankan sendiri. Hasilnya terlihat selama berjalan, dan **Jalankan lagi** mengulang yang gagal.
   </Step>
 </Steps>
 
@@ -60,13 +69,19 @@ DNS ke server baru.
 
 ## Yang ikut
 
-- Semua isi **Ubah**: image, versi, variabel, rahasia, file, domain, port, volume, batas, dan penempatan.
+- Semua isi **Ubah**: image, versi, file, domain, port, batas, dan penempatan.
+- **Semua variabel dan rahasia beserta nilainya**, jadi tidak ada yang perlu diketik ulang. Termasuk
+  [variabel bersama](/id/services/secrets-and-variables) yang belum dipakai service mana pun.
+- **Setelan volume**: nama, driver, dan opsinya, termasuk NFS, juga untuk volume yang dibuat di luar Zwarm.
+- **Jaringan** yang belum ada, dengan enkripsi, subnet, dan opsi lainnya. Jaringan bernama sama dipakai apa adanya, dan
+  subnet yang sudah terpakai diganti yang kosong.
+- Setelan Docker yang tidak ada di form, misalnya opsi log, label container, dan izin file.
 - [Replika otomatis](/id/services/autoscale), [jadwal replika](/id/services/copy-schedule),
   [prioritas](/id/services/priority), [akses keluar](/id/services/outbound-access), pantauan kebocoran memori, dan
   [tugas terjadwal](/id/services/scheduled-tasks).
 - [Langkah sebelum mulai](/id/services/before-start), aturan rilis, [pengaturan build](/id/releases/build), dan
   [halaman yang diperiksa](/id/releases/checks).
-- Variabel bersama dan [proyek](/id/team/projects), sejauh dipakai service yang dipilih.
+- [Proyek](/id/team/projects) tempat service-nya berada.
 - [Akun app](/id/data/accounts) di database dengan password yang sama, dan login tiap
   [registry](/id/services/registries) yang dipakai.
 - Jadwal cadangan, serta pengalihan dan pengaturan tiap domain.
@@ -85,6 +100,8 @@ DNS ke server baru.
 
 ## Baik untuk diketahui
 
+- **Variabel milik service yang tidak dicentang tidak dibawa.** Variabel bersama yang hanya dipakai service yang tidak
+  diekspor tidak ada di berkasnya.
 - **Service yang sudah ada tidak disentuh.** Ditandai **Sudah ada di sini** dan dilewati.
 - **Variabel bersamamu tidak berubah.** Kalau namanya sama tapi nilainya berbeda, yang diimpor mendapat nama baru,
   misalnya `db_password_2`, dan service yang diimpor memakai nama itu.

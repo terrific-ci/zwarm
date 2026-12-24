@@ -18,9 +18,15 @@ Only the Owner and Admins can do this.
     At least 8 characters. The new Zwarm asks for it, and it can't be recovered.
   </Step>
   <Step title="Choose Export">
-    The browser downloads a file such as `config-20261224.zwarm`. If something couldn't be included, Zwarm lists it.
+    The browser downloads a file such as `config-20261224.zwarm`. If something couldn't be included, Zwarm lists it
+    under **Not included**.
   </Step>
 </Steps>
+
+<Tip>
+  Keep the services running while you export. Zwarm reads Docker secrets, volume settings and database accounts from the
+  running service, so you don't have to fill them in on the new side.
+</Tip>
 
 <Warning>
   The file holds passwords and other secrets, locked with your file password. Use a strong one, and send it separately
@@ -29,10 +35,11 @@ Only the Owner and Admins can do this.
 
 ## Import
 
-On the new Zwarm, go to **Services → New service → Import configuration**.
+On the new Zwarm, go to **Services → New service → Import configuration**. The steps at the top show where you are:
+**File**, **Adjust**, **Install**, **Migrate**.
 
 <Steps>
-  <Step title="Choose the file and enter its password">
+  <Step title="Choose the file, enter its password, then Open file">
     Zwarm opens it and shows what will be created. Nothing is installed yet.
   </Step>
   <Step title="Fill in what belongs to the new swarm">
@@ -41,17 +48,19 @@ On the new Zwarm, go to **Services → New service → Import configuration**.
     | **Domains** | Type the new domain. Subdomains follow along, and the old domain is also replaced in variables, files, commands and outbound access. |
     | **Servers** | Pick a replacement for each server a service was tied to, or **Any server**. |
     | **Ports already in use** | Type another port, or choose **Don't open**. |
+    | **Network folders** | Type the new NFS address, such as `10.1.1.1:/data`. **Keep the same** means both swarms use the same data. |
     | **Secrets to fill in** | Type the value. This only appears for secrets that couldn't be read during the export. |
     | **Backup destination** | Pick one for the backup schedules that come along. |
   </Step>
   <Step title="Choose Install">
     Zwarm installs the services, sets their rules, then creates the database accounts once the databases have started.
-    If a service can't be installed, everything created so far is removed again.
+    If a service can't be installed, everything created so far is removed again. Choose **Back to the form** to fix it
+    and try once more; what you typed is still there.
   </Step>
   <Step title="Run the migrations">
     Under **Run the migrations**, choose **Run** next to each app that has a
     [step before start](/services/before-start). Apps that use a database without such a step are listed too, so you
-    can run theirs yourself.
+    can run theirs yourself. The output appears as it runs, and **Run again** repeats a failed one.
   </Step>
 </Steps>
 
@@ -60,13 +69,19 @@ new servers.
 
 ## What comes along
 
-- Everything in **Edit**: image, version, variables, secrets, files, domains, ports, volumes, limits and placement.
+- Everything in **Edit**: image, version, files, domains, ports, limits and placement.
+- **Every variable and secret with its value**, so there is nothing to type again. That includes
+  [shared variables](/services/secrets-and-variables) no service uses yet.
+- **Volume settings**: name, driver and options, including NFS, also for volumes created outside Zwarm.
+- **Networks** that don't exist yet, with their encryption, subnet and other options. A network with the same name is used
+  as it is, and a subnet already in use is replaced by a free one.
+- Docker settings that aren't in the form, such as log options, container labels and file permissions.
 - [Automatic replicas](/services/autoscale), [replica schedules](/services/copy-schedule),
   [priority](/services/priority), [outbound access](/services/outbound-access), memory leak watch and
   [scheduled tasks](/services/scheduled-tasks).
 - [Step before start](/services/before-start), release rules, [build settings](/releases/build) and
   [checked pages](/releases/checks).
-- Shared variables and the [project](/team/projects), as far as the chosen services use them.
+- The [project](/team/projects) the services belong to.
 - [App accounts](/data/accounts) in databases, with the same passwords, and the login of each
   [registry](/services/registries) that is used.
 - Backup schedules, and the redirects and settings of each domain.
@@ -85,6 +100,8 @@ new servers.
 
 ## Good to know
 
+- **Variables of services you untick stay behind.** A shared variable used only by a service you didn't export isn't in
+  the file.
 - **A service that already exists isn't touched.** It is marked **Already here** and skipped.
 - **Your shared variables don't change.** If one has the same name but another value, the imported one gets a new name,
   such as `db_password_2`, and the imported services use that.
