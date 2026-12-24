@@ -6,13 +6,33 @@ rss: true
 
 {/* Ditulis otomatis setiap Zwarm dirilis. Perubahan di sini akan tertimpa. */}
 
-Rilis terbaru adalah **v1.13.2**, terbit 24 Desember 2026. Kalau Zwarm sudah berjalan, perbarui lewat tombol di sidebar-nya. Image-nya:
+Rilis terbaru adalah **v1.13.3**, terbit 24 Desember 2026. Kalau Zwarm sudah berjalan, perbarui lewat tombol di sidebar-nya. Image-nya:
 
 ```bash
-docker pull terrificci/zwarm:1.13.2
+docker pull terrificci/zwarm:1.13.3
 ```
 
-<Update label="v1.13.2" description="24 Desember 2026" tags={["Terbaru"]}>
+<Update label="v1.13.3" description="24 Desember 2026" tags={["Terbaru"]}>
+
+
+### Baru
+
+- **Migrasi untuk PostgreSQL, MySQL, dan MariaDB**: tempel SQL, lalu terlihat perubahannya seperti git diff, data yang hilang, dan tabel yang tertahan. Setelah itu baru dijalankan, dengan cadangan dulu kalau mau.
+- **Tes webhook saat menghubungkan GitLab**: pilih repo, lalu langsung terlihat apakah GitLab bisa menghubungi Zwarm, dan sebabnya kalau tidak.
+- **Lihat webhook yang masuk**: Repo & registry sekarang menampilkan per repo apakah webhook-nya terpasang, kapan terakhir masuk, dan 20 yang terakhir.
+- **Hubungkan repo ke service yang sudah berjalan** dari tab Rilis, atau ganti dan lepas di sana. Replika tidak dimulai ulang.
+- **Pasang lagi webhook** dari Zwarm kalau hilang, atau matikan untuk sebuah repo. Bawaannya menyala.
+
+### Diperbaiki
+
+- **Mengganti token GitLab** sekarang juga mencoba lagi memasang webhook yang dulu ditolak untuk token lama.
+- **Kembali ke versi lama** yang dibangun di GitLab sekarang memasang versi itu. Sebelumnya Zwarm bisa memilih yang lebih baru.
+- **Kembali sendiri jika gagal** tidak lagi tampak mati untuk service tanpa repo.
+- **Setelah repo atau cabang service diganti**, rilis lama yang masih menunggu tidak lagi dipasang.
+
+</Update>
+
+<Update label="v1.13.2" description="24 Desember 2026">
 
 
 ### Baru

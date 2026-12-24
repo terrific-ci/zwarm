@@ -6,13 +6,33 @@ rss: true
 
 {/* Written by the Zwarm release workflow on every release. Edits here are overwritten. */}
 
-The latest release is **v1.13.2**, released December 24, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
+The latest release is **v1.13.3**, released December 24, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
 
 ```bash
-docker pull terrificci/zwarm:1.13.2
+docker pull terrificci/zwarm:1.13.3
 ```
 
-<Update label="v1.13.2" description="December 24, 2026" tags={["Latest"]}>
+<Update label="v1.13.3" description="December 24, 2026" tags={["Latest"]}>
+
+
+### New
+
+- **Migrations for PostgreSQL, MySQL and MariaDB**: paste SQL and see what it changes like a git diff, which data gets lost and which tables are held up. Then run it, with a backup first if you want.
+- **Test the webhook while connecting GitLab**: pick a repo and see right away whether GitLab can reach Zwarm, and why not if it can't.
+- **See webhooks arrive**: Repos & registries now shows, per repo, whether the webhook is installed, when one last came in, and the last 20.
+- **Connect a repo to a running service** from its Releases tab, or change and disconnect it there. Replicas don't restart.
+- **Install a webhook again** from Zwarm when it's missing, or turn it off for a repo. Webhooks are on by default.
+
+### Fixed
+
+- **Replacing a GitLab token** now also retries webhooks that the old token wasn't allowed to install.
+- **Going back to an older version** built on GitLab now installs that version. Zwarm could pick a newer one.
+- **Go back if it fails** no longer looks turned off for services without a repo.
+- **After changing a service's repo or branch**, a waiting release from the old one is no longer installed.
+
+</Update>
+
+<Update label="v1.13.2" description="December 24, 2026">
 
 
 ### New
