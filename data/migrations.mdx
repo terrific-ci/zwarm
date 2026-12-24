@@ -59,6 +59,9 @@ The page says which line failed, what the database answered, and what happened t
 
     Some statements can't run in a transaction, such as `CREATE INDEX CONCURRENTLY`. Zwarm then splits the migration
     into groups that are saved one after another. The check shows these groups, and what is already saved stays.
+
+    When `CREATE INDEX CONCURRENTLY` itself fails, PostgreSQL leaves a half-built index behind. The page names it. Drop
+    it with `DROP INDEX` before you try again.
   </Tab>
   <Tab title="MySQL and MariaDB">
     These databases save every table change right away. What ran before the failure stays. Take those statements out

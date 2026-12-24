@@ -62,6 +62,9 @@ atau **Tidak dijalankan**.
     Ada perintah yang tidak bisa di dalam transaksi, misalnya `CREATE INDEX CONCURRENTLY`. Migrasinya lalu dibagi
     menjadi kelompok yang tersimpan satu per satu. Kelompoknya terlihat saat diperiksa, dan yang sudah tersimpan tetap
     ada.
+
+    Kalau `CREATE INDEX CONCURRENTLY` sendiri yang gagal, PostgreSQL meninggalkan index setengah jadi. Halamannya
+    menyebut namanya. Hapus dengan `DROP INDEX` sebelum mencoba lagi.
   </Tab>
   <Tab title="MySQL dan MariaDB">
     Database ini langsung menyimpan setiap perubahan tabel. Yang sudah jalan sebelum gagal tetap tersimpan. Hapus
