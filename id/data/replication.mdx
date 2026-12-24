@@ -1,0 +1,42 @@
+---
+title: "Status replikasi"
+description: "Lihat apakah pengikut sebuah database mengikuti yang utama, dan dapat kabar saat ada yang tertinggal atau putus."
+---
+
+Kalau databasemu menyalin datanya ke database lain, halamannya di Zwarm menunjukkan keadaannya. Berlaku untuk
+**PostgreSQL, MySQL, MariaDB, Redis**, dan **RabbitMQ**, dan tidak ada yang perlu dinyalakan.
+
+Zwarm hanya membaca keadaannya. Zwarm tidak memasang replikasi, dan tidak pindah ke pengikut dengan sendirinya.
+
+## Yang tampil
+
+Buka databasenya. **Replikasi** ada di tab **Ringkasan**.
+
+- **Di database utama:** tiap pengikut dengan alamatnya, seberapa jauh tertinggal, dan yang belum diterapkannya.
+- **Di pengikut:** database mana yang diikuti, seberapa jauh tertinggal, dan kapan data terakhir masuk.
+- **Di RabbitMQ:** berapa servernya yang aktif, dan apakah antrean yang disimpan di beberapa server salinannya lengkap.
+
+Daftar service juga menyebut jumlah pengikut sebuah database. Database tanpa replikasi tidak menampilkan apa pun.
+
+| Keadaan | Artinya |
+| --- | --- |
+| **Mengikuti** | Pengikutnya lancar. |
+| **Mengejar** | Tertinggal satu menit atau lebih, atau masih ada 64 MB atau lebih yang belum diterapkan. |
+| **Putus** | Tidak lagi menerima perubahan. Data baru tidak ikut tersalin sampai tersambung lagi. |
+
+Replikasi yang sudah dikenal dibaca tiap menit, dan lebih sering selama halamannya terbuka. Replikasi yang baru kamu
+pasang muncul dalam 10 menit, atau langsung saat halamannya dibuka.
+
+## Saat berhenti
+
+Kalau pengikut di swarm ini berhenti, halamannya menyebut penyebabnya dengan kata biasa, misalnya **Yang utama menolak
+akunnya** atau **Perubahan yang dibutuhkan sudah dihapus di yang utama**. Pilih **Lihat pesan lengkap** untuk pesan asli
+dari databasenya.
+
+Masalahnya juga muncul di **Perlu perhatian** pada [Ringkasan](/id/services/dashboard). Kanal dengan **Replikasi database
+tertinggal atau putus** mendapat [satu kabar](/id/notifications/channels), dan satu lagi saat sudah lancar.
+
+<Warning>
+  Replikasi bukan cadangan. Baris yang tidak sengaja dihapus ikut terhapus di pengikutnya. Tetap nyalakan
+  [cadangan](/id/data/backups).
+</Warning>

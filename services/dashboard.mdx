@@ -1,27 +1,53 @@
 ---
-title: "Dashboard"
-description: "Every number you check most on one page: swarm usage, the heaviest services, servers and what needs attention."
+title: "Overview"
+description: "The first page: what needs attention, how requests travel, where replicas run, and what uses the most."
 ---
 
-**Dashboard** in the sidebar gathers what you usually look up across several pages. Everyone can open it, and
-it only shows the services your role can see. The numbers update as Zwarm reads the swarm.
+**Overview** is the first page you see. Everyone can open it, and it only shows the services your role can see. The
+numbers update as Zwarm reads the swarm.
+
+<Frame>
+  <img src="/images/overview.png" alt="The Overview page with what needs attention, the servers, visitors now, new versions and recent activity" />
+</Frame>
+
+Switch between four views at the top right:
+
+| View | Use it to |
+| --- | --- |
+| **List** | See what needs attention and how the servers are doing. This is where you start. |
+| **Map** | Follow a request from domain to database. See [the overview map](/services/overview#the-overview-map). |
+| **Placement** | See which replica runs on which server. |
+| **Usage** | Find what uses the most CPU, RAM, network or data. |
 
 With a [project](/team/projects) chosen in the sidebar, the services and their problems are only that project's.
 The swarm and server numbers stay the whole swarm's.
 
-## On the page
+## List
 
 | Part | Shows |
 | --- | --- |
-| CPU, RAM, Network, Disk | Usage of the whole swarm, with the last hour as a small chart. CPU is the average across servers. The Disk chart shows IO delay, the time the CPU spends waiting for the disk. |
-| Needs attention | The same problems as the [overview map](/services/overview#the-overview-map), each with a button to fix it. |
-| New versions available | Services with a [newer patch](/services/updates) or a [new version of your own image](/services/updates#new-versions-of-your-own-images), and versions that are no longer supported or will lose support within 6 months. |
-| Heaviest | The five services using the most CPU, RAM, network or data, with the most requests and the slowest answers. |
-| Servers | CPU, RAM, disk and network of each server, the busiest first, and how many replicas run there. |
-| Busiest domains | Domains with the most requests per second. |
+| **Needs attention** | Each problem with its cause and a button to fix it. |
+| **Servers** | RAM, CPU, disk and network of each server, the fullest first, and the services running there. |
+| **Visitors now** | Domains with the most requests per second. |
+| **New versions** | Services with a [newer patch](/services/updates) or a [new version of your own image](/services/updates#new-versions-of-your-own-images), and versions that are no longer supported or will lose support within 6 months. |
+| **Just happened** | The latest changes, and who made them. |
 
-Each number in **Heaviest** comes with what it means: CPU and RAM against the service's own limit, network as
-how much goes out, response time against what is usual for that service. The bar under it is the service's share
-of a whole named at the top of the card: all cores, all RAM, all traffic, all requests or the disk. For the slowest
-answers the bar is full at 1 second. It turns orange above 85% of the limit,
-or when answers are 50% slower than usual. Choose a service to open its page.
+## Usage
+
+At the top are the CPU, RAM, network and disk of the whole swarm, with the last hour as a small chart. CPU is the
+average across servers. The disk chart shows IO delay, the time the CPU spends waiting for the disk.
+
+Below are the five services using the most CPU, RAM, network or data, with the most requests and the slowest answers.
+Each number comes with what it means: CPU and RAM against the service's own limit, network as how much goes out,
+response time against what is usual for that service.
+
+The bar is the service's share of the whole named at the top of the card, such as all cores or all RAM. For the
+slowest answers it is full at 1 second. It turns orange above 85% of the limit, or when answers are 50% slower than
+usual. Choose a service to open its page.
+
+## Always in sight
+
+- **The line at the bottom** shows the most urgent problem, how many servers are connected, and what the whole swarm
+  uses. Click a number for the details.
+- **The bell at the top** lists what needs attention from any page.
+- **Search** at the top finds anything. See [Quick search](/get-started/search).

@@ -14,8 +14,8 @@ them at set times, such as more during working hours, use a [replica schedule](/
 ## Install a new version
 
 Choose **Install** when a [new version of your image](#new-versions-of-your-own-images) is out, change **Version**
-in **Edit**, or let a [pipeline release it](/releases/automatic). Replicas are replaced
-the way you set under **Edit → Replicas and updates**:
+in **Settings**, or let a [pipeline release it](/releases/automatic). Replicas are replaced
+the way you set under **Settings → Updates**:
 
 | Setting | New services start with | What it does |
 | --- | --- | --- |
@@ -96,9 +96,9 @@ page:
 | --- | --- |
 | **Version 2.9.0 is available** | A higher version is in the registry. Choose **Install 2.9.0** to release it now, gradually or at a set time. |
 | **The 2.8.1 image has new contents** | The same tag was pushed again with a new build. Choose **Update** to download it and replace the replicas. |
-| **New versions can't be checked** | The registry refused. Check its login under [Registries](/services/registries). |
+| **New versions can't be checked** | The registry refused. Check its login under [Repos & registries](/services/registries). |
 
-The same news shows on the service's card, on its **Releases** page and on the [Dashboard](/services/dashboard). It goes
+The same news shows on the service's card, on its **Releases** page and on the [Overview](/services/dashboard). It goes
 away once the version is installed.
 
 A version counts as newer when its tag looks like the one you run: `1.4.2` leads to `1.5.0`, not to `1.5.0-rc1`, `2` or

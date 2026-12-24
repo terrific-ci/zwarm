@@ -3,7 +3,7 @@ title: "Connect GitHub or GitLab"
 description: "Link a GitHub account or organization, GitLab.com, or your own GitLab, so services can follow your repos."
 ---
 
-Connect an account under **Integrations**, then pick a repo when you install a service. You can connect
+Connect an account under **Settings → Repos & registries**, then pick a repo when you install a service. You can connect
 several accounts.
 
 ## GitHub
@@ -54,7 +54,7 @@ Private images can then be pulled on every server.
 - When you disconnect the account, the login stays under **Registry**, so running services can still pull their
   images. Remove it there if you no longer need it.
 
-For an account you connected earlier, open it in **Integrations** and choose **Use this token for the registry**.
+For an account you connected earlier, open it in **Repos & registries** and choose **Use this token for the registry**.
 
 <Note>
   Docker Swarm hands the registry login to every server that pulls the image, and this token can also change your

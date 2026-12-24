@@ -41,7 +41,7 @@ HTTPS or other options, and doesn't delete the route, even when you remove the d
 Services you already imported get their domains by themselves. Within about a minute, a DNZ Proxy route that
 leads to one of them becomes its domain (TCP and UDP routes don't): it shows on the service's card, gets its home page picture and is
 checked like any other domain. Nothing restarts, and the route stays as it is. A domain you remove from the
-service under **Edit** stays removed, unless its route is deleted in DNZ and made again. If you delete the route in
+service under **Settings → Access** stays removed, unless its route is deleted in DNZ and made again. If you delete the route in
 DNZ, the domain is removed from the service too. Each one is listed under
 **Users → Activity** as **Automatic**.
 
@@ -65,6 +65,6 @@ DNZ, the domain is removed from the service too. Each one is listed under
   `hostname: db.example.local`, unless it uses a template like `{{.Task.Slot}}`. Addresses kept only in Docker
   secrets or files can't be read, so those lines don't appear.
 - **Domains** are read only from DNZ Proxy. With another proxy, add the domain in
-  [Domain & SSL](/access/domains) or under **Edit → Address and ports**. Until a service has a domain, a DNZ Proxy
+  [Domain & SSL](/access/domains) or under **Settings → Access**. Until a service has a domain, a DNZ Proxy
   route or an open port, it has no line from the proxy. A picture of its home page needs a domain or open port
   in Zwarm.

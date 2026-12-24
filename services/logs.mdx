@@ -13,6 +13,7 @@ Filter by group, service, replica, server, level (info, warning, error) and time
 the last 7 days. Search looks in the message. Docker doesn't store a level, so Zwarm works it out from the
 text of each line.
 
+- **Errors and warnings** above the lines is a chart of when they happened. Rows with an error or warning are tinted.
 - **Follow latest** shows new lines as they arrive. It stops when you scroll up.
 - **Click a line** for its replica and version, and whether the replica stopped afterwards.
 - **Download** saves what you see.
@@ -48,7 +49,7 @@ own copy. That means:
 - Logs of a disconnected server come back once it reconnects.
 - Logs older than 7 days can be deleted with [disk cleanup](/servers/storage), but only when you choose
   it.
-- If you send a service's logs somewhere else (**Edit → Advanced → Send logs to**), they may not be
+- If you send a service's logs somewhere else (**Settings → Advanced → Send logs to**), they may not be
   readable here.
 
 ## Log limit

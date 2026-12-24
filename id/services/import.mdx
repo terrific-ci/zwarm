@@ -42,7 +42,7 @@ service. Di [Domain & SSL](/id/access/domains#rute-yang-dibuat-di-luar-zwarm), d
 Service yang sudah diimpor mendapat domainnya sendiri. Dalam sekitar semenit, rute DNZ Proxy yang menuju
 service itu menjadi domainnya (rute TCP dan UDP tidak): tampil di kartu service, mendapat gambar halaman depan, dan dicek seperti domain
 lain. Tidak ada yang dimulai ulang, dan rutenya dibiarkan seperti adanya. Domain yang kamu lepas dari service di
-**Ubah** tetap lepas, kecuali rutenya dihapus di DNZ lalu dibuat lagi. Kalau rutenya dihapus di DNZ, domainnya ikut
+**Pengaturan → Akses** tetap lepas, kecuali rutenya dihapus di DNZ lalu dibuat lagi. Kalau rutenya dihapus di DNZ, domainnya ikut
 dilepas dari service. Setiap domain tercatat di
 **Pengguna → Aktivitas** dengan pelaku **Otomatis**.
 
@@ -68,6 +68,6 @@ dilepas dari service. Setiap domain tercatat di
   memakai templat seperti `{{.Task.Slot}}`. Alamat yang hanya ada di Docker secret atau berkas tidak bisa dibaca,
   jadi garisnya tidak muncul.
 - **Domain** hanya dibaca dari DNZ Proxy. Kalau memakai proxy lain, tambahkan domainnya di
-  [Domain & SSL](/id/access/domains) atau di **Ubah → Alamat dan port**. Selama service belum punya domain, rute di DNZ
+  [Domain & SSL](/id/access/domains) atau di **Pengaturan → Akses**. Selama service belum punya domain, rute di DNZ
   Proxy, atau port yang dibuka, tidak ada garis dari proxy. Gambar halaman depannya butuh domain atau port yang
   dibuka di Zwarm.

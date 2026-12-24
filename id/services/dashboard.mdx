@@ -1,27 +1,53 @@
 ---
-title: "Dashboard"
-description: "Angka yang paling sering kamu cek dalam satu halaman: pemakaian swarm, service paling berat, server, dan yang perlu ditangani."
+title: "Ringkasan"
+description: "Halaman pertama: yang perlu perhatian, jalur permintaan, tempat replika berjalan, dan yang paling banyak memakai."
 ---
 
-**Dashboard** di sidebar mengumpulkan yang biasanya kamu cari di beberapa halaman. Semua orang bisa membukanya,
-dan isinya hanya service yang boleh dilihat role-mu. Angkanya ikut berubah setiap Zwarm membaca swarm.
+**Ringkasan** adalah halaman pertama yang kamu lihat. Semua orang bisa membukanya, dan isinya hanya service yang boleh
+dilihat role-mu. Angkanya ikut berubah setiap Zwarm membaca swarm.
+
+<Frame>
+  <img src="/images/overview.png" alt="Halaman Ringkasan dengan yang perlu perhatian, server, pengunjung sekarang, versi baru, dan aktivitas terakhir" />
+</Frame>
+
+Pilih satu dari empat tampilan di kanan atas:
+
+| Tampilan | Untuk |
+| --- | --- |
+| **Daftar** | Melihat yang perlu perhatian dan keadaan server. Ini yang pertama terbuka. |
+| **Peta** | Mengikuti permintaan dari domain sampai database. Lihat [peta di Ringkasan](/id/services/overview#peta-di-ringkasan). |
+| **Penempatan** | Melihat replika mana berjalan di server mana. |
+| **Pemakaian** | Mencari yang paling banyak memakai CPU, RAM, jaringan, atau data. |
 
 Kalau sebuah [proyek](/id/team/projects) dipilih di sidebar, service dan masalahnya hanya milik proyek itu. Angka
 swarm dan server tetap untuk seluruh swarm.
 
-## Isi halamannya
+## Daftar
 
 | Bagian | Isinya |
 | --- | --- |
-| CPU, RAM, Jaringan, Disk | Pemakaian seluruh swarm, dengan grafik kecil satu jam terakhir. CPU adalah rata-rata semua server. Grafik Disk menunjukkan IO delay, waktu yang dihabiskan CPU untuk menunggu disk. |
-| Perlu ditangani | Masalah yang sama dengan [peta Ringkasan](/id/services/overview#peta-di-ringkasan), masing-masing dengan tombol untuk memperbaikinya. |
-| Versi baru tersedia | Service yang punya [patch lebih baru](/id/services/updates) atau [versi baru dari image sendiri](/id/services/updates#versi-baru-untuk-image-sendiri), dan versi yang tidak didukung lagi atau dukungannya habis dalam 6 bulan. |
-| Paling berat | Lima service dengan CPU, RAM, jaringan, atau data terbesar, permintaan terbanyak, dan respons paling lambat. |
-| Server | CPU, RAM, disk, dan jaringan tiap server, yang paling sibuk di atas, serta jumlah replika di sana. |
-| Domain teramai | Domain dengan permintaan per detik terbanyak. |
+| **Perlu perhatian** | Tiap masalah dengan penyebab dan tombol untuk memperbaikinya. |
+| **Server** | RAM, CPU, disk, dan jaringan tiap server, yang paling penuh di atas, serta service yang berjalan di sana. |
+| **Pengunjung sekarang** | Domain dengan permintaan per detik terbanyak. |
+| **Versi baru** | Service yang punya [patch lebih baru](/id/services/updates) atau [versi baru dari image sendiri](/id/services/updates#versi-baru-untuk-image-sendiri), dan versi yang tidak didukung lagi atau dukungannya habis dalam 6 bulan. |
+| **Baru saja** | Perubahan terakhir, dan siapa yang melakukannya. |
 
-Setiap angka di **Paling berat** disertai artinya: CPU dan RAM dibanding batas service itu sendiri, jaringan
-berapa yang keluar, waktu respons dibanding biasanya. Batang di bawahnya adalah bagian service itu dari keseluruhan
-yang tertulis di atas kartu: semua inti, semua RAM, semua lalu lintas, semua permintaan, atau disk. Untuk respons
-paling lambat, batangnya penuh di 1 detik. Warnanya jadi oranye di atas 85% batas, atau saat respons
-50% lebih lambat dari biasanya. Pilih service untuk membuka halamannya.
+## Pemakaian
+
+Paling atas ada CPU, RAM, jaringan, dan disk seluruh swarm, dengan grafik kecil satu jam terakhir. CPU adalah
+rata-rata semua server. Grafik disk menunjukkan IO delay, waktu yang dihabiskan CPU untuk menunggu disk.
+
+Di bawahnya ada lima service dengan CPU, RAM, jaringan, atau data terbesar, permintaan terbanyak, dan respons paling
+lambat. Setiap angka disertai artinya: CPU dan RAM dibanding batas service itu sendiri, jaringan berapa yang keluar,
+waktu respons dibanding biasanya.
+
+Batangnya adalah bagian service itu dari keseluruhan yang tertulis di atas kartu, misalnya semua inti atau semua RAM.
+Untuk respons paling lambat, batangnya penuh di 1 detik. Warnanya jadi oranye di atas 85% batas, atau saat respons 50%
+lebih lambat dari biasanya. Pilih service untuk membuka halamannya.
+
+## Selalu terlihat
+
+- **Garis di bawah** menampilkan masalah paling mendesak, jumlah server yang tersambung, dan pemakaian seluruh swarm.
+  Klik angkanya untuk rincian.
+- **Lonceng di atas** berisi yang perlu perhatian, dari halaman mana pun.
+- **Cari** di atas menemukan apa saja. Lihat [Pencarian cepat](/id/get-started/search).

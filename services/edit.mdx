@@ -1,13 +1,13 @@
 ---
 title: "Edit a service"
-description: "Every section of the edit form: image, volumes, ports, updates, resources, health checks and advanced options."
+description: "Every section of a service's settings: image, ports, updates, volumes, health checks, resources and advanced options."
 ---
 
-Open a service and choose **Edit**. The panel on the side lists what will change and how the update will
-run. Nothing happens until you choose **Apply**.
+Open a service, then its **Settings** tab. As soon as you change something, a bar at the bottom shows what will change and
+how the update will run. Nothing happens until you choose **Apply**.
 
 <Frame>
-  <img src="/images/edit.png" alt="The Edit page with sections on the left and the list of changes on the right" />
+  <img src="/images/edit.png" alt="The Settings tab of a service with its sections on the left and the form beside it" />
 </Frame>
 
 ## General
@@ -29,7 +29,7 @@ and variables.
   must see the same files, use NFS.
 </Warning>
 
-## Address and ports
+## Access
 
 - **Who can call it:** other services only, through a domain, or through a port. A domain can carry a path, such
   as `shop.example.com/api`, to [share the domain](/access/domains#share-a-domain-between-services) with other
@@ -38,11 +38,11 @@ and variables.
 - **Open on:** *All servers* sends visitors to a running replica, whichever server it's on. *Only servers
   running the service* sends them straight to the replica on that server.
 
-## Replicas and updates
+## Updates
 
-How many replicas run, and how new versions replace old ones. See [Updates](/services/updates).
+How new versions replace old ones, and how the service runs: a number of replicas, one on every server, or a one-off job. See [Updates](/services/updates).
 
-## Servers and resources
+## Resources
 
 - **Memory reserved** is always available to the service. Swarm won't place a replica on a server without
   that much room.
@@ -74,8 +74,8 @@ limits, DNS servers, labels and where logs go. Almost every service runs fine wi
 
 ## Raw
 
-Switch from **Visual** to **Raw** to edit the same service as [Compose text](/services/compose). Changes
-in one show up in the other.
+Choose **Raw** to edit the same service as [Compose text](/services/compose). Changes
+there show up in the form too.
 
 ## If someone else changed it
 
@@ -84,5 +84,5 @@ change.
 
 ## If it was the wrong change
 
-Choose **Undo** in the message after you save, or open **History** on the service page. See
+Choose **Undo** in the message after you save, or open **Settings → History**. See
 [Settings history](/services/history).

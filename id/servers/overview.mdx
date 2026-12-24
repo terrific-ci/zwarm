@@ -3,22 +3,22 @@ title: "Server"
 description: "Lihat pemakaian tiap server dan apa yang berhenti kalau server itu mati. Kosongkan, mulai ulang, rawat, atau keluarkan server tanpa menghentikan service."
 ---
 
-**Server** menampilkan pengendali dan pekerja, dengan CPU, memori, disk, jaringan, dan isi masing-masing.
-Grafiknya mencakup 1 jam terakhir.
+**Server** menampilkan pengendali dan pekerja di kiri. Pilih satu untuk melihat CPU, memori, disk, dan jaringannya, yang
+berjalan di sana, dan nasib tiap service kalau server itu mati. Grafiknya mencakup 1 jam terakhir.
 
 <Frame>
-  <img src="/images/servers.png" alt="Halaman Server dengan satu kartu untuk tiap pengendali dan pekerja" />
+  <img src="/images/servers.png" alt="Halaman Server dengan daftar server dan rincian satu server" />
 </Frame>
 
 **IO delay** adalah waktu yang dihabiskan CPU untuk menunggu disk. Makin tinggi, makin lama service menunggu.
 
-Kartu **Kesehatan server** di atas daftar server menyebut apakah jaringan antar server, jam, Docker, atau sistem
-operasinya perlu dilihat. Lihat [Kesehatan server](/id/servers/health). Selama Docker diperbarui, kartu servernya
+**Pemeriksaan** di sebuah server menyebut apakah jaringannya ke server lain, jam, Docker, atau sistem operasinya perlu
+dilihat. Lihat [Kesehatan server](/id/servers/health). Selama Docker diperbarui, servernya
 bertuliskan **Memperbarui Docker**.
 
 ## Ukuran server
 
-Di bawah daftar server, **Ukuran server** menyebut apakah sebuah server terlalu penuh atau terlalu lega, dengan contoh
+Di bawah rincian server, **Ukuran server** menyebut apakah sebuah server terlalu penuh atau terlalu lega, dengan contoh
 ukuran tujuan dan alasannya. Zwarm menyimpan pemakaian CPU dan memori tertinggi tiap server setiap setengah jam
 selama 30 hari, dan butuh seminggu sebelum memberi saran.
 
@@ -41,7 +41,7 @@ beberapa zona. Buka menu server lalu pilih **Atur label**. Labelnya tampil di se
 
 ## Kalau server mati
 
-Tiap kartu menyebut dalam satu baris apa yang terjadi kalau server itu berhenti sekarang, misalnya
+Tiap server menyebut dalam satu baris apa yang terjadi kalau server itu berhenti sekarang, misalnya
 **Kalau mati · 2 service berhenti**. Klik baris itu untuk rinciannya. Daftar yang sama muncul saat kamu mengklik
 server di [peta Ringkasan](/id/services/overview#peta-di-ringkasan), dan sebelum server dimulai ulang, dikosongkan,
 dirawat, atau dikeluarkan.

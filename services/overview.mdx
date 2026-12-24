@@ -3,13 +3,17 @@ title: "Services"
 description: "See every service in the swarm, whether it is healthy, how much it uses and what needs attention."
 ---
 
-A service is one thing that runs: a site, an API, a database. **Services** lists them by type, with the
-real logo of each product, its version, its replicas and whether it is online.
+A service is one thing that runs: a site, an API, a database. **Services** lists them with the real logo of each
+product, its version, its replicas and whether it is online.
 
 With a [project](/team/projects) chosen under **Project** in the sidebar, it lists only that project's services.
 
+Switch between **List** and **Cards** next to **Filter**. In the list, each service shows its replicas, CPU, RAM,
+requests and version in one row, and on a wide screen the list stays on the left while you go through the services. **Filter**
+narrows it by type, status and group.
+
 <Frame>
-  <img src="/images/services.png" alt="The Services page: cards for each service with version, replicas, usage and health" />
+  <img src="/images/services.png" alt="The Services page: every service in a list with its replicas, usage and version" />
 </Frame>
 
 ## Types
@@ -30,9 +34,9 @@ The logo comes from the image too, also for services you installed without Zwarm
 product: `postgis/postgis`, `pgvector/pgvector`, `timescale/timescaledb` and `bitnami/postgresql` all show as
 PostgreSQL.
 
-## The card menu
+## The right-click menu
 
-Right-click a service's card, or press and hold it on a touch screen, for **Open**, **Edit**, **View logs** and
+Right-click a service, or press and hold it on a touch screen, for **Open**, **Edit**, **View logs** and
 **View stack.yaml**. **Edit** appears only if your role can change the service and it was installed or
 [imported](/services/import) in Zwarm.
 
@@ -40,9 +44,12 @@ Right-click a service's card, or press and hold it on a touch screen, for **Open
 
 ## The overview map
 
-**Overview** shows how a request travels: domain, proxy, service, database. Click a card for its details.
-Problems are listed on top, with the cause and a button to fix them. Switch from **Flow** to
-**Placement** to see which replica runs on which server.
+[**Overview → Map**](/services/dashboard) shows how a request travels: domain, proxy, service, database. Click a card for
+its details. **Placement**, next to it, shows which replica runs on which server.
+
+<Frame>
+  <img src="/images/map.png" alt="The map view of Overview, from domains through the proxy to services and their databases on each server" />
+</Frame>
 
 A line is dashed and moving while traffic passes along it: requests on a domain, or at least 0.1 MB/s between the
 proxy, a service and its database. A quiet line is solid.
@@ -76,29 +83,34 @@ The map also shows DNZ Proxy routes made outside Zwarm that lead to a service no
   service.
 - **Size:** a [memory or CPU limit that fits better](/services/resize), when there is one.
 - **Replicas:** where each replica runs, its version, and how it ended if it failed.
+- **Replication:** whether a database's [followers keep up](/data/replication).
 - **Calls:** the services it depends on, and whether they can be reached.
 - **Outside services:** whether the [services on the internet](/access/outside-services) it uses are answering.
 - **Health check:** the result of the latest checks.
 - **Domains:** whether each domain [opens for visitors](/access/domains#is-the-domain-open-for-visitors), and why not.
 - **Latest releases:** which versions ran, who installed them, and a way back.
-- **History:** who changed which setting, and a way to [put it back](/services/history).
 
-The tabs lead to [Database accounts](/data/accounts) (for services that have them),
-[Secrets and Variables](/services/secrets-and-variables), [Tasks](/services/scheduled-tasks), [Logs](/services/logs),
+The tabs lead to [Accounts](/data/accounts) (for services that have them),
+[Variables](/services/secrets-and-variables), [Tasks](/services/scheduled-tasks), [Logs](/services/logs),
 [Previews](/releases/previews) (for services connected to a repo) and **Settings**.
 
-**Settings** holds what Zwarm looks after for the service, in groups:
+**Restart** is at the top right. Everything else you can do is in the **…** menu beside it: open the site, copy it into
+a new service, rename it, add a note, put it in maintenance, move it, turn it off or delete it. The menu only lists what
+applies to this service and your role.
 
-- **Replicas:** [automatic replicas](/services/autoscale), the [replica schedule](/services/copy-schedule), the
-  [load test](/services/load-test) and [priority](/services/priority).
-- **Protection:** [restart on memory leak](/services/memory-leak) and [outbound access](/services/outbound-access).
-- **Owner and expiry:** the service's [owner](/notifications/channels) and its [expiry date](/services/expiry).
-- **How it runs:** the image or repo, the port and the variables it uses.
+**Settings** holds everything about how the service runs, in one place. See [Edit a service](/services/edit) for the
+form. These work on their own, without **Apply**:
+
+- **Replicas:** [automatic replicas](/services/autoscale), the [replica schedule](/services/copy-schedule),
+  [priority](/services/priority), [restart on memory leak](/services/memory-leak) and the [load test](/services/load-test).
+- **Outbound access:** which [addresses it may reach](/services/outbound-access).
+- **Owner:** the service's [owner](/notifications/channels) and its [expiry date](/services/expiry).
+- **History:** who changed which setting, and a way to [put it back](/services/history).
 
 ## Leave a note
 
 Tell your colleagues something they should know before they touch a service, such as "don't restart during
-working hours". Choose **Add note** next to the service's name. A note is plain text of up to 280 characters,
+working hours". Choose **… → Add note** on its page. A note is plain text of up to 280 characters,
 and each service has one.
 
 The note sits at the top of the service page with who wrote it and when, and as a small icon in the service
@@ -127,7 +139,7 @@ deleted.
 
 ## Rename a service
 
-Choose the pencil next to the service's name, type the new name and choose **Rename**. The service stays in
+Choose **… → Rename** on the service's page, type the new name and choose **Rename**. The service stays in
 its group, so `app` in the group `shop` renamed to `api` becomes `shop_api`.
 
 Docker can't rename a service, so Zwarm recreates it:
@@ -146,24 +158,25 @@ started, the old one is put back as it was.
 Other services reach this one by its name in their variables, such as `REDIS_URL=redis://redis:6379`. If one of
 them, or a route in DNZ Proxy, still uses the old name, Zwarm keeps that name as one of the renamed service's
 **Other names**. Nothing breaks and nothing else restarts. Change those variables to the new name when it suits
-you, then remove the old name in **Edit → Address and ports → Other names**.
+you, then remove the old name in **Settings → Access → Other names**.
 
 A one-off job can't be renamed, because recreating it would run it again. Renaming waits while the service is
 being updated, moved, backed up or getting a new database password.
 
 ## Turn off a service
 
-Set its replicas to 0. Its settings and data are kept, and **Turn on** starts it again. If its
-replicas are [automatic](/services/autoscale#while-its-on), turn that off first.
+Choose **… → Turn off** on its page. Zwarm first tells you which domains won't open and which services use it. Its
+settings and data are kept, and **Turn on** starts it again. If its replicas are
+[automatic](/services/autoscale#while-its-on), turn that off first.
 
 ## Move a service
 
 Swarm moves services without data on its own. For a database or another service that stores data, choose
-**Move** on its page. See [Move a service with its data](/services/move).
+**… → Move** on its page. See [Move a service with its data](/services/move).
 
 ## Delete a service
 
-Open **Edit → General → Delete service** and type its name. Every replica stops right away. Its settings,
+Choose **… → Delete service** on its page and type its name. Every replica stops right away. Its settings,
 [history](/services/history) and [scheduled tasks](/services/scheduled-tasks) are deleted and can't be restored.
 So are the [account passwords](/data/accounts) Zwarm stored for a database, unless another service uses them. Copy the
 ones you still need first.

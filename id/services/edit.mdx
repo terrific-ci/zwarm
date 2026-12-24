@@ -1,18 +1,18 @@
 ---
 title: "Ubah service"
-description: "Semua bagian formulir Ubah: image, volume, port, update, sumber daya, health check, dan pilihan lanjutan."
+description: "Semua bagian pengaturan service: image, port, update, volume, cek kesehatan, sumber daya, dan pilihan lanjutan."
 ---
 
-Buka satu service, lalu pilih **Ubah**. Panel di samping menampilkan apa yang akan berubah dan bagaimana
-update berjalan. Tidak ada yang terjadi sebelum kamu memilih **Terapkan**.
+Buka satu service, lalu tab **Pengaturan**. Begitu ada yang kamu ubah, bilah di bawah menampilkan apa yang akan berubah
+dan bagaimana update berjalan. Tidak ada yang terjadi sebelum kamu memilih **Terapkan**.
 
 <Frame>
-  <img src="/images/edit.png" alt="Halaman Ubah dengan daftar bagian di kiri dan daftar perubahan di kanan" />
+  <img src="/images/edit.png" alt="Tab Pengaturan sebuah service dengan daftar bagian di kiri dan formulirnya di samping" />
 </Frame>
 
 ## Umum
 
-Image dan versinya, jumlah replika, memori per replika, siapa yang bisa membuka, serta secret dan variable.
+Image dan versinya, jumlah replika, memori per replika, siapa yang bisa membuka, serta secret dan variabel.
 
 ## Volume
 
@@ -28,7 +28,7 @@ Image dan versinya, jumlah replika, memori per replika, siapa yang bisa membuka,
   harus melihat file yang sama, pakai NFS.
 </Warning>
 
-## Alamat dan port
+## Akses
 
 - **Siapa yang bisa memanggil:** hanya service lain, lewat domain, atau lewat port. Domain boleh memakai path,
   misalnya `shop.example.com/api`, untuk [membagi domainnya](/id/access/domains#bagi-satu-domain-ke-beberapa-service)
@@ -37,12 +37,12 @@ Image dan versinya, jumlah replika, memori per replika, siapa yang bisa membuka,
 - **Dibuka di:** *Semua server* meneruskan pengunjung ke replika yang berjalan, di server mana pun. *Hanya
   server yang menjalankan service* meneruskannya langsung ke replika di server itu.
 
-## Replika dan update
+## Update
 
 Berapa replika yang berjalan, dan bagaimana versi baru menggantikan yang lama. Lihat
 [Update](/id/services/updates).
 
-## Server dan sumber daya
+## Sumber daya
 
 - **Memori disediakan** selalu tersedia untuk service ini. Swarm tidak menaruh replika di server yang sisa
   memorinya kurang.
@@ -74,8 +74,8 @@ label, dan tujuan log. Hampir semua service berjalan baik tanpa mengubah bagian 
 
 ## Raw
 
-Pindah dari **Visual** ke **Raw** untuk mengubah service yang sama sebagai
-[teks Compose](/id/services/compose). Perubahan di satu sisi terlihat di sisi lain.
+Pilih **Raw** untuk mengubah service yang sama sebagai
+[teks Compose](/id/services/compose). Perubahannya ikut terlihat di formulir.
 
 ## Kalau orang lain sudah mengubahnya
 
@@ -84,5 +84,5 @@ perubahanmu.
 
 ## Kalau perubahannya keliru
 
-Pilih **Kembalikan** di pesan setelah menyimpan, atau buka **Riwayat** di halaman service. Lihat
+Pilih **Kembalikan** di pesan setelah menyimpan, atau buka **Pengaturan → Riwayat**. Lihat
 [Riwayat pengaturan](/id/services/history).

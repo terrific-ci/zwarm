@@ -1,0 +1,41 @@
+---
+title: "Replication status"
+description: "See whether a database's followers keep up with the main one, and get a message when one falls behind or disconnects."
+---
+
+If your database copies its data to another one, its page in Zwarm shows how that is going. It works for
+**PostgreSQL, MySQL, MariaDB, Redis** and **RabbitMQ**, and there is nothing to turn on.
+
+Zwarm only reads the status. It doesn't set replication up, and it doesn't switch to a follower for you.
+
+## What you see
+
+Open the database. **Replication** is on its **Overview** tab.
+
+- **On the main database:** each follower with its address, how far behind it is, and what it hasn't applied yet.
+- **On a follower:** which database it follows, how far behind it is, and when the last data came in.
+- **On RabbitMQ:** how many of its servers are running, and whether the queues kept on several servers have every copy.
+
+The service list also says how many followers a database has. A database without replication shows nothing.
+
+| State | Meaning |
+| --- | --- |
+| **Following** | The follower keeps up. |
+| **Catching up** | It is a minute or more behind, or has 64 MB or more left to apply. |
+| **Disconnected** | It no longer receives changes. New data isn't copied until it reconnects. |
+
+Zwarm reads a known replication every minute, and more often while you have the page open. A replication you just set up
+shows within 10 minutes, or right away when you open the page.
+
+## When it stops
+
+If a follower on this swarm stops, its page gives the cause in plain words, such as **The main one refused its account**
+or **The main one already deleted the changes it needs**. Choose **Show the full message** for what the database said.
+
+The problem also shows under **Needs attention** on [Overview](/services/dashboard). Channels with **Database replication
+falls behind or breaks** get [one message](/notifications/channels), and another when it's fine again.
+
+<Warning>
+  Replication isn't a backup. A row deleted by mistake is deleted on the followers too. Keep
+  [backups](/data/backups) on.
+</Warning>

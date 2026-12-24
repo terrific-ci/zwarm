@@ -40,6 +40,7 @@ per satu di tabel.
 | Update gagal | Termasuk saat service [memburuk setelah rilis](/id/releases/checks#cek-setelah-rilis), satu langkah [rilis berurutan](/id/releases/planned) gagal, [langkah sebelum mulai](/id/services/before-start) gagal, [build di Zwarm](/id/releases/build) untuk cabangnya gagal, token git ditolak atau hampir habis, registry menolak login Zwarm atau token-nya hampir habis, [image versi baru jauh lebih besar atau lebih lambat siap](/id/releases/image-checks), service tidak jadi pindah, atau [naik versi database](/id/data/upgrade) gagal |
 | Tugas terjadwal gagal | Sebuah [tugas](/id/services/scheduled-tasks) berakhir dengan error, terlalu lama, atau tidak bisa dimulai |
 | Cadangan database gagal | Sudah gagal tiga kali, atau sudah terlalu lama tidak ada cadangan yang berhasil menurut jadwalnya. Juga saat service yang [habis masa berlakunya](/id/services/expiry) tidak dihapus karena cadangan terakhirnya gagal. |
+| Replikasi database tertinggal atau putus | Sebuah [pengikut](/id/data/replication) tertinggal satu menit atau lebih, atau terputus |
 | Disk akan penuh dalam beberapa hari | Sisanya [sekitar seminggu](/id/servers/storage#kapan-penuh), dan bertahan begitu selama satu jam |
 | Layanan luar mati atau lambat | Dua cek berturut-turut gagal, atau tiga kali lambat. Lihat [layanan luar](/id/access/outside-services). |
 | RAM, CPU, atau disk hampir penuh | CPU atau RAM di atas 90% selama 5 menit, atau disk di atas 90%. Juga saat service [mengalah](/id/services/priority) untuk service penting, dan saat kembali, dan saat [memori sebuah service terus naik](/id/services/memory-leak). |
@@ -109,7 +110,7 @@ dicapai. Tidak ada batas yang perlu diatur.
 
 ## Penanggung jawab dan jadwal jaga
 
-Beri tiap service **Penanggung jawab** di tab **Pengaturan**-nya, lalu atur **Jadwal jaga** di halaman Notifikasi: orang-orangnya
+Beri tiap service **Penanggung jawab** di **Pengaturan → Penanggung jawab**-nya, lalu atur **Jadwal jaga** di halaman Notifikasi: orang-orangnya
 bergiliran per minggu, berganti pada hari dan jam yang kamu pilih. **Jaga minggu ini** menentukan siapa yang mulai.
 
 Saat menambah kanal, pilih kanal itu **Untuk** siapa: **Tim**, atau satu orang. Kanal tim menerima semua kejadian yang

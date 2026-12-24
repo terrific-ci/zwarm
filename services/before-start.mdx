@@ -22,7 +22,7 @@ A service has one step. Only services managed by Zwarm can have one. [Import](/s
 
 It runs once, each time the service gets a new image:
 
-- A new **Version** in **Edit**, or **Release a new version** on the **Releases** page
+- A new **Version** in **Settings**, or **Release a new version** on the **Releases** page
 - A [patch](/services/updates#patches-for-known-products)
 - A [release from GitHub or GitLab](/releases/automatic)
 - A [gradual release](/releases/gradual), before any visitor gets the new version
@@ -42,7 +42,7 @@ The command fails when it ends with any code other than 0, takes longer than the
 example because the image can't be downloaded. Then:
 
 - The release is cancelled and the old version keeps running.
-- Zwarm shows the reason where you started the release. **Edit** and **Release a new version** also show the output.
+- Zwarm shows the reason where you started the release. **Settings** and **Release a new version** also show the output.
 - Channels with **An update fails** get a [message](/notifications/channels) with the reason. The output is never
   in the message, because it may contain secrets.
 

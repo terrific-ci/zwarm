@@ -3,22 +3,21 @@ title: "Servers"
 description: "See what each server uses and what stops if it goes down. Empty, restart, maintain or remove one without stopping your services."
 ---
 
-**Servers** shows managers and workers, with CPU, memory, disk, network and what runs on each. Charts
-cover the last hour.
+**Servers** lists managers and workers on the left. Choose one to see its CPU, memory, disk and network, what runs on it
+and what happens to each service if it goes down. Charts cover the last hour.
 
 <Frame>
-  <img src="/images/servers.png" alt="The Servers page with a card for each manager and worker" />
+  <img src="/images/servers.png" alt="The Servers page with the list of servers and the details of one" />
 </Frame>
 
 **IO delay** is the time the CPU spends waiting for the disk. The higher it is, the longer services wait.
 
-The **Server health** card above the servers says whether the network between servers, their clocks, Docker or
-operating system need a look. See [Server health](/servers/health). While Docker is being updated, the server's card
+**Checks** on a server says whether its network to other servers, clock, Docker or operating system need a look. See [Server health](/servers/health). While Docker is being updated, the server
 says **Updating Docker**.
 
 ## Server sizes
 
-Below the servers, **Server sizes** says whether a server is too full or too empty, with an example size to move to
+Below a server's details, **Server sizes** says whether a server is too full or too empty, with an example size to move to
 and why. Zwarm keeps the highest CPU and memory use of each server every half hour for 30 days, and needs a week
 before it advises.
 
@@ -41,7 +40,7 @@ Open a server's menu and choose **Edit labels**. They show next to the server's 
 
 ## If a server goes down
 
-Each card says in one line what would happen if that server stopped right now, for example
+Each server says in one line what would happen if it stopped right now, for example
 **If it goes down · 2 apps stop**. Click it for the details. You see the same list when you click a server on the
 [overview map](/services/overview#the-overview-map), and before you restart, empty, maintain or remove a server.
 

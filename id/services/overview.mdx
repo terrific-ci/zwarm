@@ -3,13 +3,17 @@ title: "Service"
 description: "Lihat semua service di swarm, apakah sehat, berapa pemakaiannya, dan apa yang perlu ditangani."
 ---
 
-Service adalah satu hal yang berjalan: situs, API, atau database. Halaman **Service** mengelompokkannya
-menurut jenis, lengkap dengan logo asli produknya, versi, replika, dan status online.
+Service adalah satu hal yang berjalan: situs, API, atau database. Halaman **Service** menampilkan semuanya, lengkap
+dengan logo asli produknya, versi, replika, dan status online.
 
 Kalau sebuah [proyek](/id/team/projects) dipilih di **Proyek** pada sidebar, isinya hanya service proyek itu.
 
+Pilih **Daftar** atau **Kartu** di sebelah **Saring**. Di daftar, replika, CPU, RAM, permintaan, dan versi tiap service
+ada dalam satu baris, dan di layar lebar daftarnya tetap di kiri selama kamu berpindah service. **Saring** mempersempitnya menurut
+jenis, status, dan grup.
+
 <Frame>
-  <img src="/images/services.png" alt="Halaman Service: kartu tiap service dengan versi, replika, pemakaian, dan kesehatannya" />
+  <img src="/images/services.png" alt="Halaman Service: semua service dalam satu daftar dengan replika, pemakaian, dan versinya" />
 </Frame>
 
 ## Jenis
@@ -30,9 +34,9 @@ Logonya juga diambil dari image, termasuk untuk service yang dipasang tanpa Zwar
 sama: `postgis/postgis`, `pgvector/pgvector`, `timescale/timescaledb`, dan `bitnami/postgresql` tampil sebagai
 PostgreSQL.
 
-## Menu di kartu
+## Menu klik kanan
 
-Klik kanan kartu service, atau tekan lama di layar sentuh, untuk **Buka**, **Ubah**, **Lihat log**, dan
+Klik kanan sebuah service, atau tekan lama di layar sentuh, untuk **Buka**, **Ubah**, **Lihat log**, dan
 **Lihat stack.yaml**. **Ubah** hanya muncul kalau role kamu boleh mengubah service itu dan service-nya dipasang
 atau sudah [diimpor](/id/services/import) di Zwarm.
 
@@ -41,9 +45,12 @@ service itu.
 
 ## Peta di Ringkasan
 
-**Ringkasan** menunjukkan jalur sebuah permintaan: domain, proxy, service, database. Klik satu kartu untuk
-melihat rinciannya. Masalah tampil paling atas, dengan penyebab dan tombol untuk memperbaikinya. Pindah dari
-**Alur** ke **Penempatan** untuk melihat replika mana berjalan di server mana.
+[**Ringkasan → Peta**](/id/services/dashboard) menunjukkan jalur sebuah permintaan: domain, proxy, service, database. Klik
+satu kartu untuk melihat rinciannya. **Penempatan**, di sebelahnya, menunjukkan replika mana berjalan di server mana.
+
+<Frame>
+  <img src="/images/map.png" alt="Tampilan Peta di Ringkasan, dari domain lewat proxy sampai service dan databasenya di tiap server" />
+</Frame>
 
 Garis putus-putus dan bergerak selama ada trafik yang lewat: permintaan ke sebuah domain, atau paling sedikit
 0,1 MB/s antara proxy, service, dan databasenya. Garis yang sepi tampil utuh.
@@ -79,30 +86,35 @@ Peta juga menampilkan rute DNZ Proxy yang dibuat di luar Zwarm dan menuju servic
   untuk service ini.
 - **Ukuran:** [batas memori atau CPU yang lebih pas](/id/services/resize), kalau ada.
 - **Replika:** tempat tiap replika berjalan, versinya, dan cara berhentinya kalau gagal.
+- **Replikasi:** apakah [pengikut database-nya lancar](/id/data/replication).
 - **Service yang dipanggil:** service lain yang dibutuhkannya, dan apakah bisa dihubungi.
 - **Layanan luar:** apakah [layanan di internet](/id/access/outside-services) yang dipakainya menjawab.
 - **Health check:** hasil pengecekan terakhir.
 - **Domain:** apakah tiap domain [terbuka untuk pengunjung](/id/access/domains#apakah-domainnya-terbuka-untuk-pengunjung), dan kenapa kalau tidak.
 - **Rilis terakhir:** versi yang pernah berjalan, siapa yang memasangnya, dan cara kembali.
-- **Riwayat:** siapa mengubah pengaturan apa, dan cara [mengembalikannya](/id/services/history).
 
-Tab di atasnya menuju [Akun database](/id/data/accounts) (untuk service yang punya),
-[Secrets and Variables](/id/services/secrets-and-variables), [Tugas](/id/services/scheduled-tasks), [Log](/id/services/logs),
+Tab di atasnya menuju [Akun](/id/data/accounts) (untuk service yang punya),
+[Variabel](/id/services/secrets-and-variables), [Tugas](/id/services/scheduled-tasks), [Log](/id/services/logs),
 [Pratinjau](/id/releases/previews) (untuk service yang terhubung ke repo), dan **Pengaturan**.
 
-**Pengaturan** berisi yang dijaga Zwarm untuk service ini, dikelompokkan:
+**Mulai ulang** ada di kanan atas. Tindakan lainnya ada di menu **…** di sebelahnya: membuka situs, menyalinnya jadi
+service baru, mengganti nama, menambah catatan, menyalakan perawatan, memindahkan, mematikan, atau menghapusnya. Isinya
+hanya yang berlaku untuk service itu dan role-mu.
+
+**Pengaturan** berisi semua tentang cara service ini berjalan, di satu tempat. Formulirnya dijelaskan di
+[Ubah service](/id/services/edit). Yang berikut langsung berlaku, tanpa **Terapkan**:
 
 - **Replika:** [replika otomatis](/id/services/autoscale), [jadwal replika](/id/services/copy-schedule),
-  [uji beban](/id/services/load-test), dan [prioritas](/id/services/priority).
-- **Perlindungan:** [mulai ulang saat memori bocor](/id/services/memory-leak) dan [akses keluar](/id/services/outbound-access).
-- **Penanggung jawab dan masa pakai:** [penanggung jawab](/id/notifications/channels) service dan
-  [masa berlakunya](/id/services/expiry).
-- **Cara berjalan:** image atau repo, port, dan variabel yang dipakai.
+  [prioritas](/id/services/priority), [mulai ulang saat memori bocor](/id/services/memory-leak), dan
+  [uji beban](/id/services/load-test).
+- **Akses keluar:** [alamat yang boleh dihubunginya](/id/services/outbound-access).
+- **Penanggung jawab:** [penanggung jawab](/id/notifications/channels) service dan [masa berlakunya](/id/services/expiry).
+- **Riwayat:** siapa mengubah pengaturan apa, dan cara [mengembalikannya](/id/services/history).
 
 ## Tinggalkan catatan
 
 Beri tahu rekanmu hal yang perlu diketahui sebelum menyentuh sebuah service, misalnya "jangan direstart saat jam
-kerja". Pilih **Tambah catatan** di sebelah nama service. Catatan berupa teks biasa, paling panjang 280 huruf,
+kerja". Pilih **… → Tambah catatan** di halamannya. Catatan berupa teks biasa, paling panjang 280 huruf,
 satu untuk tiap service.
 
 Catatannya tampil di bagian atas halaman service dengan nama penulis dan waktunya, dan sebagai ikon kecil di
@@ -113,7 +125,7 @@ Nyalakan **Tanya dulu sebelum mengganggu service ini** supaya catatannya muncul,
 setiap tindakan yang mengganggu service:
 
 - Memulai ulang atau mengganti nama, melanjutkan update yang dijeda, memasang versi atau patch, atau kembali ke versi sebelumnya.
-- Menerapkan pengaturan, secret, atau variable yang memulai ulang replikanya, atau mengubah jaringannya.
+- Menerapkan pengaturan, secret, atau variabel yang memulai ulang replikanya, atau mengubah jaringannya.
 - Mengurangi replika, atau menghapus service.
 - Mengosongkan, memulai ulang, memperbarui, atau mengeluarkan server tempatnya berjalan.
 
@@ -133,7 +145,7 @@ saat service dihapus.
 
 ## Ganti nama service
 
-Pilih ikon pensil di sebelah nama service, ketik nama barunya, lalu pilih **Ganti nama**. Service tetap di
+Pilih **… → Ganti nama** di halaman service, ketik nama barunya, lalu pilih **Ganti nama**. Service tetap di
 grupnya, jadi `app` di grup `toko` yang diganti menjadi `api` bernama lengkap `toko_api`.
 
 Docker tidak bisa mengganti nama service, jadi Zwarm membuatnya ulang:
@@ -153,24 +165,25 @@ bisa dinyalakan, yang lama dipasang lagi seperti semula.
 Service lain menghubungi service ini lewat namanya di variabelnya, misalnya `REDIS_URL=redis://redis:6379`. Kalau
 salah satunya, atau rute di DNZ Proxy, masih memakai nama lama, Zwarm menyimpan nama itu sebagai salah satu
 **Nama lain** service yang baru. Tidak ada yang putus dan tidak ada service lain yang dimulai ulang. Ganti
-variabel itu ke nama baru kapan saja, lalu hapus nama lamanya di **Ubah → Alamat dan port → Nama lain**.
+variabel itu ke nama baru kapan saja, lalu hapus nama lamanya di **Pengaturan → Akses → Nama lain**.
 
 Pekerjaan sekali jalan tidak bisa diganti namanya, karena membuatnya ulang berarti menjalankannya lagi. Ganti
 nama menunggu selama service sedang diperbarui, dipindah, dicadangkan, atau diganti password databasenya.
 
 ## Matikan service
 
-Ubah replikanya menjadi 0. Pengaturan dan datanya tetap ada, dan **Nyalakan** menjalankannya lagi.
-Kalau replikanya [otomatis](/id/services/autoscale#selama-menyala), matikan itu dulu.
+Pilih **… → Matikan** di halamannya. Zwarm menyebut dulu domain mana yang tidak bisa dibuka dan service mana yang
+memakainya. Pengaturan dan datanya tetap ada, dan **Nyalakan** menjalankannya lagi. Kalau replikanya
+[otomatis](/id/services/autoscale#selama-menyala), matikan itu dulu.
 
 ## Pindahkan service
 
 Service tanpa data dipindah sendiri oleh Swarm. Untuk database atau service lain yang menyimpan data, pilih
-**Pindahkan** di halamannya. Lihat [Pindahkan service dan datanya](/id/services/move).
+**… → Pindahkan** di halamannya. Lihat [Pindahkan service dan datanya](/id/services/move).
 
 ## Hapus service
 
-Buka **Ubah → Umum → Hapus service**, lalu ketik namanya. Semua replika langsung berhenti. Pengaturan,
+Pilih **… → Hapus service** di halamannya, lalu ketik namanya. Semua replika langsung berhenti. Pengaturan,
 [riwayat](/id/services/history), dan [tugas terjadwalnya](/id/services/scheduled-tasks) ikut dihapus dan tidak bisa
 dikembalikan. Begitu juga [password akun](/id/data/accounts) database yang disimpan Zwarm, kecuali yang dipakai service
 lain. Salin dulu yang masih kamu perlukan.
