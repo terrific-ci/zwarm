@@ -44,8 +44,8 @@ Kalau tabelnya berubah setelah diperiksa, Zwarm menolak dan menampilkan hasil ya
 Selama berjalan terlihat sudah sampai perintah yang mana. Halamannya boleh ditutup; migrasinya tetap jalan.
 **Hentikan** mengakhirinya.
 
-- Tabel yang sedang dipakai ditunggu paling lama 5 detik, lalu menyerah supaya app tidak ikut tertahan. Membuat index
-  `CONCURRENTLY` di PostgreSQL tidak memakai batas ini.
+- Tabel atau baris yang sedang dipakai ditunggu paling lama 5 detik, lalu menyerah supaya app tidak ikut tertahan.
+  Membuat index `CONCURRENTLY` di PostgreSQL tidak memakai batas ini.
 - Berhenti sendiri setelah 4 jam.
 - Sampai selesai, service itu tidak bisa diubah, dimulai ulang, atau dicadangkan dari Zwarm, dan Zwarm sendiri tidak
   bisa diperbarui.

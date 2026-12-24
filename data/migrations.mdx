@@ -43,8 +43,8 @@ If the tables changed after your check, Zwarm refuses and shows the new result f
 
 While it runs you see which statement it is at. You can close the page; it keeps going. **Stop** ends it.
 
-- It waits at most 5 seconds for a table that is in use, then gives up instead of holding up your app. Building an
-  index `CONCURRENTLY` in PostgreSQL has no such limit.
+- It waits at most 5 seconds for a table or row that is in use, then gives up instead of holding up your app.
+  Building an index `CONCURRENTLY` in PostgreSQL has no such limit.
 - It stops by itself after 4 hours.
 - Until it's done, you can't change, restart or back up that service from Zwarm, and Zwarm itself can't be updated.
 
