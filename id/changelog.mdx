@@ -6,13 +6,29 @@ rss: true
 
 {/* Ditulis otomatis setiap Zwarm dirilis. Perubahan di sini akan tertimpa. */}
 
-Rilis terbaru adalah **v1.13.0**, terbit 24 Desember 2026. Kalau Zwarm sudah berjalan, perbarui lewat tombol di sidebar-nya. Image-nya:
+Rilis terbaru adalah **v1.13.1**, terbit 24 Desember 2026. Kalau Zwarm sudah berjalan, perbarui lewat tombol di sidebar-nya. Image-nya:
 
 ```bash
-docker pull terrificci/zwarm:1.13.0
+docker pull terrificci/zwarm:1.13.1
 ```
 
-<Update label="v1.13.0" description="24 Desember 2026" tags={["Terbaru"]}>
+<Update label="v1.13.1" description="24 Desember 2026" tags={["Terbaru"]}>
+
+
+### Baru
+
+- **Tanya dulu untuk alamat baru** di database, bisa nyala atau mati. Percobaan pertama ditolak dan IP publiknya muncul di Zwarm. Pilih **Izinkan** dan alamat itu bisa masuk selama 1 jam, atau berapa menit pun yang kamu mau.
+- **Notifikasi** bisa mengabari saat alamat baru mencoba masuk ke database. Centang di kanal yang kamu mau.
+- **Grup di daftar service** bisa dilipat: klik nama grupnya. Service yang bermasalah tetap terlihat di atas.
+- **Membuka database dari luar** sekarang dimulai dengan **IP yang boleh masuk** berisi `0.0.0.0/0`, jadi siapa saja bisa mencoba masuk. Isi IP-mu untuk membatasinya. Password tetap dibutuhkan.
+
+### Diperbaiki
+
+- **Status di tabel Replika** terbaca lagi di layar yang lebih sempit.
+
+</Update>
+
+<Update label="v1.13.0" description="24 Desember 2026">
 
 
 ### Baru

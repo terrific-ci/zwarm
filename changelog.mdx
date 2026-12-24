@@ -6,13 +6,29 @@ rss: true
 
 {/* Written by the Zwarm release workflow on every release. Edits here are overwritten. */}
 
-The latest release is **v1.13.0**, released December 24, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
+The latest release is **v1.13.1**, released December 24, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
 
 ```bash
-docker pull terrificci/zwarm:1.13.0
+docker pull terrificci/zwarm:1.13.1
 ```
 
-<Update label="v1.13.0" description="December 24, 2026" tags={["Latest"]}>
+<Update label="v1.13.1" description="December 24, 2026" tags={["Latest"]}>
+
+
+### New
+
+- **Ask before new addresses connect** to a database, on or off. The first try is refused and its public IP shows up in Zwarm. Choose **Allow** and it can connect for 1 hour, or as many minutes as you like.
+- **Notifications** can tell you when a new address tries to connect to a database. Tick it on the channels you want.
+- **Groups in the service list** can be folded: click a group's name. Services with a problem stay visible at the top.
+- **Opening a database from outside** now starts with **IPs allowed in** set to `0.0.0.0/0`, so anyone can try to sign in. Enter your own IP to limit it. A password is still required.
+
+### Fixed
+
+- **Status in the Replicas table** is readable again on narrower screens.
+
+</Update>
+
+<Update label="v1.13.0" description="December 24, 2026">
 
 
 ### New
