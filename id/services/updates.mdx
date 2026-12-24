@@ -13,7 +13,8 @@ mengubahnya di jam tertentu, misalnya lebih banyak di jam kerja, pakai [jadwal r
 
 ## Pasang versi baru
 
-Ganti **Versi** di **Ubah**, atau biarkan [pipeline merilisnya](/id/releases/automatic). Replika diganti
+Pilih **Pasang** saat ada [versi baru image-mu](#versi-baru-untuk-image-sendiri), ganti **Versi** di **Ubah**, atau
+biarkan [pipeline merilisnya](/id/releases/automatic). Replika diganti
 mengikuti pengaturan di **Ubah → Replika dan update**:
 
 | Pengaturan | Awalnya | Kegunaan |
@@ -85,6 +86,25 @@ itu boleh ditutup. Pemasangan tetap berjalan, dan Zwarm memberi tahu kalau sudah
 Versi mayor baru, misalnya PostgreSQL 15 ke 17, tidak bisa membaca data lama, jadi Zwarm tidak memasangnya sebagai
 patch. Untuk PostgreSQL, MySQL, dan MariaDB, pilih **Naik ke …** untuk [menyalin datanya ke versi baru](/id/data/upgrade).
 Service menunjukkan kapan dukungan versinya segera habis atau sudah habis, dan versi tujuannya.
+
+## Versi baru untuk image sendiri
+
+Untuk image yang bukan produk yang dikenal, Zwarm bertanya ke registry tiap 10 menit, dan sekali lagi saat kamu membuka
+halaman service-nya:
+
+| Yang terlihat | Artinya |
+| --- | --- |
+| **Versi 2.9.0 tersedia** | Ada versi lebih tinggi di registry. Pilih **Pasang 2.9.0** untuk merilisnya sekarang, bertahap, atau pada jam tertentu. |
+| **Image 2.8.1 punya isi baru** | Tag yang sama dikirim lagi dengan hasil build baru. Pilih **Update** untuk mengunduhnya dan mengganti replikanya. |
+| **Versi baru tidak bisa dicek** | Registry menolak. Periksa login-nya di [Registry](/id/services/registries). |
+
+Kabar yang sama tampil di kartu service, di halaman **Rilis**, dan di [Dashboard](/id/services/dashboard). Kabarnya
+hilang setelah versinya terpasang.
+
+Sebuah versi dianggap lebih baru kalau bentuk tag-nya sama dengan yang dipakai: `1.4.2` ditawari `1.5.0`, bukan
+`1.5.0-rc1`, `2`, atau `latest`. Begitu juga `v1.4.2`, `1.4.2-alpine`, dan `main-145`. Tag tanpa nomor, seperti `latest`,
+dan tag nomor commit hanya mendapat kabar isi baru. Service yang menyimpan data juga begitu, karena versi yang lebih
+tinggi belum tentu bisa membaca datanya.
 
 ## Unduh ulang image
 

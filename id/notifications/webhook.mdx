@@ -48,7 +48,7 @@ Pakai `event` dan `target` di kode kamu. Teksnya bisa berubah antar versi.
 | `domain.expiring` | [Pendaftaran domain atau sertifikat](/id/access/checks#masa-berlaku) hampir berakhir. `target` berisi domainnya, atau `cert:` dan namanya untuk sertifikat. |
 | `security.issue` | Ada masalah keamanan |
 | `server.health` | Ada yang perlu dilihat di [Kesehatan server](/id/servers/health). `target` berisi jenis dan tempatnya, misalnya `link-down:wrk-01 → wrk-02`, `link-ports:…`, `link-slow:…`, `clock:wrk-02`, `zwarm-clock:Zwarm`, `os-ended:wrk-02`, atau `os-ending:wrk-01`. |
-| `patch.available` | Patch tersedia |
+| `patch.available` | Versi baru atau patch tersedia |
 | `version.ending` | Dukungan sebuah versi habis dalam 90 hari, atau sudah habis. Dikirim sekali per versi. |
 | `major.ready`, `major.ok`, `major.failed` | [Naik versi database](/id/data/upgrade) siap pindah, selesai, atau gagal |
 | `recovered` | Masalahnya sudah selesai |

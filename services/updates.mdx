@@ -13,7 +13,8 @@ them at set times, such as more during working hours, use a [replica schedule](/
 
 ## Install a new version
 
-Change **Version** in **Edit**, or let a [pipeline release it](/releases/automatic). Replicas are replaced
+Choose **Install** when a [new version of your image](#new-versions-of-your-own-images) is out, change **Version**
+in **Edit**, or let a [pipeline release it](/releases/automatic). Replicas are replaced
 the way you set under **Edit → Replicas and updates**:
 
 | Setting | New services start with | What it does |
@@ -85,6 +86,24 @@ can close it. The install keeps going, and Zwarm tells you when it's done.
 A new major version, such as PostgreSQL 15 to 17, can't read the old data, so Zwarm doesn't install it as a patch.
 For PostgreSQL, MySQL and MariaDB, choose **Upgrade to …** to [copy the data to the new version](/data/upgrade).
 The service shows when its version's support ends soon or has ended, and which version to move to.
+
+## New versions of your own images
+
+For images that aren't a known product, Zwarm asks the registry every 10 minutes, and again when you open the service
+page:
+
+| What you see | What it means |
+| --- | --- |
+| **Version 2.9.0 is available** | A higher version is in the registry. Choose **Install 2.9.0** to release it now, gradually or at a set time. |
+| **The 2.8.1 image has new contents** | The same tag was pushed again with a new build. Choose **Update** to download it and replace the replicas. |
+| **New versions can't be checked** | The registry refused. Check its login under [Registries](/services/registries). |
+
+The same news shows on the service's card, on its **Releases** page and on the [Dashboard](/services/dashboard). It goes
+away once the version is installed.
+
+A version counts as newer when its tag looks like the one you run: `1.4.2` leads to `1.5.0`, not to `1.5.0-rc1`, `2` or
+`latest`. The same goes for `v1.4.2`, `1.4.2-alpine` and `main-145`. Tags without a number, such as `latest`, and commit
+tags only get news about new contents. So do services that store data, since a higher version may not be able to read it.
 
 ## Re-pull image
 

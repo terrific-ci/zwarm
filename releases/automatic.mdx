@@ -37,6 +37,9 @@ An image must be traceable to its commit. Any of these works:
   `latest` doesn't work. It doesn't say which commit it came from.
 </Warning>
 
+If a later pipeline pushes the same version again, Zwarm compares the contents and installs the new build directly, not
+gradually.
+
 ## Example pipelines
 
 <CodeGroup>
