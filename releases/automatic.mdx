@@ -21,7 +21,20 @@ Your pipeline builds and tests. When it succeeds, Zwarm installs the result. No 
 ## Set it up
 
 Choose a connected repo and a branch when you [install a service](/services/install). For a service that
-already runs, connect the repo from its **Releases** page.
+already runs, open its **Settings → Raw** and add the repo and branch under `deploy.labels`:
+
+```yaml
+deploy:
+  labels:
+    zwarm.repo: https://gitlab.com/acme/shop
+    zwarm.branch: main
+```
+
+<Note>
+  Zwarm follows the pipelines of one branch. On GitLab, a pipeline started by a git tag doesn't belong to a branch, so
+  it isn't released by itself. If only your tag pipeline builds the image, let its last job run a pipeline on a branch
+  like `production`, at the same commit, and follow that branch.
+</Note>
 
 ## Name your images so Zwarm can find them
 

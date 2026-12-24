@@ -21,7 +21,20 @@ Pipeline kamu yang membangun dan menguji. Kalau berhasil, Zwarm memasang hasilny
 ## Siapkan
 
 Pilih repo dan cabangnya saat [memasang service](/id/services/install). Untuk service yang sudah berjalan,
-hubungkan reponya dari halaman **Rilis** service itu.
+buka **Pengaturan → Raw** service itu, lalu tulis repo dan cabangnya di `deploy.labels`:
+
+```yaml
+deploy:
+  labels:
+    zwarm.repo: https://gitlab.com/acme/shop
+    zwarm.branch: main
+```
+
+<Note>
+  Zwarm mengikuti pipeline satu cabang. Di GitLab, pipeline dari git tag bukan milik cabang mana pun, jadi tidak
+  dirilis sendiri. Kalau image hanya dibangun di pipeline tag, buat job terakhirnya menjalankan pipeline di cabang
+  seperti `production`, pada commit yang sama, lalu ikuti cabang itu.
+</Note>
 
 ## Beri nama image supaya bisa ditemukan
 
