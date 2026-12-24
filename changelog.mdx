@@ -6,13 +6,37 @@ rss: true
 
 {/* Written by the Zwarm release workflow on every release. Edits here are overwritten. */}
 
-The latest release is **v1.13.1**, released December 24, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
+The latest release is **v1.13.2**, released December 24, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
 
 ```bash
-docker pull terrificci/zwarm:1.13.1
+docker pull terrificci/zwarm:1.13.2
 ```
 
-<Update label="v1.13.1" description="December 24, 2026" tags={["Latest"]}>
+<Update label="v1.13.2" description="December 24, 2026" tags={["Latest"]}>
+
+
+### New
+
+- **Scheduled configuration export**: Zwarm exports every service to your backup destination by itself. On a new server, choose the file from there and import it.
+- **Pick a version when releasing**: the versions are loaded from the registry, or from your connected GitHub or GitLab, so you can choose one instead of typing it.
+- **Change IPs** replaces who may connect to a database without closing access first.
+- **Open on** can be changed in the port table, without removing the port and adding it again.
+
+### Fixed
+
+- **Spacing** is the same on every page, and the database Overview page is tidier.
+- **Your own settings**, such as theme, sign-in and devices, now open in one window from the profile menu. About Zwarm is there too. Profile photos are gone.
+- **Zwarm address** has its own page in Settings.
+- **The map** comes first on the Overview page.
+- **An IP like 0.0.0.0/24** lets no one in, so it's now refused with an explanation. For anyone, use 0.0.0.0/0.
+- **Asking before new addresses connect** now explains what to change in DNZ Proxy, with a button that takes you there.
+- **Services that use a database** no longer say "no connection yet" while they are connected.
+- **Changing an open port** now says that replicas are replaced, instead of promising no restart.
+- **What runs on each server** on the Overview page no longer gets cut off on narrower screens.
+
+</Update>
+
+<Update label="v1.13.1" description="December 24, 2026">
 
 
 ### New

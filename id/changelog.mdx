@@ -6,13 +6,37 @@ rss: true
 
 {/* Ditulis otomatis setiap Zwarm dirilis. Perubahan di sini akan tertimpa. */}
 
-Rilis terbaru adalah **v1.13.1**, terbit 24 Desember 2026. Kalau Zwarm sudah berjalan, perbarui lewat tombol di sidebar-nya. Image-nya:
+Rilis terbaru adalah **v1.13.2**, terbit 24 Desember 2026. Kalau Zwarm sudah berjalan, perbarui lewat tombol di sidebar-nya. Image-nya:
 
 ```bash
-docker pull terrificci/zwarm:1.13.1
+docker pull terrificci/zwarm:1.13.2
 ```
 
-<Update label="v1.13.1" description="24 Desember 2026" tags={["Terbaru"]}>
+<Update label="v1.13.2" description="24 Desember 2026" tags={["Terbaru"]}>
+
+
+### Baru
+
+- **Ekspor konfigurasi berkala**: Zwarm mengekspor semua service sendiri ke tujuan cadanganmu. Di server baru, pilih berkasnya dari sana lalu impor.
+- **Pilih versi saat merilis**: daftar versinya dimuat dari registry, atau dari GitHub atau GitLab yang terhubung, jadi tinggal pilih tanpa mengetik.
+- **Ubah IP** mengganti siapa yang boleh masuk ke database tanpa menutup aksesnya dulu.
+- **Dibuka di** bisa diganti langsung di tabel port, tanpa menghapus port lalu menambahkannya lagi.
+
+### Diperbaiki
+
+- **Jarak** di semua halaman sekarang seragam, dan halaman Ringkasan database lebih rapi.
+- **Pengaturanmu sendiri**, seperti tema, cara masuk, dan perangkat, terbuka di satu jendela dari menu profil. Tentang Zwarm juga di sana. Foto profil dihapus.
+- **Alamat Zwarm** punya halaman sendiri di Pengaturan.
+- **Peta** tampil lebih dulu di halaman Ringkasan.
+- **IP seperti 0.0.0.0/24** tidak mengizinkan siapa pun, jadi sekarang ditolak dengan penjelasan. Untuk siapa saja, tulis 0.0.0.0/0.
+- **Tanya dulu untuk alamat baru** sekarang menjelaskan apa yang harus diubah di DNZ Proxy, dengan tombol ke sana.
+- **Service yang memakai database** tidak lagi tertulis "belum ada koneksi" padahal sudah tersambung.
+- **Mengubah port yang dibuka** sekarang memberi tahu bahwa replikanya diganti, bukan menjanjikan tanpa mulai ulang.
+- **Yang berjalan di tiap server** di halaman Ringkasan tidak terpotong lagi di layar yang lebih sempit.
+
+</Update>
+
+<Update label="v1.13.1" description="24 Desember 2026">
 
 
 ### Baru
