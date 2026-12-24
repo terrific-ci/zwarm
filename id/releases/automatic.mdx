@@ -20,15 +20,23 @@ Pipeline kamu yang membangun dan menguji. Kalau berhasil, Zwarm memasang hasilny
 
 ## Siapkan
 
-Pilih repo dan cabangnya saat [memasang service](/id/services/install). Untuk service yang sudah berjalan,
-buka **Pengaturan → Raw** service itu, lalu tulis repo dan cabangnya di `deploy.labels`:
+Pilih repo dan cabangnya saat [memasang service](/id/services/install). Untuk service yang sudah berjalan:
 
-```yaml
-deploy:
-  labels:
-    zwarm.repo: https://gitlab.com/acme/shop
-    zwarm.branch: main
-```
+<Steps>
+  <Step title="Buka tab Rilis service itu">
+    Tekan **Hubungkan repo** di sebelah **Aturan**. Service yang dipasang di luar Zwarm harus
+    [diimpor](/id/services/import) dulu.
+  </Step>
+  <Step title="Pilih akun, repo, dan cabangnya">
+    Belum ada akun? **Sambungkan** membuka **Repo & registry**. Cabang yang belum ada boleh diketik.
+  </Step>
+  <Step title="Tekan Hubungkan">
+    Replika tidak dimulai ulang. Zwarm merilis pipeline berikutnya yang berhasil di cabang itu.
+  </Step>
+</Steps>
+
+**Ganti repo** memindahkan ke repo atau cabang lain, atau melepasnya. Pipeline dari repo atau cabang lama yang belum
+dirilis akan dilewati. Kalau ada rilis yang sedang berjalan, tunggu sampai selesai.
 
 <Note>
   Zwarm mengikuti pipeline satu cabang. Di GitLab, pipeline dari git tag bukan milik cabang mana pun, jadi tidak

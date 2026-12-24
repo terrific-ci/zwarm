@@ -20,15 +20,23 @@ Your pipeline builds and tests. When it succeeds, Zwarm installs the result. No 
 
 ## Set it up
 
-Choose a connected repo and a branch when you [install a service](/services/install). For a service that
-already runs, open its **Settings → Raw** and add the repo and branch under `deploy.labels`:
+Choose a repo and a branch when you [install a service](/services/install). For a service that already runs:
 
-```yaml
-deploy:
-  labels:
-    zwarm.repo: https://gitlab.com/acme/shop
-    zwarm.branch: main
-```
+<Steps>
+  <Step title="Open its Releases tab">
+    Press **Connect a repo** next to **Rules**. A service installed outside Zwarm must be
+    [imported](/services/import) first.
+  </Step>
+  <Step title="Pick the account, repo and branch">
+    No account yet? **Connect** takes you to **Repos & registries**. You can type a branch that doesn't exist yet.
+  </Step>
+  <Step title="Press Connect">
+    Replicas don't restart. Zwarm releases the next pipeline that succeeds on that branch.
+  </Step>
+</Steps>
+
+**Change repo** switches to another repo or branch, or disconnects it. A pipeline from the old repo or branch that
+wasn't released yet is skipped. Wait until a running release has finished before you change it.
 
 <Note>
   Zwarm follows the pipelines of one branch. On GitLab, a pipeline started by a git tag doesn't belong to a branch, so
