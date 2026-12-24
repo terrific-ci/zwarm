@@ -117,8 +117,9 @@ Pakai ini untuk menghubungi database dari laptop, misalnya.
     Untuk DNZ Proxy, pilih salah satu entrypoint yang terdaftar di sana. Lihat [mana yang dipilih](#entrypoint).
   </Step>
   <Step title="Batasi yang boleh masuk">
-    Isi alamat IP yang boleh tersambung, misalnya `203.0.113.7` atau `198.51.100.0/24`. Dengan `0.0.0.0/0`,
-    siapa saja bisa mencoba masuk.
+    **IP yang boleh masuk** awalnya berisi `0.0.0.0/0`, jadi siapa saja bisa mencoba masuk. Untuk membatasinya, ganti
+    dengan alamat yang boleh tersambung, misalnya `203.0.113.7` atau `198.51.100.0/24`. Kalau alamatmu sering
+    berganti, nyalakan [**Tanya dulu untuk alamat baru**](#izinkan-alamat-untuk-sementara).
   </Step>
   <Step title="Masuk dengan akun terbatas">
     Buat [akun app](/id/data/accounts), jangan pakai akun utama.
@@ -128,6 +129,38 @@ Pakai ini untuk menghubungi database dari laptop, misalnya.
 Membuka port langsung memulai ulang database satu kali, jadi koneksinya terputus sebentar.
 
 **Tutup akses** langsung memutus komputer di luar swarm. Service di dalam tidak terpengaruh.
+
+### Izinkan alamat untuk sementara
+
+Nyalakan **Tanya dulu untuk alamat baru** saat membuka database, atau nanti di bawah alamatnya. Alamat baru lalu
+ditolak sampai kamu mengizinkannya:
+
+<Steps>
+  <Step title="Coba sambungkan">
+    Sambungkan dari komputermu seperti biasa. Percobaan pertama gagal.
+  </Step>
+  <Step title="Izinkan di Zwarm">
+    Beberapa detik kemudian, tab **Ringkasan** database menyebut IP publik yang mencoba masuk. Kabarnya juga ada di lonceng.
+    Pilih **Izinkan**, lalu pilih lamanya: 15 atau 30 menit, 1 jam, 1 hari, atau **Lain** untuk jumlah menit sendiri, paling
+    lama 7 hari. Bawaannya 1 jam, dan bisa kamu ganti.
+  </Step>
+  <Step title="Sambungkan lagi">
+    Sekarang berhasil sampai waktunya habis. **Ubah waktu** memulai hitungan baru dari sekarang, dan **Akhiri** menghentikannya
+    saat itu juga.
+  </Step>
+</Steps>
+
+- Setelah waktunya habis, sambungan baru ditolak. Sambungan yang masih terbuka tidak diputus.
+- Kalau alamatnya sama dengan yang dipakai seseorang untuk membuka Zwarm, daftarnya menyebutkan itu. Pastikan itu alamatmu
+  sebelum mengizinkan. Semua orang di balik IP yang sama, misalnya satu kantor, ikut boleh masuk. Password tetap dibutuhkan.
+- **Abaikan** menyembunyikan sebuah alamat selama sehari. Alamat itu tetap ditolak.
+- **IP yang selalu boleh masuk** tidak perlu izin. Kosongkan kalau semua harus minta izin.
+- Izinnya berlaku untuk DNZ Proxy dan port langsung database itu.
+- Untuk mendapat pesan saat ada yang mencoba, centang **Alamat baru mencoba masuk ke database** di
+  [Notifikasi](/id/notifications/channels#yang-dikirim). Di kanal yang sudah ada, ini belum dicentang.
+- Kalau Zwarm sedang tidak berjalan saat waktunya habis, izinnya berakhir begitu Zwarm berjalan lagi.
+
+Hanya Pemilik dan Admin yang bisa melihat dan mengizinkan alamat. Ini tidak tersedia untuk Zee3 lewat DNZ Proxy.
 
 ### Entrypoint
 

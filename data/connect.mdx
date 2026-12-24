@@ -117,8 +117,9 @@ Use this to reach a database from your laptop, for example.
     For DNZ Proxy, choose one of the entrypoints registered there. See [which one to pick](#entrypoints).
   </Step>
   <Step title="Limit who gets in">
-    Enter the IP addresses that may connect, such as `203.0.113.7` or `198.51.100.0/24`. `0.0.0.0/0` lets
-    anyone try to sign in.
+    **IPs allowed in** starts at `0.0.0.0/0`, which lets anyone try to sign in. To limit it, replace that with the
+    addresses that may connect, such as `203.0.113.7` or `198.51.100.0/24`. If your address changes often, turn on
+    [**Ask before new addresses connect**](#allow-an-address-for-a-while) instead.
   </Step>
   <Step title="Sign in with a limited account">
     Make an [app account](/data/accounts) instead of using the main one.
@@ -128,6 +129,37 @@ Use this to reach a database from your laptop, for example.
 Opening a direct port restarts the database once, so connections drop briefly.
 
 **Close access** cuts off computers outside the swarm right away. Services inside aren't affected.
+
+### Allow an address for a while
+
+Turn on **Ask before new addresses connect** when you open the database, or later under its address. New addresses
+are then refused until you allow them:
+
+<Steps>
+  <Step title="Try to connect">
+    Connect from your computer as usual. The first try fails.
+  </Step>
+  <Step title="Allow it in Zwarm">
+    A few seconds later, the database's **Overview** tab says which public IP tried to connect. It's also under the bell. Choose
+    **Allow** and pick how long: 15 or 30 minutes, 1 hour, 1 day, or **Other** for your own number of minutes, up to 7 days.
+    It starts at 1 hour, and you can choose another default.
+  </Step>
+  <Step title="Connect again">
+    It works until the time is up. **Change time** starts a new period from now, and **End** stops it right away.
+  </Step>
+</Steps>
+
+- When the time is up, new connections are refused. Connections that are still open stay open.
+- If the address is one that someone uses to open Zwarm, the list says so. Check that it's yours before you allow it.
+  Everyone behind the same IP, such as an office, gets in too. A password is still required.
+- **Ignore** hides an address for a day. It stays refused.
+- **IPs always allowed in** never have to ask. Leave it empty if everyone has to.
+- The permission counts for both DNZ Proxy and the direct port of that database.
+- To get a message when an address tries, tick **A new address tries to connect to a database** under
+  [Notifications](/notifications/channels#what-gets-sent). It's off on channels you already have.
+- If Zwarm isn't running when the time is up, the permission ends as soon as it runs again.
+
+Only Owners and Admins can see and allow addresses. It isn't available for Zee3 through DNZ Proxy.
 
 ### Entrypoints
 

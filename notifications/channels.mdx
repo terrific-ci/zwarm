@@ -47,6 +47,7 @@ in the table.
 | Something unusual | A service's CPU, traffic or errors stay [far from usual](#something-unusual) for 10 minutes |
 | A certificate fails to renew | Also 14 days before an uploaded one expires, 30 days before a [domain registration ends](/access/checks#expiry), and 14 days before a certificate outside DNZ Proxy expires |
 | Security problems | The hourly check finds something new |
+| A new address tries to connect to a database | A database [asks before new addresses connect](/data/connect#allow-an-address-for-a-while). The message has the IP, at most one every 10 minutes per database. |
 | Back to normal | A problem is solved |
 | An update succeeds | A new version runs, every service of a [release in order](/releases/planned) is done, a service went back after getting worse, or a [database upgrade](/data/upgrade) is ready to switch or done. Also [expiry date](/services/expiry) reminders, and when a service is stopped or deleted because it expired. |
 | A new version or patch is available | There is a newer version of something you run, [your own images](/services/updates#new-versions-of-your-own-images) included, or its version's support ends within 90 days or has ended. See [Upgrade a database version](/data/upgrade). |
