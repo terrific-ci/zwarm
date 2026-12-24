@@ -6,13 +6,40 @@ rss: true
 
 {/* Ditulis otomatis setiap Zwarm dirilis. Perubahan di sini akan tertimpa. */}
 
-Rilis terbaru adalah **v1.12.18**, terbit 23 Desember 2026. Kalau Zwarm sudah berjalan, perbarui lewat tombol di sidebar-nya. Image-nya:
+Rilis terbaru adalah **v1.13.0**, terbit 24 Desember 2026. Kalau Zwarm sudah berjalan, perbarui lewat tombol di sidebar-nya. Image-nya:
 
 ```bash
-docker pull terrificci/zwarm:1.12.18
+docker pull terrificci/zwarm:1.13.0
 ```
 
-<Update label="v1.12.18" description="23 Desember 2026" tags={["Terbaru"]}>
+<Update label="v1.13.0" description="24 Desember 2026" tags={["Terbaru"]}>
+
+
+### Baru
+
+- **Tampilan baru, seperti aplikasi desktop.** Daftar di kiri, rinciannya di samping, dan garis di bawah yang menyebut apa yang bermasalah dan seberapa penuh swarm-nya. Semua fitur tetap ada; beberapa pindah tempat.
+- **Pindah: Dashboard menjadi bagian Ringkasan**, dengan empat tampilan: Daftar, Peta, Penempatan, dan Pemakaian.
+- **Pindah: Pengaturan** di bawah sidebar berisi notifikasi, repo dan registry, pengguna, konfigurasi, Tentang Zwarm, dan akunmu sendiri.
+- **Pindah: mengubah service** ada di tab **Pengaturan**-nya, bersama replika, akses keluar, penanggung jawab, dan riwayat. Ganti nama, catatan, pindahkan, perawatan, dan hapus ada di menu **…**-nya.
+- **Pindah: port** menjadi tab di Domain & SSL, dan **Layanan luar** ada di bawah peta jaringan.
+- **Status replikasi.** PostgreSQL, MySQL, MariaDB, Redis, dan RabbitMQ menunjukkan apakah pengikutnya lancar, seberapa jauh tertinggal, dan kenapa berhenti. Kamu dapat kabar saat ada yang tertinggal atau putus.
+- **Ekspor dan impor konfigurasi.** Simpan service ke satu berkas terkunci, lalu pasang susunan yang sama di Zwarm lain, misalnya untuk client baru. Ada di **Pengaturan → Konfigurasi**.
+- **Yang ikut:** pengaturan, variabel dan secret beserta nilainya, setelan volume dan jaringan, akun app di database, jadwal, dan aturan. Isi database dan volume tidak ikut.
+- **Sebelum mengimpor**, Zwarm menunjukkan apa yang akan dibuat dan meminta domain, server, dan port barunya. Setelahnya migrasi tiap app dijalankan dari layar yang sama.
+- **Matikan service** dan **salin jadi service baru** langsung dari menunya.
+- **Volume terbesar** di Storage, **celah image** di Keamanan, dan grafik error dan peringatan di atas log.
+- **Versi baru untuk image sendiri.** Zwarm bertanya ke registry tiap 10 menit untuk versi lebih tinggi, atau isi baru di tag yang sama. Halaman service, daftar service, dan Ringkasan menampilkannya, dengan tombol untuk memasangnya.
+
+### Diperbaiki
+
+- **Beberapa halaman menampilkan judul atau teks halaman lain**, misalnya halaman celah image bertuliskan "Kalau server ini mati".
+- **Pipeline yang membangun ulang versi yang sama ikut terpasang.** Dulu langsung dianggap selesai karena nama versinya tidak berubah. Sekarang isinya yang dibandingkan.
+- **Unduh ulang image memeriksa celah keamanan isi yang baru**, bukan hasil pemeriksaan isi yang lama.
+- **Service yang sudah diimpor tetap terimpor.** Memperbarui service di luar Zwarm, misalnya dengan `docker stack deploy`, menghapus label Zwarm sehingga harus diimpor ulang. Sekarang Zwarm mengingatnya dan memasangnya lagi sendiri. Tidak ada yang dimulai ulang.
+
+</Update>
+
+<Update label="v1.12.18" description="23 Desember 2026">
 
 
 ### Baru

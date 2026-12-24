@@ -6,13 +6,40 @@ rss: true
 
 {/* Written by the Zwarm release workflow on every release. Edits here are overwritten. */}
 
-The latest release is **v1.12.18**, released December 23, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
+The latest release is **v1.13.0**, released December 24, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
 
 ```bash
-docker pull terrificci/zwarm:1.12.18
+docker pull terrificci/zwarm:1.13.0
 ```
 
-<Update label="v1.12.18" description="December 23, 2026" tags={["Latest"]}>
+<Update label="v1.13.0" description="December 24, 2026" tags={["Latest"]}>
+
+
+### New
+
+- **A new look, like a desktop app.** Lists on the left, details beside them, and a line at the bottom with what is wrong and how full the swarm is. Every feature is still there; some moved.
+- **Moved: Dashboard is now part of Overview**, which has four views: List, Map, Placement and Usage.
+- **Moved: Settings** at the bottom of the sidebar holds notifications, repos and registries, users, configuration, About Zwarm and your own account.
+- **Moved: editing a service** happens in its **Settings** tab, together with replicas, outbound access, owner and history. Rename, note, move, maintenance and delete are in its **…** menu.
+- **Moved: ports** are a tab of Domain & SSL, and **Outside services** sits below the network map.
+- **Replication status.** PostgreSQL, MySQL, MariaDB, Redis and RabbitMQ show whether their followers keep up, how far behind they are, and why one stopped. You get a message when one falls behind or disconnects.
+- **Export and import configuration.** Save services to one locked file and install the same setup on another Zwarm, for example for a new client. It is in **Settings → Configuration**.
+- **What comes along:** settings, variables and secrets with their values, volume and network settings, app accounts in databases, schedules and rules. The contents of databases and volumes don't.
+- **Before importing**, Zwarm shows what will be created and asks for the new domain, servers and ports. Afterwards you run each app's migration from the same screen.
+- **Turn off a service** and **copy it into a new one** from its menu.
+- **Largest volumes** on Storage, **image holes** on Security, and a chart of errors and warnings above the logs.
+- **New versions of your own images.** Zwarm asks the registry every 10 minutes for a higher version, or a new build of the same tag. The service page, the service list and Overview show it, with a button to install it.
+
+### Fixed
+
+- **Some pages showed the title or text of another page**, such as the image page saying "If this server goes down".
+- **A pipeline that rebuilds the same version is installed.** Zwarm marked it as done because the version name hadn't changed. It now compares the contents.
+- **Re-pulling an image checks the new contents for vulnerabilities**, not the result of the old ones.
+- **Imported services stay imported.** Updating a service outside Zwarm, for example with `docker stack deploy`, wiped Zwarm's labels, so it had to be imported again. Zwarm now remembers its type, group, domains, port and repo, and puts them back by itself. Nothing restarts.
+
+</Update>
+
+<Update label="v1.12.18" description="December 23, 2026">
 
 
 ### New
