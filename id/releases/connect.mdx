@@ -61,6 +61,46 @@ Untuk akun yang sudah terhubung sebelumnya, buka akunnya di **Repo & registry** 
   `read_registry` di **Registry**. Kalau Zwarm juga membangun image kamu, izin `write_registry` ikut diperlukan.
 </Note>
 
+## Webhook
+
+Webhook adalah cara GitHub dan GitLab mengabari Zwarm saat pipeline berubah. Zwarm memasangnya di tiap repo GitLab yang
+dipakai service. Di GitHub, GitHub App yang mengurusnya.
+
+### Tes saat menghubungkan GitLab
+
+Setelah token diterima, pilih repo di **Coba di repo**, lalu **Tes webhook**. Zwarm memasang webhook sementara,
+meminta GitLab mengirimnya, lalu menghapusnya lagi. Daftarnya hanya berisi repo tempat pemilik token menjadi
+Maintainer atau Owner. Tes ini butuh GitLab 16.11 atau lebih baru, dan repo yang sudah punya commit.
+
+### Lihat yang masuk
+
+**Pengaturan → Repo & registry → Webhook** menampilkan semua repo yang dipakai service-mu, keadaannya, dan kapan webhook
+terakhir masuk. Pilih **Lihat** untuk 20 yang terakhir, dan untuk mengetes lagi.
+
+| Status | Artinya |
+| --- | --- |
+| **Terpasang** | GitLab langsung mengabari Zwarm. |
+| **Belum terpasang** | Webhook-nya tidak ada di repo itu. Pilih **Pasang lagi**. |
+| **Dihentikan GitLab** | Kirimannya gagal beberapa kali. Tes yang berhasil menyalakannya lagi. |
+| **Butuh Maintainer** | Pemilik token tidak boleh mengatur webhook di repo ini. Pakai token dari Maintainer atau Owner. |
+| **Tidak bisa dicek** | GitLab belum menjawab. |
+| **Dimatikan** | Kamu mematikannya. |
+| **Tidak dipakai** | Akunnya dihubungkan saat Zwarm dibuka lewat `localhost`. |
+| **Lewat GitHub App** | GitHub mengirim webhook untuk semua repo yang kamu pilih. |
+
+### Matikan
+
+Webhook menyala sejak awal. Kalau dimatikan, Zwarm menghapusnya dari repo GitLab dan mengecek sendiri setiap menit.
+Nyalakan untuk memasangnya lagi.
+
+### Kalau tesnya gagal
+
+| Pesan | Yang perlu dilakukan |
+| --- | --- |
+| GitLab menolak alamat Zwarm karena dianggap jaringan lokal | Di GitLab, admin GitLab bisa mengizinkannya di **Admin → Settings → Network → Outbound requests**. |
+| GitLab sudah mengirim, tetapi tidak ada yang sampai | Periksa apakah GitLab bisa membuka alamat Zwarm, dan tidak ada firewall atau proxy yang menahan `/api/git/hook/gitlab`. |
+| Repo ini belum punya commit | Pilih repo lain. |
+
 ## Kalau Zwarm tidak bisa dihubungi dari internet
 
 Rilis otomatis tetap berjalan. Biasanya GitHub dan GitLab yang mengabari Zwarm saat ada kode baru. Kalau mereka

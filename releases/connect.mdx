@@ -62,6 +62,46 @@ For an account you connected earlier, open it in **Repos & registries** and choo
   **Registry**. If Zwarm also builds your images, it needs `write_registry` too.
 </Note>
 
+## Webhooks
+
+A webhook is how GitHub and GitLab tell Zwarm that a pipeline changed. Zwarm adds it to each GitLab repo a service
+uses. On GitHub, the GitHub App takes care of it.
+
+### Test it while connecting GitLab
+
+Once the token works, pick a repo under **Try it on a repo** and choose **Test webhook**. Zwarm adds a temporary
+webhook, asks GitLab to send it, and removes it again. The list only shows repos where the token's owner is a
+Maintainer or Owner. Testing needs GitLab 16.11 or newer, and a repo with at least one commit.
+
+### See what arrives
+
+**Settings → Repos & registries → Webhooks** lists every repo your services use, with its status and when the last webhook
+came in. Choose **View** for the last 20, and to test again.
+
+| Status | Meaning |
+| --- | --- |
+| **Installed** | GitLab tells Zwarm right away. |
+| **Not installed** | The webhook isn't on the repo. Choose **Install again**. |
+| **Stopped by GitLab** | Its deliveries failed several times. A successful test turns it back on. |
+| **Needs Maintainer** | The token's owner can't manage webhooks on this repo. Use a token from a Maintainer or Owner. |
+| **Can't be checked** | GitLab hasn't answered. |
+| **Turned off** | You switched it off. |
+| **Not used** | The account was connected while Zwarm was open through `localhost`. |
+| **Through the GitHub App** | GitHub sends webhooks for every repo you chose. |
+
+### Turn it off
+
+Webhooks are on by default. Switch one off and Zwarm removes it from the GitLab repo and checks every minute instead.
+Switch it on to install it again.
+
+### If the test fails
+
+| Message | What to do |
+| --- | --- |
+| GitLab refused Zwarm's address as a local network | In GitLab, a GitLab admin can allow it under **Admin → Settings → Network → Outbound requests**. |
+| GitLab sent it, but nothing arrived | Check that GitLab can open Zwarm's address, and that no firewall or proxy blocks `/api/git/hook/gitlab`. |
+| This repo has no commits yet | Pick another repo. |
+
 ## If Zwarm isn't reachable from the internet
 
 Automatic releases still work. GitHub and GitLab normally tell Zwarm about new code. If they can't reach
