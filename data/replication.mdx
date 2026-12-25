@@ -20,6 +20,8 @@ A follower that connects through DNZ or another proxy says **Through** and the p
 database only sees the proxy's address, so look for the follower by its name. If it didn't give one, it shows as
 **Follower 1**, **Follower 2** and so on.
 
+On PostgreSQL, a connection that has signed in for replication but hasn't started copying isn't counted as a follower.
+
 The service list also says how many followers a database has. A database without replication shows nothing.
 
 | State | Meaning |
