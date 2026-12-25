@@ -6,13 +6,35 @@ rss: true
 
 {/* Ditulis otomatis setiap Zwarm dirilis. Perubahan di sini akan tertimpa. */}
 
-Rilis terbaru adalah **v1.13.5**, terbit 25 Desember 2026. Kalau Zwarm sudah berjalan, perbarui lewat tombol di sidebar-nya. Image-nya:
+Rilis terbaru adalah **v1.13.6**, terbit 25 Desember 2026. Kalau Zwarm sudah berjalan, perbarui lewat tombol di sidebar-nya. Image-nya:
 
 ```bash
-docker pull terrificci/zwarm:1.13.5
+docker pull terrificci/zwarm:1.13.6
 ```
 
-<Update label="v1.13.5" description="25 Desember 2026" tags={["Terbaru"]}>
+<Update label="v1.13.6" description="25 Desember 2026" tags={["Terbaru"]}>
+
+
+### Changed
+
+- **Export configuration**: the page now shows what is exported on the left, and the two ways to do it on the right: **Download now** and **Scheduled export**. The location, schedule, how long files are kept and the file password are each on their own row, so you can change them right there.
+- **Choose what the scheduled export includes**: it used to take every service except proxies. It now follows the ticks on the page. Services you add later are still included by themselves, proxies only if you tick them.
+- **Edit a backup destination where you choose it**: **Edit** is now next to the location, both in the scheduled export and in database backups.
+
+### Berubah
+
+- **Ekspor konfigurasi**: halamannya sekarang menampilkan apa yang diekspor di kiri, dan dua caranya di kanan: **Unduh sekarang** dan **Ekspor berkala**. Lokasi, jadwal, lama simpan, dan kata sandi berkas punya barisnya sendiri, jadi bisa langsung diubah di sana.
+- **Pilih service yang ikut ekspor berkala**: sebelumnya semua service ikut kecuali proxy. Sekarang mengikuti centang di halaman itu. Service yang kamu tambahkan nanti tetap ikut dengan sendirinya, dan proxy hanya kalau dicentang.
+- **Ubah tujuan cadangan di tempat memilihnya**: tombol **Ubah** sekarang ada di sebelah lokasinya, di ekspor berkala dan di cadangan database.
+
+### Diperbaiki
+
+- **Centang di halaman ekspor tersimpan**: sebelumnya kembali seperti semula setelah halaman dimuat ulang.
+- **Pratinjau tidak lagi muncul di halaman ekspor**: pratinjau tidak bisa diekspor, dan satu saja yang tercentang menghentikan seluruh ekspor.
+
+</Update>
+
+<Update label="v1.13.5" description="25 Desember 2026">
 
 
 ### Added

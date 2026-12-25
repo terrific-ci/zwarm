@@ -6,13 +6,35 @@ rss: true
 
 {/* Written by the Zwarm release workflow on every release. Edits here are overwritten. */}
 
-The latest release is **v1.13.5**, released December 25, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
+The latest release is **v1.13.6**, released December 25, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
 
 ```bash
-docker pull terrificci/zwarm:1.13.5
+docker pull terrificci/zwarm:1.13.6
 ```
 
-<Update label="v1.13.5" description="December 25, 2026" tags={["Latest"]}>
+<Update label="v1.13.6" description="December 25, 2026" tags={["Latest"]}>
+
+
+### Changed
+
+- **Export configuration**: the page now shows what is exported on the left, and the two ways to do it on the right: **Download now** and **Scheduled export**. The location, schedule, how long files are kept and the file password are each on their own row, so you can change them right there.
+- **Choose what the scheduled export includes**: it used to take every service except proxies. It now follows the ticks on the page. Services you add later are still included by themselves, proxies only if you tick them.
+- **Edit a backup destination where you choose it**: **Edit** is now next to the location, both in the scheduled export and in database backups.
+
+### Fixed
+
+- **Ticks on the export page are saved**: they went back to how they were when the page was reloaded.
+- **Previews no longer appear on the export page**: they can't be exported, and one ticked preview stopped the whole export.
+
+### Berubah
+
+- **Ekspor konfigurasi**: halamannya sekarang menampilkan apa yang diekspor di kiri, dan dua caranya di kanan: **Unduh sekarang** dan **Ekspor berkala**. Lokasi, jadwal, lama simpan, dan kata sandi berkas punya barisnya sendiri, jadi bisa langsung diubah di sana.
+- **Pilih service yang ikut ekspor berkala**: sebelumnya semua service ikut kecuali proxy. Sekarang mengikuti centang di halaman itu. Service yang kamu tambahkan nanti tetap ikut dengan sendirinya, dan proxy hanya kalau dicentang.
+- **Ubah tujuan cadangan di tempat memilihnya**: tombol **Ubah** sekarang ada di sebelah lokasinya, di ekspor berkala dan di cadangan database.
+
+</Update>
+
+<Update label="v1.13.5" description="December 25, 2026">
 
 
 ### Added
