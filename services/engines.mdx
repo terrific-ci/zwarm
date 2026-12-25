@@ -3,7 +3,7 @@ title: "Ready-made engines"
 description: "Databases, caches, object storage and message queues that Zwarm installs with a password, storage and a health check."
 ---
 
-Pick a type, then an engine. Zwarm offers the versions found in the registry and fills in the rest.
+Pick a type, then an engine. Zwarm fills in the rest, including the [newest version](#which-version-you-get).
 
 ## Databases
 
@@ -54,6 +54,18 @@ Zwarm makes the access keys and the first bucket. Garage uses the region `garage
 | Kafka | 9092 | None | 1 GB |
 
 Kafka is installed without a password. Keep it on the internal network.
+
+## Which version you get
+
+Zwarm starts with the newest patch of the series it installs, such as 8.1.13 for Valkey 8.1. It uses the same list as the
+notice for new versions, so a service you just installed doesn't ask for an update.
+
+- **Only versions you can install.** A release whose image isn't in the registry yet is skipped.
+- **Never another major version.** To run PostgreSQL 18 instead of 17, pick it under **Version**.
+- **Your own choice stays.** Databases have a **Version** list. For the other types, change it under **Write raw**.
+- **Without internet**, or if the registry doesn't answer, the form uses the version that came with your Zwarm.
+
+[Templates](/services/install#templates), Traefik, Nginx and [DNZ Proxy](/access/proxy) follow the same rules.
 
 ## What Zwarm sets up
 

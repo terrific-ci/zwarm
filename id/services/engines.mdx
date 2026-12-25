@@ -3,7 +3,7 @@ title: "Mesin siap pakai"
 description: "Database, cache, object storage, dan message queue yang dipasang Zwarm lengkap dengan password, penyimpanan, dan health check."
 ---
 
-Pilih jenisnya, lalu mesinnya. Zwarm menawarkan versi yang ada di registry dan mengisi sisanya.
+Pilih jenisnya, lalu mesinnya. Zwarm mengisi sisanya, termasuk [versi terbarunya](#versi-yang-dipasang).
 
 ## Database
 
@@ -54,6 +54,18 @@ Zwarm membuat kunci akses dan bucket pertamanya. Garage memakai region `garage`.
 | Kafka | 9092 | Tidak ada | 1 GB |
 
 Kafka dipasang tanpa password. Biarkan hanya di jaringan dalam.
+
+## Versi yang dipasang
+
+Zwarm memilih patch terbaru dari seri yang dipasangnya, misalnya 8.1.13 untuk Valkey 8.1. Daftarnya sama dengan yang
+dipakai pemberitahuan versi baru, jadi service yang baru dipasang tidak langsung minta di-update.
+
+- **Hanya versi yang bisa dipasang.** Rilis yang image-nya belum ada di registry dilewati.
+- **Tidak pindah versi mayor.** Untuk memakai PostgreSQL 18, bukan 17, pilih sendiri di **Versi**.
+- **Pilihanmu tidak diganti.** Database punya daftar **Versi**. Untuk jenis lain, ubah lewat **Tulis raw**.
+- **Tanpa internet**, atau kalau registry tidak menjawab, form memakai versi bawaan Zwarm yang terpasang.
+
+[Template](/id/services/install#template), Traefik, Nginx, dan [DNZ Proxy](/id/access/proxy) mengikuti aturan yang sama.
 
 ## Yang disiapkan Zwarm
 
