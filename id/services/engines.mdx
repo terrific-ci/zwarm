@@ -57,11 +57,10 @@ Kafka dipasang tanpa password. Biarkan hanya di jaringan dalam.
 
 ## Yang disiapkan Zwarm
 
-- **Password acak**, disimpan sebagai secret di
-  [Secret & variabel](/id/services/secrets-and-variables). Namanya mengikuti nama service, misalnya
-  `postgres_password`.
+- **Password acak**, disimpan sebagai secret milik service itu saja. Tidak masuk ke Global, jadi tidak bisa dipilih
+  service lain. Untuk melihatnya, buka tab **Variabel** service itu lalu pilih tanda mata di sebelahnya.
 - **Akun kedua untuk app kamu**, di database yang ditandai di atas. Namanya `app`, bisa membaca dan menulis,
-  dan tidak bisa menghapus. Password-nya `postgres_app_password`.
+  dan tidak bisa menghapus. Password-nya ada di secret `APP_PASSWORD`.
 - **Volume** yang tetap ada saat service dihapus, di server pilihanmu. Pilih server yang jarang diganti.
 - **Health check**, dan mulai ulang otomatis kalau mesinnya berhenti.
 - **Satu replika**, dikunci, dan tertutup dari internet.

@@ -57,11 +57,10 @@ Kafka is installed without a password. Keep it on the internal network.
 
 ## What Zwarm sets up
 
-- **A random password**, saved as a secret in
-  [Secrets & variables](/services/secrets-and-variables). It is named after the service, such as
-  `postgres_password`.
+- **A random password**, saved as a secret of this service only. It isn't in Global, so other services can't
+  pick it. To see it, open the service's **Variables** tab and choose the eye next to it.
 - **A second account for your app**, on databases marked above. It is called `app`, reads and writes,
-  and can't delete data. Its password is `postgres_app_password`.
+  and can't delete data. Its password is the `APP_PASSWORD` secret.
 - **A volume** that stays when the service is deleted, on the server you choose. Pick one you rarely
   replace.
 - **A health check**, and a restart if the engine stops.

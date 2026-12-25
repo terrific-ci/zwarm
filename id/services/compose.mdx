@@ -13,7 +13,7 @@ services:
     networks: [shop]
     environment:
       LOG_LEVEL: ${global.LOG_LEVEL}
-      DB_PASSWORD: ${global.postgres_app_password}
+      DB_PASSWORD: ${global.db_password}
     healthcheck:
       test: wget -q -O /dev/null http://localhost:3000/health
       interval: 10s
