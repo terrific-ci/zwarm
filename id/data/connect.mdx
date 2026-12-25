@@ -26,9 +26,8 @@ Kalau akunnya belum punya izin di database yang dipilih, izinnya disamakan denga
 Satu service boleh punya beberapa koneksi, masing-masing dengan nama variabel sendiri. **Ubah** mengganti
 database, akun, atau nama variabel satu koneksi.
 
-Kalau ingin mengisinya sendiri, salin alamatnya dan tambahkan ke
-[secret dan variabel](/id/services/secrets-and-variables) service. Alamat yang disalin tidak berisi password.
-Password-nya ada di secret yang namanya tertulis di sebelahnya.
+Kalau ingin mengisinya sendiri, [salin alamat lengkapnya](#salin-alamat-lengkap) dan tambahkan ke
+[secret dan variabel](/id/services/secrets-and-variables) service sebagai secret.
 
 ### Nama variabel
 
@@ -103,6 +102,28 @@ atau password-nya. Periksa akhiran di atas.
 | **Port langsung** | Komputer di luar, tanpa domain | Alamat server |
 
 **Port langsung** tidak ditawarkan selama DNZ Proxy tersambung, kecuali yang sudah terbuka.
+
+## Salin alamat lengkap
+
+Di layar, password-nya tetap disamarkan. Pilih **Salin**, isi **password Zwarm-mu** (bukan password database), lalu
+alamat lengkapnya tersalin bersama password-nya. Ini berlaku untuk ketiga alamat di atas.
+
+- Karakter khusus di username dan password sudah dikodekan, jadi alamatnya langsung bisa dipakai.
+- Setelah lima kali salah, tunggu satu menit.
+- Setiap penyalinan tercatat di **Aktivitas** dan di [Siapa melihat rahasia](/id/security/secrets#siapa-melihat-rahasia),
+  tanpa password-nya.
+- Pemilik dan Admin bisa menyalin semua alamat. Pengelola bisa kalau password-nya juga ada di pengaturan service
+  yang ia kelola: database itu sendiri, atau app yang memakainya.
+- Kalau muncul **Klik Salin sekali lagi**, peramban menolak menyalin setelah menunggu. Klik kedua menyalinnya.
+
+Alamat langsung tersalin tanpa password, dan Zwarm memberitahukannya, kalau:
+
+- Zwarm tidak tahu password-nya, misalnya akun yang dibuat di luar Zwarm dan tidak dipakai service mana pun.
+  [Ganti password-nya](/id/data/accounts#ganti-password) sekali, dan sejak itu Zwarm mengetahuinya.
+- Password-nya dipegang seseorang, seperti akun admin yang dibuat di Zwarm.
+- Akunmu hanya bisa melihat.
+
+Alamat Zee3 tidak pernah berisi password, jadi Zwarm tidak memintanya.
 
 ## Buka dari luar
 

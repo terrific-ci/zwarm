@@ -26,9 +26,8 @@ If the account has no permissions in the chosen database yet, it gets the same o
 A service can have more than one connection, each under its own variable name. **Edit** changes the database,
 account or variable name of one connection.
 
-To do it yourself, copy the address and add it to the service's
-[secrets and variables](/services/secrets-and-variables). The password isn't in the copied address. It
-lives in the secret named next to it.
+To do it yourself, [copy the full address](#copy-the-full-address) and add it to the service's
+[secrets and variables](/services/secrets-and-variables) as a secret.
 
 ### Variable names
 
@@ -103,6 +102,28 @@ the endings above.
 | **Direct port** | Computers outside, without a domain | The server's address |
 
 **Direct port** isn't offered while DNZ Proxy is connected, unless it's already open.
+
+## Copy the full address
+
+The password stays hidden on the page. Choose **Copy**, enter **your Zwarm password** (not the database's), and
+the full address is copied, password included. It works for all three addresses above.
+
+- Special characters in the username and password are encoded, so the address works as it is.
+- After five wrong passwords, wait a minute.
+- Every copy is recorded in **Activity** and under [Who viewed secrets](/security/secrets#who-viewed-secrets),
+  without the password itself.
+- Owners and Admins can copy every address. A Manager can when the password is also in the settings of a service
+  they manage: the database itself, or an app that uses it.
+- If it says **Click Copy once more**, your browser refused to copy after waiting. The second click copies it.
+
+Without a password in it, the address is copied right away and Zwarm says so. This happens when:
+
+- Zwarm doesn't know the password, such as for an account made outside Zwarm that no service uses.
+  [Change the password](/data/accounts#change-a-password) once and Zwarm knows it from then on.
+- A person holds the password, as with admin accounts you make in Zwarm.
+- Your account can only view.
+
+Zee3 addresses never contain a password, so Zwarm doesn't ask for one.
 
 ## Open it from outside
 
