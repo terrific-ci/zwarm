@@ -33,7 +33,21 @@ Open an image to see each hole, split in two:
 
 | Group | What to do |
 | --- | --- |
-| **Already fixed upstream** | Install the newer version, or rebuild your own image with an updated base image. |
+| **Already fixed upstream** | Follow **How to fix it** next to the list. |
 | **Waiting for a fix** | Nothing yet. Check again later. |
+
+**How to fix it** depends on where the image comes from:
+
+| Image | What to do |
+| --- | --- |
+| A newer version is out | Install that version. |
+| Official image, such as `postgres` or `redis`, and its makers rebuilt it | Choose **Re-pull**. The version stays the same and the service restarts. |
+| Official image that hasn't been rebuilt yet | Wait. Pulling it again changes nothing. |
+| Your own image | Update its base image and packages, then install the new build. |
+| Installed outside Zwarm | [Import the service](/services/import) first. |
+
+If Zwarm can't check the registry, it says so, and you can still choose **Re-pull**. A database on a tag without a
+number, such as `latest`, has no **Re-pull** here, because that tag can move to another major version. Install a numbered
+version first.
 
 After the update, choose **Scan again**.

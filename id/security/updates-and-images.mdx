@@ -35,7 +35,21 @@ Buka satu image untuk melihat celahnya, dibagi dua:
 
 | Kelompok | Yang perlu dilakukan |
 | --- | --- |
-| **Sudah ada perbaikannya** | Pasang versi yang lebih baru, atau bangun ulang image-mu dengan image dasar terbaru. |
+| **Sudah ada perbaikannya** | Ikuti **Cara memperbaiki** di samping daftarnya. |
 | **Menunggu perbaikan** | Belum ada. Periksa lagi nanti. |
+
+**Cara memperbaiki** tergantung dari mana image-nya berasal:
+
+| Image | Yang perlu dilakukan |
+| --- | --- |
+| Versi yang lebih baru sudah ada | Pasang versi itu. |
+| Image resmi, misalnya `postgres` atau `redis`, yang sudah dibuat ulang pembuatnya | Pilih **Unduh ulang**. Versinya tetap sama dan service dimulai ulang. |
+| Image resmi yang belum dibuat ulang | Tunggu. Mengunduh ulang tidak mengubah apa pun. |
+| Image buatanmu | Perbarui image dasar dan paketnya, lalu pasang hasilnya. |
+| Dipasang di luar Zwarm | [Impor service-nya](/id/services/import) dulu. |
+
+Kalau registry-nya tidak bisa dicek, Zwarm memberi tahu, dan **Unduh ulang** tetap bisa dipilih. Database dengan tag tanpa
+nomor, misalnya `latest`, tidak punya **Unduh ulang** di sini, karena tag itu bisa pindah ke versi besar lain. Pasang versi
+bernomor dulu.
 
 Setelah diperbarui, pilih **Pindai ulang**.
