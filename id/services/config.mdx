@@ -12,12 +12,13 @@ Hanya Pemilik dan Admin yang bisa.
 
 <Steps>
   <Step title="Buka Pengaturan → Konfigurasi → Ekspor">
-    Semua service yang dikelola Zwarm sudah tercentang. Lepas centang yang tidak diperlukan.
+    Di **Service yang diekspor**, semua service yang dikelola Zwarm sudah tercentang, kecuali proxy. Lepas centang yang
+    tidak diperlukan. Pilihanmu langsung tersimpan, dan dipakai juga oleh [ekspor berkala](#ekspor-berkala).
   </Step>
-  <Step title="Buat kata sandi berkas">
+  <Step title="Buat kata sandi berkas di Unduh sekarang">
     Minimal 8 karakter. Zwarm yang baru akan memintanya, dan kata sandi ini tidak bisa dipulihkan.
   </Step>
-  <Step title="Pilih Ekspor">
+  <Step title="Pilih Unduh">
     Browser mengunduh berkas seperti `config-20261224.zwarm`. Kalau ada yang tidak bisa ikut, Zwarm menyebutkannya
     di **Tidak ikut**.
   </Step>
@@ -40,7 +41,7 @@ Siap kalau suatu hari server tiba-tiba harus diganti. Zwarm bisa mengekspor send
 
 <Steps>
   <Step title="Buka Pengaturan → Konfigurasi → Ekspor, lalu Nyalakan di Ekspor berkala">
-    Pilih tujuan cadangan, atau tambahkan satu. Pilih yang di luar swarm ini, supaya ekspornya tidak ikut hilang.
+    Di **Lokasi**, pilih tujuan cadangan atau tambahkan satu. Pilih yang di luar swarm ini, supaya ekspornya tidak ikut hilang.
   </Step>
   <Step title="Pilih kapan dan berapa lama disimpan">
     Tiap hari, tiap minggu, atau tiap beberapa jam. Berkas lama dihapus setelah yang baru tersimpan. Yang terbaru
@@ -51,8 +52,23 @@ Siap kalau suatu hari server tiba-tiba harus diganti. Zwarm bisa mengekspor send
   </Step>
 </Steps>
 
-Ekspor pertama langsung dibuat. Semua service yang dikelola Zwarm ikut, termasuk yang kamu tambahkan nanti.
-**Ekspor sekarang** membuat satu di luar jadwal, dan **Lihat berkas** menampilkan semuanya untuk diunduh.
+Ekspor pertama langsung dibuat. **Ekspor sekarang** membuat satu di luar jadwal, dan **Lihat berkas** menampilkan
+semuanya untuk diunduh.
+
+### Mengubah apa yang diekspor, ke mana, atau kapan
+
+Kotak **Ekspor berkala** punya satu baris untuk tiap pengaturan. Pilih barisnya untuk mengubahnya.
+
+| Baris | Yang kamu ubah |
+| --- | --- |
+| **Service** | Membawamu ke **Service yang diekspor**. Centang atau lepas di sana; langsung tersimpan dan dipakai mulai ekspor berikutnya. |
+| **Lokasi** | Pilih tujuan cadangan lain, atau pilih **Ubah** di sebelahnya untuk mengganti alamat, bucket, atau kuncinya. |
+| **Kapan** | Tiap hari, tiap minggu, atau tiap beberapa jam. |
+| **Simpan selama** | Berapa lama berkas lama disimpan. |
+| **Kata sandi berkas** | Dipakai mulai ekspor berikutnya. Berkas lama tetap memakai kata sandi lamanya. |
+
+Service yang kamu tambahkan nanti ikut dengan sendirinya. Proxy hanya ikut kalau dicentang, karena server baru biasanya
+sudah punya sendiri. **Matikan** ada di form yang sama dengan lokasi dan jadwal.
 
 Kalau gagal tiga kali atau terlambat, kamu mendapat [notifikasi](/id/notifications/channels) yang sama seperti
 cadangan database yang gagal.

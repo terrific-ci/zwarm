@@ -12,12 +12,13 @@ Only the Owner and Admins can do this.
 
 <Steps>
   <Step title="Open Settings → Configuration → Export">
-    Every service managed by Zwarm is ticked. Untick the ones you don't need.
+    Under **Services to export**, every service managed by Zwarm is ticked, except proxies. Untick the ones you don't
+    need. Your choice is saved right away, and the [scheduled export](#scheduled-export) uses it too.
   </Step>
-  <Step title="Choose a file password">
+  <Step title="Choose a file password under Download now">
     At least 8 characters. The new Zwarm asks for it, and it can't be recovered.
   </Step>
-  <Step title="Choose Export">
+  <Step title="Choose Download">
     The browser downloads a file such as `config-20261224.zwarm`. If something couldn't be included, Zwarm lists it
     under **Not included**.
   </Step>
@@ -40,7 +41,7 @@ Be ready for the day a server suddenly has to be replaced. Zwarm can export by i
 
 <Steps>
   <Step title="Open Settings → Configuration → Export, then Turn on under Scheduled export">
-    Pick a backup destination, or add one. Choose one outside this swarm, otherwise the exports are lost along with it.
+    Under **Location**, pick a backup destination or add one. Choose one outside this swarm, otherwise the exports are lost along with it.
   </Step>
   <Step title="Choose when and how long to keep them">
     Every day, every week, or every few hours. Older files are deleted after a new one is saved. The newest one always
@@ -51,8 +52,23 @@ Be ready for the day a server suddenly has to be replaced. Zwarm can export by i
   </Step>
 </Steps>
 
-The first export starts right away. Every service managed by Zwarm is included, also ones you add later. **Export now**
-makes one outside the schedule, and **View files** lists them all for download.
+The first export starts right away. **Export now** makes one outside the schedule, and **View files** lists them all for
+download.
+
+### Change what is exported, where, or when
+
+The **Scheduled export** box has a row for each setting. Choose a row to change it.
+
+| Row | What you change |
+| --- | --- |
+| **Services** | Takes you to **Services to export**. Tick or untick there; it is saved right away and used from the next export. |
+| **Location** | Pick another backup destination, or choose **Edit** next to it to change its address, bucket or keys. |
+| **When** | Every day, every week, or every few hours. |
+| **Keep for** | How long older files stay. |
+| **File password** | Used from the next export. Older files keep their old password. |
+
+Services you add later are included by themselves. A proxy is only included if you tick it, because the new server
+usually has its own. **Turn off** is in the same form as the location and schedule.
 
 If it fails three times or is overdue, you get the same
 [notification](/notifications/channels) as for a failed database backup.
