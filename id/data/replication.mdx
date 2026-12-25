@@ -16,13 +16,17 @@ Buka databasenya. **Replikasi** ada di tab **Ringkasan**.
 - **Di pengikut:** database mana yang diikuti, seberapa jauh tertinggal, dan kapan data terakhir masuk.
 - **Di RabbitMQ:** berapa servernya yang aktif, dan apakah antrean yang disimpan di beberapa server salinannya lengkap.
 
+Pengikut yang tersambung lewat DNZ atau proxy lain bertuliskan **Lewat** dan nama proxy-nya, bukan alamat. Database hanya
+melihat alamat proxy itu, jadi kenali pengikutnya dari namanya. Kalau pengikutnya tidak menyebut nama, tampilnya
+**Pengikut 1**, **Pengikut 2**, dan seterusnya.
+
 Daftar service juga menyebut jumlah pengikut sebuah database. Database tanpa replikasi tidak menampilkan apa pun.
 
 | Keadaan | Artinya |
 | --- | --- |
 | **Mengikuti** | Pengikutnya lancar. |
 | **Mengejar** | Tertinggal satu menit atau lebih, atau masih ada 64 MB atau lebih yang belum diterapkan. |
-| **Putus** | Tidak lagi menerima perubahan. Data baru tidak ikut tersalin sampai tersambung lagi. |
+| **Putus** | Tidak lagi menerima perubahan. Data baru tidak ikut tersalin sampai tersambung lagi. Kalau tidak pernah kembali, ia hilang dari daftar setelah sehari, kecuali PostgreSQL utamanya masih menyimpan perubahan untuknya di sebuah slot replikasi. |
 
 Replikasi yang sudah dikenal dibaca tiap menit, dan lebih sering selama halamannya terbuka. Replikasi yang baru kamu
 pasang muncul dalam 10 menit, atau langsung saat halamannya dibuka.

@@ -16,13 +16,17 @@ Open the database. **Replication** is on its **Overview** tab.
 - **On a follower:** which database it follows, how far behind it is, and when the last data came in.
 - **On RabbitMQ:** how many of its servers are running, and whether the queues kept on several servers have every copy.
 
+A follower that connects through DNZ or another proxy says **Through** and the proxy's name instead of an address. The
+database only sees the proxy's address, so look for the follower by its name. If it didn't give one, it shows as
+**Follower 1**, **Follower 2** and so on.
+
 The service list also says how many followers a database has. A database without replication shows nothing.
 
 | State | Meaning |
 | --- | --- |
 | **Following** | The follower keeps up. |
 | **Catching up** | It is a minute or more behind, or has 64 MB or more left to apply. |
-| **Disconnected** | It no longer receives changes. New data isn't copied until it reconnects. |
+| **Disconnected** | It no longer receives changes. New data isn't copied until it reconnects. If it never does, it leaves the list after a day, unless the main PostgreSQL still keeps changes for it in a replication slot. |
 
 Zwarm reads a known replication every minute, and more often while you have the page open. A replication you just set up
 shows within 10 minutes, or right away when you open the page.
