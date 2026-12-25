@@ -99,8 +99,18 @@ To prepare them for a new app:
   </Step>
 </Steps>
 
-If it says **That service's env can't be read**, Zwarm found the address but not the username or password. Check
-the endings above.
+### Variables in the way
+
+Zwarm never overwrites an address it doesn't recognize. When you pick the service, the form says what is in the way:
+
+| Message | Why | What to do |
+| --- | --- | --- |
+| **… already uses REDIS_URL for another address** | The usual variable points somewhere else, such as an older Redis. | Keep the **Variable name** Zwarm suggests, such as `VALKEY_REDIS_URL`, or type your own. Your app has to read that name. If the old address isn't used anymore, delete it on the app's **Variables** tab first. |
+| **…'s env has no username or password to go with REDIS_HOST** | Zwarm found the address, but not both the username and the password. | Add them on the app's **Variables** tab, with the endings above, or put the full address in another variable. |
+| **… isn't imported into Zwarm yet** | Zwarm can't change its variables. | [Import it](/services/import) first. |
+
+With another variable, the existing ones stay as they are. Zee3 needs its three fixed names, so there you change the
+app's variables first.
 
 ## Three ways in
 

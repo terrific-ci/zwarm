@@ -99,8 +99,18 @@ Untuk menyiapkannya di app baru:
   </Step>
 </Steps>
 
-Kalau muncul **Env service itu tidak bisa dibaca**, Zwarm menemukan alamatnya tetapi tidak menemukan username
-atau password-nya. Periksa akhiran di atas.
+### Variabel yang menghalangi
+
+Zwarm tidak pernah menimpa alamat yang tidak dikenalinya. Begitu service dipilih, formulirnya menyebut penghalangnya:
+
+| Pesan | Sebabnya | Yang perlu dilakukan |
+| --- | --- | --- |
+| **REDIS_URL di … sudah dipakai untuk alamat lain** | Variabel yang lazim menuju ke tempat lain, misalnya Redis yang lama. | Pakai **Nama variabel** yang disarankan, misalnya `VALKEY_REDIS_URL`, atau tulis sendiri. App-nya harus membaca nama itu. Kalau alamat lamanya tidak dipakai lagi, hapus dulu di tab **Variabel** app itu. |
+| **Username atau password untuk REDIS_HOST tidak ada di env …** | Alamatnya ada, tetapi username dan password-nya tidak lengkap. | Tambahkan di tab **Variabel** app itu dengan akhiran di atas, atau tulis alamat lengkapnya di variabel lain. |
+| **… belum diimpor ke Zwarm** | Zwarm tidak bisa mengganti variabelnya. | [Impor](/id/services/import) dulu. |
+
+Dengan variabel lain, yang sudah ada tidak berubah. Zee3 butuh tiga nama yang sudah tetap, jadi di sana variabel app-nya
+diubah dulu.
 
 ## Tiga jalan masuk
 

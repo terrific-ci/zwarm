@@ -24,18 +24,20 @@ Zwarm memindai celah di image yang dipakai service kamu, sehari sekali setelah p
 memakai Trivy di server sendiri, jadi image tidak dikirim ke mana pun.
 
 **Keamanan → Celah image** menampilkan semua image dengan jumlah celah seriusnya, berapa yang sudah ada perbaikannya, dan
-service yang memakainya.
+service yang memakainya. Tab **Keamanan** di sebuah service menampilkan hal yang sama untuk image-nya sendiri.
+
+Untuk memeriksa satu service sekarang, cari lalu pilih **Pindai** di barisnya. **Pindai semua** memeriksa semua image.
 
 Image yang belum dipindai tercantum di **Perlu diperbaiki** pada tab **Ringkasan**. **Pindai** memeriksanya sekarang: barisnya menyebut image
 yang sedang dipindai, misalnya **Memindai 4/11 prometheus**. Pemindaian pertama bisa beberapa menit selama pemindainya
 diambil. Setelah selesai, Zwarm menyebut berapa yang dipindai dan kenapa sisanya belum: gagal dipindai, atau servernya
 tidak tersambung.
 
-Buka satu image untuk melihat celahnya, dibagi dua:
+Buka satu image, atau tab **Keamanan** di sebuah service, untuk melihat celahnya, dibagi dua:
 
 | Kelompok | Yang perlu dilakukan |
 | --- | --- |
-| **Sudah ada perbaikannya** | Ikuti **Cara memperbaiki** di samping daftarnya. |
+| **Sudah ada perbaikannya** | Ikuti **Cara memperbaiki** di halaman yang sama. |
 | **Menunggu perbaikan** | Belum ada. Periksa lagi nanti. |
 
 **Cara memperbaiki** tergantung dari mana image-nya berasal:

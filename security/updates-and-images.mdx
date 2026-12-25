@@ -23,17 +23,19 @@ Zwarm scans the images your services use for known holes, once a day after the f
 your own server, so the image isn't sent anywhere.
 
 **Security → Image holes** lists every image with how many serious holes it has, how many already have a fix, and the
-services that use it.
+services that use it. The **Security** tab of a service shows the same for its own image.
+
+To check one service now, find it and choose **Scan** on its row. **Scan all** checks every image.
 
 Images not scanned yet are listed under **Needs fixing** on the **Overview** tab. **Scan** checks them now: the row shows which image it is on,
 such as **Scanning 4/11 prometheus**. The first scan can take a few minutes while the scanner is fetched. When it
 ends, Zwarm says how many were scanned, and why the rest weren't: the scan failed, or their server isn't connected.
 
-Open an image to see each hole, split in two:
+Open an image, or a service's **Security** tab, to see each hole, split in two:
 
 | Group | What to do |
 | --- | --- |
-| **Already fixed upstream** | Follow **How to fix it** next to the list. |
+| **Already fixed upstream** | Follow **How to fix it** on the same page. |
 | **Waiting for a fix** | Nothing yet. Check again later. |
 
 **How to fix it** depends on where the image comes from:
