@@ -21,6 +21,15 @@ alamat yang bisa disalin.
   </Step>
 </Steps>
 
+Service dari grup lain juga ada di daftar, dengan nama grupnya di dalam kurung. Saat disambungkan, Zwarm memasukkan service
+itu ke jaringan database. Jaringan lamanya tetap.
+
+<Note>
+Kalau nama service seperti `api` ada di kedua jaringan, Zwarm berhenti sebelum mengubah apa pun, karena app bisa salah
+alamat. Buat [jaringan](/id/access/networks) khusus, pilih untuk kedua service di **Pengaturan → Alamat dan port**, lalu sambungkan
+lagi. Database dimulai ulang saat jaringannya ditambahkan.
+</Note>
+
 Kalau akunnya belum punya izin di database yang dipilih, izinnya disamakan dengan di database-nya sendiri.
 
 Satu service boleh punya beberapa koneksi, masing-masing dengan nama variabel sendiri. **Ubah** mengganti

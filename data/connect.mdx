@@ -21,6 +21,15 @@ copy.
   </Step>
 </Steps>
 
+Services from other groups are in the list too, with their group in brackets. Zwarm adds the service to the
+database's network when it connects, and it keeps its own network.
+
+<Note>
+If a service name such as `api` exists in both networks, Zwarm stops before changing anything, because the app could reach
+the wrong one. Create a separate [network](/access/networks), pick it for both services in **Settings → Address and ports**,
+then connect again. The database restarts when you add the network.
+</Note>
+
 If the account has no permissions in the chosen database yet, it gets the same ones as in its own database.
 
 A service can have more than one connection, each under its own variable name. **Edit** changes the database,
