@@ -6,13 +6,44 @@ rss: true
 
 {/* Ditulis otomatis setiap Zwarm dirilis. Perubahan di sini akan tertimpa. */}
 
-Rilis terbaru adalah **v1.13.4**, terbit 25 Desember 2026. Kalau Zwarm sudah berjalan, perbarui lewat tombol di sidebar-nya. Image-nya:
+Rilis terbaru adalah **v1.13.5**, terbit 25 Desember 2026. Kalau Zwarm sudah berjalan, perbarui lewat tombol di sidebar-nya. Image-nya:
 
 ```bash
-docker pull terrificci/zwarm:1.13.4
+docker pull terrificci/zwarm:1.13.5
 ```
 
-<Update label="v1.13.4" description="25 Desember 2026" tags={["Terbaru"]}>
+<Update label="v1.13.5" description="25 Desember 2026" tags={["Terbaru"]}>
+
+
+### Added
+
+- **Security tab on every service**: the serious holes in the image that service runs, how to fix them, and **Scan again**. It is the same list as **Security → Image holes**, so only Owners and Admins see it.
+- **Scan one service**: **Security → Image holes** now has **Scan** on every row and a search box, so you don't have to scan every image to check one. **Scan all** still checks them all.
+- **Take out of Global**: choose a value under **Secrets & variables** and take it out of Global. Every service that used it keeps the same value as its own, and nothing restarts.
+
+### Changed
+
+- **Database account passwords stay out of Global**: the password of an account you create now belongs to that account and the services you connect to it. Choose **Add to Global** on the account to let other services pick it. When you update, account passwords that no service takes from Global leave it by themselves. The accounts keep working.
+
+### Baru
+
+- **Tab Keamanan di setiap service**: celah serius di image yang dipakai service itu, cara memperbaikinya, dan **Pindai ulang**. Daftarnya sama dengan **Keamanan → Celah image**, jadi hanya terlihat oleh Pemilik dan Admin.
+- **Pindai satu service**: **Keamanan → Celah image** sekarang punya tombol **Pindai** di setiap baris dan kotak pencarian, jadi tidak perlu memindai semua image untuk memeriksa satu. **Pindai semua** tetap memeriksa semuanya.
+- **Keluarkan dari Global**: pilih sebuah nilai di **Secret & variabel** lalu keluarkan dari Global. Setiap service yang memakainya menyimpan nilai yang sama sebagai miliknya sendiri, dan tidak ada yang dimulai ulang.
+
+### Berubah
+
+- **Password akun database tidak masuk Global**: password akun yang kamu buat sekarang hanya milik akun itu dan service yang kamu sambungkan. Pilih **Masukkan ke Global** di akunnya supaya service lain bisa memilihnya. Saat diperbarui, password akun yang tidak diambil service mana pun dari Global keluar dengan sendirinya. Akunnya tetap bisa dipakai.
+
+### Diperbaiki
+
+- **Menyambungkan service ke akun database**: membuat akun bisa berhenti dengan pesan **Env service itu tidak bisa dibaca**, padahal Zwarm sudah membacanya. Formulirnya sekarang menyebut penghalangnya begitu service dipilih: variabel seperti `REDIS_URL` yang sudah dipakai untuk alamat lain, atau alamat tanpa username atau password. Alamat baru bisa langsung diberi variabel sendiri di sana, dan yang lama tidak berubah.
+- **Salin alamat lengkap**: browser tidak lagi menawarkan semua password tersimpan saat Zwarm meminta password Zwarm-mu. Begitu juga saat menyambungkan asisten AI dan di pengaturan kode verifikasi.
+- **Celah image**: image yang pemindaian pertamanya gagal tidak lagi disebut bebas celah serius.
+
+</Update>
+
+<Update label="v1.13.4" description="25 Desember 2026">
 
 
 ### Added

@@ -6,13 +6,38 @@ rss: true
 
 {/* Written by the Zwarm release workflow on every release. Edits here are overwritten. */}
 
-The latest release is **v1.13.4**, released December 25, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
+The latest release is **v1.13.5**, released December 25, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
 
 ```bash
-docker pull terrificci/zwarm:1.13.4
+docker pull terrificci/zwarm:1.13.5
 ```
 
-<Update label="v1.13.4" description="December 25, 2026" tags={["Latest"]}>
+<Update label="v1.13.5" description="December 25, 2026" tags={["Latest"]}>
+
+
+### Added
+
+- **Security tab on every service**: the serious holes in the image that service runs, how to fix them, and **Scan again**. It is the same list as **Security → Image holes**, so only Owners and Admins see it.
+- **Scan one service**: **Security → Image holes** now has **Scan** on every row and a search box, so you don't have to scan every image to check one. **Scan all** still checks them all.
+- **Take out of Global**: choose a value under **Secrets & variables** and take it out of Global. Every service that used it keeps the same value as its own, and nothing restarts.
+
+### Changed
+
+- **Database account passwords stay out of Global**: the password of an account you create now belongs to that account and the services you connect to it. Choose **Add to Global** on the account to let other services pick it. When you update, account passwords that no service takes from Global leave it by themselves. The accounts keep working.
+
+### Fixed
+
+- **Connect a service to a database account**: creating an account could stop with **That service's env can't be read**, although Zwarm had read it. The form now says what is in the way as soon as you pick the service: a variable such as `REDIS_URL` that is already used for another address, or an address without a username or password. You can give the new address its own variable right there, and the old ones stay as they are.
+- **Copy full address**: the browser no longer offers every saved password when Zwarm asks for your Zwarm password. The same goes for connecting an AI assistant and for the sign-in code settings.
+- **Image holes**: an image whose first scan failed is no longer reported as having no serious holes.
+
+### Berubah
+
+- **Password akun database tidak masuk Global**: password akun yang kamu buat sekarang hanya milik akun itu dan service yang kamu sambungkan. Pilih **Masukkan ke Global** di akunnya supaya service lain bisa memilihnya. Saat diperbarui, password akun yang tidak diambil service mana pun dari Global keluar dengan sendirinya. Akunnya tetap bisa dipakai.
+
+</Update>
+
+<Update label="v1.13.4" description="December 25, 2026">
 
 
 ### Added
