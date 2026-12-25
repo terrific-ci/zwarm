@@ -8,6 +8,7 @@ Hubungkan asisten, lalu minta dengan kalimat biasa:
 - "Kenapa `shop_api` terus memulai ulang?"
 - "Server mana yang disknya paling cepat penuh, dan karena apa?"
 - "Cadangkan databasenya, lalu pasang PostgreSQL 17.7."
+- "Apa saja yang bermasalah di halaman Keamanan, dan mana yang bisa kamu perbaiki?"
 
 Zwarm adalah server MCP di `/mcp` pada alamatnya sendiri, misalnya `https://zwarm.example.com/mcp`.
 
@@ -39,17 +40,47 @@ terhubung dengan cara masuk akun (OAuth), misalnya konektor di situs Claude, bel
 
 Asisten tidak pernah mendapat lebih dari yang dibolehkan [role-mu](/id/team/users-and-roles). Asisten milik Pengelola
 service hanya melihat service pilihannya dan service [proyeknya](/id/team/projects), dan hanya asisten milik Admin atau
-Pemilik yang bisa menambah domain. Pelihat hanya bisa membuat kunci yang hanya melihat, kecuali ia Pengelola di sebuah
+Pemilik yang bisa menambah domain atau mengurus [Keamanan](#memperbaiki-masalah-keamanan). Pelihat hanya bisa membuat kunci yang hanya melihat, kecuali ia Pengelola di sebuah
 proyek. Tanyakan tentang satu proyek, misalnya "apa saja yang berjalan di proyek Toko?", dan ia tetap di dalamnya.
 [Batas proyek](/id/team/projects#batas) berlaku untuk yang dipasang atau diatur replikanya. Kalau role-mu berubah, kuncinya langsung ikut.
 
-Asisten tidak bisa menghapus apa pun, memulihkan cadangan, membuka terminal server, atau menyentuh pengguna, password,
-dan keamanan. Kerjakan itu sendiri di Zwarm.
+Asisten tidak bisa menghapus apa pun, memulihkan cadangan, membuka terminal server, atau menyentuh pengguna dan cara
+masuknya. Kerjakan itu sendiri di Zwarm.
 
 <Note>
   Log dan pengaturan yang dibaca asisten dikirim ke perusahaan yang menjalankannya. Zwarm menyembunyikan isi secret serta
   menyamarkan password dan token di log, tetapi data lain di log, misalnya nama pelanggan, diteruskan apa adanya.
 </Note>
+
+## Memperbaiki masalah keamanan
+
+Asisten milik Admin atau Pemilik membaca daftar yang sama dengan halaman [Keamanan](/id/security/overview), dengan nama
+lengkap service-nya dan langkah perbaikan tiap masalah. Untuk membaca, kunci yang hanya melihat sudah cukup. Contohnya:
+
+- "Periksa masalah keamanan saya dari yang paling gawat, dan jelaskan apa yang harus dilakukan."
+- "Paket apa saja yang bercelah di `toko_app`, dan versi berapa yang sudah diperbaiki? Perbarui Dockerfile di repo ini."
+- "Tarik ulang `toko_redis` kalau image-nya sudah dibuat ulang, lalu pindai lagi."
+
+| Masalah | Yang bisa dilakukan asisten dengan kunci lihat dan ubah |
+| --- | --- |
+| **Celah di image** | Memasang versi yang lebih baru, atau menarik ulang versi yang sama kalau sudah dibuat ulang. Untuk image buatanmu, asisten menyebut paket yang perlu diperbarui. Kodenya diubah olehmu atau olehnya, lalu dirilis. |
+| **Rahasia tertulis terang-terangan** | Menyebut service dan nama variable-nya, tidak pernah nilainya, lalu menjadikannya secret |
+| **Rahasia di log** | Menandai peringatannya sudah ditangani |
+| **Pembaruan server** | Memasangnya, dengan atau tanpa restart |
+| **Database terbuka ke internet** | Menutup port-nya. Asisten harus memberi tahu dulu siapa yang tersambung dari luar. |
+| **Perlindungan otomatis** | Menyalakan sakelarnya |
+| **Semuanya** | Memeriksa ulang, atau memindai ulang image |
+
+Asisten milik Pengelola service hanya bisa menarik ulang image dan menyembunyikan variable, di service yang dilihatnya.
+
+Yang ini tetap di Zwarm:
+
+| Hanya di Zwarm | Alasannya |
+| --- | --- |
+| Mengubah [firewall](/id/security/firewall) dan [SSH](/id/security/ssh), serta konfirmasinya | Bisa mengunci kamu dari server. Hanya kamu yang bisa mencoba apakah masih bisa masuk. |
+| [Akses ke Zwarm](/id/security/access) | Zwarm memeriksa apakah alamat yang sedang kamu pakai tetap ada di daftar. |
+| Mematikan perlindungan, dan membuka blokir IP | Asisten membaca log, dan orang asing bisa menulis di sana. Asisten bisa memperketat, bukan melonggarkan. |
+| Melihat nilai secret | Nilainya akan terkirim ke perusahaan yang menjalankan asistennya. |
 
 ## Yang menjaganya tetap aman
 

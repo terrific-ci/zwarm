@@ -8,6 +8,7 @@ Connect an assistant, then ask in your own words:
 - "Why does `shop_api` keep restarting?"
 - "Which server will run out of disk first, and what fills it?"
 - "Back up the database, then install PostgreSQL 17.7."
+- "What is wrong on my Security page, and which of it can you fix?"
 
 Zwarm is an MCP server at `/mcp` on its own address, for example `https://zwarm.example.com/mcp`.
 
@@ -39,18 +40,48 @@ can only connect by signing in (OAuth), such as connectors on the Claude website
 
 The assistant never gets more than [your role](/team/users-and-roles) allows. A Service manager's assistant only sees the
 chosen services and those of their [projects](/team/projects), and only an Admin's or Owner's assistant can add a
-domain. Viewers can only create view only keys, unless they are a Manager in a project. Ask it about one project,
+domain or work on [Security](#fix-security-problems). Viewers can only create view only keys, unless they are a Manager in a project. Ask it about one project,
 such as "what runs in project Shop?", and it stays within it. The [project limits](/team/projects#limits) apply to
 what it installs or scales. If
 your role changes, the key follows right away.
 
-It can't delete anything, restore a backup, open the server terminal, or touch users, passwords and security. Do those
-in Zwarm yourself.
+It can't delete anything, restore a backup, open the server terminal, or touch users and sign-in. Do those in Zwarm
+yourself.
 
 <Note>
   Logs and settings the assistant reads are sent to the company that runs it. Zwarm hides the values of secrets and masks
   passwords and tokens in logs, but other data in your logs, such as customer names, is passed on as it is.
 </Note>
+
+## Fix security problems
+
+An Admin's or Owner's assistant reads the same list as the [Security](/security/overview) page, with full service names,
+and the steps to fix each problem. Reading works with a view only key. Ask, for example:
+
+- "Go through my security problems, worst first, and tell me what to do about each."
+- "Which packages have holes in `shop_app`, and which version fixes them? Update the Dockerfile in this repo."
+- "Pull `shop_redis` again if its image was rebuilt, then scan it."
+
+| Problem | With a view and change key, the assistant can |
+| --- | --- |
+| **Holes in an image** | Install a newer version, or pull the same version again if it was rebuilt. For your own image it names the packages to update. You or it changes the code, then releases it. |
+| **Secrets in plain sight** | Name the service and the variable, never the value, and make the variable a secret |
+| **Secrets in logs** | Mark the warning as handled |
+| **Server updates** | Install them, with or without restarts |
+| **Database open to the internet** | Close the port. It first has to tell you who is connected from outside. |
+| **Automatic protection** | Turn a switch on |
+| **Anything** | Check again, or scan the images again |
+
+A Service manager's assistant can only pull an image again and hide a variable, on the services it sees.
+
+These stay in Zwarm:
+
+| Only in Zwarm | Why |
+| --- | --- |
+| [Firewall](/security/firewall) and [SSH](/security/ssh) changes, and their **Confirm** | They can lock you out of the server. Only you can test that you still get in. |
+| [Access to Zwarm](/security/access) | Zwarm checks that the address you are using stays on the list. |
+| Turning protection off, and unblocking an IP | An assistant reads logs, and a stranger can write in those. It can make things stricter, not looser. |
+| Viewing a secret value | It would be sent to the company that runs the assistant. |
 
 ## What keeps it safe
 
