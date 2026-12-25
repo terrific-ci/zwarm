@@ -6,13 +6,38 @@ rss: true
 
 {/* Written by the Zwarm release workflow on every release. Edits here are overwritten. */}
 
-The latest release is **v1.13.3**, released December 24, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
+The latest release is **v1.13.4**, released December 25, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
 
 ```bash
-docker pull terrificci/zwarm:1.13.3
+docker pull terrificci/zwarm:1.13.4
 ```
 
-<Update label="v1.13.3" description="December 24, 2026" tags={["Latest"]}>
+<Update label="v1.13.4" description="December 25, 2026" tags={["Latest"]}>
+
+
+### Added
+
+- **Security through AI assistants (MCP)**: ask your assistant what is wrong on the Security page and how to fix it. It sees the same list, with full service names, the packages to update and the version that fixes them, and never a secret's value.
+- An assistant that may make changes can also check again, pull a rebuilt image, hide a variable, install server updates, close database ports and turn on automatic protection. Firewall, SSH and Access to Zwarm stay in Zwarm, because they can lock you out.
+- **Activity** now also records when a secret in logs is marked as handled.
+
+### Fixed
+
+- **Migrations in MySQL and MariaDB**: `UPDATE` and `DELETE` now also give up after 5 seconds when rows are locked. They could wait about 50 seconds.
+- **Variables tab**: **Apply** now sits in a bar that stays in view, instead of at the end of the page. Changed rows say **Not applied yet**, and removed values stay crossed out until you apply.
+- **Replication status**: a follower that connects through DNZ or another proxy is no longer shown under the proxy's name. It keeps its own name, and its address says **Through dnz**.
+- **Passwords of new databases** belong to that database only. They used to be added to Global, where other services could pick them. The same goes for templates such as WordPress, Grafana and n8n. Services already installed don't change.
+- **Telegram groups**: sending `/start` in a group often did nothing, because Telegram doesn't pass it on to the bot. **Pick a group in Telegram** now does it for you, and the hint shows the command that works. If another app already uses the bot, Zwarm says so.
+- **Copy a database address**: **Copy** now gives the full address with the real password, after you enter your Zwarm password. It used to copy `********`. Each copy is recorded in **Activity**. If Zwarm doesn't know the password, it copies the address without one and says so.
+- **New services start on the newest version.** Installing Valkey gave 8.1.3, and a notice for 8.1.13 right after. The form now starts with the version that notice uses, once its image is in the registry. This covers every engine and template, Traefik, Nginx and DNZ Proxy. It never moves to another major version, and a version you pick stays.
+- **Holes in official images**: for images such as `postgres` and `redis` on their newest version, the Security page said to rebuild the image, which you can't do. It now offers **Re-pull** once the makers have rebuilt the image, and says to wait if they haven't. It gives the same advice as the AI assistant.
+- **MinIO is no longer supported** as object storage, because its image can't be downloaded anymore. A MinIO service already running isn't touched, but Zwarm no longer recognizes it as MinIO.
+- **Connect any service to a database**: the list only had services on the same network, so others were missing without a reason. Services from other groups are now there too, and Zwarm adds the one you pick to the database's network. If a service name exists in both networks, it stops and tells you.
+- **More settings** on the new service form opens in place, instead of taking you to another page. **Health check** is in the list too.
+
+</Update>
+
+<Update label="v1.13.3" description="December 24, 2026">
 
 
 ### New

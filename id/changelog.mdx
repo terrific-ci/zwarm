@@ -6,13 +6,44 @@ rss: true
 
 {/* Ditulis otomatis setiap Zwarm dirilis. Perubahan di sini akan tertimpa. */}
 
-Rilis terbaru adalah **v1.13.3**, terbit 24 Desember 2026. Kalau Zwarm sudah berjalan, perbarui lewat tombol di sidebar-nya. Image-nya:
+Rilis terbaru adalah **v1.13.4**, terbit 25 Desember 2026. Kalau Zwarm sudah berjalan, perbarui lewat tombol di sidebar-nya. Image-nya:
 
 ```bash
-docker pull terrificci/zwarm:1.13.3
+docker pull terrificci/zwarm:1.13.4
 ```
 
-<Update label="v1.13.3" description="24 Desember 2026" tags={["Terbaru"]}>
+<Update label="v1.13.4" description="25 Desember 2026" tags={["Terbaru"]}>
+
+
+### Added
+
+- **Security through AI assistants (MCP)**: ask your assistant what is wrong on the Security page and how to fix it. It sees the same list, with full service names, the packages to update and the version that fixes them, and never a secret's value.
+- An assistant that may make changes can also check again, pull a rebuilt image, hide a variable, install server updates, close database ports and turn on automatic protection. Firewall, SSH and Access to Zwarm stay in Zwarm, because they can lock you out.
+- **Activity** now also records when a secret in logs is marked as handled.
+
+### Baru
+
+- **Keamanan lewat asisten AI (MCP)**: tanyakan ke asisten Anda apa yang bermasalah di halaman Keamanan dan cara memperbaikinya. Daftarnya sama, dengan nama lengkap service, paket yang perlu diperbarui, dan versi yang sudah diperbaiki, tanpa pernah menyertakan nilai secret.
+- Asisten yang boleh mengubah juga bisa memeriksa ulang, menarik image yang dibuat ulang, menyembunyikan variable, memasang pembaruan server, menutup port database, dan menyalakan perlindungan otomatis. Firewall, SSH, dan Akses ke Zwarm tetap di Zwarm, karena bisa mengunci Anda dari server.
+- **Aktivitas** sekarang juga mencatat saat rahasia di log ditandai sudah ditangani.
+
+### Diperbaiki
+
+- **Migrasi di MySQL dan MariaDB**: `UPDATE` dan `DELETE` sekarang juga menyerah setelah 5 detik kalau barisnya terkunci. Sebelumnya bisa menunggu sekitar 50 detik.
+- **Tab Variabel**: **Terapkan** sekarang ada di bilah yang selalu terlihat, bukan di ujung halaman. Baris yang diubah bertuliskan **Belum diterapkan**, dan nilai yang dihapus tetap tampil dicoret sampai diterapkan.
+- **Status replikasi**: pengikut yang tersambung lewat DNZ atau proxy lain tidak lagi tampil dengan nama proxy-nya. Namanya sendiri yang dipakai, dan di alamatnya tertulis **Lewat dnz**.
+- **Password database baru** hanya milik database itu. Sebelumnya masuk ke Global, sehingga bisa dipilih service lain. Berlaku juga untuk template seperti WordPress, Grafana, dan n8n. Service yang sudah terpasang tidak berubah.
+- **Grup Telegram**: mengirim `/start` di grup sering tidak ada hasilnya, karena Telegram tidak meneruskannya ke bot. Sekarang ada tombol **Pilih grup di Telegram**, dan petunjuknya menampilkan perintah yang benar. Kalau bot sudah dipakai aplikasi lain, Zwarm memberi tahu.
+- **Salin alamat database**: **Salin** sekarang memberi alamat lengkap dengan password aslinya, setelah Anda mengisi password Zwarm. Sebelumnya yang tersalin `********`. Setiap penyalinan tercatat di **Aktivitas**. Kalau Zwarm tidak tahu passwordnya, alamatnya disalin tanpa password dan itu diberitahukan.
+- **Service baru langsung memakai versi terbaru.** Memasang Valkey dulu menghasilkan 8.1.3, lalu langsung ada pemberitahuan untuk 8.1.13. Sekarang form mulai dari versi yang dipakai pemberitahuan itu, asalkan image-nya sudah ada di registry. Berlaku untuk semua mesin dan template, Traefik, Nginx, dan DNZ Proxy. Versi mayornya tidak pernah berpindah, dan versi yang Anda pilih sendiri tidak diganti.
+- **Celah di image resmi**: untuk image seperti `postgres` dan `redis` yang sudah di versi terbaru, halaman Keamanan menyuruh membangun ulang image, padahal Anda tidak bisa melakukannya. Sekarang ada **Unduh ulang** kalau pembuatnya sudah membuat ulang image-nya, dan saran untuk menunggu kalau belum. Sarannya sama dengan asisten AI.
+- **MinIO tidak didukung lagi** sebagai object storage, karena image-nya tidak bisa diunduh lagi. Service MinIO yang sudah berjalan tidak diubah, tetapi tidak dikenali lagi sebagai MinIO.
+- **Sambungkan service mana pun ke database**: daftarnya dulu hanya berisi service di jaringan yang sama, dan yang lain hilang tanpa penjelasan. Sekarang service dari grup lain juga ada, dan yang Anda pilih dimasukkan Zwarm ke jaringan database. Kalau ada nama service yang sama di kedua jaringan, Zwarm berhenti dan memberi tahu.
+- **Pengaturan lain** di form service baru terbuka di tempat, tidak lagi berpindah halaman. **Health check** juga ada di daftarnya.
+
+</Update>
+
+<Update label="v1.13.3" description="24 Desember 2026">
 
 
 ### Baru
