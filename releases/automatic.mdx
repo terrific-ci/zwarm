@@ -7,7 +7,7 @@ Your pipeline builds and tests. When it succeeds, Zwarm installs the result. No 
 [Zwarm build it](/releases/build).
 
 <Steps>
-  <Step title="You push to the branch">
+  <Step title="You push to the branch, or push a release tag">
     Zwarm shows the pipeline's jobs and logs while it runs.
   </Step>
   <Step title="The pipeline succeeds">
@@ -20,29 +20,46 @@ Your pipeline builds and tests. When it succeeds, Zwarm installs the result. No 
 
 ## Set it up
 
-Choose a repo and a branch when you [install a service](/services/install). For a service that already runs:
+Choose a repo, and a branch or its release tags, when you [install a service](/services/install). For a service that already runs:
 
 <Steps>
   <Step title="Open its Releases tab">
     Press **Connect a repo** next to **Rules**. A service installed outside Zwarm must be
     [imported](/services/import) first.
   </Step>
-  <Step title="Pick the account, repo and branch">
-    No account yet? **Connect** takes you to **Repos & registries**. You can type a branch that doesn't exist yet.
+  <Step title="Pick the account and repo">
+    No account yet? **Connect** takes you to **Repos & registries**.
+  </Step>
+  <Step title="Choose what to release from">
+    **Branch** follows one branch. You can type one that doesn't exist yet. **Release tags** follows
+    [git tags](#release-from-tags).
   </Step>
   <Step title="Press Connect">
-    Replicas don't restart. Zwarm releases the next pipeline that succeeds on that branch.
+    Replicas don't restart. Zwarm releases the next pipeline that succeeds there.
   </Step>
 </Steps>
 
-**Change repo** switches to another repo or branch, or disconnects it. A pipeline from the old repo or branch that
-wasn't released yet is skipped. Wait until a running release has finished before you change it.
+**Change repo** switches to another repo or branch, to release tags, or disconnects it. A pipeline from the old choice
+that wasn't released yet is skipped. Wait until a running release has finished before you change it.
 
-<Note>
-  Zwarm follows the pipelines of one branch. On GitLab, a pipeline started by a git tag doesn't belong to a branch, so
-  it isn't released by itself. If only your tag pipeline builds the image, let its last job run a pipeline on a branch
-  like `production`, at the same commit, and follow that branch.
-</Note>
+## Release from tags
+
+With **Release tags**, a push to a branch releases nothing. Zwarm waits for the pipeline started by a git tag, and
+installs the image named after that tag.
+
+| Tag | What happens |
+| --- | --- |
+| `v1.8.0`, `1.8.0`, `1.8.0-build12` | Released |
+| `1.8.0-rc.1`, `-beta`, `-alpha`, `-dev`, and other pre-releases | Skipped |
+| `latest`, `api@1.8.0` | Skipped, it isn't a version |
+| A version older than the one running | Skipped. You can still release it with **Release now** on its page |
+
+The whole tag pipeline must succeed first, including jobs that run after the image is built.
+
+<Tip>
+  Does your tag pipeline end by moving a branch like `production`, only so Zwarm notices the release? Switch to
+  **Release tags** first, then remove that job and the branch.
+</Tip>
 
 ## Name your images so Zwarm can find them
 

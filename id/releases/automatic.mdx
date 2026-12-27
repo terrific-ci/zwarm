@@ -7,7 +7,7 @@ Pipeline kamu yang membangun dan menguji. Kalau berhasil, Zwarm memasang hasilny
 [Zwarm yang membangunnya](/id/releases/build).
 
 <Steps>
-  <Step title="Kamu push ke cabangnya">
+  <Step title="Kamu push ke cabangnya, atau push tag rilis">
     Zwarm menampilkan job dan log pipeline selama berjalan.
   </Step>
   <Step title="Pipeline berhasil">
@@ -20,29 +20,46 @@ Pipeline kamu yang membangun dan menguji. Kalau berhasil, Zwarm memasang hasilny
 
 ## Siapkan
 
-Pilih repo dan cabangnya saat [memasang service](/id/services/install). Untuk service yang sudah berjalan:
+Pilih repo, lalu cabang atau tag rilisnya, saat [memasang service](/id/services/install). Untuk service yang sudah berjalan:
 
 <Steps>
   <Step title="Buka tab Rilis service itu">
     Tekan **Hubungkan repo** di sebelah **Aturan**. Service yang dipasang di luar Zwarm harus
     [diimpor](/id/services/import) dulu.
   </Step>
-  <Step title="Pilih akun, repo, dan cabangnya">
-    Belum ada akun? **Sambungkan** membuka **Repo & registry**. Cabang yang belum ada boleh diketik.
+  <Step title="Pilih akun dan repo">
+    Belum ada akun? **Sambungkan** membuka **Repo & registry**.
+  </Step>
+  <Step title="Pilih asal rilisnya">
+    **Cabang** mengikuti satu cabang. Cabang yang belum ada boleh diketik. **Tag rilis** mengikuti
+    [git tag](#rilis-dari-tag).
   </Step>
   <Step title="Tekan Hubungkan">
-    Replika tidak dimulai ulang. Zwarm merilis pipeline berikutnya yang berhasil di cabang itu.
+    Replika tidak dimulai ulang. Zwarm merilis pipeline berikutnya yang berhasil di sana.
   </Step>
 </Steps>
 
-**Ganti repo** memindahkan ke repo atau cabang lain, atau melepasnya. Pipeline dari repo atau cabang lama yang belum
-dirilis akan dilewati. Kalau ada rilis yang sedang berjalan, tunggu sampai selesai.
+**Ganti repo** memindahkan ke repo atau cabang lain, ke tag rilis, atau melepasnya. Pipeline dari pilihan lama yang
+belum dirilis akan dilewati. Kalau ada rilis yang sedang berjalan, tunggu sampai selesai.
 
-<Note>
-  Zwarm mengikuti pipeline satu cabang. Di GitLab, pipeline dari git tag bukan milik cabang mana pun, jadi tidak
-  dirilis sendiri. Kalau image hanya dibangun di pipeline tag, buat job terakhirnya menjalankan pipeline di cabang
-  seperti `production`, pada commit yang sama, lalu ikuti cabang itu.
-</Note>
+## Rilis dari tag
+
+Dengan **Tag rilis**, push ke cabang tidak merilis apa pun. Zwarm menunggu pipeline yang dijalankan git tag, lalu
+memasang image yang bernama sama dengan tag itu.
+
+| Tag | Yang terjadi |
+| --- | --- |
+| `v1.8.0`, `1.8.0`, `1.8.0-build12` | Dirilis |
+| `1.8.0-rc.1`, `-beta`, `-alpha`, `-dev`, dan versi percobaan lain | Dilewati |
+| `latest`, `api@1.8.0` | Dilewati, karena bukan versi |
+| Versi yang lebih lama daripada yang berjalan | Dilewati. Tetap bisa dirilis lewat **Rilis sekarang** di halamannya |
+
+Seluruh pipeline tag harus berhasil dulu, termasuk job yang berjalan setelah image-nya jadi.
+
+<Tip>
+  Pipeline tag kamu diakhiri dengan memindahkan cabang seperti `production`, hanya supaya Zwarm tahu ada rilis? Ganti
+  dulu ke **Tag rilis**, baru hapus job dan cabangnya.
+</Tip>
 
 ## Beri nama image supaya bisa ditemukan
 
