@@ -6,13 +6,32 @@ rss: true
 
 {/* Written by the Zwarm release workflow on every release. Edits here are overwritten. */}
 
-The latest release is **v1.13.7**, released December 25, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
+The latest release is **v1.13.8**, released December 27, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
 
 ```bash
-docker pull terrificci/zwarm:1.13.7
+docker pull terrificci/zwarm:1.13.8
 ```
 
-<Update label="v1.13.7" description="December 25, 2026" tags={["Latest"]}>
+<Update label="v1.13.8" description="December 27, 2026" tags={["Latest"]}>
+
+
+### New
+
+- **Release from git tags**: a service can follow a repo's release tags instead of a branch. Zwarm installs the version once the tag's whole pipeline succeeds, and skips pre-releases and versions older than the one running. A `production` branch just for releases is no longer needed.
+- **Tidier Network page**: networks and services are listed on the left, and the one you choose opens on the right, with addresses in a table. A failing connection is at the top of the list. **Outside services** is a tab again.
+- **Calmer check marks**: marks for what's fine or chosen are now a small check inside a soft circle.
+
+### Fixed
+
+- **“Too many redirects” on a service that publishes several ports**: its domain now goes to **Service port**, not to the first published port. This mostly hit the DNZ page. Domains are corrected after the update.
+- **Changing Service port no longer changes ports 80 and 443** of a service that publishes several ports, such as DNZ.
+- **Network: services with the same name can be told apart**: each shows its group, and its address is written in full, because the short name can reach either one.
+- **Network: databases no longer say "Takes no connections"** when only their port wasn't recorded. PostgreSQL, Redis, RabbitMQ and others show their usual port.
+- **Incidents: the link to an outside service** opens that page again.
+
+</Update>
+
+<Update label="v1.13.7" description="December 25, 2026">
 
 
 ### Fixed

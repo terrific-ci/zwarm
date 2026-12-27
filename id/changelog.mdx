@@ -6,13 +6,32 @@ rss: true
 
 {/* Ditulis otomatis setiap Zwarm dirilis. Perubahan di sini akan tertimpa. */}
 
-Rilis terbaru adalah **v1.13.7**, terbit 25 Desember 2026. Kalau Zwarm sudah berjalan, perbarui lewat tombol di sidebar-nya. Image-nya:
+Rilis terbaru adalah **v1.13.8**, terbit 27 Desember 2026. Kalau Zwarm sudah berjalan, perbarui lewat tombol di sidebar-nya. Image-nya:
 
 ```bash
-docker pull terrificci/zwarm:1.13.7
+docker pull terrificci/zwarm:1.13.8
 ```
 
-<Update label="v1.13.7" description="25 Desember 2026" tags={["Terbaru"]}>
+<Update label="v1.13.8" description="27 Desember 2026" tags={["Terbaru"]}>
+
+
+### Baru
+
+- **Rilis dari git tag**: service bisa mengikuti tag rilis sebuah repo, bukan cabang. Zwarm memasang versinya setelah seluruh pipeline tag itu berhasil, dan melewati versi percobaan serta versi yang lebih lama daripada yang berjalan. Cabang `production` khusus untuk rilis tidak diperlukan lagi.
+- **Halaman Jaringan lebih rapi**: daftar jaringan dan service di kiri, dan yang dipilih terbuka di kanan dengan alamat dalam tabel. Sambungan yang gagal tampil paling atas di daftar. **Layanan luar** kembali menjadi tab.
+- **Centang yang lebih tenang**: tanda untuk yang beres atau terpilih sekarang centang kecil di dalam lingkaran lembut.
+
+### Diperbaiki
+
+- **"Too many redirects" di service yang membuka beberapa port**: domainnya sekarang menuju **Port di service**, bukan port terbuka yang pertama. Ini terutama terjadi di halaman DNZ. Domainnya dibetulkan setelah update.
+- **Mengganti Port di service tidak lagi mengubah port 80 dan 443** milik service yang membuka beberapa port, seperti DNZ.
+- **Jaringan: service bernama sama bisa dibedakan**: grupnya ditampilkan, dan alamatnya ditulis lengkap karena nama pendeknya bisa sampai ke salah satu dari keduanya.
+- **Jaringan: database tidak lagi ditulis "Tidak menerima sambungan"** padahal hanya port-nya yang belum tercatat. PostgreSQL, Redis, RabbitMQ, dan lainnya menampilkan port bawaannya.
+- **Insiden: tautan ke layanan luar** kembali membuka halamannya.
+
+</Update>
+
+<Update label="v1.13.7" description="25 Desember 2026">
 
 
 ### Diperbaiki
