@@ -105,6 +105,13 @@ shows the reason. Your data and account stay as they are.
     The service went over its memory limit and was stopped. Choose **Add memory** on its page. You can also raise **Memory limit** yourself under **Settings → Resources**. See
     [Size suggestions](/services/resize).
   </Accordion>
+  <Accordion title="A domain says “too many redirects”">
+    The domain probably goes to a port that only sends visitors on to HTTPS, such as port 80 of DNZ itself. Open the
+    service, then **Settings → Access**, and check **Service port**. For the DNZ page it's `8080`.
+
+    Zwarm 1.13.7 and older sent the domain to the first published port instead of **Service port**. Update Zwarm, and
+    the domain is corrected on its own.
+  </Accordion>
   <Accordion title="One service can't reach another">
     Open **Network**, choose the service, and use **Check a connection**. It tries the address from every server the
     service runs on and tells you why it failed.

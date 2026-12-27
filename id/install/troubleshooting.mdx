@@ -109,6 +109,14 @@ Penyebabnya ditampilkan. Data dan akun kamu tetap.
     halamannya. Kamu juga bisa menaikkan sendiri **Batas memori** di **Pengaturan → Sumber daya**.
     Lihat [Saran ukuran](/id/services/resize).
   </Accordion>
+  <Accordion title="Domain dibuka malah “too many redirects”">
+    Domainnya mungkin menuju port yang tugasnya hanya mengalihkan pengunjung ke HTTPS, misalnya port 80 milik DNZ
+    sendiri. Buka service-nya, lalu **Pengaturan → Akses**, dan periksa **Port di service**. Untuk halaman DNZ, isinya
+    `8080`.
+
+    Zwarm 1.13.7 dan sebelumnya mengarahkan domain ke port terbuka yang pertama, bukan ke **Port di service**. Update
+    Zwarm, dan domainnya dibetulkan sendiri.
+  </Accordion>
   <Accordion title="Satu service tidak bisa menghubungi service lain">
     Buka **Jaringan**, pilih service-nya, lalu pakai **Cek sambungan**. Zwarm mencoba alamatnya dari semua server tempat
     service itu berjalan, lalu memberi tahu penyebab gagalnya.
