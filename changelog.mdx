@@ -6,13 +6,22 @@ rss: true
 
 {/* Written by the Zwarm release workflow on every release. Edits here are overwritten. */}
 
-The latest release is **v1.13.6**, released December 25, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
+The latest release is **v1.13.7**, released December 25, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
 
 ```bash
-docker pull terrificci/zwarm:1.13.6
+docker pull terrificci/zwarm:1.13.7
 ```
 
-<Update label="v1.13.6" description="December 25, 2026" tags={["Latest"]}>
+<Update label="v1.13.7" description="December 25, 2026" tags={["Latest"]}>
+
+
+### Fixed
+
+- **PostgreSQL replication no longer lists idle connections as followers**: a connection that had signed in for replication but hadn't started copying showed as **Catching up**, **Unknown** behind, and could raise a warning. Only connections that are copying are listed now. A follower that drops still shows as **Disconnected**.
+
+</Update>
+
+<Update label="v1.13.6" description="December 25, 2026">
 
 
 ### Changed
