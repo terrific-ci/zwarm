@@ -3,11 +3,17 @@ title: "Networks"
 description: "See which services can reach each other, test a connection, and encrypt traffic between servers."
 ---
 
-Services can only reach each other when they share a network. **Network** draws this as a map. Click a
-service to see what it can and can't reach.
+Services can only reach each other when they share a network. **Network** lists your networks and services on
+the left. Choose one to see its details:
+
+- **A network** shows the services on it, the address each one answers on, and whether it's open to the internet.
+- **A service** shows which services it can and can't reach, and through which network.
+
+When two services on a network have the same name, their addresses are written in full, such as `shop_app:80`
+instead of `app:80`. The short name would reach either of them.
 
 <Frame>
-  <img src="/images/networks.png" alt="The Network page: a map of which service can reach which, with the selected service highlighted" />
+  <img src="/images/networks.png" alt="The Network page: networks and services on the left, and what the selected service can reach on the right" />
 </Frame>
 
 ## Change who can reach whom
@@ -19,9 +25,9 @@ otherwise visitors can't reach them.
 
 ## Test a connection
 
-Failing connections are listed at the top, with the likely reason. To test another one, choose
-**Check another connection**, then a service and an address such as `db:5432`. Zwarm tries it from every
-server that runs the service.
+Services with a failing connection are at the top of the list, in red. Open one to see the likely reason. To
+test another connection, choose a service and enter an address such as `db:5432` under **Check a connection**.
+Zwarm tries it from every server that runs the service.
 
 | Result | Usually means |
 | --- | --- |
@@ -33,7 +39,8 @@ To keep an eye on an address on the internet, such as a payment API, see [Outsid
 
 ## Encrypt traffic between servers
 
-Turn this on if your servers talk over a network you don't trust.
+Turn this on if your servers talk over a network you don't trust. Choose the network, then **Turn on** next to
+**Encryption**. With a single server you don't need it yet.
 
 Docker can only encrypt a network when it is created. So Zwarm makes a new network, moves the services one
 by one, then deletes the old one. Addresses and domains stay the same. Services with a single replica stop
@@ -46,5 +53,5 @@ briefly.
 
 ## Create or delete a network
 
-**Create network** asks for a name and whether to encrypt it. A network can be deleted once no service
-uses it.
+**Create network** asks for a name and whether to encrypt it. Once no service uses a network, choose it and
+then **Delete network**.

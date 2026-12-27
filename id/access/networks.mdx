@@ -3,11 +3,17 @@ title: "Jaringan"
 description: "Lihat service mana yang bisa saling menghubungi, cek sambungan, dan enkripsi lalu lintas antar server."
 ---
 
-Service hanya bisa saling menghubungi kalau berada di jaringan yang sama. **Jaringan** menggambarkannya sebagai
-peta. Klik satu service untuk melihat apa yang bisa dan tidak bisa dihubunginya.
+Service hanya bisa saling menghubungi kalau berada di jaringan yang sama. Halaman **Jaringan** menampilkan daftar
+jaringan dan service di kiri. Pilih salah satu untuk melihat rinciannya:
+
+- **Jaringan** menampilkan service di dalamnya, alamat masing-masing, dan apakah terbuka dari internet.
+- **Service** menampilkan service mana yang bisa dan tidak bisa dihubunginya, dan lewat jaringan mana.
+
+Kalau dua service di satu jaringan bernama sama, alamatnya ditulis lengkap, misalnya `toko_app:80`, bukan
+`app:80`. Nama pendeknya bisa sampai ke salah satu dari keduanya.
 
 <Frame>
-  <img src="/images/networks.png" alt="Halaman Jaringan: peta siapa bisa menghubungi siapa, dengan service yang dipilih disorot" />
+  <img src="/images/networks.png" alt="Halaman Jaringan: daftar jaringan dan service di kiri, dan yang bisa dihubungi service terpilih di kanan" />
 </Frame>
 
 ## Ubah siapa bisa menghubungi siapa
@@ -19,9 +25,9 @@ proxy, karena tanpa itu pengunjung tidak bisa mencapainya.
 
 ## Cek sambungan
 
-Sambungan yang gagal tampil paling atas beserta kemungkinan penyebabnya. Untuk mengecek yang lain, pilih **Cek
-sambungan lain**, lalu pilih service dan isi alamat seperti `db:5432`. Zwarm mencobanya dari semua server tempat
-service itu berjalan.
+Service yang sambungannya gagal tampil paling atas di daftar, berwarna merah. Buka untuk melihat kemungkinan
+penyebabnya. Untuk mengecek sambungan lain, pilih service, lalu isi alamat seperti `db:5432` di **Cek sambungan**.
+Zwarm mencobanya dari semua server tempat service itu berjalan.
 
 | Hasil | Biasanya berarti |
 | --- | --- |
@@ -33,7 +39,8 @@ Untuk terus memantau alamat di internet, misalnya API pembayaran, lihat [Layanan
 
 ## Enkripsi lalu lintas antar server
 
-Nyalakan kalau server kamu saling berbicara lewat jaringan yang tidak kamu percaya.
+Nyalakan kalau server kamu saling berbicara lewat jaringan yang tidak kamu percaya. Pilih jaringannya, lalu
+**Nyalakan** di baris **Enkripsi**. Kalau servernya baru satu, ini belum perlu.
 
 Docker hanya bisa mengenkripsi jaringan saat jaringan itu dibuat. Karena itu Zwarm membuat jaringan baru,
 memindahkan service satu per satu, lalu menghapus yang lama. Alamat dan domain tetap sama. Service yang hanya
@@ -46,5 +53,5 @@ punya satu replika berhenti sebentar.
 
 ## Buat atau hapus jaringan
 
-**Buat jaringan** hanya meminta nama dan pilihan enkripsi. Jaringan bisa dihapus setelah tidak dipakai service
-mana pun.
+**Buat jaringan** hanya meminta nama dan pilihan enkripsi. Setelah tidak dipakai service mana pun,
+pilih jaringannya lalu **Hapus jaringan**.
