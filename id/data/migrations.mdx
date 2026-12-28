@@ -4,7 +4,7 @@ description: "Tempel migrasi, bandingkan dengan isi database sekarang, lihat yan
 ---
 
 Buka service PostgreSQL, MySQL, atau MariaDB, lalu tab **Migrasi**. Pilih databasenya, tempel SQL atau unggah berkas
-`.sql`, dan pilih **Periksa**.
+`.sql`, dan pilih **Periksa**. Database yang dipilih di sini juga yang dibuka tab **Data**, dan sebaliknya.
 
 Zwarm membandingkan SQL-mu dengan isi database itu sekarang, lalu menunjukkan yang akan terhapus, yang akan berubah,
 dan yang akan bertambah. Memeriksa tidak mengubah apa pun: SQL-nya tidak dijalankan, juga tidak dijalankan lalu
@@ -14,7 +14,7 @@ dibatalkan.
 
 Baris paling atas menyebut apa yang terjadi pada databasemu kalau migrasinya dijalankan sekarang. Kalau ada database,
 skema, tabel, atau kolom yang akan terhapus, peringatan merah tampil lebih dulu. Namanya disebut satu per satu, dengan
-jumlah baris yang ikut hilang kalau diketahui.
+jumlah baris yang ikut hilang kalau diketahui. Baris di bawahnya menyebut database yang dibandingkan dengan SQL-mu.
 
 Di bawahnya perbandingan lengkapnya:
 
@@ -32,6 +32,22 @@ dibandingkan.
 <Warning>
   Perintah di bawah **Tidak bisa dibandingkan** tidak pernah dianggap aman. Baca sendiri sebelum menjalankannya.
 </Warning>
+
+### Kalau tabelnya tidak ada
+
+Setiap tabel yang tidak ada disebut satu kali, dengan semua baris SQL yang memakainya. Kalau Zwarm tahu di mana
+tabelnya, letaknya disebut:
+
+| Yang disebut | Yang perlu dilakukan |
+| --- | --- |
+| Ada di database lain | Pilih **Periksa di** diikuti nama database itu. SQL yang sama diperiksa ulang di sana |
+| Ada di skema lain (PostgreSQL) | Tulis nama yang ditampilkan, misalnya `emr.pasien`, atau tambahkan baris `SET search_path` yang ditampilkan di paling atas |
+| SQL ini mengosongkan `search_path` (PostgreSQL) | Biasa di berkas buatan `pg_dump`. Tulis skemanya, misalnya `public.pasien` |
+| Huruf besar kecilnya berbeda | Tulis persis seperti yang ditampilkan, termasuk tanda kutipnya |
+| SQL ini menghapus atau mengganti namanya | Perintah sebelumnya di SQL-mu sendiri yang melakukannya. Pindahkan perintahnya atau pakai nama barunya |
+
+Zwarm mencari di database lain di service yang sama hanya kalau ada tabel yang tidak ketemu. Yang dibaca hanya nama
+tabelnya, paling banyak di 20 database, dan yang tidak bisa dibuka dilewati.
 
 ### Kalau yang mau dibuat sudah ada
 

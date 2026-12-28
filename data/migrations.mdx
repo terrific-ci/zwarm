@@ -4,7 +4,8 @@ description: "Paste a migration, compare it with your database as it is now, see
 ---
 
 Open a PostgreSQL, MySQL or MariaDB service, then the **Migrations** tab. Pick the database, paste your SQL or
-upload a `.sql` file, and choose **Check**.
+upload a `.sql` file, and choose **Check**. The database you pick here is also the one the **Data** tab opens, and the
+other way round.
 
 Zwarm compares your SQL with that database as it is now and shows what will be removed, what will change and what
 will be added. Checking changes nothing: your SQL isn't run, not even to undo it afterwards.
@@ -12,7 +13,8 @@ will be added. Checking changes nothing: your SQL isn't run, not even to undo it
 ## What the check shows
 
 The top line says what happens to your database if you run it now. If a database, schema, table or column will be
-deleted, a red warning comes first. It names each one, with how many rows go with it when that's known.
+deleted, a red warning comes first. It names each one, with how many rows go with it when that's known. The line under
+it names the database your SQL was compared with.
 
 Below it is the full comparison:
 
@@ -30,6 +32,21 @@ inside a view or function.
 <Warning>
   A statement under **Can't be compared** is never treated as safe. Read it yourself before you run it.
 </Warning>
+
+### When a table doesn't exist
+
+Each missing table is named once, with every SQL line that uses it. When Zwarm knows where the table is, it says so:
+
+| What it says | What to do |
+| --- | --- |
+| It's in another database | Choose **Check on** followed by that database. The same SQL is checked again there |
+| It's in another schema (PostgreSQL) | Write the name it shows, such as `emr.patients`, or add the `SET search_path` line it shows at the top |
+| This SQL clears the `search_path` (PostgreSQL) | Usual in a file made by `pg_dump`. Write the schema, such as `public.patients` |
+| The upper and lower case differ | Write the name exactly as shown, quotes included |
+| This SQL drops or renames it | An earlier line in your own SQL did it. Move the statements or use the new name |
+
+Zwarm only looks in other databases of the same service when a table is missing. It reads table names, nothing else, in
+at most 20 databases, and leaves out the ones it can't open.
 
 ### When something already exists
 
