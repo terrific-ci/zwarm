@@ -6,13 +6,39 @@ rss: true
 
 {/* Written by the Zwarm release workflow on every release. Edits here are overwritten. */}
 
-The latest release is **v1.13.9**, released December 28, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
+The latest release is **v1.13.10**, released December 28, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
 
 ```bash
-docker pull terrificci/zwarm:1.13.9
+docker pull terrificci/zwarm:1.13.10
 ```
 
-<Update label="v1.13.9" description="December 28, 2026" tags={["Latest"]}>
+<Update label="v1.13.10" description="December 28, 2026" tags={["Latest"]}>
+
+
+### New
+
+- **Automatic rules**: tell Zwarm what to do when a service is down, runs high on RAM or CPU, or gets worse after a release: notify you, restart it, add replicas or go back. New rules only record at first. **Services → Automatic rules**.
+- Rules have limits: they wait while a service is being changed, when many are affected at once, and after 3 runs that didn't help. **Pause all** stops every rule at once.
+- **Readiness**: each service says what is missing, such as backups or a memory limit, what could happen, and where to fix it. **Services → Readiness** lists them all, most urgent first.
+- **On-call sheet**: one page per service with who to call, what is affected, the last changes, and what to do when it breaks. Share it as a link or print it.
+- **Restart, turn off or turn on several services at once**: tick them on **Services**, or choose **Select** on a phone. They are done one at a time, and you can retry the failed ones.
+- **Do the same for a whole group** with **…** next to its name. Databases start before the apps that use them, and stop after them.
+- **Copy a group**: make `shop-staging` from `shop` with its own passwords, private network and empty volumes. You decide about every variable that still points to the original, which is never touched.
+- **Find what needs fixing**: **Filter** now has **Patch available**, **No backups**, **No memory limit** and **No owner**. Combine them, and save a filter to use it again.
+- **What's in a release**: for services connected to GitHub or GitLab, see the commits before you release or go back. For past releases, choose **Commits** in the **Releases** tab.
+- **The sidebar shows how things are**: counts for each menu, a colored mark when something is wrong, updates that are running now, and up to 5 pinned services (**… → Pin to sidebar**). On a phone, look under **More**.
+
+### Fixed
+
+- **Checking a migration no longer says a table is missing when it's there**, for example after `RESET search_path` or with hundreds of schemas. If it's in another schema or database, Zwarm tells you where.
+- The **Data** and **Migrations** tabs now open the same database, and the check names the database it compared.
+- In a narrow window, service names, release titles, disk contents and the name of the page you are on stay readable.
+- The **Services** table names the group when two services have the same name, and **Activity** no longer cuts off long actions.
+- On a phone, **Services from a repo** no longer has overlapping column names, and buttons next to a heading move below it together.
+
+</Update>
+
+<Update label="v1.13.9" description="December 28, 2026">
 
 
 ### New

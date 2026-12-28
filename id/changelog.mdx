@@ -6,13 +6,39 @@ rss: true
 
 {/* Ditulis otomatis setiap Zwarm dirilis. Perubahan di sini akan tertimpa. */}
 
-Rilis terbaru adalah **v1.13.9**, terbit 28 Desember 2026. Kalau Zwarm sudah berjalan, perbarui lewat tombol di sidebar-nya. Image-nya:
+Rilis terbaru adalah **v1.13.10**, terbit 28 Desember 2026. Kalau Zwarm sudah berjalan, perbarui lewat tombol di sidebar-nya. Image-nya:
 
 ```bash
-docker pull terrificci/zwarm:1.13.9
+docker pull terrificci/zwarm:1.13.10
 ```
 
-<Update label="v1.13.9" description="28 Desember 2026" tags={["Terbaru"]}>
+<Update label="v1.13.10" description="28 Desember 2026" tags={["Terbaru"]}>
+
+
+### Baru
+
+- **Aturan otomatis**: tentukan apa yang dilakukan Zwarm saat service mati, RAM atau CPU-nya tinggi, atau memburuk setelah rilis: kabari, mulai ulang, tambah replika, atau kembali versi. Aturan baru hanya mencatat dulu. **Service → Aturan otomatis**.
+- Aturan punya batas: menunggu selama service sedang diubah, saat banyak service terganggu sekaligus, dan setelah 3 kali tidak menolong. **Jeda semua** menghentikan semuanya seketika.
+- **Kesiapan**: tiap service menyebut apa yang kurang, misalnya cadangan atau batas memori, apa akibatnya, dan di mana memperbaikinya. **Service → Kesiapan** menampilkan semuanya, dari yang paling penting.
+- **Lembar jaga**: satu halaman per service berisi siapa yang dihubungi, apa yang ikut terganggu, perubahan terakhir, dan apa yang dilakukan kalau bermasalah. Bisa dibagikan sebagai tautan atau dicetak.
+- **Mulai ulang, matikan, atau nyalakan beberapa service sekaligus**: centang di halaman **Service**, atau pilih **Pilih** di ponsel. Dikerjakan satu per satu, dan yang gagal bisa diulang.
+- **Lakukan juga untuk satu grup** lewat **…** di sebelah namanya. Database menyala sebelum app yang memakainya, dan berhenti setelahnya.
+- **Salin satu grup**: buat `toko-staging` dari `toko` dengan password, jaringan, dan volume kosongnya sendiri. Kamu yang memutuskan tiap variabel yang masih menunjuk ke asalnya. Grup asalnya tidak pernah disentuh.
+- **Cari yang perlu dibereskan**: **Saring** sekarang punya **Ada patch**, **Tanpa cadangan**, **Tanpa batas memori**, dan **Tanpa penanggung jawab**. Bisa digabung dan disimpan.
+- **Isi sebuah rilis**: untuk service yang terhubung ke GitHub atau GitLab, lihat commit-nya sebelum merilis atau kembali. Untuk rilis yang sudah lewat, pilih **Commit** di tab **Rilis**.
+- **Sidebar menunjukkan keadaannya**: jumlah di tiap menu, penanda berwarna kalau ada masalah, update yang sedang berjalan, dan sampai 5 service yang disematkan (**… → Sematkan di sidebar**). Di ponsel, lihat di **Lainnya**.
+
+### Diperbaiki
+
+- **Memeriksa migrasi tidak lagi menyebut tabel tidak ada padahal ada**, misalnya setelah `RESET search_path` atau dengan ratusan skema. Kalau letaknya di skema atau database lain, Zwarm menyebutkannya.
+- Tab **Data** dan **Migrasi** sekarang membuka database yang sama, dan hasil pemeriksaan menyebut database yang dibandingkan.
+- Di jendela yang sempit, nama service, judul rilis, isi disk, dan nama halaman yang sedang dibuka tetap terbaca.
+- Tabel **Service** menyebut grupnya kalau ada dua service dengan nama yang sama, dan **Aktivitas** tidak lagi memotong tindakan yang panjang.
+- Di ponsel, nama kolom di **Service dari repo** tidak lagi bertumpuk, dan tombol di samping judul turun bersama ke bawahnya.
+
+</Update>
+
+<Update label="v1.13.9" description="28 Desember 2026">
 
 
 ### Baru
