@@ -47,7 +47,19 @@ usual. Choose a service to open its page.
 
 ## Always in sight
 
+- **The sidebar** shows how many services, projects and servers there are. When something is wrong, a colored mark
+  takes the place of the number. Hover over it for the full sentence.
 - **The line at the bottom** shows the most urgent problem, how many servers are connected, and what the whole swarm
   uses. Click a number for the details.
 - **The bell at the top** lists what needs attention from any page.
 - **Search** at the top finds anything. See [Quick search](/get-started/search).
+
+The marks in the sidebar mean:
+
+| Menu | Mark | Meaning |
+| --- | --- | --- |
+| **Services** | 1 down, 2 to check | Services that are down, or that need attention for another reason, such as a paused update. Follows the chosen project. |
+| **Servers** | 1 down | Servers that are disconnected. A server under maintenance doesn't count. |
+| **Storage** | 3 weeks left, 92% | When the first disk will be full, or how full the fullest one is once it passes 90%. |
+| **Domain & SSL** | A number in red | Domains that can't be opened. |
+| **Network** | 1 down, 1 slow, offline | [Outside services](/access/outside-services) that fail or are slow, or a Zwarm server without internet. |
