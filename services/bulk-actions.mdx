@@ -1,0 +1,74 @@
+---
+title: "Filters and bulk actions"
+description: "Find the services that need fixing, save the filter, and restart, turn off, turn on or reassign several services at once."
+---
+
+## Find what needs fixing
+
+On **Services**, choose **Filter**. Under **Needs fixing** you can tick more than one option. Only services that match all of them
+are shown, and the number beside each option says how many services it applies to.
+
+| Option | Shows |
+| --- | --- |
+| Patch available | Services with a patch to install, the same ones that say so under **Version**. A patch that isn't out for the service's image yet doesn't count. |
+| No backups | Databases Zwarm can [back up](/data/backups) but whose schedule is off. Services Zwarm can't back up are never listed. |
+| No memory limit | Services that may use all the memory of their server. |
+| No owner | Services without an [owner](/notifications/channels) whose account is active. |
+
+Backups and owners are read when you open the menu. If they can't be read, Zwarm says so and shows no services, rather than guessing.
+
+The filters in use appear as small marks above the list. Choose the **×** on one to remove just that one.
+
+## Save a filter
+
+Choose **Filter → Save this filter** and give it a name. It appears at the top of the menu, where one click applies it and the trash
+icon deletes it. Saving under a name you already used replaces that filter.
+
+You can save up to 10 filters. They belong to you, in this browser and on this swarm. The search text and the chosen project aren't
+saved. If a saved filter points to a group that no longer exists, the page says so.
+
+## Act on several services
+
+Owners, Admins and Service managers can act on several services at once.
+
+1. Tick the services in the table, or tick the box in its header to select all that are shown. On a phone and in **Cards**, choose
+   **Select** first, then tap the services.
+2. Choose **Restart**, **Turn off**, **Turn on** or **Owner** in the bar at the bottom.
+3. Check the dialog, then confirm.
+
+A service that disappears from the list because you changed the filter is no longer selected, so nothing you can't see is changed.
+
+The dialog shows which services will be changed and which are skipped, with the reason. A service is skipped when, for example:
+
+- It is already off, or already on.
+- It is being updated, moved, upgraded or backed up, or its update is paused.
+- It hasn't been [imported](/services/import) into Zwarm.
+- It runs once on every server, so it can't be turned off or on.
+- Your role doesn't allow it, or it is part of another bulk action.
+
+It also says what will happen: which services go offline for a few seconds because they have one replica, which domains won't open,
+and which services that stay on still use the ones you turn off. [Notes](/services/overview#leave-a-note) are shown too.
+
+There is no bulk delete.
+
+### While it runs
+
+Services are changed one at a time, in the order of the list. Zwarm waits until all replicas of a service run, or have stopped,
+before it starts on the next. After a restart, a service that already had fewer replicas than it should only has to get back to that number.
+
+- **It keeps going without you.** You can close the page. If Zwarm itself restarts, it continues where it was.
+- **A failure doesn't stop the rest.** At the end you see which services failed and why. Choose **Retry failed** to try only those again.
+- **You can cancel.** **Cancel the rest** finishes the service in progress and leaves the others as they were. Nothing is turned back.
+
+A service counts as failed when its new replica doesn't start, when it keeps stopping, when no server has room for all of its
+replicas, or when it isn't ready after 10 minutes plus one minute per replica.
+
+Your permissions are checked again before each service, so work stops if your account is turned off halfway.
+
+### Activity and notifications
+
+Each service is recorded in **Activity**, just like when you do it on the service's own page. Failures and cancellations get one entry
+for the whole action.
+
+A bulk restart doesn't send an "updated" [notification](/notifications/channels) for every service. Services that go down or fail to
+update are still reported.

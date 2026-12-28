@@ -1,0 +1,78 @@
+---
+title: "Saringan dan tindakan massal"
+description: "Temukan service yang perlu dibereskan, simpan saringannya, lalu mulai ulang, matikan, nyalakan, atau ganti penanggung jawab beberapa service sekaligus."
+---
+
+## Cari yang perlu dibereskan
+
+Di halaman **Service**, pilih **Saring**. Di bagian **Perlu dibereskan** kamu bisa mencentang lebih dari satu pilihan. Yang tampil
+hanya service yang memenuhi semuanya, dan angka di sebelah tiap pilihan menunjukkan berapa service yang kena.
+
+| Pilihan | Menampilkan |
+| --- | --- |
+| Ada patch | Service yang patch-nya bisa dipasang, sama dengan yang tertulis di kolom **Versi**. Patch yang belum dibuat untuk image-nya tidak dihitung. |
+| Tanpa cadangan | Database yang bisa [dicadangkan](/id/data/backups) Zwarm, tetapi jadwalnya tidak menyala. Service yang memang tidak bisa dicadangkan Zwarm tidak pernah disebut. |
+| Tanpa batas memori | Service yang boleh memakai seluruh memori servernya. |
+| Tanpa penanggung jawab | Service tanpa [penanggung jawab](/id/notifications/channels) yang akunnya aktif. |
+
+Data cadangan dan penanggung jawab dibaca saat menunya dibuka. Kalau tidak terbaca, Zwarm mengatakannya dan tidak menampilkan service
+apa pun, bukan menebak.
+
+Saringan yang dipakai tampil sebagai penanda kecil di atas daftar. Pilih **×** di salah satunya untuk melepas yang itu saja.
+
+## Simpan saringan
+
+Pilih **Saring → Simpan saringan ini**, lalu beri nama. Saringan itu muncul di bagian atas menunya: sekali klik untuk memakainya, dan
+ikon tempat sampah untuk menghapusnya. Menyimpan dengan nama yang sudah dipakai mengganti saringan itu.
+
+Paling banyak 10 saringan. Saringan ini milikmu, di peramban ini dan di swarm ini. Kata pencarian dan proyek yang dipilih tidak ikut
+disimpan. Kalau grup di saringan yang disimpan sudah tidak ada, halamannya mengatakannya.
+
+## Tindakan untuk beberapa service
+
+Pemilik, Admin, dan Pengelola service bisa mengerjakan beberapa service sekaligus.
+
+1. Centang service di tabelnya, atau centang kotak di kepala tabel untuk memilih semua yang tampil. Di ponsel dan di tampilan
+   **Kartu**, pilih **Pilih** dulu, lalu ketuk service-nya.
+2. Pilih **Mulai ulang**, **Matikan**, **Nyalakan**, atau **Penanggung jawab** di bilah bawah.
+3. Periksa dialognya, lalu lanjutkan.
+
+Service yang hilang dari daftar karena saringannya kamu ubah tidak lagi terpilih, jadi yang tidak terlihat tidak pernah ikut diubah.
+
+Dialognya menampilkan service yang akan dikerjakan dan yang dilewati, lengkap dengan alasannya. Service dilewati misalnya kalau:
+
+- Sudah mati, atau sudah menyala.
+- Sedang diperbarui, dipindah, naik versi, atau dicadangkan, atau update-nya sedang dijeda.
+- Belum [diimpor](/id/services/import) ke Zwarm.
+- Berjalan satu di setiap server, jadi tidak bisa dimatikan atau dinyalakan.
+- Role-mu tidak boleh, atau service itu sedang dikerjakan tindakan massal lain.
+
+Dialognya juga menyebut akibatnya: service mana yang terputus beberapa detik karena hanya punya satu replika, domain mana yang tidak
+bisa dibuka, dan service menyala mana yang masih memakai yang kamu matikan. [Catatan](/id/services/overview#tinggalkan-catatan) service
+ikut ditampilkan.
+
+Hapus massal tidak ada.
+
+### Selama berjalan
+
+Service dikerjakan satu per satu, menurut urutan di daftar. Zwarm menunggu sampai semua replika sebuah service berjalan, atau sudah
+berhenti, sebelum lanjut ke service berikutnya. Service yang sebelum dimulai ulang memang kekurangan replika cukup kembali ke jumlah itu.
+
+- **Tetap berjalan tanpa kamu.** Halamannya boleh ditutup. Kalau Zwarm sendiri dimulai ulang, pekerjaannya diteruskan.
+- **Yang gagal tidak menghentikan sisanya.** Di akhir terlihat service mana yang gagal dan kenapa. Pilih **Ulangi yang gagal** untuk
+  mencoba yang itu saja.
+- **Bisa dibatalkan.** **Batalkan sisanya** menyelesaikan service yang sedang dikerjakan dan membiarkan yang lain seperti semula. Yang
+  sudah selesai tidak dikembalikan.
+
+Service dianggap gagal kalau replika barunya tidak mau menyala, terus berhenti sendiri, tidak ada server yang cukup longgar untuk semua
+replikanya, atau belum siap setelah 10 menit ditambah satu menit per replika.
+
+Izinmu diperiksa lagi sebelum tiap service, jadi pekerjaannya berhenti kalau akunmu dimatikan di tengah jalan.
+
+### Aktivitas dan notifikasi
+
+Tiap service tercatat di **Aktivitas**, sama seperti kalau dikerjakan di halaman service-nya. Kegagalan dan pembatalan mendapat satu
+catatan untuk seluruh tindakan.
+
+Mulai ulang massal tidak mengirim [notifikasi](/id/notifications/channels) "sudah diperbarui" untuk tiap service. Service yang mati atau
+gagal diperbarui tetap dikabarkan.

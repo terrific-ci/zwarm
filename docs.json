@@ -75,6 +75,7 @@
                 "pages": [
                   "services/overview",
                   "services/dashboard",
+                  "services/bulk-actions",
                   "services/install",
                   "services/engines",
                   "services/edit",
@@ -232,6 +233,7 @@
                 "pages": [
                   "id/services/overview",
                   "id/services/dashboard",
+                  "id/services/bulk-actions",
                   "id/services/install",
                   "id/services/engines",
                   "id/services/edit",

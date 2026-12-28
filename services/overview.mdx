@@ -9,8 +9,11 @@ product, its version, its replicas and whether it is online.
 With a [project](/team/projects) chosen under **Project** in the sidebar, it lists only that project's services.
 
 Switch between **List** and **Cards** next to **Filter**. In the list, each service shows its replicas, CPU, RAM,
-requests and version in one row, and on a wide screen the list stays on the left while you go through the services. **Filter**
-narrows it by type, status and group.
+requests and version in one row, and on a wide screen the list stays on the left while you go through the services.
+
+**Filter** narrows it by [what needs fixing](/services/bulk-actions#find-what-needs-fixing), type, status and group, and you can
+[save a filter](/services/bulk-actions#save-a-filter). Tick several services to
+[restart, turn off or turn on all of them at once](/services/bulk-actions#act-on-several-services).
 
 In a narrow window, the time of the last change is hidden first, then the requests, so the names stay readable. Requests are
 also on the service's own page, and release times are under **Releases**.
@@ -174,7 +177,8 @@ being updated, moved, backed up or getting a new database password.
 
 Choose **… → Turn off** on its page. Zwarm first tells you which domains won't open and which services use it. Its
 settings and data are kept, and **Turn on** starts it again. If its replicas are
-[automatic](/services/autoscale#while-its-on), turn that off first.
+[automatic](/services/autoscale#while-its-on), turn that off first. To turn off several services,
+[tick them in the list](/services/bulk-actions#act-on-several-services).
 
 ## Move a service
 
