@@ -6,13 +6,26 @@ rss: true
 
 {/* Written by the Zwarm release workflow on every release. Edits here are overwritten. */}
 
-The latest release is **v1.13.8**, released December 27, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
+The latest release is **v1.13.9**, released December 28, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
 
 ```bash
-docker pull terrificci/zwarm:1.13.8
+docker pull terrificci/zwarm:1.13.9
 ```
 
-<Update label="v1.13.8" description="December 27, 2026" tags={["Latest"]}>
+<Update label="v1.13.9" description="December 28, 2026" tags={["Latest"]}>
+
+
+### New
+
+- **Migrations are compared with your database**: **Check** now shows what will be removed, what will change from what to what, and what will be added, based on the tables as they are now. Dropped tables and columns say how many rows hold data, and a `DELETE` or `UPDATE` says how many rows match.
+- **A warning at the top when something will be deleted**: it names each database, schema, table and column, with the number of rows that go with it.
+- **What doesn't match the database** has its own section: things your SQL drops that don't exist, and things it creates that already exist. If the existing one is different, both are shown side by side.
+- Views, types, sequences, functions, triggers and policies are looked up in the database too. What can't be compared is listed first.
+- **More refusals are known beforehand**, such as dropping a type or function that's still in use, a second primary key, or an index a foreign key needs.
+
+</Update>
+
+<Update label="v1.13.8" description="December 27, 2026">
 
 
 ### New

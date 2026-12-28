@@ -6,13 +6,26 @@ rss: true
 
 {/* Ditulis otomatis setiap Zwarm dirilis. Perubahan di sini akan tertimpa. */}
 
-Rilis terbaru adalah **v1.13.8**, terbit 27 Desember 2026. Kalau Zwarm sudah berjalan, perbarui lewat tombol di sidebar-nya. Image-nya:
+Rilis terbaru adalah **v1.13.9**, terbit 28 Desember 2026. Kalau Zwarm sudah berjalan, perbarui lewat tombol di sidebar-nya. Image-nya:
 
 ```bash
-docker pull terrificci/zwarm:1.13.8
+docker pull terrificci/zwarm:1.13.9
 ```
 
-<Update label="v1.13.8" description="27 Desember 2026" tags={["Terbaru"]}>
+<Update label="v1.13.9" description="28 Desember 2026" tags={["Terbaru"]}>
+
+
+### Baru
+
+- **Migrasi dibandingkan dengan databasenya**: **Periksa** menunjukkan yang akan terhapus, berubah dari apa menjadi apa, dan bertambah, menurut isi database saat ini. Tabel dan kolom yang dihapus menyebut berapa baris yang berisi, dan `DELETE` atau `UPDATE` menyebut berapa baris yang cocok.
+- **Peringatan paling atas kalau ada yang akan terhapus**: menyebut nama setiap database, skema, tabel, dan kolomnya, dengan jumlah baris yang ikut hilang.
+- **Yang tidak cocok dengan database** punya bagian sendiri: yang mau dihapus ternyata tidak ada, dan yang mau dibuat ternyata sudah ada. Kalau yang sudah ada itu berbeda, keduanya dijajarkan.
+- View, tipe, sequence, function, trigger, dan policy juga dicari di database. Yang tidak bisa dibandingkan tampil paling atas.
+- **Lebih banyak penolakan yang diketahui di depan**, misalnya menghapus tipe atau function yang masih dipakai, kunci utama kedua, atau index yang dibutuhkan tautan antar tabel.
+
+</Update>
+
+<Update label="v1.13.8" description="27 Desember 2026">
 
 
 ### Baru
