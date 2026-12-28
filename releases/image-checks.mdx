@@ -40,7 +40,7 @@ usual cause is build tools or caches left in the image. A multi-stage build keep
 After every release, Zwarm notes how long new replicas take from being created until they run. That includes
 downloading the image and waiting for the [health check](/services/edit#health-check). The number is the middle one
 of all new replicas, so one slow server doesn't decide it. The **Image** column on **Releases** shows it as
-*ready in 14 s*.
+*ready in 14 s*. In a narrow window, both the size and this time are under the release's title instead.
 
 A release whose replicas take at least 1.5 times and 10 seconds longer than the release before gets a warning on
 **Releases**.
