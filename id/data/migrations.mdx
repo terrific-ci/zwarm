@@ -1,39 +1,68 @@
 ---
 title: "Migrasi database"
-description: "Tempel migrasi, lihat perubahannya seperti git diff, data yang hilang dan tabel yang tertahan, lalu jalankan dari Zwarm."
+description: "Tempel migrasi, bandingkan dengan isi database sekarang, lihat yang akan terhapus, berubah, dan bertambah, lalu jalankan dari Zwarm."
 ---
 
 Buka service PostgreSQL, MySQL, atau MariaDB, lalu tab **Migrasi**. Pilih databasenya, tempel SQL atau unggah berkas
 `.sql`, dan pilih **Periksa**.
 
-Pemeriksaan hanya membaca bentuk tabelnya. Tidak ada yang diubah atau dikunci.
+Zwarm membandingkan SQL-mu dengan isi database itu sekarang, lalu menunjukkan yang akan terhapus, yang akan berubah,
+dan yang akan bertambah. Memeriksa tidak mengubah apa pun: SQL-nya tidak dijalankan, juga tidak dijalankan lalu
+dibatalkan.
 
 ## Yang terlihat setelah diperiksa
 
-**Perubahan** menampilkan setiap tabel yang ditambah, berubah, atau dihapus, seperti git diff: yang dibuang bertanda
-`−`, yang ditambah bertanda `+`. Kolom, index, kunci, dan aturan semuanya ikut, di samping perkiraan jumlah baris dan
-ukuran tabelnya.
+Baris paling atas menyebut apa yang terjadi pada databasemu kalau migrasinya dijalankan sekarang. Kalau ada database,
+skema, tabel, atau kolom yang akan terhapus, peringatan merah tampil lebih dulu. Namanya disebut satu per satu, dengan
+jumlah baris yang ikut hilang kalau diketahui.
 
-Di atasnya ada yang perlu diketahui sebelum menjalankannya:
+Di bawahnya perbandingan lengkapnya:
 
-| Kelompok | Artinya | Contoh |
-| --- | --- | --- |
-| Data hilang | Tidak bisa dikembalikan tanpa cadangan | `DROP TABLE`, `DROP COLUMN`, `TRUNCATE`, `DELETE`, `UPDATE` tanpa `WHERE` |
-| Akan ditolak | Databasenya akan berhenti di sini | Kolom `NOT NULL` tanpa nilai bawaan di tabel yang berisi, tabel yang tidak ada |
-| Tidak bisa diperiksa | Zwarm tidak tahu akibatnya | Blok `DO`, pemanggilan function buatan sendiri, perintah yang tidak dikenali |
-| Tabel tertahan | Tabel besar dikunci atau ditulis ulang | `CREATE INDEX` tanpa `CONCURRENTLY`, ganti tipe yang menulis ulang tabelnya |
-| Perlu diperhatikan | Bisa gagal atau membuat app bermasalah | Kolom yang ganti nama, `UNIQUE` baru di data yang sudah ada |
+| Bagian | Isinya |
+| --- | --- |
+| **Tidak bisa dibandingkan** | Perintah yang tidak bisa diikuti Zwarm, misalnya blok `DO` dan pemanggilan function buatan sendiri |
+| **Akan terhapus** | Tabel, kolom, index, kunci, dan baris yang sekarang ada di database dan akan hilang, dengan jumlah baris yang berisi |
+| **Akan berubah** | Kolom, index, atau kunci yang sama, **Sekarang** dan **Sesudah**: tipenya, boleh kosong atau tidak, nilai bawaannya, namanya |
+| **Akan bertambah** | Yang belum ada di database |
+| **Tidak cocok dengan database** | Yang mau dihapus atau diubah ternyata tidak ada, atau yang mau dibuat ternyata sudah ada |
+
+View, tipe, sequence, function, trigger, dan policy dicocokkan menurut namanya. Isi view dan function tidak
+dibandingkan.
 
 <Warning>
-  Perintah di bawah **Tidak bisa diperiksa** tidak pernah dianggap aman. Baca sendiri sebelum menjalankannya.
+  Perintah di bawah **Tidak bisa dibandingkan** tidak pernah dianggap aman. Baca sendiri sebelum menjalankannya.
 </Warning>
 
-SQL-nya dibandingkan dengan tabel yang ada sekarang. Isi barisnya tidak dibaca, jadi Zwarm bisa bilang `UNIQUE` akan
-gagal kalau ada yang kembar, tapi tidak tahu apakah memang ada.
+### Kalau yang mau dibuat sudah ada
+
+`CREATE TABLE IF NOT EXISTS` melewati tabel yang sudah ada, walau bentuknya berbeda dengan yang kamu tulis. Zwarm lalu
+menjajarkan keduanya, **Di database** dan **Di SQL**, supaya terlihat bahwa versimu tidak akan dipakai. Kolom, index,
+dan kunci juga begitu.
+
+Rumus seperti aturan `CHECK` ditulis ulang oleh database saat disimpan. Zwarm menandainya belum tentu berbeda, bukan
+menebak.
+
+### Data yang ikut hilang
+
+Untuk tabel sampai 256 MB, Zwarm menghitung baris di tabel yang dihapus, baris yang terisi di kolom yang dihapus, dan
+baris yang cocok dengan `WHERE` di `DELETE` atau `UPDATE`. Setiap hitungan hanya membaca dan menyerah setelah 1 detik.
+
+Angka bertanda `±` adalah perkiraan database sendiri. Tandanya muncul kalau tabelnya lebih besar, hitungannya terlalu
+lama, atau sudah lewat enam tabel dan enam syarat pertama.
+
+### Sebelum menjalankannya
+
+Di bawah perbandingannya ada yang bisa jadi masalah selama berjalan:
+
+- **Akan ditolak**: databasenya akan berhenti di sini, misalnya menghapus tipe yang masih dipakai kolom, atau kolom
+  `NOT NULL` tanpa nilai bawaan di tabel yang berisi.
+- **Tabel tertahan**: tabel besar dikunci atau ditulis ulang, misalnya `CREATE INDEX` tanpa `CONCURRENTLY`.
+- **Perlu diperhatikan**: bisa gagal atau membuat app bermasalah, misalnya `UNIQUE` baru di data yang sudah ada. Zwarm
+  bisa bilang itu gagal kalau ada yang kembar, tapi tidak tahu apakah memang ada.
 
 ## Menjalankannya
 
-Pilih **Jalankan**. Kalau ada data yang hilang atau perintah yang tidak bisa diperiksa, Zwarm menyebutkannya dan
+Pilih **Jalankan**. Kalau ada data yang hilang atau perintah yang tidak bisa dibandingkan, Zwarm menyebutkannya dan
 memintamu mengetik nama databasenya.
 
 Kalau [cadangan](/id/data/backups) service itu menyala, ada pilihan **Buat cadangan dulu**, yang sudah tercentang kalau

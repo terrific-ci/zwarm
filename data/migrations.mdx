@@ -1,39 +1,66 @@
 ---
 title: "Database migrations"
-description: "Paste a migration, see what it changes like a git diff, what gets lost and which tables are held up, then run it from Zwarm."
+description: "Paste a migration, compare it with your database as it is now, see what will be removed, changed and added, then run it from Zwarm."
 ---
 
 Open a PostgreSQL, MySQL or MariaDB service, then the **Migrations** tab. Pick the database, paste your SQL or
 upload a `.sql` file, and choose **Check**.
 
-Checking only reads the shape of your tables. It changes nothing and locks nothing.
+Zwarm compares your SQL with that database as it is now and shows what will be removed, what will change and what
+will be added. Checking changes nothing: your SQL isn't run, not even to undo it afterwards.
 
 ## What the check shows
 
-**Changes** lists every table that is added, changed or dropped, like a git diff: what goes away is marked `−`, what
-comes in is marked `+`. Columns, indexes, keys and constraints are all included, next to the estimated number of
-rows and the size of the table.
+The top line says what happens to your database if you run it now. If a database, schema, table or column will be
+deleted, a red warning comes first. It names each one, with how many rows go with it when that's known.
 
-Above it are the things to know before you run it:
+Below it is the full comparison:
 
-| Group | What it means | Examples |
-| --- | --- | --- |
-| Data lost | It can't be undone without a backup | `DROP TABLE`, `DROP COLUMN`, `TRUNCATE`, `DELETE`, an `UPDATE` without `WHERE` |
-| Will be refused | The database will stop here | A `NOT NULL` column without a default on a table with rows, a table that doesn't exist |
-| Can't be checked | Zwarm doesn't know what it does | `DO` blocks, calls to your own functions, statements it doesn't recognise |
-| Tables held up | A large table is locked or rewritten | `CREATE INDEX` without `CONCURRENTLY`, a type change that rewrites the table |
-| Worth a look | It may fail or break your app | A renamed column, a new `UNIQUE` on existing data |
+| Section | What's in it |
+| --- | --- |
+| **Can't be compared** | Statements Zwarm can't follow, such as `DO` blocks and calls to your own functions |
+| **Will be removed** | Tables, columns, indexes, keys and rows that are in the database now and will be gone, with how many rows hold data |
+| **Will change** | The same column, index or key **Now** and **After**: its type, whether it can be empty, its default, its name |
+| **Will be added** | What isn't in the database yet |
+| **Doesn't match the database** | Something your SQL drops or changes doesn't exist, or something it creates already exists |
+
+Views, types, sequences, functions, triggers and policies are compared by name. Zwarm doesn't compare what's
+inside a view or function.
 
 <Warning>
-  A statement under **Can't be checked** is never treated as safe. Read it yourself before you run it.
+  A statement under **Can't be compared** is never treated as safe. Read it yourself before you run it.
 </Warning>
 
-The check compares your SQL with the tables as they are now. It doesn't read your rows, so it can tell you that a
-`UNIQUE` fails if there are duplicates, but not whether there are any.
+### When something already exists
+
+`CREATE TABLE IF NOT EXISTS` skips a table that is already there, even when yours looks different. The check then puts
+the two side by side, **In the database** and **In your SQL**, so you see that your version won't be applied. The same
+goes for columns, indexes and keys.
+
+A formula, such as a `CHECK` rule, is rewritten by the database when it's saved. Zwarm marks those as possibly the
+same instead of guessing.
+
+### How much data goes with it
+
+For tables up to 256 MB, Zwarm counts the rows in a dropped table, the rows filled in a dropped column, and the rows
+that match the `WHERE` of a `DELETE` or `UPDATE`. Each count only reads and gives up after 1 second.
+
+A number with `±` is the database's own estimate. You see it when the table is larger, when a count takes too long, and
+after the first six tables and six conditions.
+
+### Before you run it
+
+Below the comparison is what can go wrong while it runs:
+
+- **Will be refused**: the database will stop here, such as dropping a type a column still uses, or a `NOT NULL` column
+  without a default on a table with rows.
+- **Tables held up**: a large table is locked or rewritten, such as `CREATE INDEX` without `CONCURRENTLY`.
+- **Worth a look**: it may fail or break your app, such as a new `UNIQUE` on existing data. Zwarm can tell you it fails
+  if there are duplicates, but not whether there are any.
 
 ## Run it
 
-Choose **Run**. If data will be lost, or something can't be checked, Zwarm lists it and asks you to type the name of
+Choose **Run**. If data will be lost, or something can't be compared, Zwarm lists it and asks you to type the name of
 the database.
 
 If the service has [backups](/data/backups) turned on, **Back up first** is offered, and already ticked when data
