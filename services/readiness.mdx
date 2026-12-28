@@ -1,0 +1,58 @@
+---
+title: "Readiness"
+description: "See how well each service would survive a problem, what to fix first and what happens if you don't."
+---
+
+A service can be online and still be one failed disk away from losing its data. Readiness checks what Zwarm already knows about
+a service and says how many checks pass, such as **7 of 9 ready**, and what is missing.
+
+## Where you see it
+
+- **On the service's page**, one line above the usage figures shows the score and the most serious problem. Choose it for the details.
+- **For all services**, open **Services** and choose **Readiness**. The ones that need fixing most come first. With a
+  [project](/team/projects) chosen in the sidebar, only its services are listed.
+- **On the [on-call sheet](/services/on-call-sheet)**, near the bottom.
+
+Each problem says what could happen, and **Fix** opens the place to solve it.
+
+## What is checked
+
+The checks are in order of how much harm the problem can do.
+
+| Check | Needs fixing when | What could happen |
+| --- | --- | --- |
+| Database port | It can be [reached from the internet](/security/firewall#databases-open-to-the-internet) | Anyone can try to sign in |
+| Backups | The [schedule](/data/backups) is off, or backups keep failing | Data is gone if the disk fails |
+| Image vulnerabilities | The last scan found critical ones that already have a fix | Attackers could use them to get in |
+| Replicas on several servers | There is only one replica, or all of them are on one server | The app goes down with that server |
+| Domain | It [can't be opened](/access/domains#is-the-domain-open-for-visitors) | Visitors can't reach the app |
+| Certificate | DNZ Proxy couldn't get or renew it | Visitors see a security warning |
+| Health check | There is none | Zwarm won't notice an app that hangs |
+| Memory limit | There is none | A leak affects other services on the server |
+| Supported version | The version no longer gets fixes | New vulnerabilities stay open |
+| Latest patch | A newer patch can be installed | Bug and security fixes are missing |
+| Clear version | The image uses `latest`, `stable` or another tag that changes | It's hard to tell what runs, and hard to go back |
+| Owner | Nobody [owns](/notifications/channels#owners-and-on-call) the service | It isn't clear who to call |
+
+## What doesn't count
+
+- **Doesn't apply:** checks that make no sense for this service. A database is right with 1 replica, an app without data needs no
+  backups, a cache can be rebuilt, and with one server, replicas can't be spread.
+- **Not known yet:** what Zwarm couldn't read, such as an image that hasn't been scanned in the last week, or data it can't back
+  up itself. It counts neither as ready nor as a problem.
+- **Turned off:** a service you turned off isn't rated.
+
+## Mark a check as not needed
+
+Some problems are fine for some services. Choose **Not needed** next to it and it stops counting. It stays in the details with who marked
+it and when, and **Count again** brings it back. Both are recorded in Activity.
+
+The mark moves along when you [rename the service](/services/overview#rename-a-service) and goes away when it's deleted. It isn't
+included when you [export the configuration](/services/config) or [copy a group](/services/copy-group).
+
+## Who sees what
+
+Everyone sees the readiness of the services they can see. Only people who may change a service can fix problems or mark checks.
+
+The database port, image vulnerabilities and certificate checks come from pages for Owners and Admins, so only they see them. That's why an Admin and
+a Service manager can see different totals for the same service.

@@ -18,6 +18,8 @@ dan grup, dan [saringannya bisa disimpan](/id/services/bulk-actions#simpan-sarin
 Di jendela yang sempit, waktu perubahan terakhir disembunyikan dulu, lalu permintaan, supaya nama service tetap terbaca.
 Permintaan juga ada di halaman service itu, dan waktu rilisnya di **Rilis**.
 
+**Kesiapan** mengurutkan service dari yang [paling perlu dibereskan](/id/services/readiness).
+
 Klik nama grup di daftar itu untuk melipatnya, dan klik lagi untuk membukanya. Peramban mengingat grup mana yang dilipat.
 Pilih **…** di sebelahnya untuk [memulai ulang, mematikan, atau menyalakan satu grup](/id/services/bulk-actions#tindakan-untuk-satu-grup),
 atau untuk [menyalinnya](/id/services/copy-group).
@@ -93,6 +95,8 @@ Peta juga menampilkan rute DNZ Proxy yang dibuat di luar Zwarm dan menuju servic
 </Frame>
 
 - **Kenapa berhenti:** sebabnya dengan kata biasa kalau ada replika yang gagal, dan [apa yang bisa dilakukan](/id/services/why-it-stopped).
+- **Kesiapan:** [berapa pemeriksaan yang lolos](/id/services/readiness) dan kekurangan yang paling berakibat, di sebelah
+  [lembar jaga](/id/services/on-call-sheet).
 - **Kondisi sekarang:** permintaan, waktu jawab, CPU, memori, dan jaringan, dibandingkan dengan yang biasa
   untuk service ini.
 - **Ukuran:** [batas memori atau CPU yang lebih pas](/id/services/resize), kalau ada.
@@ -110,7 +114,7 @@ Tab di atasnya menuju [Akun](/id/data/accounts) (untuk service yang punya),
 [Pratinjau](/id/releases/previews) (untuk service yang terhubung ke repo), dan **Pengaturan**.
 
 **Mulai ulang** ada di kanan atas. Tindakan lainnya ada di menu **…** di sebelahnya: membuka situs, menyalinnya jadi
-service baru, [menyematkannya di sidebar](/id/services/dashboard#sematkan-service), mengganti nama, menambah catatan, menyalakan perawatan, memindahkan, mematikan, atau menghapusnya. Isinya
+service baru, membuka [lembar jaganya](/id/services/on-call-sheet), [menyematkannya di sidebar](/id/services/dashboard#sematkan-service), mengganti nama, menambah catatan, menyalakan perawatan, memindahkan, mematikan, atau menghapusnya. Isinya
 hanya yang berlaku untuk service itu dan role-mu.
 
 **Pengaturan** berisi semua tentang cara service ini berjalan, di satu tempat. Formulirnya dijelaskan di
@@ -165,7 +169,7 @@ Docker tidak bisa mengganti nama service, jadi Zwarm membuatnya ulang:
 1. Semua replika berhenti, dan Zwarm menunggu sampai benar-benar berhenti, supaya data database tidak pernah
    dipakai dua kali sekaligus.
 2. Service menyala lagi dengan pengaturan dan volume yang sama di bawah nama baru.
-3. Riwayat, rilis, catatan, cadangan, tugas terjadwal, replika otomatis, akun database, domain, dan siapa yang
+3. Riwayat, rilis, catatan, [lembar jaga](/id/services/on-call-sheet), cadangan, tugas terjadwal, replika otomatis, akun database, domain, dan siapa yang
    boleh mengelolanya pindah ke nama baru.
 
 Selama itu service-nya mati: beberapa detik untuk kebanyakan service, lebih lama untuk yang perlu waktu untuk
@@ -197,7 +201,7 @@ Service tanpa data dipindah sendiri oleh Swarm. Untuk database atau service lain
 ## Hapus service
 
 Pilih **… → Hapus service** di halamannya, lalu ketik namanya. Semua replika langsung berhenti. Pengaturan,
-[riwayat](/id/services/history), dan [tugas terjadwalnya](/id/services/scheduled-tasks) ikut dihapus dan tidak bisa
+[riwayat](/id/services/history), [lembar jaga](/id/services/on-call-sheet), dan [tugas terjadwalnya](/id/services/scheduled-tasks) ikut dihapus dan tidak bisa
 dikembalikan. Begitu juga [password akun](/id/data/accounts) database yang disimpan Zwarm, kecuali yang dipakai service
 lain. Salin dulu yang masih kamu perlukan.
 

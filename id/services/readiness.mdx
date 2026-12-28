@@ -1,0 +1,60 @@
+---
+title: "Kesiapan"
+description: "Lihat seberapa siap tiap service menghadapi gangguan, apa yang perlu dibereskan dulu, dan apa akibatnya kalau dibiarkan."
+---
+
+Service bisa saja online, tetapi datanya hilang begitu satu disk rusak. Kesiapan memeriksa yang sudah diketahui Zwarm tentang
+sebuah service, lalu menyebutkan berapa pemeriksaan yang lolos, misalnya **7 dari 9 siap**, dan apa yang kurang.
+
+## Di mana melihatnya
+
+- **Di halaman service**, satu baris di atas angka pemakaian menunjukkan nilainya dan kekurangan yang paling berakibat. Pilih untuk
+  melihat rinciannya.
+- **Untuk semua service**, buka **Service** lalu pilih **Kesiapan**. Yang paling perlu dibereskan ada di atas. Kalau ada
+  [proyek](/id/team/projects) yang dipilih di sidebar, hanya service proyek itu yang tampil.
+- **Di [lembar jaga](/id/services/on-call-sheet)**, di bagian bawah.
+
+Tiap kekurangan menyebut akibatnya, dan **Bereskan** membuka tempat memperbaikinya.
+
+## Yang diperiksa
+
+Urutannya menurut seberapa berat akibatnya.
+
+| Pemeriksaan | Perlu dibereskan kalau | Akibatnya |
+| --- | --- | --- |
+| Port database | Bisa [dihubungi dari internet](/id/security/firewall#database-terbuka-ke-internet) | Siapa pun bisa mencoba masuk |
+| Cadangan | [Jadwalnya](/id/data/backups) mati, atau cadangannya terus gagal | Data hilang kalau disknya rusak |
+| Celah image | Pemeriksaan terakhir menemukan celah berbahaya yang sudah ada perbaikannya | Bisa dipakai untuk masuk |
+| Replika di beberapa server | Replikanya hanya satu, atau semuanya di satu server | App ikut mati bersama servernya |
+| Domain | [Tidak bisa dibuka](/id/access/domains#apakah-domainnya-terbuka-untuk-pengunjung) | Pengunjung tidak sampai ke app |
+| Sertifikat | DNZ Proxy gagal mendapatkan atau memperpanjangnya | Pengunjung melihat peringatan tidak aman |
+| Pemeriksaan kesehatan | Belum ada | Zwarm tidak tahu kalau app-nya macet |
+| Batas memori | Belum ada | Kebocoran mengganggu service lain di servernya |
+| Versi masih didukung | Versinya tidak mendapat perbaikan lagi | Celah baru tetap terbuka |
+| Patch terbaru | Ada patch yang bisa dipasang | Perbaikan bug dan keamanan belum ikut |
+| Versi yang jelas | Image-nya memakai `latest`, `stable`, atau tag lain yang isinya berganti | Sulit tahu apa yang berjalan, dan sulit kembali |
+| Penanggung jawab | Belum ada [penanggung jawabnya](/id/notifications/channels#penanggung-jawab-dan-jadwal-jaga) | Tidak jelas siapa yang dihubungi |
+
+## Yang tidak dihitung
+
+- **Tidak berlaku:** pemeriksaan yang memang tidak cocok untuk service itu. Database cukup 1 replika, app tanpa data tidak perlu
+  cadangan, isi cache bisa dibuat lagi, dan dengan satu server, replika tidak bisa disebar.
+- **Belum diketahui:** yang tidak bisa dibaca Zwarm, misalnya image yang belum diperiksa dalam seminggu terakhir, atau data yang tidak
+  bisa dicadangkan Zwarm. Tidak dihitung siap, tidak juga dihitung kurang.
+- **Dimatikan:** service yang sengaja dimatikan tidak dinilai.
+
+## Tandai tidak perlu
+
+Ada kekurangan yang wajar untuk service tertentu. Pilih **Tidak perlu** di sebelahnya, dan pemeriksaan itu tidak dihitung lagi. Di
+rinciannya tetap terlihat siapa yang menandai dan kapan, dan **Hitung lagi** mengembalikannya. Keduanya tercatat di Aktivitas.
+
+Tandanya ikut pindah saat service [diganti namanya](/id/services/overview#ganti-nama-service), dan terhapus saat service dihapus. Tanda ini tidak ikut
+saat [konfigurasi diekspor](/id/services/config) atau [grup disalin](/id/services/copy-group).
+
+## Siapa melihat apa
+
+Semua orang melihat kesiapan service yang boleh dilihatnya. Hanya yang boleh mengubah service yang bisa membereskan atau
+menandainya.
+
+Pemeriksaan port database, celah image, dan sertifikat berasal dari halaman untuk Pemilik dan Admin, jadi hanya mereka yang melihatnya. Karena itu
+jumlah yang dilihat Admin dan Pengelola service untuk service yang sama bisa berbeda.

@@ -18,6 +18,8 @@ requests and version in one row, and on a wide screen the list stays on the left
 In a narrow window, the time of the last change is hidden first, then the requests, so the names stay readable. Requests are
 also on the service's own page, and release times are under **Releases**.
 
+**Readiness** lists the services that [need fixing most](/services/readiness) first.
+
 Click a group's name in that list to fold it, and again to open it. Your browser remembers which groups are folded.
 Choose **…** next to it to [restart, turn off or turn on the whole group](/services/bulk-actions#act-on-a-whole-group), or to
 [copy it](/services/copy-group).
@@ -90,6 +92,8 @@ The map also shows DNZ Proxy routes made outside Zwarm that lead to a service no
 </Frame>
 
 - **Why it stopped:** the cause in plain words when a replica fails, and [what to do about it](/services/why-it-stopped).
+- **Readiness:** [how many checks pass](/services/readiness) and the most serious problem, next to the
+  [on-call sheet](/services/on-call-sheet).
 - **Right now:** requests, response time, CPU, memory and network, compared with what is normal for this
   service.
 - **Size:** a [memory or CPU limit that fits better](/services/resize), when there is one.
@@ -107,7 +111,7 @@ The tabs lead to [Accounts](/data/accounts) (for services that have them),
 [Previews](/releases/previews) (for services connected to a repo) and **Settings**.
 
 **Restart** is at the top right. Everything else you can do is in the **…** menu beside it: open the site, copy it into
-a new service, [pin it to the sidebar](/services/dashboard#pin-a-service), rename it, add a note, put it in maintenance, move it, turn it off or delete it. The menu only lists what
+a new service, open its [on-call sheet](/services/on-call-sheet), [pin it to the sidebar](/services/dashboard#pin-a-service), rename it, add a note, put it in maintenance, move it, turn it off or delete it. The menu only lists what
 applies to this service and your role.
 
 **Settings** holds everything about how the service runs, in one place. See [Edit a service](/services/edit) for the
@@ -158,7 +162,7 @@ Docker can't rename a service, so Zwarm recreates it:
 
 1. Every replica stops, and Zwarm waits until they have, so a database's data is never used twice at once.
 2. The service starts again with the same settings and volumes under the new name.
-3. Its history, releases, note, backups, scheduled tasks, automatic replicas, database accounts, domains and
+3. Its history, releases, note, [on-call sheet](/services/on-call-sheet), backups, scheduled tasks, automatic replicas, database accounts, domains and
    who may manage it move to the new name.
 
 The service is down while that happens: a few seconds for most services, longer for one that takes a while to
@@ -190,7 +194,7 @@ Swarm moves services without data on its own. For a database or another service 
 ## Delete a service
 
 Choose **… → Delete service** on its page and type its name. Every replica stops right away. Its settings,
-[history](/services/history) and [scheduled tasks](/services/scheduled-tasks) are deleted and can't be restored.
+[history](/services/history), [on-call sheet](/services/on-call-sheet) and [scheduled tasks](/services/scheduled-tasks) are deleted and can't be restored.
 So are the [account passwords](/data/accounts) Zwarm stored for a database, unless another service uses them. Copy the
 ones you still need first.
 

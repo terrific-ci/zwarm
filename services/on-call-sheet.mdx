@@ -1,0 +1,54 @@
+---
+title: "On-call sheet"
+description: "One page for whoever has to fix a service they don't know: what it's for, who to call, what depends on it and what to do."
+---
+
+It's 3 a.m. and a service you have never touched is down. Its on-call sheet puts what you need on one page that reads well on a phone.
+
+Open it with **On-call sheet** on the service's page, from its **…** menu, or with [quick search](/get-started/search).
+
+## What's on it
+
+Zwarm fills in most of it from what it already knows:
+
+- **Right now:** whether it runs, on which servers, and its last [incident](/services/incidents). If a replica failed,
+  [why it stopped](/services/why-it-stopped) is at the top.
+- **Contact:** its [owner](/notifications/channels#owners-and-on-call) and who is on call now.
+- **Address:** its domains, its address for other services and its open ports.
+- **Connections:** which services are affected if it goes down, and which ones it needs. Choose one to open its sheet.
+- **Data:** which server holds it, and the last [backup](/data/backups).
+- **Last changes:** when its version and its settings last changed, and by whom.
+- **[Readiness](/services/readiness):** what still needs fixing.
+
+**Logs**, **Restart** and **Go back to** an earlier version are at the top. They open the same dialogs as on the service's page and follow
+the same roles. **Go back to** only appears when an earlier version ran well.
+
+## Write your part
+
+Choose **Write**, or **Edit** later:
+
+- **What it's for:** a sentence or two, up to 500 characters.
+- **If something goes wrong:** the steps to take, up to 4,000 characters.
+- **Links:** up to 10, such as a dashboard or a longer runbook. Only full addresses starting with `http://` or `https://` are accepted.
+
+<Warning>
+  Everyone who can see the service can read its sheet. Don't write passwords on it.
+</Warning>
+
+Owners, Admins and Service managers can write on the sheets of services they manage. The sheet shows who last changed it and when.
+
+If someone saves while you're still typing, nothing is overwritten. Zwarm tells you who saved first and keeps your text. Compare both, then
+use theirs or replace it with yours.
+
+This is different from the [note](/services/overview#leave-a-note), a short warning shown before anyone touches the service. If there is a note, it's
+also on the sheet.
+
+## Share or print it
+
+**Copy link** copies the sheet's address. Whoever opens it still has to sign in and be allowed to see the service. **Print** prints
+only the sheet, in light colors, also when Zwarm is dark. On a phone, use your browser's own print option.
+
+## When the service changes
+
+What you wrote moves along when you [rename the service](/services/overview#rename-a-service), is included when you
+[export the configuration](/services/config), and is deleted with the service. A [copied group](/services/copy-group) starts with empty sheets.
