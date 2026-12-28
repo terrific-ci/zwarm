@@ -33,7 +33,7 @@ per satu di tabel.
 
 | Kejadian | Dikirim saat |
 | --- | --- |
-| Service gagal atau berhenti | Belum pulih setelah 20 detik, atau terus dimulai ulang |
+| Service gagal atau berhenti | Belum pulih setelah 20 detik, atau terus dimulai ulang. Juga saat [aturan otomatis](/id/services/rules) berhenti sendiri atau menahan diri karena banyak service terganggu, dan saat aturan mengabari penanggung jawab yang belum punya kanal. |
 | Server terputus | Belum kembali setelah 20 detik. Pesannya menyebut service yang pindah sementara dan yang tertahan. Juga saat domain [pindah ke server cadangan](/id/access/proxy#domain-pindah-sendiri), dan saat kembali. Juga untuk [kesehatan server](/id/servers/health): jalur antar server lambat, tertutup, atau putus di dua pemeriksaan berturut-turut, jam meleset 2 detik atau lebih, atau sistem operasi server sudah tidak didukung atau berakhir dalam 180 hari. |
 | Domain tidak bisa dibuka | Dua pengecekan berturut-turut gagal. Lihat [cara domain dicek](/id/access/domains#apakah-domainnya-terbuka-untuk-pengunjung). Juga untuk [halaman yang wajib jalan](/id/releases/checks#halaman-yang-wajib-jalan). |
 | Perawatan lupa dimatikan | [Perawatan](/id/access/visitor-pages) tanpa waktu selesai sudah 2 jam, lalu tiap hari. Kalau ada waktunya: 10 menit sebelum dibuka lagi. |

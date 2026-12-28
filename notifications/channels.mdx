@@ -33,7 +33,7 @@ in the table.
 
 | Event | Sent when |
 | --- | --- |
-| A service fails or stops | It stays down for 20 seconds, or keeps restarting |
+| A service fails or stops | It stays down for 20 seconds, or keeps restarting. Also when an [automatic rule](/services/rules) stops itself or holds back because many services are affected, and when it notifies an owner who has no channel. |
 | A server disconnects | It stays away for 20 seconds. The message names the services that moved for now and those held back. Also when domains [move to a backup server](/access/proxy#domains-move-on-their-own), and when they move back. Also for [server health](/servers/health): a path between servers is slow, closed or down two checks in a row, a clock is 2 seconds off or more, or a server's operating system is no longer supported or ends within 180 days. |
 | A domain can't be opened | Two checks in a row fail. See [how domains are checked](/access/domains#is-the-domain-open-for-visitors). Also for a [page that must work](/releases/checks#pages-that-must-work). |
 | Maintenance left on | [Maintenance](/access/visitor-pages) has been on for 2 hours without an end time, then every day. With an end time: 10 minutes before it opens. |

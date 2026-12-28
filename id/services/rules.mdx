@@ -1,0 +1,124 @@
+---
+title: "Aturan otomatis"
+description: "Biarkan Zwarm bertindak saat ada masalah: kalau ini terjadi, lakukan itu. Dengan batas yang jelas, dan mode yang hanya mencatat."
+---
+
+Satu aturan adalah satu kalimat, misalnya **Kalau checkout-api mati lebih dari 5 menit, mulai ulang, lalu kabari penanggung jawab**. Zwarm
+menjaganya dan melakukan yang tertulis di kalimat itu, juga di malam hari.
+
+Docker sudah menyalakan lagi replika yang berhenti. Aturan dipakai kalau itu tidak cukup.
+
+## Buat aturan
+
+<Steps>
+  <Step title="Buka aturannya">
+    Buka **Service → Aturan otomatis**, lalu pilih **Buat aturan**. Halaman tiap service menampilkan aturan yang berlaku untuknya.
+  </Step>
+  <Step title="Isi kalimatnya">
+    Mulai dari contoh, atau pilih sendiri tiap bagiannya: service yang mana, apa yang terjadi, dan paling banyak 3 langkah.
+  </Step>
+  <Step title="Lihat apa akibatnya">
+    Zwarm menampilkan kalimat utuhnya, service yang kena, yang dilewati dan kenapa, dan berapa kali akan terpicu dalam 14 hari
+    terakhir. Kalau belum ada catatannya, itu disebutkan.
+  </Step>
+  <Step title="Simpan">
+    Awalnya yang terpilih **Hanya catat**. Lihat riwayatnya setelah beberapa hari, lalu pilih **Jalankan**.
+  </Step>
+</Steps>
+
+Satu aturan berlaku untuk satu service, beberapa service, atau satu grup penuh, termasuk service yang ditambah ke grup itu nanti.
+
+## Yang bisa memicunya
+
+| Kalau service | Langkah yang bisa dipilih |
+| --- | --- |
+| Mati, tidak ada replika yang berjalan | Kabari, mulai ulang |
+| Kekurangan replika | Kabari, mulai ulang |
+| [Domainnya tidak bisa dibuka](/id/access/domains#apakah-domainnya-terbuka-untuk-pengunjung) | Kabari, mulai ulang |
+| Memakai RAM atau CPU di atas sekian persen dari batasnya | Kabari, mulai ulang, tambah replika |
+| [Gagal dicadangkan](/id/data/backups) | Kabari |
+| [Memburuk setelah rilis](/id/releases/checks#cek-setelah-rilis) | Kabari, kembali ke versi sebelumnya |
+
+Kamu yang menentukan berapa lama itu harus berlangsung, dari 1 menit sampai 2 jam. Cadangan dan rilis langsung dihitung.
+
+Satu aturan mengubah service paling banyak dengan satu cara. Langkah lainnya berupa kabar.
+
+- **Tambah replika** menambah 1 sampai 5 sekaligus, sampai batas yang kamu tentukan. Juga berhenti di jumlah yang muat di server dan di batas
+  [proyeknya](/id/team/projects). Zwarm tidak menguranginya lagi. Kalau perlu itu, pakai [replika otomatis](/id/services/autoscale).
+- **Kabari** dikirim ke [penanggung jawab](/id/notifications/channels#penanggung-jawab-dan-jadwal-jaga) service itu, atau ke satu kanal tim. Kalau tidak ada
+  penanggung jawab yang punya kanal, dikirim ke kanal yang menerima **Service gagal atau berhenti**. Hanya Pemilik dan Admin yang bisa memilih kanal tim.
+
+Aturan tidak pernah menghapus atau mematikan service, mengubah variabelnya, menjalankan perintah, atau mengubah server.
+
+## Kapan aturan tidak bertindak
+
+Kalau ragu, Zwarm membiarkan service-nya. Yang ditahan, dan kenapa, tercatat di riwayat aturannya. Zwarm tidak bertindak:
+
+- **Selama service itu sedang diurus hal lain:** pembaruan, rilis bertahap atau terjadwal, pemindahan, pencadangan atau pemulihan, naik versi
+  mayor, tindakan massal, atau mulai ulang karena memori bocor.
+- **Selama perawatan** service atau servernya, dan selama service dimatikan atau sedang [mengalah](/id/services/priority) untuk service lain.
+- **10 menit setelah seseorang mengubah service-nya.**
+- **Saat servernya mati**, dan 10 menit setelah sebuah server terputus atau tersambung lagi.
+- **Saat 3 service atau lebih terganggu dalam 5 menit.** Biasanya sebabnya satu dan tidak selesai dengan mulai ulang. Kamu mendapat satu
+  pesan saja.
+- **5 menit setelah Zwarm menyala** atau tersambung lagi ke Docker, dan saat angka terbarunya tidak terbaca.
+- **Saat batasnya tercapai:** jeda 15 menit di antara dua tindakan pada service yang sama, 3 kali sejam, dan 6 kali sehari. Semua aturan
+  bersama-sama paling banyak bertindak 10 kali sejam.
+- **Saat kembali ke versi lama tidak aman:** rilisnya sudah diurus orang atau service-nya diubah lagi sesudahnya, tidak ada versi sebelumnya, atau
+  service-nya punya [langkah sebelum mulai](/id/services/before-start), karena databasenya mungkin sudah tidak cocok dengan versi lama.
+
+Setelah tertahan, waktu tunggunya dihitung dari awal. Zwarm tidak pernah mengejar yang terlewat.
+
+### Kalau tidak menolong
+
+Kalau sebuah aturan sudah jalan 3 kali berturut-turut untuk satu service dan masalahnya terus kembali dalam sejam, aturan itu berhenti sendiri untuk
+service tersebut dan kamu dikabari. Service lainnya tetap dijaga. Setelah sebabnya ketemu, pilih **Jalankan lagi** di halaman aturannya.
+
+### Kalau Zwarm mati di tengah jalan
+
+Zwarm tidak pernah melakukan langkah yang sama dua kali. Kalau Zwarm mati saat aturan sedang berjalan, itu tertulis di riwayat dan langkahnya tidak
+diulang. Periksa sendiri service-nya.
+
+## Service yang tidak bisa dikenai
+
+- **Database, cache, dan antrean** tidak pernah ditambah replikanya atau dikembalikan versinya. Mulai ulang otomatis perlu izinmu: centang **Boleh
+  dimulai ulang otomatis**. Semua koneksinya terputus, dan yang sedang ditulis bisa gagal. Kabar selalu bisa dipakai.
+- **Replika otomatis atau jadwal replika:** aturan tidak bisa ikut menambah replikanya.
+- **[Mulai ulang saat memori bocor](/id/services/memory-leak):** aturan tidak bisa ikut memulai ulang karena RAM-nya.
+- **Tanpa batas RAM atau CPU:** tidak ada patokannya. [Beri batas](/id/services/resize) dulu.
+- **DNZ Proxy, pratinjau**, dan service yang belum [diimpor](/id/services/import).
+
+Untuk service yang kamu pilih satu per satu, Zwarm menolak menyimpan aturan seperti itu dan menyebut alasannya. Di sebuah grup, service itu dilewati.
+
+Kalau dua aturan menjaga service yang sama, yang keadaannya lebih dulu terpenuhi yang jalan. Yang lain menahan diri.
+
+## Jeda atau hentikan
+
+- **Jeda semua** menghentikan semua aturan seketika, juga yang sedang menunggu. Pemilik dan Admin yang bisa.
+- **Jeda** di halaman satu aturan hanya menghentikan aturan itu.
+
+Mulai ulang yang sudah dijalankan Docker tidak dibatalkan.
+
+## Atas nama siapa
+
+Aturan bertindak atas nama orang yang terakhir menyimpan atau menjalankannya. Namanya tertulis di halamannya. Sebelum tiap tindakan, Zwarm memeriksa
+apakah orang itu masih boleh mengubah service-nya. Kalau tidak, aturannya dijeda dan kamu dikabari. Orang lain yang boleh mengubahnya bisa menjalankannya
+lagi, dan sejak itu atas namanya.
+
+- **Pengelola service** bisa membuat aturan untuk service-nya sendiri, atau untuk grup yang ia kelola seluruhnya.
+- **Pelihat** bisa membaca aturan, tetapi tidak mengubahnya.
+- Tidak ada yang melihat aturan yang memuat service di luar aksesnya.
+
+Di [Aktivitas](/id/team/users-and-roles#lihat-siapa-mengubah-apa), tindakan aturan ditandai **Aturan otomatis** dan menyebut keadaan yang memicunya.
+
+## Riwayat
+
+Halaman aturannya menampilkan 50 catatan terakhir, paling lama 90 hari: kapan terpicu, angka yang memicunya, apa yang dilakukan dan apakah
+menolong, atau kenapa ditahan.
+
+## Kalau service-nya berubah
+
+- **Diganti namanya:** aturannya mengikuti.
+- **Dihapus:** dikeluarkan dari aturannya. Aturan tanpa service dijeda.
+- **[Diekspor](/id/services/config) atau [disalin bersama grupnya](/id/services/copy-group):** aturannya tidak ikut, supaya salinan baru tidak tiba-tiba
+  bertindak sendiri. Buat lagi kalau perlu.

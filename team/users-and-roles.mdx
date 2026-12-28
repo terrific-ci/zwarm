@@ -19,6 +19,7 @@ affecting the rest.
 | [Schedule releases](/releases/planned), release in order, and set [pages that must work](/releases/checks#pages-that-must-work) | Yes | Yes | Chosen services | No |
 | Write [notes](/services/overview#leave-a-note) on services | Yes | Yes | Chosen services | No |
 | Write on [on-call sheets](/services/on-call-sheet), and mark [readiness checks](/services/readiness) as not needed | Yes | Yes | Chosen services | No |
+| Make [automatic rules](/services/rules) | Yes | Yes | Chosen services | No |
 | Choose a service's [owner](/notifications/channels#owners-and-on-call) | Yes | Yes | Chosen services | No |
 | Set the [on-call schedule](/notifications/channels#owners-and-on-call) | Yes | Yes | No | No |
 | Add and run [scheduled tasks](/services/scheduled-tasks), and read their output | Yes | Yes | Chosen services | No |
@@ -77,7 +78,7 @@ There must always be at least one active Owner.
 The **Activity** tab lists every change with the time, the person, its type and the service. Filter it by user,
 type or project, or search for an action. Owners and Admins see everyone's entries, others only their own and,
 filtered by a project they're a member of, everyone's entries for that project. Things Zwarm
-did by itself are marked **Automatic**, and what an [AI assistant](/team/ai-assistants) did for someone also names
+did by itself are marked **Automatic**, what an [automatic rule](/services/rules) did is marked **Automatic rule**, and what an [AI assistant](/team/ai-assistants) did for someone also names
 the assistant.
 
 | Type | What it covers |

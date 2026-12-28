@@ -1,0 +1,126 @@
+---
+title: "Automatic rules"
+description: "Let Zwarm act when something goes wrong: if this happens, do that. With clear limits, and a mode that only records."
+---
+
+A rule is one sentence, such as **If checkout-api is down for more than 5 minutes, restart it, then notify the owner**. Zwarm watches
+for it and does what the sentence says, also at night.
+
+Docker already starts a replica again when it crashes. A rule is for when that isn't enough.
+
+## Make a rule
+
+<Steps>
+  <Step title="Open the rules">
+    Open **Services → Automatic rules** and choose **New rule**. The page of a service shows the rules that apply to it.
+  </Step>
+  <Step title="Fill in the sentence">
+    Start from an example, or choose each part yourself: which services, what happens, and up to 3 steps.
+  </Step>
+  <Step title="Check what it will do">
+    Zwarm shows the full sentence, the services it applies to, the ones it skips and why, and how often it would have triggered in
+    the last 14 days. Without records, it says so.
+  </Step>
+  <Step title="Save it">
+    **Only record** is chosen first. Look at the history after a few days, then choose **Run it**.
+  </Step>
+</Steps>
+
+A rule covers one service, several services, or a whole group, including services added to that group later.
+
+## What can trigger it
+
+| If a service | Steps you can choose |
+| --- | --- |
+| Is down, with no replica running | Notify, restart |
+| Is short of replicas | Notify, restart |
+| Has a [domain that can't be opened](/access/domains#is-the-domain-open-for-visitors) | Notify, restart |
+| Uses more RAM or CPU than a percentage of its limit | Notify, restart, add replicas |
+| [Fails to back up](/data/backups) | Notify |
+| [Gets worse after a release](/releases/checks#check-after-a-release) | Notify, go back to the previous version |
+
+You choose how long it has to last, from 1 minute to 2 hours. Backups and releases count right away.
+
+A rule changes a service in one way at most. The other steps are notifications.
+
+- **Add replicas** adds 1 to 5 at a time, up to the maximum you set. It also stops at what fits on your servers and at the
+  [project's](/team/projects) limit. Zwarm doesn't remove them again. If you need that, use [automatic replicas](/services/autoscale).
+- **Notify** goes to the service's [owner](/notifications/channels#owners-and-on-call), or to a team channel. Without an owner who
+  has a channel, it goes to the channels that receive **A service fails or stops**. Only Owners and Admins can choose a team channel.
+
+Rules never delete or turn off a service, change its variables, run commands or change servers.
+
+## When a rule does nothing
+
+When in doubt, Zwarm leaves the service alone. What it held back, and why, is in the rule's history. Zwarm doesn't act:
+
+- **While something else is working on the service:** an update, a gradual or planned release, a move, a backup or restore, a major
+  upgrade, a bulk action, or a restart because of a memory leak.
+- **During maintenance** of the service or its server, and while the service is turned off or
+  [making room](/services/priority) for another one.
+- **For 10 minutes after someone changes the service.**
+- **When a server is down**, and for 10 minutes after a server disconnects or comes back.
+- **When 3 or more services have problems within 5 minutes.** That usually has one cause that a restart doesn't fix. You get one message
+  instead.
+- **For 5 minutes after Zwarm starts** or reconnects to Docker, and when it can't read current numbers.
+- **When a limit is reached:** 15 minutes between two actions on the same service, 3 an hour and 6 a day. All rules together do at most 10
+  actions an hour.
+- **When going back isn't safe:** someone already handled the release or changed the service after it, there is no earlier version, or the
+  service has a [step before start](/services/before-start), because its database may no longer fit the old version.
+
+After such a pause, the waiting time starts again. Zwarm never catches up on what it missed.
+
+### When it doesn't help
+
+If a rule ran 3 times in a row for a service and the problem kept coming back within an hour, the rule stops itself for that service and tells
+you. Its other services continue. Once you've found the cause, choose **Run again** on the rule's page.
+
+### When Zwarm stops halfway
+
+Zwarm never does the same step twice. If it was stopped while a rule was running, the history says so and the step isn't repeated. Check that
+service yourself.
+
+## Services a rule can't cover
+
+- **Databases, caches and queues** are never scaled or taken back a version. An automatic restart needs your permission: tick **Allow
+  automatic restarts**. It drops every connection, and writes in progress can fail. Notifications always work.
+- **Automatic replicas or a replica schedule:** a rule can't add replicas as well.
+- **[Restart on memory leak](/services/memory-leak):** a rule can't restart the service for its RAM as well.
+- **No RAM or CPU limit:** there is nothing to measure against. [Set a limit](/services/resize) first.
+- **DNZ Proxy, previews** and services that aren't [imported](/services/import) yet.
+
+For services you choose one by one, Zwarm refuses to save such a rule and says why. In a group, it skips those services.
+
+If two rules cover the same service, the one whose condition was met first runs. The other holds back.
+
+## Pause or stop
+
+- **Pause all** stops every rule at once, including those waiting. Owners and Admins can do this.
+- **Pause** on a rule's page stops only that one.
+
+A restart that Docker has already started isn't undone.
+
+## In whose name
+
+A rule acts in the name of the person who last saved it or turned it on. The page shows who. Before every run, Zwarm checks that this
+person may still change the services. If not, the rule is paused and you get a message. Someone who may change them can turn it on again, and it
+then runs in their name.
+
+- **Service managers** can make rules for their own services, or for a group they manage completely.
+- **Viewers** can read rules but not change them.
+- Nobody sees a rule that includes a service they can't see.
+
+In [Activity](/team/users-and-roles#see-who-changed-what), an action by a rule is marked **Automatic rule** and names the condition that triggered
+it.
+
+## History
+
+The page of a rule shows its last 50 entries, for at most 90 days: when it triggered, the numbers behind it, what it did and whether it helped, or
+why it held back.
+
+## When a service changes
+
+- **Renamed:** the rule follows.
+- **Deleted:** it is taken out of the rule. A rule without services is paused.
+- **[Exported](/services/config) or [copied with its group](/services/copy-group):** rules don't come along, so a new copy never starts acting
+  on its own. Make them again if you want them there.

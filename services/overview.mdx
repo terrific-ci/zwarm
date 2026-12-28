@@ -18,7 +18,8 @@ requests and version in one row, and on a wide screen the list stays on the left
 In a narrow window, the time of the last change is hidden first, then the requests, so the names stay readable. Requests are
 also on the service's own page, and release times are under **Releases**.
 
-**Readiness** lists the services that [need fixing most](/services/readiness) first.
+**Readiness** lists the services that [need fixing most](/services/readiness) first. **Automatic rules** lets Zwarm
+[act when something goes wrong](/services/rules).
 
 Click a group's name in that list to fold it, and again to open it. Your browser remembers which groups are folded.
 Choose **…** next to it to [restart, turn off or turn on the whole group](/services/bulk-actions#act-on-a-whole-group), or to
@@ -94,6 +95,7 @@ The map also shows DNZ Proxy routes made outside Zwarm that lead to a service no
 - **Why it stopped:** the cause in plain words when a replica fails, and [what to do about it](/services/why-it-stopped).
 - **Readiness:** [how many checks pass](/services/readiness) and the most serious problem, next to the
   [on-call sheet](/services/on-call-sheet).
+- **Automatic rules:** the [rules](/services/rules) that apply to this service, when there are any.
 - **Right now:** requests, response time, CPU, memory and network, compared with what is normal for this
   service.
 - **Size:** a [memory or CPU limit that fits better](/services/resize), when there is one.
