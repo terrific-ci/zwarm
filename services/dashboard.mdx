@@ -63,3 +63,21 @@ The marks in the sidebar mean:
 | **Storage** | 3 weeks left, 92% | When the first disk will be full, or how full the fullest one is once it passes 90%. |
 | **Domain & SSL** | A number in red | Domains that can't be opened. |
 | **Network** | 1 down, 1 slow, offline | [Outside services](/access/outside-services) that fail or are slow, or a Zwarm server without internet. |
+
+### Pin a service
+
+To keep a service in the sidebar, open it and choose **… → Pin to sidebar**. It stays under **Pinned** whichever
+project is chosen, with a warning sign when the service needs attention. If another service has the same name, its
+group is shown too.
+
+You can pin up to 5 services. To unpin one, hover over it and click the cross, or choose **… → Unpin from sidebar** on
+its page. Pins are kept in this browser, for your account only. A deleted service disappears from the list, and comes
+back if a service with that name returns.
+
+### What is running now
+
+While a service is being updated, going back to its old version, in a [gradual release](/releases/gradual) or
+[moving to another server](/services/move), it appears above **Settings** with its progress, such as
+**2 of 3 replicas**. Click it to follow along. Two are shown at a time, and the rest are counted below them. A gradual
+release that waits for your decision comes first, in orange. A paused update is a problem, so it is marked on
+**Services** instead.
