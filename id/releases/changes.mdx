@@ -1,0 +1,56 @@
+---
+title: "Isi sebuah rilis"
+description: "Sebelum merilis atau kembali ke versi lama, lihat commit apa saja yang ikut dan yang dilepas."
+---
+
+Untuk service yang [terhubung ke repo](/id/releases/automatic), Zwarm menampilkan commit di antara versi yang berjalan
+dan versi yang kamu pilih:
+
+| Yang terlihat | Artinya |
+| --- | --- |
+| **6 commit baru** | Ada di versi baru, dan belum ada di versi yang berjalan. |
+| **6 commit akan dilepas** | Sekarang berjalan, dan tidak ada lagi setelah kamu kembali. |
+| Keduanya | Kedua versi dari cabang yang berbeda. Ada commit yang ditambah dan ada yang dilepas. |
+| **Kodenya tidak berubah** | Kedua versi dibuat dari commit yang sama. |
+
+Tiap commit menampilkan judul, penulis, dan waktunya. Pull request atau merge request yang sudah digabung menampilkan
+judul dan nomornya sendiri. Pilih commit untuk membukanya, atau **Bandingkan di GitHub** atau **Bandingkan di GitLab**
+untuk melihat kodenya.
+
+Yang ditampilkan paling banyak 50 commit terbaru. Tautan di bawahnya membuka sisanya. Untuk GitLab, Zwarm menghitung
+sampai 100, jadi yang lebih banyak tertulis **100+**.
+
+## Di mana melihatnya
+
+- **Sebelum merilis**: di bawah versi yang kamu pilih di **Rilis sekarang**, **Pasang**, atau
+  [**Rilis berurutan**](/id/releases/planned#rilis-beberapa-service-berurutan), dan saat kamu mengganti **Versi** di
+  **Pengaturan**.
+- **Sebelum kembali**: di **Kembali ke …**, dan saat kamu mengembalikan versi lama dari
+  [riwayat pengaturan](/id/services/history).
+- **Isi baru dengan nama versi yang sama**: di **Unduh ulang image**. Ini perlu label image di bawah.
+- **Setelah rilis**: pilih **Commit** di tab **Rilis** service itu, atau buka rilisnya. Pembandingnya versi yang
+  berjalan sebelumnya.
+
+Daftarnya menyusul sendiri. Kamu tidak perlu menunggunya, dan tetap bisa merilis walau daftarnya tidak terbaca.
+
+Semua yang boleh melihat service-nya boleh melihat commit-nya.
+
+## Dari mana Zwarm tahu commit-nya
+
+Zwarm tidak pernah menebak. Yang dibaca adalah catatan saat versinya dirilis, pipeline yang membuatnya, nama versinya,
+git tag di repo, dan label image `org.opencontainers.image.revision`. Aturannya sama dengan
+[rilis otomatis](/id/releases/automatic#beri-nama-image-supaya-bisa-ditemukan).
+
+## Kalau daftarnya tidak ada
+
+| Pesan | Yang bisa dilakukan |
+| --- | --- |
+| Commit untuk … tidak diketahui | Buat git tag bernama versinya, atau isi label `org.opencontainers.image.revision` saat membuat image. |
+| Registry-nya tidak bisa dibaca | Periksa [login registry](/id/services/registries). |
+| Commit untuk … tidak ada lagi di repo | Riwayat git-nya mungkin ditulis ulang, misalnya dengan force push. Tidak ada yang perlu diperbaiki. |
+| Kedua versi tidak bisa dibandingkan | Riwayat git-nya tidak pernah bertemu, misalnya setelah repo-nya dimulai dari awal. |
+| Versi ini memakai image lain | Service-nya sudah berganti image sejak saat itu. |
+| … belum terhubung | [Hubungkan akun](/id/releases/connect) yang bisa membaca repo-nya. |
+| Daftar commit tidak terbaca | Pesannya menyebut sebabnya: batas permintaan habis, akses ditolak, atau tidak ada jawaban. Pilih **Coba lagi** nanti. |
+
+Service tanpa repo tidak menampilkan commit.

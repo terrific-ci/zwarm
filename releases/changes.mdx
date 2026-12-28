@@ -1,0 +1,55 @@
+---
+title: "What's in a release"
+description: "Before you release or go back, see which commits come along and which ones are removed."
+---
+
+For a service [connected to a repo](/releases/automatic), Zwarm lists the commits between the version that is running and
+the one you pick:
+
+| What you see | What it means |
+| --- | --- |
+| **6 new commits** | They're in the new version, and not in the one running now. |
+| **6 commits will be removed** | They're running now, and won't be after you go back. |
+| Both | The versions come from different branches. Some commits are added and some are removed. |
+| **The code is the same** | Both versions were built from the same commit. |
+
+Each commit shows its title, author and time. A merged pull request or merge request shows its own title and number.
+Choose a commit to open it, or **Compare on GitHub** or **Compare on GitLab** to see the code itself.
+
+Up to 50 of the newest commits are listed. The link below them opens the rest. For GitLab, Zwarm counts up to 100, so a
+larger number shows as **100+**.
+
+## Where to see it
+
+- **Before a release**: under the version you pick in **Release now**, **Install** or
+  [**Release in order**](/releases/planned#release-several-services-in-order), and when you change **Version** in
+  **Settings**.
+- **Before going back**: in **Go back to …**, and when you put an earlier version back from the
+  [settings history](/services/history).
+- **New contents under the same version**: in **Re-pull image**. This needs the image label below.
+- **After a release**: choose **Commits** in the service's **Releases** tab, or open the release. It's compared with the
+  version that ran before it.
+
+The list loads by itself. You don't have to wait for it, and you can release even when it can't be read.
+
+Everyone who can see the service can see its commits.
+
+## How Zwarm knows the commit
+
+Zwarm never guesses. It looks at what it recorded when the version was released, the pipeline that built it, the version
+name, the git tags in the repo, and the image label `org.opencontainers.image.revision`. The same rules as for
+[automatic releases](/releases/automatic#name-your-images-so-zwarm-can-find-them) apply.
+
+## When there is no list
+
+| Message | What to do |
+| --- | --- |
+| The commit behind … isn't known | Add a git tag named after the version, or set the `org.opencontainers.image.revision` label when you build the image. |
+| Its registry can't be read | Check the [registry login](/services/registries). |
+| The commit behind … is no longer in the repo | The git history was probably rewritten, for example by a force push. Nothing to fix. |
+| These two versions can't be compared | Their git histories never meet, for example after the repo was started over. |
+| This version used another image | The service has switched to another image since then. |
+| … isn't connected | [Connect the account](/releases/connect) that can read the repo. |
+| Couldn't read the commits | The message says why: the request limit is used up, access was refused, or there was no answer. Choose **Try again** later. |
+
+A service without a repo shows no commits.
