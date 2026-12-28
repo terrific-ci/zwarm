@@ -1,6 +1,6 @@
 ---
 title: "Filters and bulk actions"
-description: "Find the services that need fixing, save the filter, and restart, turn off, turn on or reassign several services at once."
+description: "Find the services that need fixing, save the filter, and restart, turn off, turn on or reassign several services or a whole group at once."
 ---
 
 ## Find what needs fixing
@@ -65,7 +65,26 @@ replicas, or when it isn't ready after 10 minutes plus one minute per replica.
 
 Your permissions are checked again before each service, so work stops if your account is turned off halfway.
 
-### Activity and notifications
+## Act on a whole group
+
+Choose **…** next to a group's name in the list, then **Restart group**, **Turn off group** or **Turn on group**. If you filter by a
+group, the same menu is at the top of the page. It always covers the whole group, including services under **Needs attention**.
+
+Zwarm knows [which services use each other](/services/dashboard) and works in that order:
+
+- **Restart and turn on**: databases, caches and queues first, then the apps that use them.
+- **Turn off**: the other way around, so apps stop before the database they use.
+
+The dialog lists the order and what each service waits for. Services that use each other in a circle, or whose connections Zwarm
+doesn't know, still get a fixed order: databases and storage first, then caches and queues, then apps and sites.
+
+If a service fails, the ones that use it are left alone, and the result says which service they were waiting for. Services that don't
+use it are still done. When you turn off a group, a service stays on while something that uses it is still running. **Retry failed**
+tries both the failed services and the ones left alone.
+
+To make a second group with the same services, see [Copy a group](/services/copy-group).
+
+## Activity and notifications
 
 Each service is recorded in **Activity**, just like when you do it on the service's own page. Failures and cancellations get one entry
 for the whole action.

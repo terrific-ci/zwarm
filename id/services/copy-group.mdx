@@ -1,0 +1,90 @@
+---
+title: "Salin grup"
+description: "Buat grup kedua dengan service yang sama, misalnya untuk staging, dengan password, volume, dan alamatnya sendiri."
+---
+
+Menyalin grup menghasilkan service yang sama dengan nama grup baru, misalnya `toko-staging` di sebelah `toko`. Salinannya punya
+database, password, dan jaringan sendiri. Grup asalnya tidak berubah.
+
+Pemilik, Admin, dan Pengelola service bisa menyalin grup yang boleh mereka kelola.
+
+## Membuat salinan
+
+1. Di halaman **Service**, pilih **…** di sebelah nama grupnya, lalu **Salin grup**.
+2. Isi nama grup baru. Namanya tidak boleh sama dengan grup yang sudah ada.
+3. Hapus centang service yang tidak perlu. Pilih **Satu replika saja** kalau salinannya tidak butuh replika sebanyak aslinya.
+4. Lihat bagian **Periksa isinya**, lalu isi domain atau buka port kalau perlu.
+5. Pilih **Buat**. Sebelum itu belum ada yang dibuat.
+
+Pratinjau di kanan ikut berubah. Tombolnya belum bisa dipakai selama ada isian yang kurang, nama, domain, atau port yang sudah
+dipakai, batas proyek yang terlampaui, atau RAM server yang tidak cukup.
+
+## Isi salinannya
+
+| | Di salinan |
+| --- | --- |
+| Data | **Tidak ikut disalin.** Semua volume baru dan kosong. Untuk membawa datanya, [pulihkan cadangan](/id/data/restore) atau jalankan migrasimu. |
+| Password database, cache, dan antrean | Dibuat baru. Variabel yang memakai password lama ikut diganti. |
+| Akun database dan database di dalamnya | Namanya sama, password-nya baru, isinya kosong. Akun yang password-nya tidak diketahui Zwarm tidak disalin. |
+| Alamat antarservice | Mengarah ke service di salinannya. |
+| Rahasia milikmu, misalnya kunci pembayaran | Kamu yang memutuskan, lihat di bawah. |
+| Domain | Kosong, sampai kamu mengisi yang baru. Domain asalnya tetap di tempatnya. |
+| Port yang dibuka di server | Tertutup. Kalau kamu membukanya, Zwarm mengusulkan nomor yang masih kosong. |
+| [Tugas terjadwal](/id/services/scheduled-tasks) | Ikut, tetapi dijeda, jadi tidak ada yang berjalan dua kali. |
+| [Langkah sebelum mulai](/id/services/before-start) dan [akses keluar](/id/services/outbound-access) | Ikut, dengan alamat barunya. |
+| Proyek | Proyek yang sama, atau yang kamu pilih. |
+| Service yang sedang mati | Tetap mati. |
+
+Yang tidak ikut: jadwal cadangan, replika otomatis dan terjadwal, sambungan ke repo GitHub atau GitLab, prioritas, pemeriksaan setelah
+rilis, pantauan memori bocor, perlindungan domain, label tambahan, pratinjau pull request, dan penanggung jawab. Atur lagi di
+salinannya kalau perlu. Tugas dan langkah sebelum mulai yang menghubungi luar grup juga tidak disalin. Pratinjaunya menyebutkan yang mana.
+
+Password baru disimpan di service yang memakainya. Tidak ada yang ditambahkan ke variabel **Global**.
+
+Yang tidak bisa disalin: service yang belum diimpor ke Zwarm, yang hanya berjalan sekali, yang memakai jaringan server langsung, dan
+DNZ Proxy.
+
+## Periksa isinya
+
+Di sini tampil semua variabel, file, dan folder yang tidak bisa diputuskan Zwarm, lengkap dengan tujuannya. Nilai rahasianya tidak
+pernah ditampilkan.
+
+| Tulisannya | Artinya | Kalau tidak kamu ubah |
+| --- | --- | --- |
+| Menunjuk ke … | Variabelnya memakai service yang tidak ikut disalin | Dikosongkan |
+| Menunjuk ke data di … | Database atau penyimpanan di luar swarm | Dikosongkan |
+| Rahasia milikmu, Rahasia untuk … | Kunci atau password yang tidak dibuat Zwarm | Dikosongkan. Kunci sesi mendapat nilai acak yang baru. |
+| Memakai domain … | Domain milik grup asalnya | Dikosongkan |
+| Layanan luar … | Alamat luar tanpa password | Sama |
+| Folder … di server | Folder di server atau folder jaringan | Volume baru yang kosong untuk database dan folder jaringan, selain itu tidak disertakan |
+| File ini mungkin berisi rahasia, File rahasia | File pengaturan atau file rahasia | Tidak disertakan |
+
+Untuk masing-masing, pilih **Isi baru**, **Buat acak**, **Kosongkan**, atau **Pakai yang sama**. Kalau salinannya jadi memakai milik
+grup asal, itu ditulis di bawah pilihanmu.
+
+<Warning>
+  Kalau kamu memilih **Pakai yang sama** untuk database atau folder, salinannya bekerja dengan data asli milik grup asal.
+</Warning>
+
+Zwarm mencari alamat dan rahasia di variabel, perintah, dan file pengaturan. Alamat yang ditulis di dalam image-nya sendiri tidak
+terlihat.
+
+## Selama dibuat
+
+Service dibuat satu per satu: database dulu, lalu app yang memakainya. Kemajuannya ada di halaman **Service**. Halamannya boleh
+ditutup, dan kalau Zwarm sendiri dimulai ulang, pekerjaannya diteruskan.
+
+Kalau satu service gagal, yang memakainya menunggu. Hasilnya menyebut apa yang sudah jadi dan apa yang salah:
+
+- **Lanjutkan** mencoba lagi sisanya. Yang sudah ada tidak dibuat dua kali.
+- **Hapus salinan** menghapus yang dibuat oleh penyalinan ini.
+
+Salinan yang belum lengkap tetap tampil di halaman **Service** selama 7 hari, atau sampai kamu melakukan salah satunya.
+
+## Hapus salinan
+
+**Hapus salinan** juga ada tepat setelah salinannya jadi. Zwarm menandai semua yang dibuatnya untuk sebuah salinan, dan hanya
+menghapus yang bertanda itu. Grup asalnya tidak pernah disentuh, begitu juga service orang lain yang kebetulan bernama sama.
+
+Volumenya tetap ada, siapa tahu salinannya sempat dipakai. Hapus di halaman [Storage](/id/servers/storage) kalau tidak diperlukan lagi.
+Yang bisa meneruskan atau menghapusnya: pembuat salinan, Pemilik, dan Admin.

@@ -1,0 +1,88 @@
+---
+title: "Copy a group"
+description: "Make a second group with the same services, such as a staging copy, with its own passwords, volumes and addresses."
+---
+
+Copying a group gives you the same services under a new name, for example `shop-staging` next to `shop`. The copy has its own
+databases, passwords and private network. The original group doesn't change.
+
+Owners, Admins and Service managers can copy a group they may manage.
+
+## Make a copy
+
+1. On **Services**, choose **…** next to the group's name, then **Copy group**.
+2. Give the new group a name. The name can't belong to a group that already exists.
+3. Untick the services you don't want. Choose **One replica each** if the copy doesn't need as many replicas as the original.
+4. Go through **Check these values**, and fill in a domain or open a port if you need one.
+5. Choose **Create**. Nothing is created before that.
+
+The preview on the right changes as you go. The button stays off while a value is missing, a name, domain or port is taken, the
+project's limits would be passed, or the servers don't have enough free memory.
+
+## What the copy gets
+
+| | In the copy |
+| --- | --- |
+| Data | **Not copied.** Every volume is new and empty. To bring data along, [restore a backup](/data/restore) or run your migrations. |
+| Passwords of databases, caches and queues | New ones. Variables that use the old password get the new one. |
+| Database accounts and databases | The same names, with new passwords and no data. An account whose password Zwarm doesn't know isn't copied. |
+| Addresses between services | Point to the services in the copy. |
+| Your own secrets, such as a payment key | You decide, see below. |
+| Domains | Empty, until you enter a new one. The original keeps its domains. |
+| Ports open on the servers | Closed. When you open one, Zwarm suggests a free number. |
+| [Scheduled tasks](/services/scheduled-tasks) | Copied but paused, so nothing runs twice. |
+| [Step before start](/services/before-start) and [outbound access](/services/outbound-access) | Copied, with the new addresses. |
+| Project | The same project, or the one you choose. |
+| Services that are off | Stay off. |
+
+Not copied: backup schedules, automatic and scheduled replicas, the connection to a GitHub or GitLab repo, priority, checks after a
+release, memory leak watch, domain protection, extra labels, pull request previews and the owner. Set these up in the copy if you want them.
+Tasks and steps before start that reach outside the group aren't copied either. The preview lists them.
+
+New passwords are kept with the service that uses them. Nothing is added to **Global** variables.
+
+Services that Zwarm hasn't imported, that run only once, that use the server's own network, and DNZ Proxy can't be copied.
+
+## Check these values
+
+Here you see every variable, file or folder that Zwarm can't decide for you, with where it points. Secret values are never shown.
+
+| It says | Meaning | If you don't change it |
+| --- | --- | --- |
+| Points to … | The variable uses a service that isn't in the copy | Left empty |
+| Points to data at … | A database or storage outside the swarm | Left empty |
+| Your own secret, Secret for … | A key or password Zwarm didn't create | Left empty. Session keys get a new random value. |
+| Uses the domain … | A domain of the original group | Left empty |
+| Outside service … | An outside address without a password | The same |
+| Server folder … | A folder on a server or network share | A new, empty volume for databases and network shares, otherwise left out |
+| This file may contain a secret, Secret file | A configuration file or secret file | Left out |
+
+For each one, choose **Enter a new one**, **Generate one**, **Leave empty** or **Use the same**. When the copy would use something
+of the original group, that is written below your choice.
+
+<Warning>
+  If you choose **Use the same** for a database or folder, the copy works with the real data of the original group.
+</Warning>
+
+Zwarm finds addresses and secrets in variables, commands and configuration files. It can't see an address that is written inside the
+image itself.
+
+## While it's being created
+
+Services are created one at a time: databases first, then the apps that use them. The progress is on **Services**. You can close the
+page, and if Zwarm itself restarts, it continues where it was.
+
+If a service fails, the services that use it wait. The result shows what is ready and what went wrong:
+
+- **Continue** tries the rest again. What is already there isn't created twice.
+- **Delete copy** removes what this copy created.
+
+A copy that isn't complete stays on **Services** for 7 days, or until you do one of these.
+
+## Delete the copy
+
+**Delete copy** is also there right after a copy is ready. Zwarm marks everything it creates for a copy and only deletes what carries
+that mark. The original group is never touched, and neither is a service of someone else with the same name.
+
+The volumes are kept, in case the copy was already used. Delete them on [Storage](/servers/storage) when you don't need them.
+The person who made the copy, Owners and Admins can continue or delete it.

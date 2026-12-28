@@ -1,6 +1,6 @@
 ---
 title: "Saringan dan tindakan massal"
-description: "Temukan service yang perlu dibereskan, simpan saringannya, lalu mulai ulang, matikan, nyalakan, atau ganti penanggung jawab beberapa service sekaligus."
+description: "Temukan service yang perlu dibereskan, simpan saringannya, lalu mulai ulang, matikan, nyalakan, atau ganti penanggung jawab beberapa service atau satu grup sekaligus."
 ---
 
 ## Cari yang perlu dibereskan
@@ -69,7 +69,26 @@ replikanya, atau belum siap setelah 10 menit ditambah satu menit per replika.
 
 Izinmu diperiksa lagi sebelum tiap service, jadi pekerjaannya berhenti kalau akunmu dimatikan di tengah jalan.
 
-### Aktivitas dan notifikasi
+## Tindakan untuk satu grup
+
+Pilih **…** di sebelah nama grup di daftar, lalu **Mulai ulang grup**, **Matikan grup**, atau **Nyalakan grup**. Kalau kamu menyaring
+menurut grup, menu yang sama ada di atas halaman. Yang dikerjakan selalu seluruh grup, termasuk service di **Perlu perhatian**.
+
+Zwarm tahu [service mana yang saling memakai](/id/services/dashboard) dan bekerja menurut urutan itu:
+
+- **Mulai ulang dan nyalakan**: database, cache, dan antrean dulu, lalu app yang memakainya.
+- **Matikan**: kebalikannya, jadi app berhenti sebelum database yang dipakainya.
+
+Dialognya menampilkan urutannya dan apa yang ditunggu tiap service. Service yang saling memakai secara melingkar, atau yang hubungannya
+tidak diketahui Zwarm, tetap punya urutan yang pasti: database dan penyimpanan dulu, lalu cache dan antrean, lalu app dan situs.
+
+Kalau satu service gagal, yang memakainya tidak disentuh, dan hasilnya menyebut service yang ditunggunya. Yang tidak memakainya tetap
+dikerjakan. Saat grup dimatikan, sebuah service tetap menyala selama masih ada pemakainya yang berjalan. **Ulangi yang gagal** mencoba
+yang gagal sekaligus yang tidak disentuh.
+
+Untuk membuat grup kedua dengan service yang sama, lihat [Salin grup](/id/services/copy-group).
+
+## Aktivitas dan notifikasi
 
 Tiap service tercatat di **Aktivitas**, sama seperti kalau dikerjakan di halaman service-nya. Kegagalan dan pembatalan mendapat satu
 catatan untuk seluruh tindakan.
