@@ -65,6 +65,10 @@ its details. **Placement**, next to it, shows which replica runs on which server
   <img src="/images/map.png" alt="The map view of Overview, from domains through the proxy to services and their databases on each server" />
 </Frame>
 
+**Request path** in those details lists each step from top to bottom. What sits in the same box works side by side, such
+as several domains or two databases, and the arrow leads to what it calls next. The number next to the proxy counts only
+the domains in that path. Click a step to move to it.
+
 A line is dashed and moving while traffic passes along it: requests on a domain, or at least 0.1 MB/s between the
 proxy, a service and its database. A quiet line is solid.
 
@@ -72,6 +76,9 @@ With [DNZ Proxy](/access/domains), each domain shows its requests from DNZ Proxy
 over the last two minutes. A visit takes up to half a minute to move the line, from the domain through DNZ Proxy
 to the service. Fewer than one request a second reads per minute, such as **12 requests/min**. With your own proxy
 the request counts stay empty, and lines move by network traffic only.
+
+Zwarm's own [domain checks](/access/domains) aren't counted here, so a domain nobody visits shows 0 and its line
+stays still. DNZ Proxy's analytics do count them.
 
 A database or storage opened through a domain or a port, such as Zee3 on its own domain, gets its own line from
 DNZ Proxy or the port to its card.

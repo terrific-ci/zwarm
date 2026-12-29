@@ -66,6 +66,10 @@ satu kartu untuk melihat rinciannya. **Penempatan**, di sebelahnya, menunjukkan 
   <img src="/images/map.png" alt="Tampilan Peta di Ringkasan, dari domain lewat proxy sampai service dan databasenya di tiap server" />
 </Frame>
 
+**Jalur request** di rincian itu mengurutkan tiap tahap dari atas ke bawah. Yang ada di satu kotak bekerja sejajar,
+misalnya beberapa domain atau dua database, dan panahnya menuju yang dipanggil berikutnya. Angka di sebelah proxy hanya
+menghitung domain di jalur itu. Klik satu tahap untuk pindah ke sana.
+
 Garis putus-putus dan bergerak selama ada trafik yang lewat: permintaan ke sebuah domain, atau paling sedikit
 0,1 MB/s antara proxy, service, dan databasenya. Garis yang sepi tampil utuh.
 
@@ -74,6 +78,9 @@ dibaca tiap 30 detik untuk dua menit terakhir. Sebuah kunjungan menggerakkan gar
 kemudian, dari domain lewat DNZ Proxy sampai ke service. Kurang dari satu permintaan per detik ditulis per menit,
 misalnya **12 permintaan/mnt**. Dengan proxy sendiri, jumlah permintaan tetap kosong dan garis bergerak hanya
 karena trafik jaringan.
+
+[Pengecekan domain](/id/access/domains) oleh Zwarm sendiri tidak dihitung di sini, jadi domain yang tidak dikunjungi
+siapa pun menampilkan 0 dan garisnya diam. Di Analytics DNZ Proxy, pengecekan itu tetap terhitung.
 
 Database atau penyimpanan yang dibuka lewat domain atau port, misalnya Zee3 dengan domainnya sendiri, punya garis
 sendiri dari DNZ Proxy atau port-nya sampai ke kartunya.

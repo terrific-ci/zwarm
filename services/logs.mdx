@@ -14,6 +14,9 @@ the last 7 days. Search looks in the message. Docker doesn't store a level, so Z
 text of each line.
 
 - **Errors and warnings** above the lines is a chart of when they happened. Rows with an error or warning are tinted.
+- **The time and level are not repeated**: when an app writes its own at the start of a line and they match the columns,
+  only the message is shown, after the short name of the module that wrote it. Hover over it for the original line. **Download** always keeps it whole.
+- **Replica, server** appears on a service's **Logs** tab only when it has more than one replica or server.
 - **Follow latest** shows new lines as they arrive. It stops when you scroll up.
 - **Click a line** for its replica and version, and whether the replica stopped afterwards.
 - **Download** saves what you see.
