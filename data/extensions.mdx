@@ -1,0 +1,56 @@
+---
+title: "PostgreSQL extensions"
+description: "See which extensions come with the PostgreSQL version you run, and install, update or remove them from Zwarm."
+---
+
+Open a PostgreSQL service, then the **Extensions** tab. Zwarm asks the running database which extensions it already
+has the files for, and lists only those. Nothing is downloaded.
+
+What you see depends on the image. The official PostgreSQL 17 image comes with 44, such as `pg_trgm`, `uuid-ossp`,
+`pgcrypto`, `unaccent` and `citext`. Images such as PostGIS or pgvector add their own to the list.
+
+## Install one
+
+Find it in the list and choose **Install**. If it needs another extension, the row says so and both are installed.
+
+An extension applies to one database. If the service has more than one, pick the database at the top first. It's the
+same choice as on the **Data** and **Migrations** tabs.
+
+`pg_stat_statements` may need the database to restart once. Zwarm asks before it does. If the database doesn't keep its
+data in a volume, Zwarm won't install it this way, because the restart would erase the data.
+[Add storage](/services/edit) first.
+
+## Update one
+
+After the image moves to a newer version, an extension can stay on its old one. **Update to** appears next to it when
+the image has a newer version it can go to directly.
+
+## Remove one
+
+Choose **Remove**. If columns, indexes, views or other extensions still use it, Zwarm shows up to 20 of them and removes
+nothing. Change or delete those first.
+
+<Warning>
+  PostgreSQL doesn't know about queries in your app, or most code inside functions. If they use the extension, they fail
+  once it's gone. If the extension has tables of its own, they are deleted with their data. Zwarm says so before you
+  confirm.
+</Warning>
+
+## Who can do this
+
+Owners, Admins, and Service managers for the services they were given. Viewers can't open the tab.
+
+People who [have to ask before changing data](/data/changes#who-has-to-ask) have to ask here too. For them, the buttons
+open [Migrations](/data/migrations) with the command filled in, ready to check and send for approval. The exception is a
+`pg_stat_statements` that needs a restart: its button opens **Slow queries** on the [Data](/data/query#slow-queries) tab,
+where **Record queries** turns it on.
+
+Every install, update and removal is recorded in **Users → Activity**.
+
+## Good to know
+
+- An extension that isn't in the list isn't in the image. Use an image that includes it, such as pgvector for `vector`.
+- Languages such as `plperl` are left out when the image doesn't have what they need to run, which is the case for the
+  official Alpine images.
+- A database that [follows another server](/data/replication) can't be changed. Install the extension on the main
+  database and it appears here too.

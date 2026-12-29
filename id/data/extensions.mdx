@@ -1,0 +1,57 @@
+---
+title: "Ekstensi PostgreSQL"
+description: "Lihat ekstensi yang sudah tersedia di versi PostgreSQL yang kamu jalankan, lalu pasang, perbarui, atau lepas dari Zwarm."
+---
+
+Buka service PostgreSQL, lalu tab **Ekstensi**. Zwarm menanyakan ke database yang sedang berjalan ekstensi apa saja yang
+berkasnya sudah ada, dan hanya menampilkan itu. Tidak ada yang diunduh.
+
+Isinya tergantung image-nya. Image resmi PostgreSQL 17 membawa 44 ekstensi, misalnya `pg_trgm`, `uuid-ossp`,
+`pgcrypto`, `unaccent`, dan `citext`. Image seperti PostGIS atau pgvector menambahkan miliknya sendiri ke daftar ini.
+
+## Pasang
+
+Cari di daftar, lalu pilih **Pasang**. Kalau butuh ekstensi lain, barisnya menyebutkan itu dan keduanya dipasang.
+
+Ekstensi berlaku untuk satu database. Kalau service-nya punya lebih dari satu, pilih dulu databasenya di atas. Pilihannya
+sama dengan di tab **Data** dan **Migrasi**.
+
+`pg_stat_statements` bisa membuat database perlu dimulai ulang sekali. Zwarm bertanya dulu sebelum melakukannya. Kalau
+datanya tidak disimpan di volume, Zwarm tidak mau memasangnya dengan cara ini, karena memulai ulang akan menghapus
+datanya. [Tambahkan penyimpanan](/id/services/edit) dulu.
+
+## Perbarui
+
+Setelah image-nya naik versi, ekstensinya bisa tetap di versi lama. **Perbarui ke** muncul di sampingnya kalau image-nya
+membawa versi lebih baru yang bisa langsung dituju.
+
+## Lepas
+
+Pilih **Lepas**. Kalau masih ada kolom, indeks, view, atau ekstensi lain yang memakainya, Zwarm menampilkan paling banyak
+20 di antaranya dan tidak melepas apa pun. Ubah atau hapus itu dulu.
+
+<Warning>
+  PostgreSQL tidak tahu query di app kamu, dan sebagian besar isi fungsi. Kalau memakai ekstensi itu, semuanya gagal
+  setelah ekstensinya dilepas. Kalau ekstensinya punya tabel sendiri, tabel itu ikut terhapus beserta isinya. Zwarm
+  memberi tahu sebelum kamu menyetujuinya.
+</Warning>
+
+## Siapa yang boleh
+
+Pemilik, Admin, dan Pengelola service untuk service yang dipilihkan. Pelihat tidak bisa membuka tab ini.
+
+Orang yang [wajib minta persetujuan untuk mengubah data](/id/data/changes#siapa-yang-wajib-mengajukan) juga wajib di sini. Bagi mereka, tombolnya
+membuka [Migrasi](/id/data/migrations) dengan perintah yang sudah terisi, tinggal diperiksa dan diajukan. Kecuali
+`pg_stat_statements` yang perlu memulai ulang database: tombolnya membuka **Yang lambat** di tab [Data](/id/data/query#yang-lambat),
+dan di sana **Nyalakan catatan query** yang memasangnya.
+
+Setiap pemasangan, pembaruan, dan pelepasan tercatat di **Pengguna → Aktivitas**.
+
+## Perlu diketahui
+
+- Ekstensi yang tidak ada di daftar berarti tidak ada di image-nya. Pakai image yang membawanya, misalnya pgvector untuk
+  `vector`.
+- Bahasa seperti `plperl` tidak ditampilkan kalau image-nya tidak punya yang dibutuhkan untuk menjalankannya, seperti di
+  image resmi Alpine.
+- Database yang [mengikuti server lain](/id/data/replication) tidak bisa diubah. Pasang di database utamanya, nanti ikut
+  muncul di sini.
