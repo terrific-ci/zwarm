@@ -1,0 +1,45 @@
+---
+title: "App vulnerabilities"
+description: "Scan a running app through its domain for web holes — injection, exposed files, default logins — grouped by OWASP Top 10, so you can patch before anything leaks."
+---
+
+Scanning an image finds holes in the packages inside it. This finds holes in the **running app**: an `.env`
+file left open, a page that reflects user input, a default login, an outdated component with a known
+CVE. It checks the app through its public domain, the way an attacker on the internet sees it.
+
+Open a service and choose the **Security** tab. **App vulnerabilities** is at the top, and image holes are
+below it. Only an admin sees this tab.
+
+## Scan the app
+
+Choose **Scan now** (or **Scan again**). Zwarm runs the scanner, [Nuclei](https://github.com/projectdiscovery/nuclei),
+as a throwaway container on the server where the service runs, pointed at the service's public domain.
+
+- **Safe on a serving app.** Damaging templates (denial of service, fuzzing, brute force) aren't used, and
+  the rate is limited. The scan will still show in the app's own logs.
+- **One at a time.** Only one app scan runs across the whole swarm at once.
+- **The first scan is slower.** The scanner and its templates are fetched the first time.
+- **It needs a public domain.** The scan goes through the domain. Add one in [Access](/access) first; a
+  service with no domain can't be scanned here.
+
+## What it finds
+
+Findings are grouped worst first — **Critical**, **High**, **Medium**, **Low** — and each one shows its
+OWASP Top 10 group, where it was found, its CVE when there is one, and how to fix it.
+
+| Group | Examples |
+| --- | --- |
+| **Broken access control** | Open redirect, reaching something without signing in |
+| **Security misconfiguration** | An exposed `.env` or `.git`, a readable backup, missing security headers |
+| **Supply chain failures** | A component with a known CVE, an outdated version |
+| **Cryptographic failures** | Weak TLS, an insecure cookie |
+| **Injection** | SQL injection, cross-site scripting, template or command injection |
+| **Authentication failures** | A default login, an exposed admin panel |
+
+Follow the fix on each finding — block the path, change the password, or update the component — then choose
+**Scan again**. Scanning after each release keeps it honest.
+
+## Change the scanner
+
+To pin a different scanner image, start Zwarm with `ZWARM_APPSCAN_IMAGE` set to it. The image runs on your
+own servers, so nothing about your app is sent anywhere.

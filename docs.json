@@ -90,7 +90,7 @@
                   "services/updates",
                   "services/autoscale",
                   "services/placement",
-        "services/priority",
+                  "services/priority",
                   "services/outbound-access",
                   "services/copy-schedule",
                   "services/resize",
@@ -173,6 +173,7 @@
                   "security/firewall",
                   "security/ssh",
                   "security/updates-and-images",
+                  "security/app-vulnerabilities",
                   "security/access",
                   "security/secrets"
                 ]
@@ -253,7 +254,7 @@
                   "id/services/updates",
                   "id/services/autoscale",
                   "id/services/placement",
-        "id/services/priority",
+                  "id/services/priority",
                   "id/services/outbound-access",
                   "id/services/copy-schedule",
                   "id/services/resize",
@@ -336,6 +337,7 @@
                   "id/security/firewall",
                   "id/security/ssh",
                   "id/security/updates-and-images",
+                  "id/security/app-vulnerabilities",
                   "id/security/access",
                   "id/security/secrets"
                 ]

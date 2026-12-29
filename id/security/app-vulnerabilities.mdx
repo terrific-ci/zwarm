@@ -1,0 +1,46 @@
+---
+title: "Kerentanan aplikasi"
+description: "Periksa app yang berjalan lewat domainnya untuk mencari celah web — injeksi, berkas yang bocor, login bawaan — dikelompokkan menurut OWASP Top 10, supaya bisa ditambal sebelum bocor."
+---
+
+Memindai image mencari celah di paket di dalamnya. Yang ini mencari celah di **app yang berjalan**: berkas
+`.env` yang terbuka, halaman yang memantulkan masukan pengguna, login bawaan, komponen usang dengan CVE yang
+sudah dikenal. Diperiksa lewat domain publiknya, seperti yang dilihat penyerang dari internet.
+
+Buka sebuah service lalu pilih tab **Keamanan**. **Kerentanan aplikasi** ada di atas, dan celah image di
+bawahnya. Hanya admin yang melihat tab ini.
+
+## Memeriksa app
+
+Pilih **Periksa sekarang** (atau **Periksa lagi**). Zwarm menjalankan pemindainya,
+[Nuclei](https://github.com/projectdiscovery/nuclei), sebagai container sekali pakai di server tempat
+service-nya berjalan, diarahkan ke domain publik service itu.
+
+- **Aman pada app yang melayani.** Templat yang merusak (serangan penolakan layanan, fuzzing, tebak paksa)
+  tidak dipakai, dan lajunya dibatasi. Pemeriksaan tetap akan terlihat di log app itu sendiri.
+- **Satu sekaligus.** Hanya satu pemeriksaan app yang berjalan di seluruh swarm pada satu waktu.
+- **Pemeriksaan pertama lebih lama.** Pemindai dan templatnya diambil pada kali pertama.
+- **Perlu domain publik.** Pemeriksaannya lewat domain. Tambahkan dulu di [Akses](/id/access); service tanpa
+  domain tidak bisa diperiksa di sini.
+
+## Yang ditemukan
+
+Temuan dikelompokkan dari yang terparah — **Darurat**, **Tinggi**, **Sedang**, **Rendah** — dan tiap temuan
+menyebut golongan OWASP Top 10-nya, tempat ditemukannya, CVE-nya kalau ada, dan cara memperbaikinya.
+
+| Golongan | Contoh |
+| --- | --- |
+| **Kontrol akses bobol** | Pengalihan terbuka, mencapai sesuatu tanpa masuk |
+| **Salah konfigurasi** | `.env` atau `.git` yang terbuka, cadangan yang terbaca, header keamanan hilang |
+| **Komponen dengan celah** | Komponen dengan CVE yang dikenal, versi usang |
+| **Kegagalan kriptografi** | TLS lemah, cookie tidak aman |
+| **Injeksi** | Injeksi SQL, cross-site scripting, injeksi template atau perintah |
+| **Kegagalan autentikasi** | Login bawaan, panel admin yang terbuka |
+
+Ikuti perbaikan di tiap temuan — tutup jalurnya, ganti password, atau perbarui komponennya — lalu pilih
+**Periksa lagi**. Memeriksa setiap selesai rilis membuatnya tetap jujur.
+
+## Mengganti pemindai
+
+Untuk mengunci image pemindai yang lain, mulai Zwarm dengan `ZWARM_APPSCAN_IMAGE` yang berisi image itu.
+Image-nya berjalan di server kamu sendiri, jadi tidak ada data app yang dikirim ke mana pun.
