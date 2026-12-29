@@ -15,8 +15,28 @@ Pilih jenisnya, lalu mesinnya. Zwarm mengisi sisanya, termasuk [versi terbarunya
 | MongoDB | 27017 | 512 MB | Ya |
 | Oracle (edisi Free, data maksimal 12 GB) | 1521 | 2 GB | Tidak |
 | SQL Server (Express) | 1433 | 2 GB | Tidak |
+| Meilisearch | 7700 | 512 MB | [Kunci admin](#mesin-pencari) |
+| Typesense | 8108 | 512 MB | [Kunci admin](#mesin-pencari) |
 
 Untuk SQL Server, kamu harus menyetujui lisensi Microsoft dulu.
+
+### Mesin pencari
+
+Meilisearch dan Typesense juga ada di **Database**. Keduanya memakai kunci, bukan akun, dan Zwarm membuatkan kunci
+adminnya:
+
+| Mesin | Kunci admin | Alamat di grup yang sama |
+| --- | --- | --- |
+| Meilisearch | `MEILI_MASTER_KEY` | `http://<service>:7700` |
+| Typesense | `TYPESENSE_API_KEY` | `http://<service>:8108` |
+
+- **Jangan taruh kunci admin di browser atau aplikasi ponsel.** Kunci itu bisa menghapus semuanya. Buat kunci khusus
+  pencarian lewat API mesinnya, lalu pakai yang itu.
+- **Typesense menyimpan indeks pencariannya di memori.** Tambah memorinya kalau datamu bertambah.
+- **Zwarm tidak mencadangkan keduanya.** Simpan data aslinya di database utama, supaya bisa diindeks ulang.
+- **Meilisearch tidak mau menyala dengan data dari seri lama**, misalnya data 1.59 di versi 1.60. Datamu tetap utuh, dan
+  kembali ke versi lama tetap bisa. Untuk naik versi, buat dump dulu, tambahkan variabel `MEILI_UPGRADE_DB` dengan nilai
+  `true`, lalu ganti versinya.
 
 ## Caching
 

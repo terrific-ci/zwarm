@@ -15,8 +15,28 @@ Pick a type, then an engine. Zwarm fills in the rest, including the [newest vers
 | MongoDB | 27017 | 512 MB | Yes |
 | Oracle (free edition, up to 12 GB of data) | 1521 | 2 GB | No |
 | SQL Server (Express) | 1433 | 2 GB | No |
+| Meilisearch | 7700 | 512 MB | [Admin key](#search-engines) |
+| Typesense | 8108 | 512 MB | [Admin key](#search-engines) |
 
 SQL Server asks you to accept Microsoft's license first.
+
+### Search engines
+
+Meilisearch and Typesense are under **Database** too. They use keys instead of accounts, and Zwarm makes the
+admin key:
+
+| Engine | Admin key | Address in the same group |
+| --- | --- | --- |
+| Meilisearch | `MEILI_MASTER_KEY` | `http://<service>:7700` |
+| Typesense | `TYPESENSE_API_KEY` | `http://<service>:8108` |
+
+- **Don't put the admin key in a browser or mobile app.** It can delete everything. Create a search-only key with the
+  engine's own API and use that one.
+- **Typesense keeps its search index in memory.** Give it more memory as your data grows.
+- **Zwarm doesn't back them up.** Keep the original data in your main database, so you can index it again.
+- **Meilisearch doesn't start on data from an older series**, such as 1.59 data on 1.60. Your data stays as it is, and
+  going back to the old version works. To move up, make a dump first, add the variable `MEILI_UPGRADE_DB` with the value
+  `true`, then change the version.
 
 ## Caching
 
