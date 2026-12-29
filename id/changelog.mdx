@@ -6,13 +6,29 @@ rss: true
 
 {/* Ditulis otomatis setiap Zwarm dirilis. Perubahan di sini akan tertimpa. */}
 
-Rilis terbaru adalah **v1.13.10**, terbit 28 Desember 2026. Kalau Zwarm sudah berjalan, perbarui lewat tombol di sidebar-nya. Image-nya:
+Rilis terbaru adalah **v1.13.11**, terbit 29 Desember 2026. Kalau Zwarm sudah berjalan, perbarui lewat tombol di sidebar-nya. Image-nya:
 
 ```bash
-docker pull terrificci/zwarm:1.13.10
+docker pull terrificci/zwarm:1.13.11
 ```
 
-<Update label="v1.13.10" description="28 Desember 2026" tags={["Terbaru"]}>
+<Update label="v1.13.11" description="29 Desember 2026" tags={["Terbaru"]}>
+
+
+### Baru
+
+- **Meilisearch dan Typesense** kini ada di **Database** saat menambah service, dipasang lengkap dengan kunci admin, penyimpanan, dan health check. Port Meilisearch atau Typesense yang terbuka kini muncul di **Keamanan**, seperti database lain.
+- **Tab Ekstensi untuk PostgreSQL**: lihat semua ekstensi yang dibawa versi yang kamu jalankan, misalnya `pg_trgm`, `pgcrypto`, dan `uuid-ossp`, lalu pasang, perbarui, atau lepas per database. Yang masih dipakai tidak bisa dilepas.
+- **Jalur request di peta lebih mudah diikuti**: domain yang menuju tempat yang sama ada di satu kotak, dan panahnya menunjuk yang dipanggil berikutnya. Database yang dipakai bersamaan tidak lagi tampil seolah saling memanggil.
+- **Log lebih mudah dibaca**: pesan yang panjang sejajar dengan waktunya, dan waktu serta tingkat yang ditulis app sendiri tidak lagi diulang di pesannya. Sorot pesannya untuk melihat baris aslinya.
+
+### Diperbaiki
+
+- **Peta tidak lagi menghitung pengecekan domain oleh Zwarm sendiri sebagai kunjungan.** Domain yang tidak dikunjungi siapa pun sekarang menampilkan 0 dan garisnya diam, bukan selalu 1 permintaan/mnt.
+
+</Update>
+
+<Update label="v1.13.10" description="28 Desember 2026">
 
 
 ### Baru

@@ -6,13 +6,29 @@ rss: true
 
 {/* Written by the Zwarm release workflow on every release. Edits here are overwritten. */}
 
-The latest release is **v1.13.10**, released December 28, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
+The latest release is **v1.13.11**, released December 29, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
 
 ```bash
-docker pull terrificci/zwarm:1.13.10
+docker pull terrificci/zwarm:1.13.11
 ```
 
-<Update label="v1.13.10" description="December 28, 2026" tags={["Latest"]}>
+<Update label="v1.13.11" description="December 29, 2026" tags={["Latest"]}>
+
+
+### New
+
+- **Meilisearch and Typesense** are now under **Database** when you add a service, installed with an admin key, storage and a health check. An open Meilisearch or Typesense port now shows up in **Security**, like other databases.
+- **Extensions tab for PostgreSQL**: see every extension that comes with the version you run, such as `pg_trgm`, `pgcrypto` and `uuid-ossp`, and install, update or remove it per database. An extension still in use can't be removed.
+- **Request path on the map is easier to follow**: domains that lead to the same place share one box, and an arrow points to what is called next. Databases used side by side are no longer shown as if one called the other.
+- **Logs are easier to read**: long messages line up with their time, and the time and level an app writes itself are no longer repeated in the message. Hover over a message for the original line.
+
+### Fixed
+
+- **The map no longer counts Zwarm's own domain checks as visits.** A domain nobody visits now shows 0 and its line stays still, instead of always showing 1 request/min.
+
+</Update>
+
+<Update label="v1.13.10" description="December 28, 2026">
 
 
 ### New
