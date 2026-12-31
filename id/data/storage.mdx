@@ -1,0 +1,101 @@
+---
+title: "Storage PostgreSQL"
+description: "Lihat apa yang memenuhi disk PostgreSQL, lepas replica yang mati, dan bersihkan arsip WAL dengan aman."
+---
+
+Service PostgreSQL punya tab **Storage**. Di sana terlihat apa yang memenuhi disk dan sebabnya, dan ruangnya bisa
+dibebaskan tanpa menyentuh yang masih dibutuhkan database.
+
+Manajer bisa melihat tab ini. Hanya admin yang bisa melepas replica, mengubah batas, dan membersihkan, dan semuanya
+tercatat di **Aktivitas**.
+
+## Yang memenuhi disk
+
+Tabelnya memuat tiap database, `pg_wal`, arsip WAL, log database, dan file sementara, dengan jumlah berkas serta yang
+tertua dan terbaru. [Cadangan](/id/data/backups) buatan Zwarm juga disebut. Cadangan itu tidak memakai arsip WAL.
+
+PostgreSQL membersihkan `pg_wal` sendiri, dan Zwarm tidak pernah menghapus apa pun dari sana. Isinya bertambah karena
+salah satu dari dua hal:
+
+- **Ada replica yang mati.** Slot replikasinya membuat PostgreSQL menyimpan setiap perubahan sampai replica itu kembali.
+- **Pengarsipan gagal.** PostgreSQL menyimpan tiap berkas sampai berhasil diarsipkan. Tab ini menyebut berkas yang macet.
+
+Arsip lain lagi. PostgreSQL hanya menambah dan tidak pernah menghapus, jadi harus ada yang membersihkannya. Sering kali
+yang melakukannya sebuah replica dengan `archive_cleanup_command`. Saat replica itu mati, arsipnya mulai menumpuk. Kalau
+replica-nya berjalan di swarm ini, tab ini menyebutnya.
+
+## Replica yang mati
+
+Kalau masih dipakai, hidupkan lagi dan tunggu sampai mengejar. Kalau tidak:
+
+<Steps>
+  <Step title="Lepas">
+    Pilih **Lepas replica**. Zwarm menghapus slotnya, lalu PostgreSQL membebaskan `pg_wal` setelah checkpoint.
+  </Step>
+  <Step title="Urus arsipnya">
+    Database masih mengarsipkan setiap perubahan. Pilih **Pembersihan terjadwal**, atau **Hentikan pengarsipan** kalau
+    arsipnya tidak dipakai.
+  </Step>
+</Steps>
+
+<Warning>
+  Replica yang sudah dilepas tidak bisa mengejar lagi. Untuk memakainya lagi, buat ulang dari awal.
+</Warning>
+
+**Batas WAL untuk replica yang mati** mencegah disk penuh lagi karena hal yang sama. Kalau batasnya lewat, PostgreSQL
+berhenti menahan WAL dan replica itu harus dibuat ulang. Butuh PostgreSQL 13 atau lebih baru.
+
+## Membersihkan arsip
+
+Pilih **Bersihkan arsip**. Dua pertanyaan menentukan apa yang boleh dihapus:
+
+- **Base backup tertua yang masih kamu simpan.** Backup itu dan semua WAL sesudahnya tetap ada. Zwarm hanya melihat
+  catatan yang ditinggalkan base backup di arsip, bukan berkas backup-nya. Membuat replica dengan `pg_basebackup` juga
+  meninggalkan catatan. Kalau tidak menyimpan satu pun, pilih **Tidak ada yang disimpan**.
+- **Sisakan.** Berapa hari terakhir yang tetap ada apa pun keadaannya.
+
+Pratinjaunya menunjukkan berapa berkas yang dihapus, berapa yang tetap ada, dan sejauh mana pemulihan masih bisa
+dilakukan. Tidak ada yang dihapus sebelum kamu menyetujuinya.
+
+Yang ini selalu tetap ada, apa pun pilihanmu:
+
+- WAL yang masih dibutuhkan replica yang terdaftar atau pemulihan database itu sendiri setelah mati mendadak
+- berkas yang masih menunggu diarsipkan
+- berkas yang bukan WAL
+
+Pembersihan yang terputus cukup dijalankan lagi.
+
+<Warning>
+  Zwarm tidak bisa melihat base backup atau replica tanpa slot yang berada di tempat lain. Periksa dulu sebelum
+  menyetujui. Berkas yang sudah dihapus tidak bisa dikembalikan.
+</Warning>
+
+### Terjadwal
+
+**Pembersihan terjadwal** memakai aturan yang sama tiap 6 jam. Pertahankan base backup terbaru, atau nyatakan bahwa kamu
+tidak menyimpannya. Kalau menyimpan, buat base backup baru secara berkala. Tanpa itu arsipnya tetap bertambah.
+
+### Kalau Zwarm tidak mau membersihkan
+
+Zwarm hanya membersihkan folder yang terbaca dari perintah salin biasa di `archive_command`, misalnya:
+
+```bash
+test ! -f /mnt/archive/%f && cp %p /mnt/archive/%f
+```
+
+| Arsipnya | Yang dilakukan |
+| --- | --- |
+| Diurus pgBackRest, WAL-G, Barman, atau alat sejenis | Pakai perintah alat itu, supaya catatannya tetap cocok. |
+| Dibuat skrip sendiri | Bersihkan lewat skrip itu. |
+| Berupa tautan, berada di tempat berkas database, atau berisi WAL database lain | Arahkan `archive_command` ke folder tersendiri. |
+| Milik database yang mengikuti database lain | Bersihkan dari database utama. |
+
+## Menghentikan pengarsipan
+
+Kalau tidak ada base backup atau replica yang memakai arsip, pilih **Hentikan pengarsipan** untuk melihat perintahnya.
+Berlaku setelah service dimulai ulang.
+
+<Warning>
+  Jangan mengosongkan `archive_command` selama `archive_mode` masih menyala. PostgreSQL akan menyimpan semua berkas di
+  `pg_wal` sampai disknya penuh.
+</Warning>
