@@ -6,13 +6,29 @@ rss: true
 
 {/* Written by the Zwarm release workflow on every release. Edits here are overwritten. */}
 
-The latest release is **v1.13.12**, released December 29, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
+The latest release is **v1.13.13**, released December 31, 2026. When Zwarm is already running, update it from the button in its sidebar. The image:
 
 ```bash
-docker pull terrificci/zwarm:1.13.12
+docker pull terrificci/zwarm:1.13.13
 ```
 
-<Update label="v1.13.12" description="December 29, 2026" tags={["Latest"]}>
+<Update label="v1.13.13" description="December 31, 2026" tags={["Latest"]}>
+
+
+### New
+
+- **Storage tab for PostgreSQL.** See what fills the disk: each database, `pg_wal`, the WAL archive, logs and temporary files, with the oldest and newest file and the reason WAL is piling up.
+- **Clean up the WAL archive.** Preview what goes, confirm, or run it every 6 hours. WAL that a registered replica, the base backup you keep or crash recovery needs always stays. Archives run by pgBackRest, WAL-G, Barman or your own script are left alone. Admin only.
+- **Release a replica that is down.** Zwarm deletes its replication slot so PostgreSQL can free `pg_wal`, then helps with the archive that keeps growing. You can also limit how much WAL a replica that is down may hold back.
+
+### Fixed
+
+- **Extensions installed in another database no longer look missing.** The Extensions tab now shows which database has them and opens it for you.
+- **The Extensions tab opens even when an extension's files are gone from the image.** It marks that extension instead of failing.
+
+</Update>
+
+<Update label="v1.13.12" description="December 29, 2026">
 
 
 ### New

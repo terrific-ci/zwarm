@@ -6,13 +6,29 @@ rss: true
 
 {/* Ditulis otomatis setiap Zwarm dirilis. Perubahan di sini akan tertimpa. */}
 
-Rilis terbaru adalah **v1.13.12**, terbit 29 Desember 2026. Kalau Zwarm sudah berjalan, perbarui lewat tombol di sidebar-nya. Image-nya:
+Rilis terbaru adalah **v1.13.13**, terbit 31 Desember 2026. Kalau Zwarm sudah berjalan, perbarui lewat tombol di sidebar-nya. Image-nya:
 
 ```bash
-docker pull terrificci/zwarm:1.13.12
+docker pull terrificci/zwarm:1.13.13
 ```
 
-<Update label="v1.13.12" description="29 Desember 2026" tags={["Terbaru"]}>
+<Update label="v1.13.13" description="31 Desember 2026" tags={["Terbaru"]}>
+
+
+### Baru
+
+- **Tab Storage untuk PostgreSQL.** Lihat apa yang memenuhi disk: tiap database, `pg_wal`, arsip WAL, log, dan file sementara, dengan berkas tertua dan terbaru serta sebab WAL menumpuk.
+- **Membersihkan arsip WAL.** Lihat dulu yang akan dihapus, setujui, atau jalankan tiap 6 jam. WAL yang dibutuhkan replica terdaftar, base backup yang disimpan, atau pemulihan database selalu tetap ada. Arsip milik pgBackRest, WAL-G, Barman, atau skrip sendiri tidak disentuh. Hanya admin.
+- **Melepas replica yang mati.** Zwarm menghapus slot replikasinya supaya PostgreSQL bisa membebaskan `pg_wal`, lalu membantu mengurus arsip yang terus bertambah. Banyaknya WAL yang boleh ditahan replica mati juga bisa dibatasi.
+
+### Diperbaiki
+
+- **Ekstensi yang terpasang di database lain tidak lagi tampak hilang.** Tab Ekstensi sekarang menyebut database mana yang memilikinya dan bisa langsung membukanya.
+- **Tab Ekstensi tetap terbuka walau berkas sebuah ekstensi sudah tidak ada di image.** Ekstensi itu diberi tanda, bukan membuat seluruh halaman gagal.
+
+</Update>
+
+<Update label="v1.13.12" description="29 Desember 2026">
 
 
 ### Baru
