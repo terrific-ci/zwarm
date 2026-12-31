@@ -6,7 +6,8 @@ description: "Lihat apakah pengikut sebuah database mengikuti yang utama, dan da
 Kalau databasemu menyalin datanya ke database lain, halamannya di Zwarm menunjukkan keadaannya. Berlaku untuk
 **PostgreSQL, MySQL, MariaDB, Redis**, dan **RabbitMQ**, dan tidak ada yang perlu dinyalakan.
 
-Zwarm hanya membaca keadaannya. Zwarm tidak memasang replikasi, dan tidak pindah ke pengikut dengan sendirinya.
+Zwarm tidak memasang replikasi, dan tidak pindah ke pengikut dengan sendirinya. Di PostgreSQL kamu bisa
+[melepas replica](/id/data/storage) yang tidak dipakai lagi, supaya tidak terus memenuhi disk.
 
 ## Yang tampil
 

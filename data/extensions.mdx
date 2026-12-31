@@ -9,6 +9,17 @@ has the files for, and lists only those. Nothing is downloaded.
 What you see depends on the image. The official PostgreSQL 17 image comes with 44, such as `pg_trgm`, `uuid-ossp`,
 `pgcrypto`, `unaccent` and `citext`. Images such as PostGIS or pgvector add their own to the list.
 
+If you installed an extension yourself, it appears under **Installed** once you open the database you installed it in.
+**Refresh** reads the list again.
+
+## Installed in another database
+
+`CREATE EXTENSION` applies only to the database it runs in. `psql` without a database name often opens `postgres`, while
+your app uses another one. **Installed in other databases** lists what the other databases on the same server have, with
+versions. **Open** switches to that database.
+
+If a database can't be read, Zwarm names it and shows PostgreSQL's own message.
+
 ## Install one
 
 Find it in the list and choose **Install**. If it needs another extension, the row says so and both are installed.
@@ -50,6 +61,10 @@ Every install, update and removal is recorded in **Users → Activity**.
 ## Good to know
 
 - An extension that isn't in the list isn't in the image. Use an image that includes it, such as pgvector for `vector`.
+- Extension files added by hand inside the container are lost when the service is updated, moved or recreated. Zwarm warns
+  you about these. Use an image that includes the extension instead.
+- If an installed extension's files are gone, Zwarm says so. Queries that use it can fail until you run an image that has
+  them.
 - Languages such as `plperl` are left out when the image doesn't have what they need to run, which is the case for the
   official Alpine images.
 - A database that [follows another server](/data/replication) can't be changed. Install the extension on the main

@@ -1,0 +1,100 @@
+---
+title: "PostgreSQL storage"
+description: "See what fills a PostgreSQL disk, release a replica that is down, and clean up the WAL archive safely."
+---
+
+A PostgreSQL service has a **Storage** tab. It shows what fills the disk and why, and lets you free up space without
+touching what the database still needs.
+
+Managers can see the tab. Only admins can release a replica, change the limit or clean up, and each of those is recorded
+under **Activity**.
+
+## What fills the disk
+
+The table lists each database, `pg_wal`, the WAL archive, the database logs and temporary files, with the number of
+files and the oldest and newest one. Zwarm's own [backups](/data/backups) are listed too. They don't use the WAL archive.
+
+PostgreSQL cleans up `pg_wal` by itself, and Zwarm never deletes anything from it. It grows for one of two reasons:
+
+- **A replica is down.** Its replication slot makes PostgreSQL keep every change until the replica is back.
+- **Archiving fails.** PostgreSQL keeps each file until it is archived. The tab names the file it is stuck on.
+
+The archive is different. PostgreSQL only adds to it and never deletes, so something else has to clean it up. Often that
+is a replica with `archive_cleanup_command`. When that replica goes down, the archive starts to pile up. If the replica
+runs on this swarm, the tab says so.
+
+## A replica that is down
+
+If you still use it, start it again and let it catch up. If you don't:
+
+<Steps>
+  <Step title="Release it">
+    Choose **Release replica**. Zwarm deletes its slot and PostgreSQL frees `pg_wal` after a checkpoint.
+  </Step>
+  <Step title="Take care of the archive">
+    The database still archives every change. Choose **Scheduled cleanup**, or **Stop archiving** if nothing uses the
+    archive.
+  </Step>
+</Steps>
+
+<Warning>
+  A released replica can't catch up any more. To use it again, rebuild it from scratch.
+</Warning>
+
+**WAL limit for a replica that is down** keeps this from filling the disk again. Past the limit, PostgreSQL stops holding
+back WAL and the replica has to be rebuilt. It needs PostgreSQL 13 or later.
+
+## Clean up the archive
+
+Choose **Clean up archive**. Two questions decide what can go:
+
+- **Oldest base backup you still keep.** That backup and all WAL after it stay. Zwarm sees only the record a base backup
+  leaves in the archive, not the backup itself. Creating a replica with `pg_basebackup` leaves a record too. If you don't
+  keep any, choose **I don't keep any**.
+- **Keep.** How many recent days stay in any case.
+
+The preview shows how many files go, how many stay and how far back you can still recover. Nothing is deleted until you
+confirm.
+
+These always stay, whatever you choose:
+
+- WAL that a registered replica or the database's own crash recovery still needs
+- files still waiting to be archived
+- files that aren't WAL
+
+An interrupted cleanup can simply be run again.
+
+<Warning>
+  Zwarm can't see a base backup or a replica without a slot that lives elsewhere. Check those before you confirm. Deleted
+  files can't be brought back.
+</Warning>
+
+### On a schedule
+
+**Scheduled cleanup** follows the same rules every 6 hours. Keep the newest base backup, or say that you don't keep any.
+If you keep one, make a new base backup regularly, or the archive still grows.
+
+### When Zwarm won't clean up
+
+Zwarm only cleans a folder it can read from a plain copy command in `archive_command`, such as:
+
+```bash
+test ! -f /mnt/archive/%f && cp %p /mnt/archive/%f
+```
+
+| The archive | What to do |
+| --- | --- |
+| Is managed by pgBackRest, WAL-G, Barman or a similar tool | Use that tool's own command, so its records stay correct. |
+| Is written by your own script | Clean it up with that script. |
+| Is a link, overlaps the database files, or has WAL from another database | Point `archive_command` at a folder of its own. |
+| Belongs to a database that follows another one | Clean up from the main database. |
+
+## Stop archiving
+
+If no base backup or replica uses the archive, choose **Stop archiving** for the command to run. It takes effect after a
+restart.
+
+<Warning>
+  Don't empty `archive_command` while `archive_mode` is on. PostgreSQL would keep every file in `pg_wal` until the disk is
+  full.
+</Warning>

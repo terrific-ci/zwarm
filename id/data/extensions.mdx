@@ -9,6 +9,17 @@ berkasnya sudah ada, dan hanya menampilkan itu. Tidak ada yang diunduh.
 Isinya tergantung image-nya. Image resmi PostgreSQL 17 membawa 44 ekstensi, misalnya `pg_trgm`, `uuid-ossp`,
 `pgcrypto`, `unaccent`, dan `citext`. Image seperti PostGIS atau pgvector menambahkan miliknya sendiri ke daftar ini.
 
+Ekstensi yang kamu pasang sendiri muncul di **Terpasang** setelah kamu membuka database tempat memasangnya. **Segarkan**
+membaca ulang daftarnya.
+
+## Terpasang di database lain
+
+`CREATE EXTENSION` hanya berlaku di database tempat perintahnya dijalankan. `psql` tanpa nama database sering membuka
+`postgres`, padahal app kamu memakai database lain. **Terpasang di database lain** menampilkan ekstensi di database lain
+pada server yang sama beserta versinya. **Buka** pindah ke database itu.
+
+Kalau sebuah database tidak terbaca, Zwarm menyebut namanya dan menampilkan pesan asli dari PostgreSQL.
+
 ## Pasang
 
 Cari di daftar, lalu pilih **Pasang**. Kalau butuh ekstensi lain, barisnya menyebutkan itu dan keduanya dipasang.
@@ -51,6 +62,10 @@ Setiap pemasangan, pembaruan, dan pelepasan tercatat di **Pengguna → Aktivitas
 
 - Ekstensi yang tidak ada di daftar berarti tidak ada di image-nya. Pakai image yang membawanya, misalnya pgvector untuk
   `vector`.
+- Berkas ekstensi yang ditambahkan sendiri di dalam container hilang saat service diperbarui, dipindah, atau dibuat ulang.
+  Zwarm memberi peringatan untuk yang seperti ini. Pakai image yang sudah membawa ekstensinya.
+- Kalau berkas ekstensi yang terpasang sudah tidak ada, Zwarm menyebutnya. Query yang memakainya bisa gagal sampai kamu
+  memakai image yang membawanya.
 - Bahasa seperti `plperl` tidak ditampilkan kalau image-nya tidak punya yang dibutuhkan untuk menjalankannya, seperti di
   image resmi Alpine.
 - Database yang [mengikuti server lain](/id/data/replication) tidak bisa diubah. Pasang di database utamanya, nanti ikut

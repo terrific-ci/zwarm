@@ -6,7 +6,8 @@ description: "See whether a database's followers keep up with the main one, and 
 If your database copies its data to another one, its page in Zwarm shows how that is going. It works for
 **PostgreSQL, MySQL, MariaDB, Redis** and **RabbitMQ**, and there is nothing to turn on.
 
-Zwarm only reads the status. It doesn't set replication up, and it doesn't switch to a follower for you.
+Zwarm doesn't set replication up, and it doesn't switch to a follower for you. On PostgreSQL you can
+[release a replica](/data/storage) you no longer use, so it stops filling the disk.
 
 ## What you see
 
